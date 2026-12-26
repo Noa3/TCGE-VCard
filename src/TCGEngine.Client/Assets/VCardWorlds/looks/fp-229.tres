@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VCardWorldLook" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/VCardWorldLook.cs" id="1"]
+[ext_resource type="Resource" path="res://Assets/VCardWorlds/bases/water.tres" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/bubbles.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/plankton.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/sets/sunken.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/VCardWorlds/floors/sand-tiles.png" id="6"]
+
+[resource]
+script = ExtResource("1")
+Base = ExtResource("2")
+Floor = ExtResource("6")
+Main = Color(0.0549, 0.4824, 0.8392, 1.0)
+Second = Color(0.0745, 0.8196, 0.7098, 1.0)
+Accent = Color(1.0000, 0.8235, 0.4784, 1.0)
+PatternScale = 1.4
+Particles = Array[PackedScene]([ExtResource("3"), ExtResource("4")])
+Surroundings = ExtResource("5")
+ScreenTint = Color(0.1020, 0.5608, 0.8784, 1.0)
+Strength = 0.9

@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VCardWorldLook" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/VCardWorldLook.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/sparks.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/sets/grid.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/VCardWorlds/floors/circuit.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+Floor = ExtResource("4")
+Main = Color(1.0000, 0.8235, 0.1216, 1.0)
+Second = Color(0.1608, 0.7137, 1.0000, 1.0)
+Accent = Color(1.0000, 1.0000, 1.0000, 1.0)
+Pattern = 2
+PatternScale = 1.0
+PatternFill = 0.8
+PatternSpeed = 1.0
+Particles = Array[PackedScene]([ExtResource("2")])
+Surroundings = ExtResource("3")
+ScreenTint = Color(1.0000, 0.8235, 0.1216, 1.0)
+Strength = 0.85
+Sky = Color(0.0392, 0.0392, 0.0784, 1.0)

@@ -22,7 +22,7 @@ void vertex() {
     p.x += p.y * fan.lean;
     p.y += fan.hop;
     vec4 centre = MODELVIEW_MATRIX * vec4(p, 1.0);
-    POSITION = PROJECTION_MATRIX * (centre + vec4(VERTEX.xy * (1.0 + 0.5 * fan.cheer), 0.0, 0.0));
+    POSITION = PROJECTION_MATRIX * (centre + vec4(VERTEX.xy * (1.0 + 0.5 * fan.cheer) * (1.0 - fan.gone), 0.0, 0.0));
     tone = fan.stick * (0.55 + 0.45 * fan.eager + fan.cheer) * mix(0.12, 1.0, exp(-max(fan.off - 0.9, 0.0) * 0.19));
 }
 

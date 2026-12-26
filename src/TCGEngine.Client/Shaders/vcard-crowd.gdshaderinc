@@ -6,6 +6,11 @@
 // they bounce on the beat and swing their sticks at half time - a full swing takes two beats - row behind row, each a
 // little late. custom: r, g, b the stick's colour (sRGB), a the figure's own number.
 #include "res://Shaders/vcard-beat.gdshaderinc"
+#include "res://Shaders/vcard-world.gdshaderinc"
+
+// Where the World's surroundings stand the audience steps aside: x, z, radius; `world_clear_on` how far they have.
+uniform vec4 world_clear[8];
+uniform float world_clear_on = 0.0;
 
 uniform vec2 deck_half = vec2(8.9, 6.7);
 uniform float motion = 1.0;
@@ -22,6 +27,8 @@ struct Fan {
     float cheer;
     float off;      // distance from the deck
     vec3 stick;     // linear; black when the stick is off
+    float gone;     // 1 where the World's surroundings stand
+    vec3 house;     // the World's light on the figure's front
 };
 
 Fan crowd_fan(vec4 custom, vec3 foot, float t) {
@@ -51,6 +58,18 @@ Fan crowd_fan(vec4 custom, vec3 foot, float t) {
     vec3 tone = pow(custom.rgb, vec3(2.2));
     tone = mix(tone, show_colour(fract(custom.a * 23.7)), step(fract(custom.a * 11.3), mood.w * 0.55));
     tone = mix(tone, finale.rgb, finale.a);
-    fan.stick = tone * smoothstep(number - 0.02, number + 0.02, mood.x * 1.04);
+    World w = world_at(foot.xz);
+    tone = mix(tone, world_pick(w, fract(custom.a * 5.13)), w.strength * 0.88);
+    fan.hop += w.crest * 0.55;
+    // With a World a third of the sticks go out and the rest glow a little lower: the deck stays the brightest place.
+    float lit = mix(1.0, step(fract(custom.a * 13.7), 0.66) * 0.7, w.strength);
+    fan.stick = tone * smoothstep(number - 0.02, number + 0.02, mood.x * 1.04) * world_level() * lit + w.c * w.crest * 0.8;
+    fan.house = w.a * w.strength * 0.5;
+    fan.gone = 0.0;
+    for (int i = 0; i < 8; i++) {
+        vec4 c = world_clear[i];
+        fan.gone = max(fan.gone, (1.0 - smoothstep(c.z * 0.85, c.z, distance(foot.xz, c.xy))) * step(0.01, c.z));
+    }
+    fan.gone *= world_clear_on;
     return fan;
 }

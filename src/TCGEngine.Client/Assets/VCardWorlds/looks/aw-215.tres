@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VCardWorldLook" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/VCardWorldLook.cs" id="1"]
+[ext_resource type="Resource" path="res://Assets/VCardWorlds/bases/electric.tres" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/stars.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/arcs.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/sets/lighthouse.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/VCardWorlds/floors/starfield.png" id="6"]
+
+[resource]
+script = ExtResource("1")
+Base = ExtResource("2")
+Floor = ExtResource("6")
+Main = Color(1.0000, 0.6902, 0.1804, 1.0)
+Second = Color(0.4157, 0.2980, 1.0000, 1.0)
+Accent = Color(1.0000, 0.9451, 0.6902, 1.0)
+Pattern = 6
+PatternScale = 1.2
+Particles = Array[PackedScene]([ExtResource("3"), ExtResource("4")])
+Surroundings = ExtResource("5")
+ScreenTint = Color(1.0000, 0.7216, 0.2902, 1.0)
+Strength = 0.85

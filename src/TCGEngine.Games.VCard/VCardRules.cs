@@ -29,8 +29,8 @@ namespace TCGEngine.Games.VCard;
 /// <b>What it does not implement, so nobody has to find out by playing</b> (each with its paragraph; the conformance
 /// table of round 4 lists every row). Cancel (8.3.4), Immediate speed (4.6.1) and priority windows on effects
 /// triggered while something resolves (4.6.3.1): the cards that need them are refused. Allies on a Backstage VTuber
-/// count for that VTuber's effects but not yet in a tie's Backstage total (7.3.1). The gap is stated here rather than
-/// papered over with a placeholder that looks like a rule. Since rules version 11 a Backstage VTuber evolves (6.2.2.2h),
+/// count for that VTuber's effects and in a tie's Backstage total (7.3.1.3, <see cref="BackstagePowerLevelOf"/>; pinned by
+/// <c>AnAllysPlOnABackstageVtCountsInTheTiesBackstageTotal</c>). Since rules version 11 a Backstage VTuber evolves (6.2.2.2h),
 /// an Ally attaches to any VTuber its player controls and follows it (4.1.3.5a), the lower forms of an evolution lie
 /// under it until it leaves the board (4.1.1.3, 8.2.11.2) and a PL8 VTuber goes onto the Backstage Spot its player
 /// chooses (3.1.3, 4.1.1.4a, 6.1.1.5a) - <c>VCardRules.Board.cs</c>.
@@ -74,7 +74,11 @@ public sealed partial class VCardRules : IGameRules
     /// events, standing rules, an optional Crit, a World's own ability once per player and turn, a World replaced by a new one
     /// counts as discarded by the player of the new one; choosing two, counting what was done, both players doing the same,
     /// tokens and Status Effects removed from one VTuber.</para>
-    public const string Version = "12";
+    /// <para>13: Chibidoki's "VT's adjacent to a VT of the same element", D.A.D.'s coin flips for a chosen Backstage VT, Sweet
+    /// Doughmain's evolution draw replaced by Power Level, Chat's change of Pairing (8.1 Corrupt) and the Food of Doki's True Form
+    /// that triggers when it is discarded (<c>VCardRules.Effects.Final8.cs</c>); Artist Alley's question before a discard, and a Crit
+    /// inside an instruction seen like any other (<c>VCardRules.Effects.Final9.cs</c>).</para>
+    public const string Version = "13";
 
     /// <summary>Stable id of this ruleset. Part of replay compatibility.</summary>
     public const string GameIdValue = "vcard";
@@ -547,6 +551,12 @@ public sealed partial class VCardRules : IGameRules
             Pump(state, runtime);
         ContinueQueue(state, runtime);
         SettleActiveSpots(state, runtime);
+        if (Compared8(state)) // [final8] Chat: a Pairing moved by the action's last step; Doki's True Form: its Food gone
+        {
+            Pump(state, runtime);
+            ContinueQueue(state, runtime);
+        }
+
         PlCompared5(state); // [v1] "gained/lost PL this turn"
     }
 

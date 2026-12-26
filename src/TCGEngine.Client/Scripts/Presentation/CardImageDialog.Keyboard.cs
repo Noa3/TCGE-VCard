@@ -61,7 +61,7 @@ public partial class CardImageDialog
         {
             if (key.Pressed && !key.Echo)
             {
-                if (_background.Visible) Background();
+                if (_background.Visible && IsRunning) Background();
                 else Close();
             }
         }

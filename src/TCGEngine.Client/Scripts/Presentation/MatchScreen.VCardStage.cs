@@ -90,6 +90,7 @@ public partial class MatchScreen
         _vcardFaceDown.Clear(); _vcardFaceDownOwn.Clear();
         foreach (var (id, own) in _vcardFaceDownNow) { _vcardFaceDown.Add(id); if (own) _vcardFaceDownOwn.Add(id); }
         _world.VCardStage?.ApplyView(view);
+        ApplyVCardWorld(view);
     }
 
     /// <summary>The owner's peek: hovering an own face-down VTuber previews the card. False for every other card.</summary>

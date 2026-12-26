@@ -684,7 +684,6 @@ public partial class MatchScreen
         if (_view is not { } view) return false;
         // A choice of place: a click on a named card sends its offer; a card dropped on a place does the same.
         if (ChooseStageChoiceCard(view, id)) return true;
-        if (view.PendingDecisions.Count == 0 && _pending is null && _aim is null && _hand.ReleasingDrag && DropOnStagePlace(view, id)) return true;
         if (_aim is { } aim)
         {
             if (!ReferenceEquals(aim.View, view)) _aim = null;
@@ -713,14 +712,26 @@ public partial class MatchScreen
         if (!TableAnchor(id).HasValue || BuildRingItems(id).Count == 0) return false;
         if (_cardFilter == id && ActionRingOpen)
         {
-            // A second click on the same card stands for its only button; with several the player picks one.
-            if (_ringItems.Count == 1 && ReferenceEquals(_ringView, view)) _ringItems[0].Press();
+            // A second click on the same card stands for its only button; with several the player picks one. Where only the
+            // symbol acts, the card may be tapped as often as the player likes: its button stays open and waits.
+            if (!SymbolOnly && _ringItems.Count == 1 && ReferenceEquals(_ringView, view)) _ringItems[0].Press();
             return true;
         }
         _cardFilter = id; _listCard = null; _page = 0;
         BuildActions();
         return true;
     }
+
+    /// <summary>
+    /// Whether a card is used by its round symbol alone, never by a second tap on it or by dropping it on the table: at the
+    /// VCard stage, and in every game on a phone, where a finger easily taps twice.
+    /// </summary>
+    private bool SymbolOnly =>
+        VCardStageTable ||
+        DeviceUi.IsMobile;
+
+    /// <summary>What the rail says while a card's symbols are open.</summary>
+    private string RingHint => _ringItems.Count != 1 ? "match.table.hint.card" : SymbolOnly ? "match.table.hint.card_symbol" : "match.table.hint.card_single";
 
     /// <summary>A click beside every card puts the open choices away; drafts and selections stay.</summary>
     private void DismissTableRing()
@@ -833,6 +844,7 @@ public partial class MatchScreen
             && _ring.Items.Select(item => (item.Kind, item.Caption)).SequenceEqual(_ringItems.Select(entry => (entry.Item.Kind, entry.Item.Caption)));
         if (same) { _ring.Follow(RingSpace(anchor), RingBounds()); return; }
         _ring.ReducedMotion = _world.ReducedMotion;
+        _ring.Diameter = DeviceUi.SymbolSize(GetViewport(), _ring.Bold ? 80 : CardActionRing.ButtonSize);
         _ring.Open(RingSpace(anchor), RingBounds(), _ringItems.Select(entry => entry.Item).ToArray());
     }
 
@@ -898,7 +910,7 @@ public partial class MatchScreen
         if (_cardFilter is { } source && RingOwns(source))
         {
             // With a single button the card itself is the shortcut: say so where the player is looking.
-            hint.Text = UiLocalization.Text(_ringItems.Count == 1 ? "match.table.hint.card_single" : "match.table.hint.card",
+            hint.Text = UiLocalization.Text(RingHint,
                 _known.TryGetValue(source, out var card) ? card.Name : UiLocalization.Text("match.action.unknown_source"));
             return;
         }

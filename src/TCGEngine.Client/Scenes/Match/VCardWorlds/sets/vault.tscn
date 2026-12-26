@@ -1,0 +1,122 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Assets/VCardWorlds/materials/prop.tres" id="1"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/column.obj" id="2"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/crate.obj" id="3"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/grail.obj" id="4"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/vault.obj" id="5"]
+
+[sub_resource type="MultiMesh" id="many_0"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("2")
+buffer = PackedFloat32Array(0.1975, 0.0000, -0.5521, 12.5780, 0.0000, 0.5864, 0.0000, -0.9000, 0.5521, 0.0000, 0.1975, 1.6137, 0.0591, 0.0000, 0.6221, -12.6483, 0.0000, 0.6249, 0.0000, -0.9000, -0.6221, 0.0000, 0.0591, -1.6902)
+
+[sub_resource type="MultiMesh" id="many_1"]
+transform_format = 1
+instance_count = 6
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(-0.0801, 0.0000, -0.2978, 9.8739, 0.0000, 0.3083, 0.0000, -0.9000, 0.2978, 0.0000, -0.0801, -5.7240, -0.0203, 0.0000, -0.3787, 9.7262, 0.0000, 0.3792, 0.0000, -0.9000, 0.3787, 0.0000, -0.0203, -2.0314, 0.0533, 0.0000, -0.3120, 9.7822, 0.0000, 0.3166, 0.0000, -0.9000, 0.3120, 0.0000, 0.0533, 0.8583, -0.0878, 0.0000, 0.3356, -9.7532, 0.0000, 0.3469, 0.0000, -0.9000, -0.3356, 0.0000, -0.0878, -5.4856, -0.1239, 0.0000, 0.3265, -9.8039, 0.0000, 0.3492, 0.0000, -0.9000, -0.3265, 0.0000, -0.1239, -1.7751, 0.1213, 0.0000, 0.2706, -9.7346, 0.0000, 0.2965, 0.0000, -0.9000, -0.2706, 0.0000, 0.1213, 0.6210)
+
+[sub_resource type="MultiMesh" id="many_2"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("5")
+buffer = PackedFloat32Array(-0.0944, 0.0000, -0.6348, 11.6047, 0.0000, 0.6418, 0.0000, -0.9000, 0.6348, 0.0000, -0.0944, -1.6160, -0.1529, 0.0000, 0.5688, -11.7677, 0.0000, 0.5890, 0.0000, -0.9000, -0.5688, 0.0000, -0.1529, 1.5088)
+
+[sub_resource type="MultiMesh" id="many_3"]
+transform_format = 1
+instance_count = 6
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(0.0050, 0.0000, -0.3263, 9.8207, 0.0000, 0.3263, 0.0000, -0.9000, 0.3263, 0.0000, 0.0050, -0.5115, -0.1878, 0.0000, -0.3046, 9.7564, 0.0000, 0.3578, 0.0000, -0.9000, 0.3046, 0.0000, -0.1878, 2.1731, -0.1631, 0.0000, -0.2626, 9.8064, 0.0000, 0.3091, 0.0000, -0.9000, 0.2626, 0.0000, -0.1631, 5.8304, -0.1629, 0.0000, 0.2543, -9.8370, 0.0000, 0.3021, 0.0000, -0.9000, -0.2543, 0.0000, -0.1629, -0.5338, -0.0556, 0.0000, 0.3432, -9.8251, 0.0000, 0.3477, 0.0000, -0.9000, -0.3432, 0.0000, -0.0556, 2.0445, 0.1067, 0.0000, 0.3109, -9.8355, 0.0000, 0.3287, 0.0000, -0.9000, -0.3109, 0.0000, 0.1067, 5.8039)
+
+[sub_resource type="MultiMesh" id="many_4"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("4")
+buffer = PackedFloat32Array(-0.1392, 0.0000, -0.4806, 12.1741, 0.0000, 0.5003, 0.0000, -0.9000, 0.4806, 0.0000, -0.1392, -5.9407, 0.1138, 0.0000, 0.4885, -11.8524, 0.0000, 0.5016, 0.0000, -0.9000, -0.4885, 0.0000, 0.1138, 6.2313)
+
+[sub_resource type="MultiMesh" id="many_5"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("5")
+buffer = PackedFloat32Array(0.0503, 0.0000, -0.5353, 11.8477, 0.0000, 0.5376, 0.0000, -0.9000, 0.5353, 0.0000, 0.0503, 5.8031, -0.0280, 0.0000, 0.5381, -11.9761, 0.0000, 0.5388, 0.0000, -0.9000, -0.5381, 0.0000, -0.0280, -6.0144)
+
+
+; The surroundings of a VCard World: vault. Made by the art tools (VCardWorlds/make.py) from the props of props.py.
+; Big pieces stand among the audience (the Clear* markers make room, their gizmo size is the radius); Detail* is hidden
+; at the lowest quality. VCardStage3D.Worlds raises them from the pit when the World is played.
+
+[node name="Surroundings" type="Node3D"]
+
+[node name="Main" type="Node3D" parent="."]
+
+[node name="Detail" type="Node3D" parent="."]
+
+[node name="Column0" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_0")
+
+[node name="Crate1" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_1")
+
+[node name="Vault2" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_2")
+
+[node name="Crate3" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_3")
+
+[node name="Grail4" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_4")
+
+[node name="Vault5" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_5")
+
+[node name="Clear1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.605, -0.9, -1.616)
+gizmo_extents = 1.10
+
+[node name="Clear2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.578, -0.9, 1.614)
+gizmo_extents = 1.03
+
+[node name="Clear3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.848, -0.9, 5.803)
+gizmo_extents = 0.97
+
+[node name="Clear4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.174, -0.9, -5.941)
+gizmo_extents = 0.93
+
+[node name="Clear5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.768, -0.9, 1.509)
+gizmo_extents = 1.04
+
+[node name="Clear6" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.648, -0.9, -1.690)
+gizmo_extents = 1.08
+
+[node name="Clear7" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.976, -0.9, -6.014)
+gizmo_extents = 0.97
+
+[node name="Clear8" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.852, -0.9, 6.231)
+gizmo_extents = 0.93

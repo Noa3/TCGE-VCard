@@ -37,7 +37,7 @@ public partial class MatchScreen
             if (!_actionRailHintActive) return true;
             if (_cardFilter is { } source && RingOwns(source))
                 // A clicked Reinforcement speaks like any card with round buttons ("click again to play").
-                hint.Text = UiLocalization.Text(_ringItems.Count == 1 ? "match.table.hint.card_single" : "match.table.hint.card",
+                hint.Text = UiLocalization.Text(RingHint,
                     _known.TryGetValue(source, out var card) ? card.Name : UiLocalization.Text("match.action.unknown_source"));
             else if (!_cardFilter.HasValue) hint.Text = ResponseHint(window);
             return true;

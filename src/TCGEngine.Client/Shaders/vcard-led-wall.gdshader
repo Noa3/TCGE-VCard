@@ -8,6 +8,11 @@ render_mode unshaded;
 // star, in the colour of the half they stand on. No text, no picture of anybody: it plays behind every match.
 
 #include "res://Shaders/vcard-beat.gdshaderinc"
+#include "res://Shaders/vcard-world.gdshaderinc"
+
+// The World in play on the screen: its picture (or its name and emblem), drawn by VCardStage3D.Worlds into one texture.
+uniform sampler2D world_screen : source_color, filter_linear, repeat_disable;
+uniform float world_screen_on = 0.0;
 
 uniform float motion = 1.0;
 uniform vec2 pixels = vec2(76.0, 100.0);
@@ -38,5 +43,7 @@ void fragment() {
     vec2 f = fract(cell) - 0.5;
     float fine = 1.0 - smoothstep(0.35, 0.75, max(fwidth(cell.x), fwidth(cell.y)));
     float dots = mix(0.62, 1.0 - smoothstep(0.28, 0.46, length(f)), fine);
-    ALBEDO = picture * dots * (0.95 * max(level, show.w) * mix(1.0, 0.75 + 0.25 * show.y, beat.y) + 1.6 * flash);
+    vec3 shown = texture(world_screen, q).rgb;
+    picture = mix(picture, shown * (0.85 + 0.15 * sin(t * 1.2 + q.y * 3.0)) + seat * cap * 0.4, world_screen_on);
+    ALBEDO = world_level() * picture * dots * (0.95 * max(level, show.w) * mix(1.0, 0.75 + 0.25 * show.y, beat.y) + 1.6 * flash);
 }

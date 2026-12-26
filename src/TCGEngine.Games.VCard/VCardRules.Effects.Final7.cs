@@ -190,23 +190,32 @@ public sealed partial class VCardRules
 
     /// <summary>How many of the VTubers were flipped for before the one whose Crit asked the retry question; 0 on the first pass.</summary>
     private static int CritsDone7(VCardPendingEffect entry, int site, IReadOnlyList<CardInstance> vts) =>
-        entry.CritRetrySite7 == site ? vts.TakeWhile(vt => vt.Id.Value != entry.CritRetryVt7).Count() : 0;
+        entry.CritRetrySite7 == site || entry.HelmetSite9 == site // [final9] or the window after it (Swagger's Helmet)
+            ? vts.TakeWhile(vt => vt.Id.Value != entry.CritRetryVt7).Count() : 0;
 
-    /// <summary>The Crit of one VTuber in a "for each VT" instruction, with its retry; null while a question is open.</summary>
+    /// <summary>
+    /// The Crit of one VTuber in a "for each VT" instruction, with its retry and [final9] the window after it (Swagger's Helmet,
+    /// <c>Crit9</c>); null while a question or the window is open.
+    /// </summary>
     private bool? CritFor7(MatchState state, VCardPendingEffect entry, IEffectRuntime runtime, PlayerId flipper, int site, CardInstance vt,
         string name, string text)
     {
-        if (entry.CritRetrySite7 == site)
-            return ResumeRetry7(state, entry, runtime, flipper, () => TossCoin7(runtime, name, flipper, text), out var retried) ? null : retried;
-        if (TossCoin7(runtime, name, flipper, text))
-            return true;
-        if (!StartRetry7(state, entry, runtime, flipper, site))
-            return false;
+        if (Crit9(state, entry, runtime, flipper, site, () => TossCoin7(state, entry, runtime, name, flipper, text)) is { } success)
+            return success;
         entry.CritRetryVt7 = vt.Id.Value;
         return null;
     }
 
-    /// <summary>One coin of a Crit instruction, flipped for <paramref name="flipper"/> under the card's name.</summary>
-    private static bool TossCoin7(IEffectRuntime runtime, string caption, PlayerId flipper, string text) =>
-        new CoinTosser(runtime) { Caption = caption }.Toss(flipper, text).Face == CoinFace.Heads;
+    /// <summary>
+    /// One coin of a Crit instruction, flipped for <paramref name="flipper"/> under the card's name. [final9] A Crit like any:
+    /// "cause your Opp. to fail their next Crit" makes it fail (Cutie Pie), and a success is a "Crit successfully" (Batsard Cat).
+    /// </summary>
+    private bool TossCoin7(MatchState state, VCardPendingEffect entry, IEffectRuntime runtime, string caption, PlayerId flipper, string text)
+    {
+        var success = ForcedCritFail5(state, runtime, entry, flipper, 1) is null
+                      && new CoinTosser(runtime) { Caption = caption }.Toss(flipper, text).Face == CoinFace.Heads;
+        if (success)
+            RaiseWatch5(state, VCardWatchEvents.CritSuccess, flipper, null);
+        return success;
+    }
 }

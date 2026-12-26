@@ -83,6 +83,8 @@ public sealed partial class VCardRules
     {
         if (!BoostCostApplies6(state, card) || BoostCostChoice6(play) is not { } chosen)
             return;
+        if (HoldCost9(state, state.Cards.Get(chosen), state.Cards.Get(play.Card)))
+            return; // [final9] the World asks first; its entry discards the card (or returns it), the cost counts as paid
         runtime.MoveCard(chosen, ZoneId.Of(ZoneKind.Graveyard, state.Cards.Get(chosen).Owner));
         runtime.Log($"{state.Player(play.Player).DisplayName} discards {state.Cards.GetDefinition(chosen).Name} from their hand to play {card.Name}.");
     }
@@ -176,12 +178,11 @@ public sealed partial class VCardRules
         if (searcher is not { } player)
             return null;
 
-        // [final7] Back from WIP's retry question about this search's Crit.
-        if (entry.CritRetrySite7 == CritRetrySearch7 && entry.CritRetry7 != 0)
+        // [final7] Back from WIP's retry question about this search's Crit; [final9] or from the window after it.
+        if (CritOpen9(entry, CritRetrySearch7))
         {
             var retryWhy = _catalogue.Find(entry.CardId)?.Name ?? "Search";
-            if (ResumeRetry7(state, entry, runtime, player,
-                    () => TossSearchCrit7(state, runtime, entry, player, 1, retryWhy), out var retried))
+            if (Crit9(state, entry, runtime, player, CritRetrySearch7, () => TossSearchCrit7(state, runtime, entry, player, 1, retryWhy)) is not { } retried)
                 return StepOutcome.Waiting;
             return SearchCritResult7(state, runtime, player, retried);
         }
@@ -191,9 +192,8 @@ public sealed partial class VCardRules
         if (!Restricted(state, player, VCardFinal6.SearchCrit))
             return null;
         var why = _catalogue.Find(entry.CardId)?.Name ?? "Search";
-        var success = TossSearchCrit7(state, runtime, entry, player, 1, why);
-        if (!success && StartRetry7(state, entry, runtime, player, CritRetrySearch7))
-            return StepOutcome.Waiting;
+        if (Crit9(state, entry, runtime, player, CritRetrySearch7, () => TossSearchCrit7(state, runtime, entry, player, 1, why)) is not { } success)
+            return StepOutcome.Waiting; // [final7] WIP's retry, [final9] the window after the Crit
         return SearchCritResult7(state, runtime, player, success);
     }
 

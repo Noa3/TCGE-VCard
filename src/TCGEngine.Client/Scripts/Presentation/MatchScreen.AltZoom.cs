@@ -23,7 +23,7 @@ public partial class MatchScreen
 
     private void InitializeAltZoom()
     {
-        _previewPanel.GetNode<Control>("Content/Details/AltHint").Visible = true;
+        _previewPanel.GetNode<Control>("Content/Details/AltHint").Visible = !DeviceUi.IsMobile;
         _altZoom = GetNode<CardZoomView>("AltZoomLayer/CardZoom");
     }
 

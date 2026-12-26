@@ -24,5 +24,7 @@ void fragment() {
     set_surface(UV, TIME, albedo, glow, orm, bump);
     float lens = texture(light_map, UV).r;
     ALBEDO = albedo; AO = orm.r; ROUGHNESS = orm.g; METALLIC = orm.b; NORMAL_MAP = bump;
-    EMISSION = mix(mix(mix(far_tone.rgb, near_tone.rgb, near), finale.rgb, finale.a), vec3(1.0), 0.35) * lens * 3.0 * show.x;
+    World w = world_at(world.xz);
+    vec3 lamp = mix(mix(mix(far_tone.rgb, near_tone.rgb, near), finale.rgb, finale.a), w.a, w.strength * 0.8);
+    EMISSION = mix(lamp, vec3(1.0), 0.35) * lens * 3.0 * show.x * world_level();
 }

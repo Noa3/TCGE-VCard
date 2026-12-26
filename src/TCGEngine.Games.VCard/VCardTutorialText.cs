@@ -82,7 +82,7 @@ public static class VCardTutorialText
                 "Add a Mascot",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Play Pestonini: click it in your hand, then press its round play button. A Mascot goes to the Mascot Spot beside your Active VTuber. It never fights; it supports the VTuber.",
+                "Play Pestonini: tap it in your hand, then press the round, glowing play symbol above the card. A Mascot goes to the Mascot Spot beside your Active VTuber. It never fights; it supports the VTuber.",
 
             ["vcard.tutorial.elementBonus.title"] =
                 "Same element: +1",
@@ -260,7 +260,7 @@ public static class VCardTutorialText
                 "Ein Maskottchen dazu",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Spiele Pestonini aus: Klicke sie in deiner Hand an und drücke den runden Spiel-Knopf. Ein Maskottchen kommt auf den Maskottchen-Platz neben deinem aktiven VTuber. Es kämpft nie, es unterstützt den VTuber.",
+                "Spiele Pestonini aus: Tippe sie in deiner Hand an und drücke dann das runde, leuchtende Symbol über der Karte. Ein Maskottchen kommt auf den Maskottchen-Platz neben deinem aktiven VTuber. Es kämpft nie, es unterstützt den VTuber.",
 
             ["vcard.tutorial.elementBonus.title"] =
                 "Gleiches Element: +1",
@@ -438,7 +438,7 @@ public static class VCardTutorialText
                 "Añade una mascota",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Juega Pestonini: haz clic en ella en tu mano y pulsa su botón redondo de jugar. Una mascota va al puesto de mascota, junto a tu VTuber activo. Nunca combate; apoya al VTuber.",
+                "Juega Pestonini: toca la carta en tu mano y pulsa el símbolo redondo y brillante que aparece encima. Una mascota va al puesto de mascota, junto a tu VTuber activo. Nunca combate; apoya al VTuber.",
 
             ["vcard.tutorial.elementBonus.title"] =
                 "Mismo elemento: +1",
@@ -616,7 +616,7 @@ public static class VCardTutorialText
                 "マスコットを追加",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Pestoniniをプレイしましょう。手札でクリックして、丸いプレイボタンを押します。マスコットは横のマスコットスポットに置かれ、戦闘はせずにVTuberを支えます。",
+                "Pestoniniをプレイしましょう。手札のカードをタップして、カードの上に出る光る丸いマークを押します。マスコットは横のマスコットスポットに置かれ、戦闘はせずにVTuberを支えます。",
 
             ["vcard.tutorial.elementBonus.title"] =
                 "同じ属性で+1",
@@ -794,7 +794,7 @@ public static class VCardTutorialText
                 "加入吉祥物",
 
             ["vcard.tutorial.playMascot.body"] =
-                "打出 Pestonini：在手牌中点击它，再按圆形的打出按钮。吉祥物会放到主场VTuber旁边的吉祥物位。它从不战斗，只负责支援VTuber。",
+                "打出 Pestonini：在手牌中点击它，再按卡牌上方发光的圆形图标。吉祥物会放到主场VTuber旁边的吉祥物位。它从不战斗，只负责支援VTuber。",
 
             ["vcard.tutorial.elementBonus.title"] =
                 "同属性：+1",

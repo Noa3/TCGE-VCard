@@ -10,7 +10,8 @@ namespace TCGEngine.Client.Presentation;
 /// <summary>
 /// The VCard table's choices of place: a hand card whose offers differ only by the VTuber it is played onto or the
 /// Backstage Spot it goes to has one round button; pressing it lights exactly the places those offers name on the
-/// stage, and a click on one of them - or dropping the dragged card there - sends that exact offer.
+/// stage, and a click on one of them sends that exact offer. Dropping a dragged card only opens its button: a card is
+/// never played by a slip of the finger.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -68,19 +69,6 @@ public partial class MatchScreen
         if (!ReferenceEquals(_stageChoiceView, view)) { EndStageChoice(); return false; }
         if (choice.ForVtuber(id) is { } offer) { SendStageChoice(view, offer); return true; }
         if (id == choice.Card) { EndStageChoice(); _cardFilter = id; _listCard = null; _page = 0; BuildActions(); }
-        return true;
-    }
-
-    /// <summary>
-    /// A hand card dropped on the stage: when the pointer lies on a place its offers name, that offer is sent (the drag
-    /// is the same choice as press-then-click). False when the card has no choice of place or the drop hit none.
-    /// </summary>
-    private bool DropOnStagePlace(PlayerView view, CardInstanceId id)
-    {
-        if (!_hand.CardIds.Contains(id) || StageChoiceFor(view, id) is not { } choice || !TableCanAct(view)) return false;
-        var offer = StagePlaceAtPointer(choice);
-        if (offer is null) return false;
-        SendStageChoice(view, offer);
         return true;
     }
 

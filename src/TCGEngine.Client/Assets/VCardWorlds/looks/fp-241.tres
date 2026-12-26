@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="VCardWorldLook" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/VCardWorldLook.cs" id="1"]
+[ext_resource type="Resource" path="res://Assets/VCardWorlds/bases/divine.tres" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/paint.tscn" id="3"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/glints.tscn" id="4"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/sets/alley.tscn" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/VCardWorlds/floors/steps.png" id="6"]
+
+[resource]
+script = ExtResource("1")
+Base = ExtResource("2")
+Floor = ExtResource("6")
+Main = Color(1.0000, 0.6902, 0.8471, 1.0)
+Second = Color(0.6902, 0.6275, 1.0000, 1.0)
+Accent = Color(1.0000, 1.0000, 1.0000, 1.0)
+PatternScale = 0.7
+Particles = Array[PackedScene]([ExtResource("3"), ExtResource("4")])
+Surroundings = ExtResource("5")
+ScreenTint = Color(1.0000, 0.7216, 0.8627, 1.0)
+Strength = 0.85

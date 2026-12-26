@@ -5,8 +5,11 @@ namespace TCGEngine.Client.Presentation;
 
 public partial class MatchScreen
 {
+    public override void _EnterTree() => DeviceUi.TableShown(true);
+
     public override void _ExitTree()
     {
+        DeviceUi.TableShown(false);
         ReleaseAttentionAudio();
         ReleaseManaActionAssets();
         if (_menu is not null) _menu.SpiritModelsChanged -= OnSpiritModelsChanged;

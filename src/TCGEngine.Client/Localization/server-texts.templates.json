@@ -58,8 +58,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2985"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:352",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3005"
       ]
     },
     {
@@ -71,7 +71,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1090"
       ]
     },
     {
@@ -83,7 +83,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1860"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1896"
       ]
     },
     {
@@ -95,7 +95,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1274"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1283"
       ]
     },
     {
@@ -107,7 +107,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1261"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1270"
       ]
     },
     {
@@ -165,7 +165,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1140"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1149"
       ]
     },
     {
@@ -261,7 +261,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:166"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:178"
       ]
     },
     {
@@ -450,7 +450,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2413"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2449"
       ]
     },
     {
@@ -525,7 +525,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1093"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1095"
       ]
     },
     {
@@ -549,7 +549,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1079"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1081"
       ]
     },
     {
@@ -561,7 +561,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1074"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1076"
       ]
     },
     {
@@ -573,7 +573,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1076"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1078"
       ]
     },
     {
@@ -609,7 +609,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1083"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1085"
       ]
     },
     {
@@ -621,7 +621,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1085"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1087"
       ]
     },
     {
@@ -633,7 +633,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1096"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1098"
       ]
     },
     {
@@ -740,7 +740,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:969"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1002"
       ]
     },
     {
@@ -755,7 +755,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:969"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1002"
       ]
     },
     {
@@ -859,7 +859,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2448"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2462"
       ]
     },
     {
@@ -893,8 +893,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:315",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3195"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:327",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3225"
       ]
     },
     {
@@ -959,7 +959,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1173"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1182"
       ]
     },
     {
@@ -1045,7 +1045,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:533"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:535"
       ]
     },
     {
@@ -1104,7 +1104,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:527"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:530"
       ]
     },
     {
@@ -1116,7 +1116,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1327"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1336"
       ]
     },
     {
@@ -1128,7 +1128,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:624"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:626"
       ]
     },
     {
@@ -1154,10 +1154,11 @@
       ],
       "language": "en",
       "arguments": [],
-      "count": 2,
+      "count": 3,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:120",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:259"
       ]
     },
     {
@@ -1167,10 +1168,11 @@
       ],
       "language": "en",
       "arguments": [],
-      "count": 2,
+      "count": 3,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:120",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:259"
       ]
     },
     {
@@ -1279,7 +1281,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3194"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3224"
       ]
     },
     {
@@ -1291,7 +1293,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1343"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1352"
       ]
     },
     {
@@ -1302,7 +1304,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:570"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:582"
       ]
     },
     {
@@ -1325,7 +1327,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:541"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:553"
       ]
     },
     {
@@ -1336,7 +1338,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1520"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1556"
       ]
     },
     {
@@ -1350,7 +1352,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:572"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:584"
       ]
     },
     {
@@ -1409,7 +1411,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1327"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1336"
       ]
     },
     {
@@ -1528,10 +1530,10 @@
       "language": "en",
       "count": 5,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:751",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1110",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1693",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1694",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:769",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1146",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1729",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
       ]
     },
@@ -1544,8 +1546,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3265",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3270"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3288",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3293"
       ]
     },
     {
@@ -1679,8 +1681,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:352",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1090"
       ]
     },
     {
@@ -1730,7 +1732,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:591"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:609"
       ]
     },
     {
@@ -1753,7 +1755,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3082"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3102"
       ]
     },
     {
@@ -1767,7 +1769,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:967"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1000"
       ]
     },
     {
@@ -1782,7 +1784,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:967"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1000"
       ]
     },
     {
@@ -1794,7 +1796,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1177"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1186"
       ]
     },
     {
@@ -1853,7 +1855,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1170"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1179"
       ]
     },
     {
@@ -1865,7 +1867,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1163"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1172"
       ]
     },
     {
@@ -1889,7 +1891,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1250"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1252"
       ]
     },
     {
@@ -2023,7 +2025,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3272"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3295"
       ]
     },
     {
@@ -2046,7 +2048,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2843"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2863"
       ]
     },
     {
@@ -2060,7 +2062,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2843"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2863"
       ]
     },
     {
@@ -2074,8 +2076,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:368",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2844"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:369",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2864"
       ]
     },
     {
@@ -2090,7 +2092,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2844"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2864"
       ]
     },
     {
@@ -2206,7 +2208,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1255"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1257"
       ]
     },
     {
@@ -2230,7 +2232,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3194"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3224"
       ]
     },
     {
@@ -2337,7 +2339,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1212"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1221"
       ]
     },
     {
@@ -2349,7 +2351,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1201"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1210"
       ]
     },
     {
@@ -2361,7 +2363,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1241"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1250"
       ]
     },
     {
@@ -2373,7 +2375,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1194"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1203"
       ]
     },
     {
@@ -2421,7 +2423,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1184"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1193"
       ]
     },
     {
@@ -2433,7 +2435,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1148"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1157"
       ]
     },
     {
@@ -2483,7 +2485,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1249"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1258"
       ]
     },
     {
@@ -2495,7 +2497,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1282"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1291"
       ]
     },
     {
@@ -2518,7 +2520,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:190"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:191"
       ]
     },
     {
@@ -2883,7 +2885,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1253"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1255"
       ]
     },
     {
@@ -2897,7 +2899,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1089"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1091"
       ]
     },
     {
@@ -2970,7 +2972,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3275"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3298"
       ]
     },
     {
@@ -2994,7 +2996,7 @@
       "count": 2,
       "sources": [
         "src/TCGEngine.Core/MatchEngine.cs:607",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3284"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3307"
       ]
     },
     {
@@ -3936,8 +3938,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:315",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3195"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:327",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3225"
       ]
     },
     {
@@ -4044,7 +4046,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1243"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1245"
       ]
     },
     {
@@ -4084,7 +4086,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1167"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1176"
       ]
     },
     {
@@ -4158,10 +4160,10 @@
       "language": "en",
       "count": 5,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:751",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1110",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1693",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1694",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:769",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1146",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1729",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
       ]
     },
@@ -4600,6 +4602,18 @@
       ]
     },
     {
+      "template": "they may Crit: That player returns the discarded card to their deck instead",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:255"
+      ]
+    },
+    {
       "template": "they must Crit: On fail, they do not search",
       "kinds": [
         "refusal"
@@ -4622,7 +4636,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2569"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2585"
       ]
     },
     {
@@ -4637,7 +4651,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2879"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2899"
       ]
     },
     {
@@ -4652,7 +4666,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2570"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2586"
       ]
     },
     {
@@ -4668,7 +4682,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2879"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2899"
       ]
     },
     {
@@ -4683,7 +4697,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1234"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1243"
       ]
     },
     {
@@ -4698,7 +4712,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1228"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1237"
       ]
     },
     {
@@ -4742,8 +4756,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2985"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:352",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3005"
       ]
     },
     {
@@ -4787,6 +4801,21 @@
       "count": 1,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:156"
+      ]
+    },
+    {
+      "template": "{0} Crits for {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:238"
       ]
     },
     {
@@ -4862,8 +4891,8 @@
       "language": "en",
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1402",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1518"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1438",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1554"
       ]
     },
     {
@@ -4890,10 +4919,11 @@
       "arguments": [
         "state.Player(flipper).DisplayName"
       ],
-      "count": 2,
+      "count": 3,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:264",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:95"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:95",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:312"
       ]
     },
     {
@@ -4923,7 +4953,7 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:134",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:140",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:129"
       ]
     },
@@ -4939,7 +4969,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:901"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:934"
       ]
     },
     {
@@ -4954,7 +4984,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:107"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:109"
       ]
     },
     {
@@ -4983,7 +5013,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1012"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1045"
       ]
     },
     {
@@ -5012,7 +5042,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1090"
       ]
     },
     {
@@ -5026,7 +5056,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:825"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:858"
       ]
     },
     {
@@ -5040,7 +5070,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:812"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:846"
       ]
     },
     {
@@ -5055,10 +5085,10 @@
       ],
       "count": 4,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:386",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:803",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2009",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3017"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:398",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:837",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2045",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3037"
       ]
     },
     {
@@ -5089,7 +5119,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:680"
       ]
     },
     {
@@ -5106,7 +5136,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:680"
       ]
     },
     {
@@ -5121,7 +5151,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:680"
       ]
     },
     {
@@ -5137,7 +5167,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:581"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:599"
       ]
     },
     {
@@ -5166,7 +5196,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:567"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:569"
       ]
     },
     {
@@ -5180,9 +5210,10 @@
         "state.Cards.GetDefinition(chosen).Name",
         "card.Name"
       ],
-      "count": 1,
+      "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:84"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:86",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:278"
       ]
     },
     {
@@ -5193,7 +5224,22 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:564"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:566"
+      ]
+    },
+    {
+      "template": "{0} does not Crit for {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:232"
       ]
     },
     {
@@ -5211,6 +5257,53 @@
       ]
     },
     {
+      "template": "{0} draws nothing for the evolution ({1}), and there is no other VT.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(evolver).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:133"
+      ]
+    },
+    {
+      "template": "{0} draws nothing for the evolution ({1}).",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(evolver).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:107"
+      ]
+    },
+    {
+      "template": "{0} draws nothing for the evolution ({1}): +{2} PL to {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(evolver).DisplayName",
+        "name",
+        "gain",
+        "state.Cards.GetDefinition(chosen.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:139"
+      ]
+    },
+    {
       "template": "{0} draws the card instead of discarding it.",
       "kinds": [
         "notice"
@@ -5221,7 +5314,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:641"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:643"
       ]
     },
     {
@@ -5236,7 +5329,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:581"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:599"
       ]
     },
     {
@@ -5251,7 +5344,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:142"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:148"
       ]
     },
     {
@@ -5267,7 +5360,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:481"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:493"
       ]
     },
     {
@@ -5296,6 +5389,36 @@
       "count": 1,
       "sources": [
         "src/TCGEngine.Server/MatchRoom.TableRolls.cs:49"
+      ]
+    },
+    {
+      "template": "{0} flipped heads for {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:60"
+      ]
+    },
+    {
+      "template": "{0} flipped tails for {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName",
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:60"
       ]
     },
     {
@@ -5470,7 +5593,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:159"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:171"
       ]
     },
     {
@@ -5537,7 +5660,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3086"
       ]
     },
     {
@@ -5553,7 +5676,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3086"
       ]
     },
     {
@@ -5569,7 +5692,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3086"
       ]
     },
     {
@@ -5586,7 +5709,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1224"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1260"
       ]
     },
     {
@@ -5601,9 +5724,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:199",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1332",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:503"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:211",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1368",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:504"
       ]
     },
     {
@@ -5619,8 +5742,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1332",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:503"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1368",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:504"
       ]
     },
     {
@@ -5653,7 +5776,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1224"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1260"
       ]
     },
     {
@@ -5685,7 +5808,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:644"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
       ]
     },
     {
@@ -5800,7 +5923,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2307"
       ]
     },
     {
@@ -5815,7 +5938,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2307"
       ]
     },
     {
@@ -5829,7 +5952,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2307"
       ]
     },
     {
@@ -5844,7 +5967,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2307"
       ]
     },
     {
@@ -5859,7 +5982,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:917"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:950"
       ]
     },
     {
@@ -5875,7 +5998,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:917"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:950"
       ]
     },
     {
@@ -5891,7 +6014,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1266"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1302"
       ]
     },
     {
@@ -5908,7 +6031,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1266"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1302"
       ]
     },
     {
@@ -5924,7 +6047,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:719"
       ]
     },
     {
@@ -5939,7 +6062,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:719"
       ]
     },
     {
@@ -5955,7 +6078,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:719"
       ]
     },
     {
@@ -5971,9 +6094,23 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:246",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:795",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:847"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:258",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:829",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:880"
+      ]
+    },
+    {
+      "template": "{0} returns the card to their deck instead of discarding it.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(card.Owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final9.cs:198"
       ]
     },
     {
@@ -5988,7 +6125,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:211"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:223"
       ]
     },
     {
@@ -6004,7 +6141,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:889"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:922"
       ]
     },
     {
@@ -6019,7 +6156,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2399"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2435"
       ]
     },
     {
@@ -6030,7 +6167,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1312"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1348"
       ]
     },
     {
@@ -6047,7 +6184,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:889"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:922"
       ]
     },
     {
@@ -6078,7 +6215,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3088"
       ]
     },
     {
@@ -6095,7 +6232,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3088"
       ]
     },
     {
@@ -6112,8 +6249,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:558",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:570",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3088"
       ]
     },
     {
@@ -6143,8 +6280,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:505",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2688"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:517",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2708"
       ]
     },
     {
@@ -6190,7 +6327,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:649"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:651"
       ]
     },
     {
@@ -6240,7 +6377,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:999"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1032"
       ]
     },
     {
@@ -6255,7 +6392,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:523"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:524"
       ]
     },
     {
@@ -6271,7 +6408,7 @@
       "count": 2,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:35",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:999"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1032"
       ]
     },
     {
@@ -6285,7 +6422,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1860"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1896"
       ]
     },
     {
@@ -6328,7 +6465,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:358"
       ]
     },
     {
@@ -6342,7 +6479,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:358"
       ]
     },
     {
@@ -6357,7 +6494,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:358"
       ]
     },
     {
@@ -6373,7 +6510,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1547"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1583"
       ]
     },
     {
@@ -6389,7 +6526,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1600"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1636"
       ]
     },
     {
@@ -6407,7 +6544,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:621"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:639"
       ]
     },
     {
@@ -6422,7 +6559,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2731"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2751"
       ]
     },
     {
@@ -6437,7 +6574,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:405"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:406"
       ]
     },
     {
@@ -6453,8 +6590,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:375",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:405"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:376",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:406"
       ]
     },
     {
@@ -6499,7 +6636,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2508"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2544"
       ]
     },
     {
@@ -6515,7 +6652,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:287"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:299"
       ]
     },
     {
@@ -6561,9 +6698,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1798",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1915",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2889"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1834",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1951",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2909"
       ]
     },
     {
@@ -6579,9 +6716,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1798",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1915",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2889"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1834",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1951",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2909"
       ]
     },
     {
@@ -6595,7 +6732,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:626"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:628"
       ]
     },
     {
@@ -6623,7 +6760,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1264"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1266"
       ]
     },
     {
@@ -6639,7 +6776,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:750"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:768"
       ]
     },
     {
@@ -6653,7 +6790,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:713"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:731"
       ]
     },
     {
@@ -6683,7 +6820,22 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:553"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:554"
+      ]
+    },
+    {
+      "template": "{0}: choose a Backstage VT you control; you flip a coin for it, and heads gives it +{1} PL.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Amount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:51"
       ]
     },
     {
@@ -6699,7 +6851,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:531"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:543"
       ]
     },
     {
@@ -6729,9 +6881,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:369",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:399",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2833"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:370",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:400",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2853"
       ]
     },
     {
@@ -6745,7 +6897,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2615"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2635"
       ]
     },
     {
@@ -6759,7 +6911,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2754"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2774"
       ]
     },
     {
@@ -6773,7 +6925,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2716"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2736"
       ]
     },
     {
@@ -6788,7 +6940,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1095"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1131"
       ]
     },
     {
@@ -6818,9 +6970,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:374",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:837",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3010"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:386",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:870",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3030"
       ]
     },
     {
@@ -6834,7 +6986,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1522"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1523"
       ]
     },
     {
@@ -6866,7 +7018,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Round4.cs:114"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Round4.cs:117"
       ]
     },
     {
@@ -6881,8 +7033,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1350",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:494"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1386",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:495"
       ]
     },
     {
@@ -6897,7 +7049,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3259"
       ]
     },
     {
@@ -6912,7 +7064,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3259"
       ]
     },
     {
@@ -6927,7 +7079,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3259"
       ]
     },
     {
@@ -6943,7 +7095,7 @@
       "count": 2,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:486",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1285"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1321"
       ]
     },
     {
@@ -6958,9 +7110,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1890",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1949",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2927"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1926",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1985",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2947"
       ]
     },
     {
@@ -6975,7 +7127,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:866"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:899"
       ]
     },
     {
@@ -6990,7 +7142,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2559"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2575"
       ]
     },
     {
@@ -7005,7 +7157,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:642"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:660"
       ]
     },
     {
@@ -7020,7 +7172,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1403"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1439"
       ]
     },
     {
@@ -7035,7 +7187,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1521"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1557"
       ]
     },
     {
@@ -7050,7 +7202,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1999"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2035"
       ]
     },
     {
@@ -7066,7 +7218,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:712"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:730"
       ]
     },
     {
@@ -7082,7 +7234,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:555"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:556"
       ]
     },
     {
@@ -7098,7 +7250,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3257"
       ]
     },
     {
@@ -7114,7 +7266,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3257"
       ]
     },
     {
@@ -7130,7 +7282,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3257"
       ]
     },
     {
@@ -7146,7 +7298,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2557"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2573"
       ]
     },
     {
@@ -7161,7 +7313,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2616"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2636"
       ]
     },
     {
@@ -7177,7 +7329,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3260"
       ]
     },
     {
@@ -7193,7 +7345,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3260"
       ]
     },
     {
@@ -7209,7 +7361,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3260"
       ]
     },
     {
@@ -7225,7 +7377,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2560"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2576"
       ]
     },
     {
@@ -7240,7 +7392,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1509"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1510"
       ]
     },
     {
@@ -7255,7 +7407,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1482"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1484"
       ]
     },
     {
@@ -7270,7 +7422,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2986"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3006"
       ]
     },
     {
@@ -7284,7 +7436,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:339"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:351"
       ]
     },
     {
@@ -7299,7 +7451,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1056"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1092"
       ]
     },
     {
@@ -7314,7 +7466,22 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1859"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1895"
+      ]
+    },
+    {
+      "template": "{0}: instead of drawing for the evolution, choose a different VT that gets +{1} PL.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "gain"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final8.cs:127"
       ]
     },
     {
@@ -7328,7 +7495,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:929"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:962"
       ]
     },
     {
@@ -7344,7 +7511,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1570"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1571"
       ]
     },
     {
@@ -7359,7 +7526,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:314"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:326"
       ]
     },
     {
@@ -7374,9 +7541,9 @@
       ],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1109",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1695",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1847"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1145",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1731",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1849"
       ]
     },
     {
@@ -7391,7 +7558,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:972"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1005"
       ]
     },
     {
@@ -7406,7 +7573,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3080"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3100"
       ]
     },
     {
@@ -7422,7 +7589,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3081"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3101"
       ]
     },
     {
@@ -7437,7 +7604,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:543"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:555"
       ]
     },
     {
@@ -7453,7 +7620,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1454"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1490"
       ]
     },
     {
@@ -7486,7 +7653,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:749"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:751"
       ]
     }
   ]

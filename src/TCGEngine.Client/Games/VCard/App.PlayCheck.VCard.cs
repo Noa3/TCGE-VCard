@@ -8,6 +8,14 @@ public partial class App
 {
     private async Task<bool> PlayCheckVCard()
     {
+        // A first start asks about the card pictures; the check says no, so it loads nothing from the publisher's servers.
+        if (!TCGEngine.Client.Presentation.ClientPreferences.Load().PicturesAnswered
+            && await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("PicturesQuestionNo") is { } no && no.IsVisibleInTree(), 15))
+        {
+            await PlayCheckShot("pictures-question");
+            if (!PlayCheckPress("PicturesQuestionNo")) return false;
+            await PlayCheckWait(500);
+        }
         if (!PlayCheckPress("QuickVCardMatch")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 20)) return false;
         await PlayCheckShot("quick-setup");

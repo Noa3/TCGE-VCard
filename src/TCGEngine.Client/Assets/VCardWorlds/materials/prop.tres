@@ -1,0 +1,8 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://Shaders/vcard-world-prop.gdshader" id="1"]
+
+[resource]
+shader = ExtResource("1")
+shader_parameter/glow_energy = 2.2
+shader_parameter/body_tint = 0.3

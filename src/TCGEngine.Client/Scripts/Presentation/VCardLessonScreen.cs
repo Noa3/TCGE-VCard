@@ -36,6 +36,20 @@ namespace TCGEngine.Client.Presentation;
 public partial class VCardLessonScreen : Control
 {
     private static readonly Lazy<VCardCatalog> Catalogue = new(VCardCatalog.Load);
+    private const string TableScene = "res://Scenes/Match/MatchScreen.tscn";
+
+    /// <summary>Reads the catalogue on a worker thread and loads the table's scene on the loader's, before the lesson is built on this one.</summary>
+    internal static async Task PrepareAsync(Node host, Action<float>? progress = null)
+    {
+        var catalogue = Task.Run(() => Catalogue.Value);
+        await ScenePreload.LoadAsync(host, TableScene, fraction => progress?.Invoke(fraction * .9f));
+        await catalogue;
+        progress?.Invoke(1);
+    }
+
+    /// <summary>The same two loads without waiting, some seconds after the menu was shown, so the first lesson opens sooner.</summary>
+    internal static void Warm(Node host) { _ = Task.Run(() => Catalogue.Value); ScenePreload.Warm(host, TableScene); }
+
 
     private const double BotPause = .55, ContinuePause = .35;
     private const float FreePlayTop = 76;
@@ -123,7 +137,7 @@ public partial class VCardLessonScreen : Control
         _back.Pressed += () => { if (_session?.Back() == true) Refresh(); };
         _skip.Pressed += () => { _freePlay = true; _session?.Skip(); Refresh(); };
         _leave.Pressed += () => Finished?.Invoke();
-        _restart.Pressed += StartLesson;
+        _restart.Pressed += () => _ = LoadingCurtain.Current?.RunSync("curtain.lesson", StartLesson) ?? Task.FromResult(false);
         _nextLesson.Pressed += () => { if (VCardLessons.After(Lesson.Id) is { } following) NextLessonRequested?.Invoke(following.Id); };
         _playBot.Pressed += () => BotRequested?.Invoke();
         _pictures.Pressed += () => PicturesRequested?.Invoke(Lesson.LearnerDeck.Concat(Lesson.SparringDeck).Distinct(StringComparer.Ordinal).ToArray());
@@ -145,7 +159,7 @@ public partial class VCardLessonScreen : Control
         _lastCombatRound = 0;
         _wait = 0;
 
-        _match = GD.Load<PackedScene>("res://Scenes/Match/MatchScreen.tscn").Instantiate<MatchScreen>();
+        _match = GD.Load<PackedScene>(TableScene).Instantiate<MatchScreen>();
         AddChild(_match);
         MoveChild(_match, 0);
         _match.SetGameFormat(Lesson.Format.Name);
@@ -376,7 +390,10 @@ public partial class VCardLessonScreen : Control
         if (_session is not { } session || _match is null) return;
         var viewport = GetViewportRect();
         var bounds = new VCardRect(0, 0, viewport.Size.X, viewport.Size.Y);
-        var size = _panel.GetCombinedMinimumSize();
+        // The table is composed for the authored size; on a phone the lesson's own words stand as large as the menus'.
+        _panel.Scale = Vector2.One * DeviceUi.MenuScale(GetWindow());
+        // Rounded up: a scaled panel at the screen's edge must not end a fraction of a pixel outside.
+        var size = (_panel.GetCombinedMinimumSize() * _panel.Scale).Ceil() + Vector2.One;
         var step = _freePlay ? null : session.Current;
         var stuck = _engine is { } engine && session.IsStuck(engine.Outcome, engine.Outcome == MatchOutcome.PlayerAWin);
         // A question a card effect asks the learner is answered on the table: its cards (hand and stage), its spots
@@ -384,6 +401,7 @@ public partial class VCardLessonScreen : Control
         // veil and the panel step aside until it is answered, and come back where the step had them.
         var asked = LearnerAsked;
         _panel.Visible = !asked;
+        _match.ReadingKeepOut = null;
         if (asked)
         {
             _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: false);
@@ -406,19 +424,22 @@ public partial class VCardLessonScreen : Control
                 ? new VCardRect(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y)
                 : null, bounds, (size.X, size.Y));
         static Rect2 ToRect(VCardRect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
-        _veil.Show(plan.Holes.Select(ToRect).ToArray(), plan.ClickThrough.Select(ToRect).ToArray(), dim: true);
+        _veil.Show(plan.Holes.Select(ToRect).ToArray(), plan.ClickThrough.Select(ToRect).ToArray(), dim: true, _match.DraggedCardRect, _match.ReadingRect);
         // The panel is placed when a step appears (or the window changes), not every frame: a hovered hand card
         // lifts, the lit hand grows, and a panel that followed it jumped away from the pointer on its way to the
         // Next button (measured in the lesson check: the click landed beside the button it was aimed at).
         // It moves again only when it would now cover a lit area (a card played from the hand re-centres it).
         var placement = (session.Index, viewport.Size, _freePlay);
-        var current = new VCardRect(_panel.Position.X, _panel.Position.Y, _panel.Size.X, _panel.Size.Y);
-        if (_panelPlacement != placement || _panel.Size.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current)))
+        var drawn = _panel.Size * _panel.Scale;
+        var current = new VCardRect(_panel.Position.X, _panel.Position.Y, drawn.X, drawn.Y);
+        if (_panelPlacement != placement || drawn.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current)))
         {
             _panelPlacement = placement;
-            _placedHeight = _panel.Size.Y;
+            _placedHeight = drawn.Y;
             _panel.Position = new Vector2(plan.Panel.X, plan.Panel.Y);
         }
+        // The card being read stands beside this panel, not under it.
+        _match.ReadingKeepOut = _panel.GetGlobalRect();
         MissingAnchors = plan.MissingAnchors;
     }
 

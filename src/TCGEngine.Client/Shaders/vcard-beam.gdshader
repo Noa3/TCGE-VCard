@@ -4,6 +4,7 @@
 shader_type spatial;
 render_mode unshaded, blend_add, cull_disabled, depth_draw_never, shadows_disabled, fog_disabled;
 #include "res://Shaders/vcard-rig.gdshaderinc"
+#include "res://Shaders/vcard-world.gdshaderinc"
 
 // The light of the moving heads in the haze (one MultiMesh of cones). They lean outwards over the audience, never over
 // the cards. UV.y runs from the lamp (0) to the far end (1); the edges fade by the angle the cone is seen at.
@@ -33,11 +34,13 @@ void vertex() {
     float near = INSTANCE_CUSTOM.a;
     float flash = mix(flash_far, flash_near, near);
     vec3 own = mix(mix(far_tone.rgb, near_tone.rgb, near), show_colour(fract(custom_pick(INSTANCE_CUSTOM))), step(fract(INSTANCE_CUSTOM.g * 5.3), mood.w * 0.6));
+    World w = world_at(MODEL_MATRIX[3].xz);
+    own = mix(own, world_pick(w, fract(INSTANCE_CUSTOM.g * 3.7)), w.strength * 0.8);
     tone = mix(mix(own, finale.rgb, finale.a), vec3(1.0), 0.15 + 0.5 * flash);
     strength = max(mix(1.0 - near_turn, near_turn, near), show.w) * 0.45 + 0.55 + 1.6 * flash;
     // They breathe with the bass (StageRhythm keeps that slow enough), wider than the calm light and never dark.
     // A short cone seen from above piles its light up: a head that leans in to a combat is dimmed.
-    strength *= show.x * mix(1.0, 0.80 + 0.42 * beat.z, beat.y) * mix(1.0, 0.30, show.z);
+    strength *= world_level() * show.x * mix(1.0, 0.80 + 0.42 * beat.z, beat.y) * mix(1.0, 0.30, show.z);
 }
 
 void fragment() {

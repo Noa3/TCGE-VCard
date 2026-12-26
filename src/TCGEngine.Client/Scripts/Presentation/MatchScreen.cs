@@ -959,6 +959,9 @@ public partial class MatchScreen : Control, ICardArtworkContext
         _previewPanel.GetNode<Label>("Content/Details/Heading").Text = card.Name;
         _previewPanel.GetNode<ScrollContainer>("Content/Details/Scroll").ScrollVertical = 0;
         UpdatePreviewDescription(card);
+        if (!TouchReading) return;
+        PrepareTouchReading();
+        _previewPanel.Size = PreviewReadingEnvelope();
     }
 
     private void UpdatePreviewDescription(CardView card)
@@ -1136,6 +1139,8 @@ public partial class MatchScreen : Control, ICardArtworkContext
         if (_view is null) return;
         if (_seatScoreChanges.Advance(delta) && TableLayout.IsShared(_view)) BuildSeats(_view);
         _previewPanel.GetNode<Control>("Content/Details/TextSize").Visible = PreviewPinned;
+        // Only a preview that can be pinned can be reached with the pointer; a hand card's goes when the pointer leaves the card.
+        _previewPanel.GetNode<Control>("Content/Details/CompactReading").Visible = _previewPin.Visible;
         if (AltZoomActive && (GameplayBlocked || !IsVisibleInTree()))
             CloseAltZoom(GameplayBlocked ? AltZoomCloseReason.GameplayBlocked : AltZoomCloseReason.MatchHidden);
         AdvanceTableLens((float)delta);
@@ -1161,8 +1166,9 @@ public partial class MatchScreen : Control, ICardArtworkContext
         if (_remaining >= 0 && _clockEligible && _presence?.WaitingForReconnect != true) _remaining = Math.Max(0, _remaining - delta);
         GetNode<TurnBanner>("Rail/Content/Turn").SetClock(_remaining, _limit);
         if (AltZoomActive) return;
-        // An open shelf is what the player reads now; a peek at the table behind it would lie on top of its faces.
-        var hover = PreviewPinned ? _hovered : _seatPanDragging || CardShelf is { Folded: false } ? null : PickBoard();
+        // An open shelf is what the player reads now; a peek at the table behind it would lie on top of its faces. A hand card
+        // carried over the table stays the card being read: the cards under it would take its place and, on a phone, keep it.
+        var hover = PreviewPinned ? _hovered : _seatPanDragging || _hand.HasActiveGesture || CardShelf is { Folded: false } ? null : PickBoard();
         if (hover != _hovered)
         {
             if (_hovered is { } old && _cards.TryGetValue(old, out var previous)) previous.SetHovered(false);
@@ -1173,7 +1179,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
                 if (current.IsRevealed) Preview(current.PresentedCard);
                 else if (!PreviewInspection(current.CardId) && !PreviewOwnFaceDown(current.CardId)) Preview(null);
                 _boardPreview = _previewPanel.Visible;
-                _previewPin.Visible = _boardPreview;
+                _previewPin.Visible = _boardPreview && !TouchReading;
                 if (_boardPreview) PositionBoardPreview(Pointer);
             }
             else if (Pointer.Y < _hand.Position.Y && !_previewPanel.GetRect().HasPoint(Pointer)) Preview(null);

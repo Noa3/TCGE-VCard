@@ -64,9 +64,11 @@ public sealed class VCardEffectChoices5SoakTests(ITestOutputHelper output)
         "vcard:aw-219", "vcard:aw-234", "vcard:aw-237", "vcard:dc-101", "vcard:dc-165",
         // the final7 card
         "vcard:fp-244",
+        // round r1226 (final8)
+        "vcard:fp-158", "vcard:aw-188", "vcard:aw-226", "vcard:fp-157", "vcard:rs-031",
     ];
 
-    private sealed record Result(string Card, int Seeds, int Played, int Locked, bool Ended, string? Failure);
+    internal sealed record Result(string Card, int Seeds, int Played, int Locked, bool Ended, string? Failure);
 
     private static List<string> DeckWith(VCardRules rules, Random random, VCardCard card, VCardFormat format)
     {
@@ -88,7 +90,7 @@ public sealed class VCardEffectChoices5SoakTests(ITestOutputHelper output)
         return Enumerable.Repeat(card.Id, copies).Concat(deck).ToList();
     }
 
-    private static Result Play(string cardId, ulong seed)
+    internal static Result Play(string cardId, ulong seed, BotDifficulty? difficulty = null)
     {
         var format = VCardFormat.Standard;
         var card = Catalogue.Require(cardId);
@@ -120,7 +122,7 @@ public sealed class VCardEffectChoices5SoakTests(ITestOutputHelper output)
             RulesVersion = VCardRules.Version,
         };
         var engine = new MatchEngine(config, new VCardRules(Catalogue, decks), decks, seed: seed);
-        var bots = engine.State.Players.ToDictionary(player => player.Id, player => new VCardBot(Difficulty, seed: (int)seed + player.Id.Value));
+        var bots = engine.State.Players.ToDictionary(player => player.Id, player => new VCardBot(difficulty ?? Difficulty, seed: (int)seed + player.Id.Value));
         var (actions, played, locked) = (0, 0, 0);
         var onBoard = new HashSet<CardInstanceId>();
 

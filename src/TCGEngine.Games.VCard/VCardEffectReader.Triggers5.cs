@@ -705,10 +705,16 @@ public sealed partial class VCardEffectReader
         var rules = new List<VCardLine>();
         var rest = new List<string>();
         var watches = new List<VCardAbility>(); // "This Mascot Unlocks when you spend Coins.": a Passive beside the Lock effect
+        var food = false; // [final8] "When this Food is discarded" (VCardEffectReader.Final8.cs)
         foreach (var sentence in sentences)
         {
             var fact = LockRules.FirstOrDefault(rule => rule.Sentence.IsMatch(sentence)).Fact;
-            if (fact is null && Triggers5Head(sentence, world: false) is { Trigger: VCardTrigger.Watch } watched)
+            if (fact is null && ReadFoodDiscarded8(sentence, rest) is { } thisFood)
+            {
+                watches.Add(thisFood);
+                food = true;
+            }
+            else if (fact is null && Triggers5Head(sentence, world: false) is { Trigger: VCardTrigger.Watch } watched)
                 watches.Add(new VCardAbility(VCardTrigger.Watch, ReadLines([watched.Rest]), Before: watched.Before, Watch: watched.Watch));
             else if (fact is null)
                 rest.Add(sentence);
@@ -716,7 +722,7 @@ public sealed partial class VCardEffectReader
                 rules.Add(new VCardLine(sentence, [], null, [new VCardInstruction(VCardInstructionKind.Standing, sentence, Token: VCardStanding.Rule, Fact: fact)]));
         }
 
-        var lockAbility = new VCardAbility(VCardTrigger.OnLock, ReadLines(rest));
+        var lockAbility = new VCardAbility(VCardTrigger.OnLock, food ? MarkFood8(ReadLines(rest)) : ReadLines(rest));
         return (rules.Count == 0 ? new[] { lockAbility } : [new VCardAbility(VCardTrigger.Static, rules), lockAbility]).Concat(watches).ToList();
     }
 

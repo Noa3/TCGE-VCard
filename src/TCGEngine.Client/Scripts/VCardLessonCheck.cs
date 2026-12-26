@@ -158,10 +158,21 @@ public partial class VCardLessonCheck : Node
                     var rect = body["rect"].AsRect2();
                     var point = body["hand"].AsBool() ? rect.Position + rect.Size * new Vector2(.5f, .3f) : rect.GetCenter();
                     Check(Veil.ClickThrough.Any(lit => lit.HasPoint(point)), $"'{step.Id}': the named card lies in a lit, clickable area");
+                    if (body["hand"].AsBool() && !_carried) { _carried = true; await CarryAbout(step.Id, point); }
                     if (body["hand"].AsBool()) { await Move(point); await Frames(8); }
                     await Click(point);
                     Check(Table.ActionRingOpen, $"'{step.Id}': a click on the card through the veil opens its round buttons");
                     var ring = Table.GetNode<CardActionRing>("TableLayer/ActionRing").Buttons;
+                    Check(Table.GetNode<CardActionRing>("TableLayer/ActionRing").Caption.Length > 0, $"'{step.Id}': the card's one button is named without being hovered");
+                    if (body["hand"].AsBool())
+                    {
+                        // A second and a third tap on the card: only the symbol plays it.
+                        await Click(point); await Frames(3); await Click(point); await Frames(6);
+                        Check(Session.Index == before && Table.ActionRingOpen, $"'{step.Id}': tapping the card again plays nothing, its symbol stays");
+                        if (DeviceUi.IsMobile) { CheckReading(step.Id); await Frames(20); await Shot(step.Id + "-reading"); }
+                        ring = Table.GetNode<CardActionRing>("TableLayer/ActionRing").Buttons;
+                    }
+                    if (_carried && !_ringShot) { _ringShot = true; await Move(new Vector2(4, 4)); await Frames(40); await Shot(step.Id + "-symbol"); }
                     Check(ring.Count == 1, $"'{step.Id}': the lesson offers exactly the step's move on that card ({ring.Count} buttons)");
                     await Frames(10);
                     await Click(ring[0].GetGlobalRect().GetCenter());
@@ -279,6 +290,52 @@ public partial class VCardLessonCheck : Node
             await Frames(20);
             Check(Engine.State.PendingDecisions.Count == 0 || Engine.State.PendingDecisions[0].Id != decision.Id, $"question '{decision.Prompt}': answered by pointer");
         }
+    }
+
+    private bool _carried, _ringShot;
+
+    /// <summary>On a phone the panel of a held card shows the whole description and nothing that has to be pressed.</summary>
+    private void CheckReading(string step)
+    {
+        var panel = Table.GetNode<Control>("CardPreview"); var details = panel.GetNode<Control>("Content/Details");
+        Check(Table.ReadingCard?.Id == FindCard(Session.Current!.CardId!), $"'{step}': the panel shows the card that was tapped ({Table.ReadingCard?.Name})");
+        var text = details.GetNode<Label>("Scroll/Text"); var scroll = details.GetNode<ScrollContainer>("Scroll");
+        Check(panel.Visible && text.Text.Length > 0 && text.GetCombinedMinimumSize().Y <= scroll.Size.Y + 1,
+            $"'{step}': the panel shows the card's whole text without scrolling ({text.GetCombinedMinimumSize().Y:0} of {scroll.Size.Y:0}, size {text.GetThemeFontSize("font_size")})");
+        Check(details.FindChildren("*", "BaseButton", true, false).OfType<BaseButton>().All(button => !button.IsVisibleInTree()),
+            $"'{step}': the panel has no switch a finger cannot reach");
+        Check(!panel.GetGlobalRect().Intersects(_lesson.GetNode<Control>("VCardLessonPanel").GetGlobalRect()), $"'{step}': the card being read stands beside the lesson's panel");
+        Check(Table.GetNode<CardActionRing>("TableLayer/ActionRing").Area is { } symbols && !panel.GetGlobalRect().Intersects(symbols), $"'{step}': the card's symbol covers none of its text");
+    }
+
+    /// <summary>Picks a hand card up, carries it over the stage and puts it back: the lit areas stand still all the while.</summary>
+    private async Task CarryAbout(string step, Vector2 card)
+    {
+        await Move(new Vector2(4, 4)); await Frames(30);
+        var lit = Veil.Holes.ToArray(); var moved = 0f; var before = Session.Index;
+        await Move(card); await Frames(25);
+        void Measure() => moved = Math.Max(moved, lit.Length != Veil.Holes.Count ? float.PositiveInfinity
+            : lit.Zip(Veil.Holes, (was, now) => Math.Max(was.Position.DistanceTo(now.Position), was.End.DistanceTo(now.End))).Max());
+        void Finger(bool pressed, Vector2 at)
+        {
+            using var button = new InputEventMouseButton { Position = at, GlobalPosition = at, ButtonIndex = MouseButton.Left,
+                ButtonMask = pressed ? MouseButtonMask.Left : 0, Pressed = pressed };
+            GetViewport().PushInput(button, true);
+        }
+        Measure(); Finger(true, card); await Frames(2);
+        var view = GetViewport().GetVisibleRect().Size; var home = new Vector2(card.X, view.Y - 12);
+        foreach (var goal in new[] { view * new Vector2(.72f, .52f), view * new Vector2(.4f, .6f), home })
+            for (var i = 1; i <= 12; i++)
+            {
+                var at = card.Lerp(goal, i / 12f);
+                using (var motion = new InputEventMouseMotion { Position = at, GlobalPosition = at, ButtonMask = MouseButtonMask.Left })
+                    GetViewport().PushInput(motion, true);
+                await Frames(2); Measure();
+                if (i == 12 && goal != home && moved >= 0) { await Frames(14); Measure(); await Shot(step + "-carried"); }
+            }
+        Finger(false, home); await Frames(20);
+        Check(moved < .5f, $"'{step}': the lit areas stand still while a card is lifted and carried (moved {moved:0.0})");
+        Check(Session.Index == before, $"'{step}': a card put back is not played");
     }
 
     private async Task Move(Vector2 point)

@@ -300,7 +300,7 @@ public partial class VCardTableCheck
                     var buttons = _screen.GetNode<CardActionRing>("TableLayer/ActionRing").Buttons;
                     Check(buttons.Count >= 1, $"flow response-answered: a click on the Reinforcement opens its round button ({buttons.Count})");
                     var cardHint = _screen.GetNode<Label>("Rail/Content/Hint").Text;
-                    Check(cardHint == UiLocalization.Text(buttons.Count == 1 ? "match.table.hint.card_single" : "match.table.hint.card", window.CardNames[0]),
+                    Check(cardHint == UiLocalization.Text(buttons.Count == 1 ? "match.table.hint.card_symbol" : "match.table.hint.card", window.CardNames[0]),
                         $"flow response-answered: the rail then speaks about the clicked card ('{cardHint}')");
                     if (buttons.Count == 0) return false;
                     await Move(buttons[0].GetGlobalRect().GetCenter()); await Frames(6);

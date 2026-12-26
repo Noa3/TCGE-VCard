@@ -41,27 +41,32 @@ public partial class LessonVeil : Control
         public Rect2[] Holes { get; set; } = [];
         public Color Color { get; set; }
 
+        private readonly StyleBoxFlat _rim = new() { DrawCenter = false, AntiAliasing = true };
+
         public override void _Draw()
         {
-            foreach (var hole in Holes)
-                DrawRect(GetGlobalTransform().AffineInverse() * hole, Color, false, 2f);
+            // The corners follow the veil's lit areas (radius in lesson-veil.gdshader).
+            _rim.BorderColor = Color with { A = .85f }; _rim.SetBorderWidthAll(2); _rim.SetCornerRadiusAll(12);
+            foreach (var hole in Holes) DrawStyleBox(_rim, GetGlobalTransform().AffineInverse() * hole);
         }
     }
 
     /// <summary>The lit areas, the clickable ones among them, and whether the screen is dimmed at all.</summary>
-    public void Show(Rect2[] holes, Rect2[] clickThrough, bool dim)
+    /// <param name="bright">A dragged card and the card being read: bright wherever they are, without a rim of their own.</param>
+    public void Show(Rect2[] holes, Rect2[] clickThrough, bool dim, params Rect2?[] bright)
     {
         _holes = holes; _through = clickThrough;
         Visible = dim;
         if (_material is null) return;
         var packed = new Vector4[8];
-        for (var i = 0; i < Math.Min(8, holes.Length); i++)
+        var open = holes.Concat(bright.OfType<Rect2>()).ToArray();
+        for (var i = 0; i < Math.Min(8, open.Length); i++)
         {
-            var local = GetGlobalTransform().AffineInverse() * holes[i];
+            var local = GetGlobalTransform().AffineInverse() * open[i];
             packed[i] = new Vector4(local.Position.X, local.Position.Y, local.Size.X, local.Size.Y);
         }
         _material.SetShaderParameter("holes", packed);
-        _material.SetShaderParameter("hole_count", Math.Min(8, holes.Length));
+        _material.SetShaderParameter("hole_count", Math.Min(8, open.Length));
         _material.SetShaderParameter("veil_size", Size);
         _rims.Holes = holes;
         _rims.QueueRedraw();

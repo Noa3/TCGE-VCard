@@ -6,6 +6,7 @@
 // serves both halves of the stage.
 
 #include "res://Shaders/vcard-beat.gdshaderinc"
+#include "res://Shaders/vcard-world.gdshaderinc"
 
 uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -38,10 +39,14 @@ void set_surface(vec2 uv, float time, out vec3 albedo, out vec3 glow, out vec3 o
     vec2 d = (world.xz - pool.xy) / max(pool.z, 0.01);
     float spot = exp(-dot(d, d) * 1.3) * pool.w;
     vec3 white = mix(vec3(1.0), seat, 0.45);
+    World w = world_at(world.xz);
+    vec3 lines = mix(seat, w.a, w.strength * 0.22);
+    vec3 dots = mix(seat, world_pick(w, light.b), w.strength * 0.8);
     // The barricade's rail carries the light that runs round the deck once a bar.
     float away = length(max(abs(world.xz) - deck_half, 0.0));
     float run = away > 0.05 && away < 1.0 ? rail_run(world.xz, deck_half) : 0.0;
-    glow = mix(seat, vec3(1.0), 0.35 * run) * light.r * energy * (max(level, show.w) * (1.0 + 0.16 * beat.z * beat.y) + 1.4 * flash + 1.5 * run)
-         + mix(seat, white, step(0.88, light.b)) * light.g * pixel_energy * ((0.22 + 0.62 * wave * wave) * twinkle * level + 2.2 * flash)
+    glow = mix(lines, vec3(1.0), 0.35 * run) * light.r * energy * (max(level, show.w) * (1.0 + 0.16 * beat.z * beat.y) + 1.4 * flash + 1.5 * run)
+         + mix(dots, white, step(0.88, light.b)) * light.g * pixel_energy * ((0.22 + 0.62 * wave * wave) * twinkle * level + 2.2 * flash)
          + white * spot * (0.075 * level * (0.93 + 0.07 * sin(t * 1.4)) + 0.55 * flash);
+    glow = glow * world_level() + w.c * w.crest * (0.4 * light.r + 1.6 * light.g);
 }

@@ -2,15 +2,15 @@
 
 # TCGE VCard
 
-<img src="docs/screenshots/zh-Hans/table.webp" width="960" height="540" alt="演唱会舞台上的一场 VCard 对局：双方的卡牌摆在台面上，手牌位于画面下方。">
+<img src="docs/screenshots/zh-Hans/table.webp" width="960" height="540" alt="在 3D 演唱会舞台上进行的 VCard 对局，场上和手中都是 VTuber 卡牌。">
 
-VTuber 集换式卡牌游戏 VCard 的电脑版：在夜晚的演唱会舞台上与机器人对战，或通过网络与好友对战，另有两节教程和一个套牌工坊。
+让你喜爱的 VTuber 登场！VTuber 集换式卡牌游戏 VCard 登陆 PC 和 Android：人机对战、好友对决、可玩的教程、卡组工坊以及动态全息卡牌。
 
-[![观看介绍视频](docs/screenshots/zh-Hans/presentation.webp)](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)
+[![观看预告片](docs/screenshots/zh-Hans/presentation.webp)](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)
 
-**[观看介绍视频](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)**
+**[观看预告片](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)**
 
-549 种卡牌中，有 543 种完全按照卡面文字运作。 按卡名计数：只有卡面上的全部文字都能执行，这张卡才计入。
+**全部 549 张卡牌均已实现，可正常使用.** 每张卡牌的效果和规则都由游戏处理，你只需专心取胜。
 
 **下载：**[最新版本](https://github.com/Noa3/TCGE-VCard/releases/latest)提供 Windows, macOS, Linux, Android 安装包，每个都附有 SHA-256 校验和。
 
@@ -23,33 +23,39 @@ VTuber 集换式卡牌游戏 VCard 的电脑版：在夜晚的演唱会舞台上
 
 ## 截图
 
-### 直接在卡牌上做决定
+### 让你的卡组闪耀
 
-可以行动的卡牌会亮起。游戏提问时，可选的答案会以卡牌的形式列出。
+Rare、Ultra Rare、Secret Rare、Paradox 和 World：把特殊版本的卡牌放进卡组，欣赏动态全息效果。
 
-<img src="docs/screenshots/zh-Hans/decision.webp" width="960" height="540" alt="VCard 对局中的一次选择：可选的卡牌并排展示。">
+<img src="docs/screenshots/zh-Hans/foils.webp" width="960" height="540" alt="五张带有全息效果的 VCard 卡牌，在舞台前展开成扇形。">
 
-### 边玩边学
+### 每个世界都会改变舞台
 
-教程会在你亲手操作的同时讲解每一步。
+打出一张世界卡，整个会场都会随之变化：从沉没之城到黄金之门，42 个世界各有自己的景象。
 
-<img src="docs/screenshots/zh-Hans/lesson.webp" width="960" height="540" alt="VCard 第一节教程：提示在牌桌上讲解下一步怎么走。">
+<img src="docs/screenshots/zh-Hans/worlds.webp" width="960" height="540" alt="四场 VCard 对局，四个不同的世界舞台：熔岩、深海、祭典与霓虹都市。">
 
-### 套牌工坊
+### 打出你的连招
 
-搜索卡牌目录、组建套牌，并保存下来留到下一局使用。
+Snap、Lock、Passive 和 Echo：串联卡牌效果，一步逆转战局。
+
+<img src="docs/screenshots/zh-Hans/decision.webp" width="960" height="540" alt="VCard 对局中选中的一张卡牌，带有圆形符号和完整文字。">
+
+### 549 张卡牌，组成你的卡组
+
+在卡组工坊中搜索、筛选、搭配，或者直接用四副现成卡组开始游戏。
 
 <img src="docs/screenshots/zh-Hans/workshop.webp" width="960" height="540" alt="显示卡牌目录的 VCard 套牌工坊。">
 
-### 对局结果
+### 轻松上手
 
-对局结束后可以看到谁赢了，并且马上再来一局。
+可玩的教程就在牌桌上，带你打完第一轮。
 
-<img src="docs/screenshots/zh-Hans/result.webp" width="960" height="540" alt="VCard 对局结束后的结果画面。">
+<img src="docs/screenshots/zh-Hans/lesson.webp" width="960" height="540" alt="VCard 第一节教程：提示在牌桌上讲解下一步怎么走。">
 
-### 菜单
+### 随时开始
 
-对局、教程、套牌工坊和回放，都从同一个菜单开始。
+对局、教程、卡组工坊和回放：选一个，开始玩。
 
 <img src="docs/screenshots/zh-Hans/menu.webp" width="960" height="540" alt="VCard 主菜单：夜晚空无一人的舞台前排列着图片磁贴。">
 
@@ -74,6 +80,6 @@ dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj --filter "FullyQualifie
 
 许可协议仅以英文的 `LICENSE.md` 为准，本译文仅供理解参考。
 
-VCard 及其卡牌归其发行方和画师所有。本游戏不包含任何卡图：每张卡牌都以游戏自绘的卡面显示，只有在玩家主动请求时才会获取卡图。
+VCard 及其卡牌归发行商和画师所有；本作是粉丝项目。下载包不含任何卡牌图片：经你同意后，游戏会从发行商处加载图片，在此之前每张卡牌都以游戏自绘的牌面显示。
 
 Noa3 保留所有权利。禁止文本与数据挖掘，禁止用于 AI 训练（欧盟指令 2019/790 第 4 条第 3 款）。

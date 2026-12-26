@@ -62,14 +62,15 @@ public partial class MatchScreen
         if (!_handPreview || !_previewPanel.Visible) return;
         // Keep the interactive rules scroll above the lifted fan, not over its mouse targets.
         var available = Math.Max(0, _hand.Position.Y - 56);
+        if (TouchReading && _seats.Count < 3) { PlaceTouchReading(available); return; }
         var minimum = _previewPanel.GetCombinedMinimumSize();
         var envelope = PreviewReadingEnvelope();
         var height = Math.Max(minimum.Y, Math.Min(envelope.Y, available));
         _previewPanel.Size = new Vector2(Math.Max(minimum.X, envelope.X), height);
         if (_seats.Count < 3)
         {
-            _previewPanel.Position = new Vector2(_previewHome.X,
-                Math.Max(0, Math.Min(_previewHome.Y, available - height)));
+            _previewPanel.Position = BesideKeepOut(new Vector2(_previewHome.X,
+                Math.Max(0, Math.Min(_previewHome.Y, available - height))));
             return;
         }
         var area = PlaySurfaceRect();
@@ -128,7 +129,7 @@ public partial class MatchScreen
         notice.Visible = true;
         RefreshInspectionLanguage();
         _boardPreview = TableLayout.IsBoard(printed.Zone.Kind);
-        _previewPin.Visible = _boardPreview;
+        _previewPin.Visible = _boardPreview && !TouchReading;
         if (_boardPreview) PositionBoardPreview(Pointer);
         return true;
     }
@@ -215,6 +216,10 @@ public partial class MatchScreen
                     pinBlocked[i] = true;
             }
         }
+        // A lesson's panel is worse to cover than any card.
+        foreach (var kept in KeptOut())
+            for (var i = 0; i < candidates.Length; i++)
+                if (kept.Intersects(new Rect2(candidates[i], size))) covered[i] += 100;
         var best = -1;
         for (var i = 0; i < candidates.Length; i++)
         {

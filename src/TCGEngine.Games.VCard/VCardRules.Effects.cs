@@ -48,7 +48,7 @@ public sealed partial class VCardEffectContext : IPhaseContext
 }
 
 /// <summary>One effect waiting in, or resolving at the head of, the queue.</summary>
-public sealed class VCardPendingEffect
+public sealed partial class VCardPendingEffect
 {
     /// <summary>[v1] A kept line that runs now (VCardRules.Effects.Triggers5.cs FireLater5).</summary>
     public bool FromLater5 { get; set; }
@@ -624,7 +624,7 @@ public sealed partial class VCardRules
         else if (!evolved)
             Enqueue(state, card, VCardTrigger.OnPlay, player, first, subject: subject, answered: answered);
         else
-            QueueEvolutionDraw(state, player, fromLevel);
+            QueueEvolutionDraw(state, player, fromLevel, card.Id.Value);
         Snapped5(state, card, printed, player, evolved, cancelled: false, first); // [v1] "Cards with Snap now have an additional effect"
 
         if (evolved)
@@ -1021,6 +1021,7 @@ public sealed partial class VCardRules
         if (from.Kind == ZoneKind.Hand)
             instance.Tags.Remove(SetupDrawnTag);
 
+        CountDiscard9(state, instance, from, to); // [final9] "the first time each turn a player discards a card from their hand or deck"
         Moved5(state, instance, from, to); // [v1] "an Opp's card is discarded", "when this VT moves to a new spot"
         FollowHost(state, instance, from, to, runtime); // [rules hook] G14: attached cards go where their VTuber goes
 
@@ -1829,6 +1830,7 @@ public sealed partial class VCardRules
         IReadOnlyList<VCardLine> lines)
     {
         PlCompared5(state); // [v1] the step before this one is resolved: "gained/lost PL this turn"
+        Compared8(state); // [final8] Chat: the step before this one may have moved a Pairing; Doki's True Form: its Food may be gone
         var you = new PlayerId(entry.Controller);
         if (step.Mirror)
             you = OpponentOf(state, you); // [cards3] "Your Opp. may ...": the opponent resolves it as "you"
@@ -1979,15 +1981,24 @@ public sealed partial class VCardRules
             case VCardInstructionKind.Mill:
             {
                 var owner = step.Side == VCardSide.Opponent ? opponent : you;
-                for (var i = 0; i < step.Amount; i++)
+                var start = entry.HeldOutcome9 != 0 ? entry.HeldDone9 : 0; // [final9] back from the World's discard question: the cards before it are done
+                entry.HeldDone9 = 0;
+                for (var i = start; i < step.Amount; i++)
                 {
                     var library = ZoneId.Of(ZoneKind.Library, owner);
                     if (state.Zone(library).IsEmpty && !HandleEmptyLibrary(state, runtime, owner))
                         return StepOutcome.Stop;
                     var top = state.Zone(library).Top();
+                    if (!DrawsInstead9(state, you, top) && HoldDiscard9(state, entry, [state.Cards.Get(top)])) // [final9] the draw replaces first
+                    {
+                        entry.HeldDone9 = i;
+                        return StepOutcome.Waiting;
+                    }
+
                     if (DrawnInstead5(state, runtime, you, top))
                         continue; // [v1] "The next time your Opp. discards a card from your deck, draw that card instead"
-                    runtime.MoveCard(top, ZoneId.Of(ZoneKind.Graveyard, owner));
+                    if (!Discard9(state, entry, runtime, state.Cards.Get(top)))
+                        continue; // [final9] returned to the deck instead (shuffled): not discarded, not "the card that went"
                     if (owner != you)
                         BumpTurn(state, you, MilledOpponentFact5); // [v1] "If you discarded a card from your Opp's deck this turn"
                     DiscardedFromOpp5(state, you, top); // [v1]
@@ -2233,6 +2244,9 @@ public sealed partial class VCardRules
                 });
             }
 
+            case VCardInstructionKind.FlipForChosen8:
+                return PerformFinal8(state, entry, step, runtime, name); // [final8] VCardRules.Effects.Final8.cs
+
             default:
                 return PerformCards3(state, entry, step, runtime, you, name); // [cards3] VCardRules.Effects.Cards3.cs
         }
@@ -2473,6 +2487,8 @@ public sealed partial class VCardRules
                 else
                 {
                     AddToken(card, step.Token!, step.Amount);
+                    if (step.Fact == VCardFinal8.FoodMark)
+                        FoodMarked8(state, entry, card, step.Amount); // [final8] Doki's True Form: this card's Food
                     RecordToken(state, you, card, step.Token!);
                     Tokened5(state, you, card, step.Token!, step.Amount); // [v1] "After you Decay an Opp's VT"
                 }
@@ -2589,8 +2605,8 @@ public sealed partial class VCardRules
         {
             foreach (var card in chosen)
             {
-                runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
-                entry.Subject = card.Id.Value; // "a Support of the same subtype" reads the card that went
+                if (Discard9(state, entry, runtime, card)) // [final9] a card returned to the deck is not the one that went
+                    entry.Subject = card.Id.Value; // "a Support of the same subtype" reads the card that went
             }
         }
 
@@ -2599,8 +2615,10 @@ public sealed partial class VCardRules
             var answer = TakeAnswer(entry);
             var chosen = answer.Select(id => hand.FirstOrDefault(card => $"card:{card.Id.Value}" == id))
                 .Where(card => card is not null).Select(card => card!).ToList();
+            if (HoldDiscard9(state, entry, chosen, answer)) // [final9] the World's discard question first
+                return StepOutcome.Waiting;
             Discard(chosen);
-            return chosen.Count == step.Amount ? StepOutcome.Done : StepOutcome.Stop;
+            return chosen.Count == step.Amount ? StepOutcome.Done : StepOutcome.Stop; // a card returned instead still paid it
         }
 
         // 1.1.0.3: "Discard 2 cards ..." with fewer cards in hand does not trigger.
@@ -2608,6 +2626,8 @@ public sealed partial class VCardRules
             return StepOutcome.Stop;
         if (hand.Count == step.Amount)
         {
+            if (HoldDiscard9(state, entry, hand)) // [final9]
+                return StepOutcome.Waiting;
             Discard(hand);
             return StepOutcome.Done;
         }
@@ -3126,8 +3146,12 @@ public sealed partial class VCardRules
         var matching = step.Filter is null ? waiting : waiting.Where(card => Matches(_catalogue.Require(card.DefinitionId), step.Filter)).ToList();
         matching = OrderRevealedFor(state, matching, chooser, owner, step); // [choices5] the opponent places the player's cards
 
-        void Place(IReadOnlyList<CardInstance> cards)
+        // [final9] True when the World's discard question holds the discard (before any card is placed; the instruction runs again to here).
+        bool Place(IReadOnlyList<CardInstance> cards, IReadOnlyList<string>? replay = null)
         {
+            if (step.Kind == VCardInstructionKind.RevealedDiscard
+                && HoldDiscard9(state, entry, cards.Skip(DrawsInsteadCount9(state, you, owner)).ToList(), replay))
+                return true;
             foreach (var card in cards)
             {
                 entry.Revealed.Remove(card.Id.Value);
@@ -3137,8 +3161,9 @@ public sealed partial class VCardRules
                         runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Hand, owner));
                         break;
                     case VCardInstructionKind.RevealedDiscard:
-                        if (!DrawnInstead5(state, runtime, you, card.Id)) // [v1] the lead's reading: a revealed card of the deck counts
-                            runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, owner));
+                        if (!DrawnInstead5(state, runtime, you, card.Id) // [v1] the lead's reading: a revealed card of the deck counts
+                            && !Discard9(state, entry, runtime, card))
+                            break; // [final9] returned to the deck instead: not discarded, not counted
                         DiscardedFromOpp5(state, you, card.Id); // [v1]
                         entry.Tally++;
                         entry.Subject = card.Id.Value;
@@ -3149,6 +3174,8 @@ public sealed partial class VCardRules
                         break;
                 }
             }
+
+            return false;
         }
 
         switch (step.Kind)
@@ -3169,6 +3196,9 @@ public sealed partial class VCardRules
                 {
                     var answer = TakeAnswer(entry);
                     var card = waiting.FirstOrDefault();
+                    if (card is not null && answer.Contains("discard") && !DrawsInstead9(state, you, card.Id)
+                        && HoldDiscard9(state, entry, [card], answer)) // [final9] the World's discard question before the card leaves the revealed ones
+                        return StepOutcome.Waiting;
                     if (card is not null)
                     {
                         entry.Revealed.Remove(card.Id.Value);
@@ -3179,9 +3209,9 @@ public sealed partial class VCardRules
                         }
                         else if (answer.Contains("discard"))
                         {
-                            if (!DrawnInstead5(state, runtime, you, card.Id)) // [v1]
-                                runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, owner));
-                            DiscardedFromOpp5(state, you, card.Id); // [v1]
+                            if (DrawnInstead5(state, runtime, you, card.Id) // [v1]
+                                || Discard9(state, entry, runtime, card)) // [final9] or returned to the deck instead
+                                DiscardedFromOpp5(state, you, card.Id); // [v1]
                         }
                     }
 
@@ -3204,28 +3234,21 @@ public sealed partial class VCardRules
         {
             var answer = TakeAnswer(entry);
             var chosen = matching.Where(card => answer.Contains($"card:{card.Id.Value}")).ToList();
-            Place(chosen);
-            return StepOutcome.Done;
+            return Place(chosen, answer) ? StepOutcome.Waiting : StepOutcome.Done;
         }
 
         if (step.Kind == VCardInstructionKind.RevealedDiscard)
             entry.Tally = 0;
 
         if (step.Rest)
-        {
-            Place(matching);
-            return StepOutcome.Done;
-        }
+            return Place(matching) ? StepOutcome.Waiting : StepOutcome.Done;
 
         var self = step.Optional || step.Any;
         var count = step.Any ? matching.Count : Math.Min(step.Amount, matching.Count);
         if (matching.Count == 0)
             return self ? StepOutcome.Done : StepOutcome.Stop;
         if (!self && matching.Count <= count)
-        {
-            Place(matching);
-            return StepOutcome.Done;
-        }
+            return Place(matching) ? StepOutcome.Waiting : StepOutcome.Done;
 
         var verb = step.Kind switch
         {

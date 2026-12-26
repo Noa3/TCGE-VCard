@@ -180,6 +180,7 @@ public partial class CardImageDialog : Control
 
         _start = MatchStyle.Button("images.action.start");
         _start.Name = "Start";
+        FrontendStyle.StyleAction(_start, primary: true);
         UiActionGlyphs.Apply(_start, UiActionGlyph.Artwork);
         _start.Pressed += Start;
         actions.AddChild(_start);
@@ -196,6 +197,7 @@ public partial class CardImageDialog : Control
         actions.AddChild(schliessen);
         _background = MatchStyle.Button("images.action.background"); _background.Name = "Background";
         _background.Pressed += Background; _background.Visible = false; actions.AddChild(_background);
+        actions.MoveChild(_background, _start.GetIndex() + 1);
         _dock = FrontendStyle.Panel(10); _dock.Name = "ImageDownloadDock"; AddChild(_dock);
         _dock.SetAnchorsAndOffsetsPreset(LayoutPreset.TopRight);
         _dock.OffsetLeft = -440; _dock.OffsetRight = -14; _dock.OffsetTop = 68; _dock.OffsetBottom = 140;
@@ -224,7 +226,7 @@ public partial class CardImageDialog : Control
         else
         {
             SetStatus(_plan!.Requests > 0 ? "images.status.not_started" : "images.status.no_requests");
-            RefreshLanguage();
+            RefreshLanguage(); RefreshBackgroundButton();
         }
         InitializeKeyboardFocus(schliessen);
         Resized += QueueDetailsLayout;
@@ -237,7 +239,7 @@ public partial class CardImageDialog : Control
     {
         if (!CanInteract || _preparing || IsRunning) return;
         _preparing = true; _showTerminalDock = true;
-        _start.Disabled = true; _stop.Visible = false; _background.Visible = true;
+        _start.Disabled = true; _stop.Visible = false; _background.Visible = false;
         SetStatus("images.status.preparing"); RefreshLanguage(); SetProcess(true);
         // Manifest parsing and initial file-presence checks belong to the worker, not the scene.
         // This only prepares consent; RunAsync still requires an explicit Start.
@@ -274,9 +276,27 @@ public partial class CardImageDialog : Control
         _reuseNotice.Visible = true;
     }
 
+    /// <summary>
+    /// One word, one meaning: while nothing runs the button starts the download and then docks the window ("download in
+    /// the background"); while a download runs it only docks. An idle dialog is never docked.
+    /// </summary>
+    private void RefreshBackgroundButton()
+    {
+        if (_background is null || !IsInstanceValid(_background)) return;
+        var idleReady = !IsRunning && !_preparing && _plan is { Requests: > 0 } && _start is { Disabled: false, Visible: true } && !_closeWhenFinished;
+        _background.Visible = IsRunning || idleReady;
+        var key = IsRunning ? "images.action.background" : "images.action.start_background";
+        if (_background.Text != key) _background.Text = key;
+    }
+
     private void Background()
     {
         if (!CanInteract) return;
+        if (!IsRunning)
+        {
+            Start();
+            if (!IsRunning) return;
+        }
         _shade.Visible = _center.Visible = false; _dock.Visible = true;
         QueueDockLayout();
         MouseFilter = MouseFilterEnum.Ignore;
@@ -389,6 +409,7 @@ public partial class CardImageDialog : Control
     public override void _Process(double delta)
     {
         if (!CanInteract) return;
+        RefreshBackgroundButton();
         // Finished may already be queued while a provider's cancellation callback still owns resources.
         if (_cancellationTask is { IsCompleted: false }) return;
         ObserveCancellationFailure();
@@ -417,7 +438,7 @@ public partial class CardImageDialog : Control
                     _start.Text = "images.action.start";
                     SetStatus(_plan!.Requests > 0 ? "images.status.not_started" : "images.status.no_requests");
                 }
-                RefreshLanguage(); SetProcess(false);
+                RefreshLanguage(); SetProcess(false); RefreshBackgroundButton();
             }
             else if (update is Started started)
             {
@@ -451,7 +472,7 @@ public partial class CardImageDialog : Control
                 _manifestRetryNeeded = finished.CacheFailure;
                 _run?.Dispose(); _run = null;
                 _start.Disabled = false; _start.Text = "images.action.retry";
-                _stop.Visible = false; _background.Visible = true;
+                _stop.Visible = false;
                 _showTerminalDock = true;
                 if (finished.Cancelled && finished.CacheFailure)
                     SetStatus("images.status.cancelled_cache_failed", _saved, finished.Error ?? string.Empty);
@@ -461,7 +482,7 @@ public partial class CardImageDialog : Control
                 else if (finished.Cancelled) SetStatus("images.status.cancelled", _saved);
                 else if (finished.NoRequests) SetStatus("images.status.no_available");
                 else SetStatus("images.status.complete", _saved, _failed, _rejected, _skipped);
-                RefreshLanguage(); SetProcess(false);
+                RefreshLanguage(); SetProcess(false); RefreshBackgroundButton();
                 if (_closeWhenFinished) QueueFree();
             }
         }

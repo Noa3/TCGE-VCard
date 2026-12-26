@@ -102,9 +102,15 @@ public sealed partial class VCardRules
 
                 var answer = TakeAnswer(entry);
                 var chosen = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).ToList();
+                if (HoldDiscard9(state, entry, chosen, answer)) // [final9] the World's discard question first
+                    return StepOutcome.Waiting;
+                entry.Tally = 0;
                 foreach (var card in chosen)
-                    runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
-                entry.Tally = chosen.Count;
+                {
+                    if (Discard9(state, entry, runtime, card))
+                        entry.Tally++; // a card returned to the deck instead was not discarded
+                }
+
                 return StepOutcome.Done;
             }
 
@@ -155,10 +161,16 @@ public sealed partial class VCardRules
                 var hand = state.Zone(ZoneId.Of(ZoneKind.Hand, owner)).Order.ToList();
                 if (hand.Count == 0)
                     return StepOutcome.Stop;
-                var card = hand[runtime.Rng.NextInt(hand.Count)];
+                // [final9] Back from the World's discard question: the card picked before it, not a new pick.
+                var card = step.Kind == VCardInstructionKind.DiscardRandomFromHand && entry.Held9 != 0 && hand.Contains(new CardInstanceId(entry.Held9))
+                    ? new CardInstanceId(entry.Held9)
+                    : hand[runtime.Rng.NextInt(hand.Count)];
                 if (step.Kind == VCardInstructionKind.DiscardRandomFromHand)
                 {
-                    runtime.MoveCard(card, ZoneId.Of(ZoneKind.Graveyard, owner));
+                    if (HoldDiscard9(state, entry, [state.Cards.Get(card)]))
+                        return StepOutcome.Waiting;
+                    if (!Discard9(state, entry, runtime, state.Cards.Get(card)))
+                        return StepOutcome.Done; // returned to the deck instead: not discarded, not shown
                     runtime.Log($"{state.Cards.GetDefinition(card).Name} is discarded at random from {state.Player(owner).DisplayName}'s hand.");
                     DiscardedFromOpp5(state, you, card); // [v1]
                     return StepOutcome.Done;
@@ -485,7 +497,7 @@ public sealed partial class VCardRules
                     // 4.6.6.2: the "When" evolve effects, then the evolution's draw - only step.Amount cards - then the "After" ones.
                     QueueEvolveTriggers(state, found, evolution, before: true);
                     if (fromLevel is 8 or 9 && step.Amount > 0)
-                        Queue(state).Add(new VCardPendingEffect { Kind = EvolveDrawStep, Controller = you.Value, Tally = step.Amount });
+                        Queue(state).Add(new VCardPendingEffect { Kind = EvolveDrawStep, Controller = you.Value, Tally = step.Amount, Subject = found.Id.Value }); // [final8] Subject
                     QueueEvolveTriggers(state, found, evolution, before: false);
                 });
             }
@@ -576,11 +588,17 @@ public sealed partial class VCardRules
                     .ToList();
                 if (entry.DecisionId != 0)
                 {
-                    var answer = TakeAnswer(entry).FirstOrDefault() ?? "none";
+                    var taken = TakeAnswer(entry);
+                    var answer = taken.FirstOrDefault() ?? "none";
                     if (revealed.FirstOrDefault(card => answer == $"discard:{card.Id.Value}" || answer == $"draw:{card.Id.Value}") is { } picked)
                     {
                         var draw = answer.StartsWith("draw:", StringComparison.Ordinal);
-                        runtime.MoveCard(picked.Id, draw ? ZoneId.Of(ZoneKind.Hand, you) : ZoneId.Of(ZoneKind.Graveyard, picked.Owner));
+                        if (!draw && HoldDiscard9(state, entry, [picked], taken)) // [final9] the World asks the deck's owner
+                            return StepOutcome.Waiting;
+                        if (draw)
+                            runtime.MoveCard(picked.Id, ZoneId.Of(ZoneKind.Hand, you));
+                        else if (!Discard9(state, entry, runtime, picked))
+                            return StepOutcome.Done;
                         runtime.Log(draw
                             ? $"{state.Player(you).DisplayName} draws the revealed {state.Cards.GetDefinition(picked.Id).Name}."
                             : $"{state.Player(you).DisplayName} discards the revealed {state.Cards.GetDefinition(picked.Id).Name} from {state.Player(picked.Owner).DisplayName}'s deck.");
@@ -747,7 +765,7 @@ public sealed partial class VCardRules
                         continue;
                     }
 
-                    if (entry.CritRetrySite7 != CritRetryTouched7) // [final7] else the answer is the retry's, about this VTuber's Crit
+                    if (entry.CritRetrySite7 != CritRetryTouched7 && entry.HelmetSite9 != CritRetryTouched7 && entry.TouchedResult9 == 0) // [final7] else the answer is the retry's (or [final9] the window's), about this VTuber's Crit
                     {
                         if (entry.DecisionId == 0)
                             return Ask(state, entry, runtime, you, DecisionKind.YesNo, $"{name}: Crit for {CardLabel(state, vt)}? (\"{step.Text}\")",
@@ -759,12 +777,28 @@ public sealed partial class VCardRules
                         }
                     }
 
-                    if (CritFor7(state, entry, runtime, you, CritRetryTouched7, vt, name, step.Text) is not { } success)
+                    bool success;
+                    if (entry.TouchedResult9 != 0) // [final9] back from the World's discard question about the card Y discards
+                    {
+                        success = entry.TouchedResult9 == 1;
+                        entry.TouchedResult9 = 0;
+                    }
+                    else if (CritFor7(state, entry, runtime, you, CritRetryTouched7, vt, name, step.Text) is { } flipped)
+                        success = flipped;
+                    else
                         return StepOutcome.Waiting;
-                    entry.TouchedDone5++;
+
                     entry.Subject = vt.Id.Value; // "that VT"
                     foreach (var inner in step.Alternatives![success ? 0 : 1])
-                        Perform(state, entry, inner, runtime, you, name, []);
+                    {
+                        if (Perform(state, entry, inner, runtime, you, name, []) == StepOutcome.Waiting)
+                        {
+                            entry.TouchedResult9 = success ? 1 : 2; // [final9] only the World's discard question waits here
+                            return StepOutcome.Waiting;
+                        }
+                    }
+
+                    entry.TouchedDone5++;
                 }
 
                 return StepOutcome.Done;
@@ -772,10 +806,10 @@ public sealed partial class VCardRules
 
             case VCardInstructionKind.OrCrit:
             {
-                // [final7] Back from WIP's retry question about the Crit option's flip.
-                if (entry.CritRetrySite7 == CritRetryOr7 && entry.CritRetry7 != 0)
+                // [final7] Back from WIP's retry question about the Crit option's flip; [final9] or from the window after it.
+                if (CritOpen9(entry, CritRetryOr7))
                 {
-                    if (ResumeRetry7(state, entry, runtime, you, () => TossCoin7(runtime, name, you, step.Text), out var retried))
+                    if (Crit9(state, entry, runtime, you, CritRetryOr7, () => TossCoin7(state, entry, runtime, name, you, step.Text)) is not { } retried)
                         return StepOutcome.Waiting;
                     if (retried)
                     {
@@ -813,9 +847,8 @@ public sealed partial class VCardRules
                 options.Add(("crit", $"Crit: {string.Join(", ", second.Select(instruction => instruction.Text))}", () =>
                 {
                     runtime.Log($"{player} chooses to Crit.");
-                    var success = TossCoin7(runtime, name, you, step.Text);
-                    if (!success && StartRetry7(state, entry, runtime, you, CritRetryOr7))
-                        return StepOutcome.Waiting;
+                    if (Crit9(state, entry, runtime, you, CritRetryOr7, () => TossCoin7(state, entry, runtime, name, you, step.Text)) is not { } success)
+                        return StepOutcome.Waiting; // [final7] WIP's retry, [final9] the window after the Crit
                     if (!success)
                         return StepOutcome.Done;
                     foreach (var inner in second)
@@ -1038,7 +1071,10 @@ public sealed partial class VCardRules
                     for (var i = 0; i < chosen && !state.Zone(library).IsEmpty; i++)
                     {
                         var top = state.Zone(library).Top();
-                        runtime.MoveCard(top, ZoneId.Of(ZoneKind.Graveyard, you));
+                        if (HoldDiscard9(state, entry, [state.Cards.Get(top)], answer)) // [final9] only the first card can be asked about
+                            return StepOutcome.Waiting;
+                        if (!Discard9(state, entry, runtime, state.Cards.Get(top)))
+                            continue; // returned to the deck instead (shuffled): the next card is the new top
                         entry.Subject = top.Value;
                         entry.Milled.Add(top.Value);
                     }
@@ -2099,7 +2135,7 @@ public sealed partial class VCardRules
                                             && state.Zone(BackstageSlot(owner, slot)).IsEmpty),
         VCardVtState.MostAttachedAllies => AlliesOn(state, vt).Count == OwnVts(state, vt.Controller).Max(other => AlliesOn(state, other).Count),
         VCardVtState.WithLock => HasLock(vt),
-        _ => false,
+        _ => HasStateFinal8(state, vt, required), // [final8] VCardRules.Effects.Final8.cs
     };
 
     /// <summary>[hook from the Lock offers, the Lock check, Undertow and Unlock] The zones of cards a player controls (8.3.2.1):
@@ -2306,7 +2342,7 @@ public sealed partial class VCardRules
         var (before, after) = ($":{was.Value}", $":{now.Value}");
         foreach (var later in context.Later.Where(later => later.Subject == was.Value))
             later.Subject = now.Value; // [v1] "Revive it at the end of that turn": the played VT through its evolutions
-        foreach (var remembered in new[] { context.AllyReturn5, context.SubmergeWatch5, context.NoEvolve5, context.StoreCoins5, context.BoostOnly6 })
+        foreach (var remembered in new[] { context.AllyReturn5, context.SubmergeWatch5, context.NoEvolve5, context.StoreCoins5, context.BoostOnly6, context.Pairing8, context.FoodMarks8 })
         {
             for (var index = 0; index < remembered.Count; index++)
             {

@@ -13,3 +13,5 @@ License 1.1, `Assets/UI/Fonts/Oxanium-OFL.txt`), written as outlines, so nobody 
 | `android-foreground/background/monochrome.svg` and `.png` | Android adaptive icon, 432 px (108 dp at xxxhdpi); the mark stays inside the middle 66 dp |
 
 The `.svg.import` files are versioned: they keep the drawings sharp at every interface size (`DPITexture`).
+| `boot-splash.png` | Boot splash, 2400x1080, drawn by the art tools' `VCardEdition/splash.py` and named by `edition.json` `godot_project` (`application/boot_splash/*`, stretch rule "Cover": the middle 1190x1000 always shows). Another edition only needs its own picture and the same four settings in its `edition.json`. |
+| `confetti-strips/squares/stars/blur/glint.png` | Sprite sheets of the menu's falling confetti (24 frames each, 8x3 of 64 px), drawn by the art tools' `VCardEdition/confetti.py`; `Scenes/Frontend/VCardConfetti.tscn` holds the particle settings |

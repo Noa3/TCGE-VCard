@@ -345,6 +345,35 @@ public static class FrontendStyle
         window.TreeExiting += () => { if (GodotObject.IsInstanceValid(veil) && !veil.IsQueuedForDeletion()) veil.QueueFree(); };
     }
 
+    /// <summary>
+    /// The opened list of a drop-down in the edition's frame, colours and font: panel, hover row, marks, separators. Rows get
+    /// the height of a finger on a phone.
+    /// </summary>
+    internal static void StyleChoicePopup(PopupMenu popup)
+    {
+        var mobile = DeviceUi.IsMobile;
+        var panel = new StyleBoxFlat { BgColor = Recess, BorderColor = Brass };
+        panel.SetBorderWidthAll(2); panel.SetCornerRadiusAll(10); panel.SetContentMarginAll(6);
+        var hover = new StyleBoxFlat { BgColor = new Color(UiLook.Now.FieldHover), BorderColor = Focus };
+        hover.SetBorderWidthAll(1); hover.SetCornerRadiusAll(8);
+        var line = new StyleBoxLine { Color = new Color(Seam, .8f), Thickness = 1 };
+        popup.AddThemeStyleboxOverride("panel", panel);
+        popup.AddThemeStyleboxOverride("hover", hover);
+        popup.AddThemeStyleboxOverride("separator", line);
+        popup.AddThemeStyleboxOverride("labeled_separator_left", line);
+        popup.AddThemeStyleboxOverride("labeled_separator_right", line);
+        foreach (var name in new[] { "font_color", "font_accelerator_color" }) popup.AddThemeColorOverride(name, MatchStyle.Text);
+        popup.AddThemeColorOverride("font_hover_color", Colors.White);
+        popup.AddThemeColorOverride("font_separator_color", Focus);
+        popup.AddThemeColorOverride("font_disabled_color", new Color(UiLook.Now.QuietDisabledText));
+        popup.AddThemeFontSizeOverride("font_size", mobile ? 21 : 16);
+        popup.AddThemeConstantOverride("v_separation", mobile ? 26 : 10);
+        popup.AddThemeConstantOverride("item_start_padding", mobile ? 18 : 10);
+        popup.AddThemeConstantOverride("item_end_padding", mobile ? 18 : 10);
+        popup.AddThemeConstantOverride("h_separation", 12);
+        if (UiLook.ControlTheme is { } theme) popup.Theme = theme;
+    }
+
     internal static void StyleField(Control field)
     {
         MatchStyle.AddBox(field, "normal", Recess, Seam, 10);
@@ -355,6 +384,10 @@ public static class FrontendStyle
             MatchStyle.AddBox(field, "hover", new Color(UiLook.Now.FieldHover), Brass, 10);
             MatchStyle.AddBox(field, "pressed", new Color(UiLook.Now.FieldHover), Focus, 10);
             MatchStyle.AddBox(field, "disabled", new Color(UiLook.Now.FieldDisabled), Seam, 10);
+            foreach (var state in new[] { "font_hover_color", "font_pressed_color", "font_focus_color", "font_hover_pressed_color" })
+                field.AddThemeColorOverride(state, MatchStyle.Text);
+            field.AddThemeColorOverride("font_disabled_color", new Color(UiLook.Now.QuietDisabledText));
+            StyleChoicePopup(((OptionButton)field).GetPopup());
         }
         if (field is LineEdit)
         {
@@ -420,6 +453,13 @@ public static class FrontendStyle
         foreach (var state in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" })
             button.AddThemeColorOverride(state, Sage);
         button.AddThemeColorOverride("font_disabled_color", new Color(UiLook.Now.QuietDisabledText));
+    }
+
+    /// <summary>A quiet control that stands on the menu's picture itself, not on a panel: its words need a ground of their own.</summary>
+    internal static void OnPicture(Control control, bool framed = true)
+    {
+        MatchStyle.AddBox(control, "normal", new Color(Recess, .92f), framed ? Seam : Clear, 10);
+        control.AddThemeColorOverride("font_color", UiLook.Colors.Text);
     }
 
     /// <summary>A small square button that takes one step: the + and − of a tile or a row.</summary>

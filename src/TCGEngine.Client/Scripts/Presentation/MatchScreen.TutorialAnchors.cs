@@ -52,6 +52,9 @@ public partial class MatchScreen
         return local;
     }
 
+    /// <summary>The hand card under the player's finger while it is dragged, in global coordinates.</summary>
+    public Rect2? DraggedCardRect => _hand.DraggedRect;
+
     private Rect2? CardRect(CardInstanceId id) =>
         _hand.TryGetFaceRect(id, out var face) ? face : TableAnchor(id) is { } body ? Global(body) : null;
 
@@ -66,15 +69,18 @@ public partial class MatchScreen
         return null;
     }
 
-    /// <summary>The union of the viewer's hand faces, in global coordinates.</summary>
+    /// <summary>
+    /// The viewer's resting hand and the strip a lifted card rises into, in global coordinates. It does not follow a card that
+    /// is lifted, dragged or still arriving, so what is built on it stands still.
+    /// </summary>
     private Rect2? HandRect()
     {
         Rect2? union = null;
         foreach (var zone in _view!.Zones.Where(zone => zone.Zone == ZoneId.Of(ZoneKind.Hand, _view.Viewer)))
             foreach (var card in zone.Cards)
-                if (_hand.TryGetFaceRect(card.Id, out var face))
-                    union = union is { } so ? so.Merge(face) : face;
-        return union;
+                if (_hand.TryGetRestRect(card.Id, out var rest))
+                    union = union is { } so ? so.Merge(rest) : rest;
+        return union is { } hand ? hand.GrowIndividual(0, _hand.Lift * _hand.GetGlobalTransform().Scale.Y, 0, 0) : null;
     }
 
     /// <summary>The card on a spot, or the spot's projected footprint when it is empty; global coordinates.</summary>

@@ -499,11 +499,11 @@ public sealed partial class VCardRules
     /// "When" and the "After" effects of the evolution (4.6.6.2: a "When" effect resolves before the evolution has
     /// finished, the rulebook's own example draws its two cards after the Burn).
     /// </summary>
-    private static void QueueEvolutionDraw(MatchState state, PlayerId player, int fromLevel)
+    private static void QueueEvolutionDraw(MatchState state, PlayerId player, int fromLevel, long evolved = 0)
     {
         var cards = fromLevel switch { 8 => 1, 9 => 2, _ => 0 };
-        if (cards > 0)
-            Queue(state).Add(new VCardPendingEffect { Kind = EvolveDrawStep, Controller = player.Value, Tally = cards });
+        if (cards > 0) // [final8] Subject: the evolved VTuber, for Sweet Doughmain's "a different VT"
+            Queue(state).Add(new VCardPendingEffect { Kind = EvolveDrawStep, Controller = player.Value, Tally = cards, Subject = evolved });
     }
 
     // ------------------------------------------------------------------------------------------ 6.2.2.2a
@@ -520,9 +520,11 @@ public sealed partial class VCardRules
         var player = new PlayerId(entry.Controller);
         var hand = state.Zone(ZoneId.Of(ZoneKind.Hand, player)).Order.Select(state.Cards.Get).ToList();
         List<CardInstance> discarded;
+        List<string>? replay = null;
         if (entry.DecisionId != 0)
         {
             var answer = TakeAnswer(entry);
+            replay = answer;
             discarded = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).Take(3).ToList();
             discarded.AddRange(hand.Except(discarded).Take(3 - discarded.Count));
         }
@@ -538,8 +540,10 @@ public sealed partial class VCardRules
             return false;
         }
 
+        if (HoldDiscard9(state, entry, discarded, replay)) // [final9] the World's discard question first
+            return false;
         foreach (var card in discarded)
-            runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
+            Discard9(state, entry, runtime, card); // a card returned to the deck instead: the Turn Action was still taken
         DrawCards(state, runtime, player, 2); // [cards3] a Havoc draw cap binds it too
 
         // "When this Turn Action is taken, it automatically begins a Player's Turn End Phase."
@@ -571,6 +575,9 @@ public sealed partial class VCardRules
             case MoveUpStep:
                 return MoveUpForEmptyActiveSpot(state, entry, runtime);
 
+            case EvolveDrawStep when EvolveDrawRule8(state) is { } replaced:
+                return ReplaceEvolveDraw8(state, entry, runtime, replaced.World, replaced.Amount); // [final8] Sweet Doughmain
+
             case EvolveDrawStep:
             {
                 // [cards3] Havoc: "Your Opp. draws 1 extra card when evolving VT's this turn"; a draw cap binds it too.
@@ -584,6 +591,9 @@ public sealed partial class VCardRules
 
             case InterruptStep:
                 return ResolveInterrupt(state, entry, runtime); // [cards3] VCardRules.Effects.Cards3.cs
+
+            case AlleyStep9:
+                return ArtistAlley9(state, entry, runtime); // [final9] VCardRules.Effects.Final9.cs
 
             default:
                 return true;

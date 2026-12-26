@@ -48,7 +48,9 @@ public partial class CardFace
         else if (CachedImage is { } print) DrawVCardWholePrint(font, print, whole);
         else DrawVCardUnprinted(font, whole);
         RenderedFullKeywordLines = DisplayMode == CardDisplayMode.Full ? RenderedVCardChips : Array.Empty<string>();
-        if (Selected || Targetable || Playable) DrawRect(whole.Grow(-2), border, false, 4);
+        // "You can play this" has to be seen at arm's length on a phone, so its rim is the widest.
+        var rim = Playable && !Selected && !Targetable ? 9f : 4f;
+        if (Selected || Targetable || Playable) DrawRect(whole.Grow(-rim / 2), border, false, rim);
     }
 
     /// <summary>The print cut to the card's shape; a version with a light has it drawn behind this face already.</summary>

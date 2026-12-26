@@ -33,6 +33,27 @@ public partial class CardActionRing : Control
     public string Caption => _caption.Visible ? _captionText.Text : "";
     public bool ReducedMotion { get; set; }
 
+    /// <summary>
+    /// Larger buttons with a wide, shining rim that breathes, and a card's only button is named without being touched first:
+    /// a finger has no hover that could tell what the symbol does.
+    /// </summary>
+    public bool Bold
+    {
+        get => _bold;
+        set { if (_bold == value) return; _bold = value; SetProcess(value); }
+    }
+    private bool _bold;
+    private double _time;
+
+    /// <summary>The width of a button; everything on it grows along.</summary>
+    public float Diameter
+    {
+        get => _diameter;
+        set => _diameter = Math.Max(ButtonSize, value);
+    }
+    private float _diameter = ButtonSize;
+    private float Grown => _bold ? _diameter / 80 : 1;
+
     public override void _Ready()
     {
         Name = "ActionRing";
@@ -52,6 +73,17 @@ public partial class CardActionRing : Control
         _caption.AddChild(_captionText);
         AddChild(_caption);
         Visible = false;
+        SetProcess(_bold);
+    }
+
+    public override void _Process(double delta)
+    {
+        if (!IsOpen) { _time = 0; return; }
+        _time += delta;
+        // It starts once the buttons have arrived, and holds still under the pointer.
+        if (ReducedMotion || _time < .35) return;
+        for (var index = 0; index < _buttons.Count; index++)
+            _buttons[index].Scale = Vector2.One * (index == _hot && _buttons[index].IsHovered() ? 1.06f : 1 + .055f * (.5f - .5f * Mathf.Cos((float)(_time - .35) * 4.2f)));
     }
 
     /// <param name="anchor">The clicked card on screen, in this control's coordinates.</param>
@@ -61,11 +93,14 @@ public partial class CardActionRing : Control
     {
         Clear();
         _items.AddRange(items);
+        _captionText.AddThemeFontSizeOverride("font_size", _bold ? (int)Math.Min(24, 18 * Grown) : 16);
         _anchor = anchor; _bounds = bounds;
         for (var index = 0; index < items.Count; index++) _buttons.Add(CreateButton(index, items[index]));
         Visible = _buttons.Count > 0;
+        NameOnlyButton();
         Layout();
         if (!animate || ReducedMotion) return;
+        _time = 0;
         for (var index = 0; index < _buttons.Count; index++)
         {
             var button = _buttons[index];
@@ -107,6 +142,17 @@ public partial class CardActionRing : Control
         return _caption.Visible && new Rect2(_caption.Position, _caption.Size).Grow(4).HasPoint(point);
     }
 
+    /// <summary>What the open buttons and their caption cover, in this control's coordinates; null while closed.</summary>
+    public Rect2? Area
+    {
+        get
+        {
+            if (!IsOpen) return null;
+            var area = _buttons.Select(button => new Rect2(button.Position, button.Size)).Aggregate((all, next) => all.Merge(next));
+            return _caption.Visible ? area.Merge(new Rect2(_caption.Position, _caption.Size)) : area;
+        }
+    }
+
     private void Clear()
     {
         foreach (var button in _buttons)
@@ -126,24 +172,24 @@ public partial class CardActionRing : Control
         var accent = Accent(item.Kind);
         var button = new Button
         {
-            Name = $"Ring{index}_{item.Kind}", CustomMinimumSize = new Vector2(ButtonSize, ButtonSize),
-            Size = new Vector2(ButtonSize, ButtonSize), PivotOffset = new Vector2(ButtonSize, ButtonSize) / 2,
+            Name = $"Ring{index}_{item.Kind}", CustomMinimumSize = new Vector2(Diameter, Diameter),
+            Size = new Vector2(Diameter, Diameter), PivotOffset = new Vector2(Diameter, Diameter) / 2,
             MouseDefaultCursorShape = CursorShape.PointingHand, FocusMode = FocusModeEnum.All,
             Icon = item.Icon, ExpandIcon = true, IconAlignment = HorizontalAlignment.Center,
             VerticalIconAlignment = VerticalAlignment.Center, AutoTranslateMode = AutoTranslateModeEnum.Disabled,
             AccessibilityName = item.Caption,
         };
         if (item.Icon is null) button.Text = "•";
-        AddDisc(button, "normal", new Color(UiLook.Now.RingDisc), accent, 2);
-        AddDisc(button, "hover", accent.Darkened(.62f) with { A = 1 }, accent.Lightened(.25f), 3);
-        AddDisc(button, "pressed", accent.Darkened(.25f), accent.Lightened(.4f), 3);
-        AddDisc(button, "hover_pressed", accent.Darkened(.25f), accent.Lightened(.4f), 3);
+        AddDisc(button, "normal", _bold ? accent.Darkened(.72f) with { A = 1 } : new Color(UiLook.Now.RingDisc), accent, _bold ? (int)(6 * Grown) : 2);
+        AddDisc(button, "hover", accent.Darkened(.62f) with { A = 1 }, accent.Lightened(.25f), _bold ? 7 : 3);
+        AddDisc(button, "pressed", accent.Darkened(.25f), accent.Lightened(.4f), _bold ? 7 : 3);
+        AddDisc(button, "hover_pressed", accent.Darkened(.25f), accent.Lightened(.4f), _bold ? 7 : 3);
         AddDisc(button, "disabled", new Color(UiLook.Now.RingDisabled), new Color(UiLook.Now.RingDisabledEdge), 2);
         using (var focus = Disc(Colors.Transparent, MatchStyle.Press, 2))
         {
             focus.DrawCenter = false;
             focus.ExpandMarginLeft = focus.ExpandMarginRight = focus.ExpandMarginTop = focus.ExpandMarginBottom = 4;
-            focus.CornerRadiusBottomLeft = focus.CornerRadiusBottomRight = focus.CornerRadiusTopLeft = focus.CornerRadiusTopRight = (int)ButtonSize;
+            focus.CornerRadiusBottomLeft = focus.CornerRadiusBottomRight = focus.CornerRadiusTopLeft = focus.CornerRadiusTopRight = (int)Diameter;
             button.AddThemeStyleboxOverride("focus", focus);
         }
         // A symbol with colours of its own (mana) is shown as drawn; line glyphs take the UI's ink.
@@ -152,7 +198,7 @@ public partial class CardActionRing : Control
         foreach (var state in new[] { "icon_hover_color", "icon_pressed_color", "icon_hover_pressed_color" })
             button.AddThemeColorOverride(state, Colors.White);
         button.AddThemeColorOverride("icon_disabled_color", new Color(UiLook.Now.RingDisabledIcon));
-        button.AddThemeConstantOverride("icon_max_width", 34);
+        button.AddThemeConstantOverride("icon_max_width", _bold ? (int)(46 * Grown) : 34);
         button.Pressed += () =>
         {
             if (!IsInstanceValid(this) || !IsInsideTree() || !IsVisibleInTree() || !IsInstanceValid(button)
@@ -165,6 +211,12 @@ public partial class CardActionRing : Control
         button.FocusExited += () => ClearHot(index, button);
         AddChild(button);
         return button;
+    }
+
+    private void NameOnlyButton()
+    {
+        if (!_bold || _items.Count != 1) return;
+        _hot = 0; _captionText.Text = _items[0].Caption; _caption.Visible = true;
     }
 
     private void SetHot(int index, Button button)
@@ -182,6 +234,7 @@ public partial class CardActionRing : Control
         // Keep the caption while either the pointer or the keyboard still rests on this button.
         if (button.HasFocus() || button.IsHovered()) return;
         _hot = -1; _caption.Visible = false;
+        NameOnlyButton();
     }
 
     private void Layout()
@@ -189,20 +242,20 @@ public partial class CardActionRing : Control
         var count = _buttons.Count;
         if (count == 0) return;
         var bounds = _bounds.HasArea() ? _bounds : new Rect2(Vector2.Zero, Size);
-        var width = count * ButtonSize + (count - 1) * Gap;
+        var width = count * Diameter + (count - 1) * Gap;
         var left = Mathf.Clamp(_anchor.GetCenter().X - width / 2, bounds.Position.X + 6,
             Math.Max(bounds.Position.X + 6, bounds.End.X - width - 6));
         // Prefer the space above the card; a card at the far edge gets its buttons underneath instead.
-        _above = _anchor.Position.Y - Gap - ButtonSize - CaptionReserve >= bounds.Position.Y;
-        var top = _above ? _anchor.Position.Y - Gap - ButtonSize
-            : Math.Min(_anchor.End.Y + Gap, bounds.End.Y - ButtonSize - CaptionReserve);
+        _above = _anchor.Position.Y - Gap - Diameter - CaptionReserve >= bounds.Position.Y;
+        var top = _above ? _anchor.Position.Y - Gap - Diameter
+            : Math.Min(_anchor.End.Y + Gap, bounds.End.Y - Diameter - CaptionReserve);
         var half = (count - 1) / 2f;
         for (var index = 0; index < count; index++)
         {
             // A shallow arc: the middle buttons sit a little further from the card.
             var offset = half <= 0 ? 0 : (index - half) / half;
             var lift = count < 3 ? 0 : 12 * (1 - offset * offset);
-            _buttons[index].Position = new Vector2(left + index * (ButtonSize + Gap), top + (_above ? -lift : lift));
+            _buttons[index].Position = new Vector2(left + index * (Diameter + Gap), top + (_above ? -lift : lift));
         }
         LayoutCaption();
     }
@@ -223,10 +276,10 @@ public partial class CardActionRing : Control
         else { _captionText.AutowrapMode = TextServer.AutowrapMode.Off; _captionText.CustomMinimumSize = Vector2.Zero; size = _caption.GetCombinedMinimumSize(); }
         _caption.Size = size;
         var button = _buttons[_hot];
-        var x = Mathf.Clamp(button.Position.X + ButtonSize / 2 - size.X / 2, bounds.Position.X + 6,
+        var x = Mathf.Clamp(button.Position.X + Diameter / 2 - size.X / 2, bounds.Position.X + 6,
             Math.Max(bounds.Position.X + 6, bounds.End.X - size.X - 6));
         var row = _buttons.Min(entry => entry.Position.Y);
-        var y = _above ? row - size.Y - 8 : _buttons.Max(entry => entry.Position.Y) + ButtonSize + 8;
+        var y = _above ? row - size.Y - 8 : _buttons.Max(entry => entry.Position.Y) + Diameter + 8;
         _caption.Position = new Vector2(x, y);
     }
 
@@ -241,20 +294,21 @@ public partial class CardActionRing : Control
         _ => TableGlow.ActionColor,
     };
 
-    private static StyleBoxFlat Disc(Color fill, Color border, int width)
+    private StyleBoxFlat Disc(Color fill, Color border, int width)
     {
-        var radius = (int)(ButtonSize / 2);
+        var radius = (int)(Diameter / 2);
         return new StyleBoxFlat
         {
             BgColor = fill, BorderColor = border, CornerDetail = 12,
             BorderWidthLeft = width, BorderWidthRight = width, BorderWidthTop = width, BorderWidthBottom = width,
             CornerRadiusTopLeft = radius, CornerRadiusTopRight = radius, CornerRadiusBottomLeft = radius, CornerRadiusBottomRight = radius,
             ContentMarginLeft = 13, ContentMarginRight = 13, ContentMarginTop = 13, ContentMarginBottom = 13,
-            ShadowColor = new Color(0, 0, 0, .55f), ShadowSize = 7, ShadowOffset = new Vector2(0, 3),
+            ShadowColor = _bold ? border with { A = border.A * .42f } : new Color(0, 0, 0, .55f), ShadowSize = _bold ? (int)(18 * Grown) : 7,
+            ShadowOffset = new Vector2(0, _bold ? 0 : 3),
         };
     }
 
-    private static void AddDisc(Button button, string state, Color fill, Color border, int width)
+    private void AddDisc(Button button, string state, Color fill, Color border, int width)
     {
         // The native control keeps its own reference; release only the factory's temporary wrapper.
         using var style = Disc(fill, border, width);

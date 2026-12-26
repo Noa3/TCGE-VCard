@@ -2,15 +2,15 @@
 
 # TCGE VCard
 
-<img src="docs/screenshots/es/table.webp" width="960" height="540" alt="Una partida de VCard en el escenario de concierto: las cartas de ambos jugadores en el suelo y la mano en el borde inferior.">
+<img src="docs/screenshots/es/table.webp" width="960" height="540" alt="Una partida de VCard en el escenario de concierto en 3D, con cartas de VTubers en el campo y en la mano.">
 
-VCard, el juego de cartas coleccionables de VTubers, para tu ordenador: partidas contra el bot o con amigos por la red en un escenario de concierto de noche, con dos lecciones y un taller de mazos.
+¡Lleva a tus VTubers favoritos al campo! El juego de cartas coleccionables de VTubers VCard para PC y Android: partidas contra el bot o con amigos, lecciones jugables, un taller de mazos y cartas holográficas animadas.
 
-[![Ver la presentación](docs/screenshots/es/presentation.webp)](https://noa3.github.io/TCGE-VCard/es/#video)
+[![Ver el tráiler](docs/screenshots/es/presentation.webp)](https://noa3.github.io/TCGE-VCard/es/#video)
 
-**[Ver la presentación](https://noa3.github.io/TCGE-VCard/es/#video)**
+**[Ver el tráiler](https://noa3.github.io/TCGE-VCard/es/#video)**
 
-543 de 549 cartas funcionan exactamente como están impresas. Contadas por nombre: una carta solo cuenta si se ejecuta todo su texto impreso.
+**Las 549 cartas, implementadas y en funcionamiento.** El juego conoce el efecto de cada carta y se encarga de las reglas. Tú, encárgate de ganar.
 
 **Descarga:** la [última versión](https://github.com/Noa3/TCGE-VCard/releases/latest) incluye paquetes para Windows, macOS, Linux, Android, cada uno con su suma SHA-256.
 
@@ -23,33 +23,39 @@ Página del proyecto: https://noa3.github.io/TCGE-VCard/es/
 
 ## Imágenes
 
-### Decide sobre las cartas
+### Haz brillar tu mazo
 
-Las cartas que pueden hacer algo se iluminan. Cuando el juego pregunta algo, las respuestas posibles aparecen como cartas.
+Rare, Ultra Rare, Secret Rare, Paradox y World: añade versiones especiales de tus cartas al mazo y disfruta de sus efectos holográficos animados.
 
-<img src="docs/screenshots/es/decision.webp" width="960" height="540" alt="Una decisión en una partida de VCard: las cartas que se pueden elegir aparecen una al lado de otra.">
+<img src="docs/screenshots/es/foils.webp" width="960" height="540" alt="Cinco cartas de VCard con efectos holográficos, abiertas en abanico delante del escenario.">
 
-### Aprende jugando
+### Cada mundo transforma el escenario
 
-Las lecciones explican cada paso mientras lo juegas tú.
+Juega una carta de mundo y todo el recinto cambia con ella: 42 mundos, de la ciudad sumergida a las puertas doradas, cada uno con su propio aspecto.
 
-<img src="docs/screenshots/es/lesson.webp" width="960" height="540" alt="La primera lección de VCard: una indicación explica la siguiente jugada en la mesa.">
+<img src="docs/screenshots/es/worlds.webp" width="960" height="540" alt="Cuatro partidas de VCard en cuatro escenarios de mundo distintos: lava, mar profundo, festival y ciudad de neón.">
 
-### Taller de mazos
+### Encadena tus efectos
 
-Busca en el catálogo, arma mazos y guárdalos para tu próxima partida.
+Snap, Lock, Passive y Echo: combina los efectos de tus cartas y dale la vuelta a la partida con una sola jugada.
+
+<img src="docs/screenshots/es/decision.webp" width="960" height="540" alt="Una carta seleccionada en una partida de VCard, con su símbolo redondo y su texto completo.">
+
+### 549 cartas. Tu mazo.
+
+Busca, filtra y combina en el taller de mazos, o empieza ya con uno de los cuatro mazos preparados.
 
 <img src="docs/screenshots/es/workshop.webp" width="960" height="540" alt="El taller de mazos de VCard con el catálogo de cartas.">
 
-### El resultado
+### Fácil de aprender
 
-Al final ves quién ha ganado y puedes jugar otra ronda enseguida.
+Las lecciones jugables te guían por tu primera ronda, directamente en la mesa.
 
-<img src="docs/screenshots/es/result.webp" width="960" height="540" alt="La pantalla de resultado tras una partida de VCard.">
+<img src="docs/screenshots/es/lesson.webp" width="960" height="540" alt="La primera lección de VCard: una indicación explica la siguiente jugada en la mesa.">
 
-### El menú
+### Todo listo para jugar
 
-Todo empieza en un menú: partida, lecciones, taller de mazos y repeticiones.
+Partidas, lecciones, taller de mazos y repeticiones: elige y juega.
 
 <img src="docs/screenshots/es/menu.webp" width="960" height="540" alt="El menú principal de VCard con mosaicos ilustrados delante del escenario vacío de noche.">
 
@@ -74,6 +80,6 @@ Consulta `LICENSE.md`. Puedes jugar, estudiar el código y contribuir; los siste
 
 Solo el texto en inglés de `LICENSE.md` es vinculante; esta traducción sirve únicamente para entenderlo.
 
-VCard y sus cartas pertenecen a su editor y a sus artistas. Este juego no incluye imágenes de cartas: muestra cada carta con un anverso dibujado propio y solo descarga imágenes cuando un jugador las pide.
+VCard y sus cartas pertenecen a su editorial y a sus artistas; este es un proyecto de fans. La descarga no incluye ninguna imagen de cartas: el juego las obtiene de la editorial cuando das tu permiso y, hasta entonces, muestra cada carta con un diseño propio.
 
 Todos los derechos reservados por Noa3. Prohibidos la minería de textos y datos y el entrenamiento de IA (art. 4.3 de la Directiva (UE) 2019/790).

@@ -10,6 +10,7 @@ namespace TCGEngine.Client.Presentation;
 public partial class MatchMenu : Control
 {
     private PanelContainer _panel = null!;
+    private Control _stand = null!;
     private VBoxContainer _body = null!;
     private Label _status = null!;
     private string _page = "home";
@@ -39,6 +40,8 @@ public partial class MatchMenu : Control
     public bool CombatStepsSettingShown { get; set; }
     public bool IsOpen => Visible;
     public bool CanConcede { get; set; } = true;
+    /// <summary>True when the main menu opened this: only the device's options, nothing of a running match.</summary>
+    public bool OutsideMatch { get; set; }
     /// <summary>What the controls page describes; the match screen sets it before opening the menu.</summary>
     public MatchControlsGuide.Situation ControlsSituation { get; set; }
     // True when F1 opened the controls page: Esc and F1 then close the menu instead of going to its home page.
@@ -50,7 +53,11 @@ public partial class MatchMenu : Control
         using var veil = ResourceLoader.Load<PackedScene>("res://Scenes/Match/ModalVeil.tscn", cacheMode: ResourceLoader.CacheMode.Ignore);
         var shade = veil.Instantiate<ColorRect>(); UiLook.DressVeil(shade);
         AddChild(shade); shade.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
-        _panel = new PanelContainer { Name = "MenuPanel" }; AddChild(_panel);
+        // The menu sits under a CanvasLayer, which ends the theme the application hands down: the edition's theme is set here.
+        Theme = UiLook.ControlTheme;
+        // In a match the table keeps the authored size and only this menu grows on a phone; outside, the whole window does.
+        _stand = new Control { Name = "MenuStand", MouseFilter = MouseFilterEnum.Ignore }; AddChild(_stand);
+        _panel = new PanelContainer { Name = "MenuPanel" }; _stand.AddChild(_panel);
         MatchStyle.AddBox(_panel, "panel", new Color(UiLook.Now.MenuPanel), MatchStyle.Gold.Darkened(.18f), 24);
         _body = new VBoxContainer(); _body.AddThemeConstantOverride("separation", 12); _panel.AddChild(_body);
         _testSound = new AudioStreamPlayer(); AddChild(_testSound);
@@ -68,9 +75,12 @@ public partial class MatchMenu : Control
         }
         _page = "home"; Show(); SetProcess(true); SetProcessInput(true); OpenChanged?.Invoke(true);
         _controlsDirect = controls;
-        if (controls) Controls(); else Home();
+        if (controls) Controls(); else if (OutsideMatch) Options(Category.Visual); else Home();
         UiMotion.Reveal(_panel);
     }
+
+    /// <summary>Opens the menu with the saved device preferences (scripted pictures of the menu's pages).</summary>
+    public void OpenWithSavedPreferences() => Open(ClientPreferences.Load(), CardDisplayMode.Compact, false);
 
     public void Close()
     {
@@ -108,14 +118,19 @@ public partial class MatchMenu : Control
         Page("match.menu.title", "match.menu.live", "home");
         var resume = Button(_body, "Resume", "match.menu.resume", Close, true);
         var options = Button(_body, "Options", "match.menu.options", () => Options(Category.Visual));
-        var controls = Button(_body, "Controls", "match.menu.controls", () => { _controlsDirect = false; Controls(); });
-        controls.TooltipText = "match.menu.controls_tooltip";
+        // The page lists keys and mouse gestures: a phone has neither (a keyboard's F1 still opens it).
+        Button? controls = null;
+        if (!DeviceUi.IsMobile)
+        {
+            controls = Button(_body, "Controls", "match.menu.controls", () => { _controlsDirect = false; Controls(); });
+            controls.TooltipText = "match.menu.controls_tooltip";
+        }
         var gap = new Control { CustomMinimumSize = new Vector2(0, 18) }; _body.AddChild(gap);
         var concede = Button(_body, "Concede", "match.menu.concede", ConfirmConcede); concede.Disabled = !CanConcede;
         concede.AddThemeColorOverride("font_color", MatchStyle.Danger);
         var note = MatchStyle.Label("match.menu.disconnect_note", 13, MatchStyle.Muted);
         note.AutowrapMode = TextServer.AutowrapMode.WordSmart; _body.AddChild(note);
-        Focus(returningFromOptions ? options : returningFromControls ? controls : resume);
+        Focus(returningFromOptions ? options : returningFromControls && controls is not null ? controls : resume);
     }
 
     /// <summary>The keys and gestures of the match, as far as they apply to <see cref="ControlsSituation"/>.</summary>
@@ -196,25 +211,28 @@ public partial class MatchMenu : Control
             case Category.Audio: AudioOptions(settings); break;
             case Category.Device: DeviceOptions(settings); break;
         }
-        Button(_body, "OptionsBack", "match.decision.previous", Home);
+        Button(_body, "OptionsBack", OutsideMatch ? "match.menu.close_options" : "match.decision.previous", OutsideMatch ? Close : Home);
         RefreshOptionCaptions(); Focus(selectedTab!);
     }
 
     private void DeviceOptions(VBoxContainer settings)
     {
-        var window = Select("WindowMode", "match.menu.windowed", "match.menu.fullscreen");
-        window.Select(DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Fullscreen ? 1 : 0); Row(settings, "match.menu.window_mode", window);
-        var resolution = Select("Resolution", "1280 × 720", "1600 × 900", "1920 × 1080", "1920 × 1200", "2560 × 1440", "3440 × 1440");
-        var sizes = new[] { new Vector2I(1280,720), new(1600,900), new(1920,1080), new(1920,1200), new(2560,1440), new(3440,1440) };
-        var current = DisplayServer.WindowGetSize(); var index = Array.IndexOf(sizes, current);
-        resolution.Select(index >= 0 ? index : 2); resolution.Disabled = window.Selected == 1;
-        window.ItemSelected += i => { if (CanUse(window)) resolution.Disabled = i == 1; };
-        Row(settings, "match.menu.resolution", resolution);
-        Button(settings, "ApplyDisplay", "match.menu.test_display", () => TestDisplay(window.Selected == 1, sizes[resolution.Selected]));
-        var top = Toggle("AlwaysOnTop", _preferences.AlwaysOnTop); Row(settings, "match.menu.always_top", top);
-        top.Toggled += value => Update(top, p => p with { AlwaysOnTop = value });
-        var notifications = Toggle("TurnNotifications", _preferences.TurnNotifications); Row(settings, "match.menu.notifications", notifications);
-        notifications.Toggled += value => Update(notifications, p => p with { TurnNotifications = value });
+        if (!DeviceUi.IsMobile)
+        {
+            var window = Select("WindowMode", "match.menu.windowed", "match.menu.fullscreen");
+            window.Select(DisplayServer.WindowGetMode() == DisplayServer.WindowMode.Fullscreen ? 1 : 0); Row(settings, "match.menu.window_mode", window);
+            var resolution = Select("Resolution", "1280 × 720", "1600 × 900", "1920 × 1080", "1920 × 1200", "2560 × 1440", "3440 × 1440");
+            var sizes = new[] { new Vector2I(1280,720), new(1600,900), new(1920,1080), new(1920,1200), new(2560,1440), new(3440,1440) };
+            var current = DisplayServer.WindowGetSize(); var index = Array.IndexOf(sizes, current);
+            resolution.Select(index >= 0 ? index : 2); resolution.Disabled = window.Selected == 1;
+            window.ItemSelected += i => { if (CanUse(window)) resolution.Disabled = i == 1; };
+            Row(settings, "match.menu.resolution", resolution);
+            Button(settings, "ApplyDisplay", "match.menu.test_display", () => TestDisplay(window.Selected == 1, sizes[resolution.Selected]));
+            var top = Toggle("AlwaysOnTop", _preferences.AlwaysOnTop); Row(settings, "match.menu.always_top", top);
+            top.Toggled += value => Update(top, p => p with { AlwaysOnTop = value });
+            var notifications = Toggle("TurnNotifications", _preferences.TurnNotifications); Row(settings, "match.menu.notifications", notifications);
+            notifications.Toggled += value => Update(notifications, p => p with { TurnNotifications = value });
+        }
         var chatIdle = new SpinBox { Name = "ChatIdleSeconds", MinValue = 5, MaxValue = 120, Step = 5, Value = _preferences.ChatIdleSeconds };
         Row(settings, "match.menu.chat_delay", chatIdle);
         chatIdle.ValueChanged += value => Update(chatIdle, p => p with { ChatIdleSeconds = (int)value });
@@ -222,8 +240,11 @@ public partial class MatchMenu : Control
         Row(settings, "match.menu.chat_opacity", chatTransparency);
         chatTransparency.TooltipText = "match.menu.chat_help";
         chatTransparency.ValueChanged += value => Update(chatTransparency, p => p with { ChatIdleTransparencyPercent = (int)value });
-        var vsync = Toggle("Vsync", _preferences.Vsync); Row(settings,"VSync", vsync);
-        vsync.Toggled += value => Update(vsync, p => p with { Vsync = value });
+        if (!DeviceUi.IsMobile)
+        {
+            var vsync = Toggle("Vsync", _preferences.Vsync); Row(settings,"VSync", vsync);
+            vsync.Toggled += value => Update(vsync, p => p with { Vsync = value });
+        }
         var fps = Select("FpsLimit", "60", "120", "144", "240", "match.menu.unlimited");
         var caps = new[] { 60,120,144,240,0 }; fps.Select(Array.IndexOf(caps, _preferences.Fps)); Row(settings,"match.menu.fps",fps);
         fps.ItemSelected += i => { if (i >= 0 && i < caps.Length) Update(fps, p => p with { Fps = caps[i] }); };
@@ -233,23 +254,27 @@ public partial class MatchMenu : Control
     {
         var quality = _qualityChoice = Select("MenuQuality", "settings.visual.quality.0", "settings.visual.quality.1", "settings.visual.quality.2", "settings.visual.quality.3"); quality.Select(_preferences.Quality); Row(settings,"match.menu.quality", quality);
         quality.ItemSelected += i => { if (i is >= 0 and <= 3) Update(quality, p => p with { Quality = (int)i }); };
-        // Retain just the captions, not every alternative scene and its textures, in the menu.
-        var themes = TableTheme.Ids.Select(id => TableTheme.Read(id).Caption).ToArray();
-        var style = Select("MenuTableTheme", themes);
-        for (int i = 0; i < themes.Length; i++)
+        // An edition whose game brings its own table (VCard's stage) has no table design to choose.
+        if (UiLook.Edition?.DefaultTable is null)
         {
-            style.SetItemMetadata(i, TableTheme.Ids[i]);
-            if (TableTheme.Ids[i] == _preferences.TableStyle) style.Select(i);
+            // Retain just the captions, not every alternative scene and its textures, in the menu.
+            var themes = TableTheme.Ids.Select(id => TableTheme.Read(id).Caption).ToArray();
+            var style = Select("MenuTableTheme", themes);
+            for (int i = 0; i < themes.Length; i++)
+            {
+                style.SetItemMetadata(i, TableTheme.Ids[i]);
+                if (TableTheme.Ids[i] == _preferences.TableStyle) style.Select(i);
+            }
+            Row(settings, "match.menu.table_theme", style);
+            _formattedCaptions.Add(() =>
+            {
+                for (int i = 0; i < themes.Length; i++) style.SetItemText(i, UiLocalization.Text(themes[i]));
+            });
+            style.ItemSelected += i =>
+            {
+                if (i >= 0 && i < themes.Length) Update(style, p => p with { TableStyle = TableTheme.Ids[(int)i] });
+            };
         }
-        Row(settings, "match.menu.table_theme", style);
-        _formattedCaptions.Add(() =>
-        {
-            for (int i = 0; i < themes.Length; i++) style.SetItemText(i, UiLocalization.Text(themes[i]));
-        });
-        style.ItemSelected += i =>
-        {
-            if (i >= 0 && i < themes.Length) Update(style, p => p with { TableStyle = TableTheme.Ids[(int)i] });
-        };
         var motion = Toggle("MenuMotion", _preferences.ReducedMotion); Row(settings,"settings.visual.motion",motion);
         motion.TooltipText = "settings.visual.help";
         motion.Toggled += value => Update(motion, p => p with { ReducedMotion = value });
@@ -260,19 +285,24 @@ public partial class MatchMenu : Control
         holo.Select(_preferences.VCardHolo); Row(settings, "match.menu.vcard_holo", holo);
         holo.TooltipText = "match.menu.vcard_holo_help";
         holo.ItemSelected += i => { if (i is >= 0 and <= 2) Update(holo, p => p with { VCardHolo = (int)i }); };
-        var cards = Select("MenuCardMode", "match.menu.compact", "match.menu.full"); cards.Select((int)_cards); Row(settings,"match.menu.table_cards",cards);
-        cards.ItemSelected += i => { if (!CanUse(cards) || i is < 0 or > 1) return; _cards = (CardDisplayMode)i; CardModeChanged?.Invoke(_cards); };
-        AddGameVisualRows(settings);
-        var backs = Toggle("MenuCustomBacks", _backs); Row(settings,"match.menu.custom_backs",backs);
-        backs.Toggled += value => { if (!CanUse(backs)) return; _backs = value; CustomBacksChanged?.Invoke(value); };
+        if (!OutsideMatch)
+        {
+            var cards = Select("MenuCardMode", "match.menu.compact", "match.menu.full"); cards.Select((int)_cards); Row(settings,"match.menu.table_cards",cards);
+            cards.ItemSelected += i => { if (!CanUse(cards) || i is < 0 or > 1) return; _cards = (CardDisplayMode)i; CardModeChanged?.Invoke(_cards); };
+            AddGameVisualRows(settings);
+            var backs = Toggle("MenuCustomBacks", _backs); Row(settings,"match.menu.custom_backs",backs);
+            backs.Toggled += value => { if (!CanUse(backs)) return; _backs = value; CustomBacksChanged?.Invoke(value); };
+        }
+        AddPictureRows(settings);
         // Priority tables only: the client passes for the player in an empty combat step.
-        if (CombatStepsSettingShown)
+        if (CombatStepsSettingShown && !OutsideMatch)
         {
             var skip = Toggle("MenuSkipCombatSteps", _preferences.SkipEmptyCombatSteps); Row(settings, "match.menu.skip_combat", skip);
             skip.TooltipText = "match.menu.skip_combat_help";
             skip.Toggled += value => Update(skip, p => p with { SkipEmptyCombatSteps = value });
         }
         // Last on purpose: the default is to act on the cards, and this is the way back for list players.
+        if (OutsideMatch) return;
         var classic = Toggle("MenuClassicActions", _preferences.ClassicActionList); Row(settings, "match.menu.classic_actions", classic);
         classic.TooltipText = "match.menu.classic_actions_help";
         classic.Toggled += value => Update(classic, p => p with { ClassicActionList = value });
@@ -301,12 +331,16 @@ public partial class MatchMenu : Control
 
     private static OptionButton Select(string name, params string[] options)
     {
-        var button = new OptionButton { Name = name, CustomMinimumSize = new Vector2(230,36) };
-        foreach (var option in options) button.AddItem(option); return button;
+        var button = new OptionButton { Name = name, CustomMinimumSize = new Vector2(230, DeviceUi.IsMobile ? 48 : 36) };
+        foreach (var option in options) button.AddItem(option);
+        FrontendStyle.StyleField(button);
+        return button;
     }
-    private static CheckButton Toggle(string name, bool value) => new() { Name = name, ButtonPressed = value, CustomMinimumSize = new Vector2(230,36) };
+    private static CheckButton Toggle(string name, bool value) => new() { Name = name, ButtonPressed = value, CustomMinimumSize = new Vector2(230, DeviceUi.IsMobile ? 48 : 36) };
     /// <summary>Rows of the visual settings that only one game's table has (its figures over the cards).</summary>
     partial void AddGameVisualRows(VBoxContainer settings);
+    /// <summary>Rows of the visual settings about the card pictures (VCard only).</summary>
+    partial void AddPictureRows(VBoxContainer settings);
 
     private static void Row(VBoxContainer parent, string text, Control control) => Row(parent, MatchStyle.Label(text,14,MatchStyle.Muted), control);
     private static void Row(VBoxContainer parent, Label label, Control control)
@@ -388,8 +422,10 @@ public partial class MatchMenu : Control
     {
         if (_panel is null) return;
         var tall = _page is "options" or "controls";
-        _panel.Size = new Vector2(Math.Min(tall ? 660 : 460, Size.X - 32), tall ? Math.Min(650,Size.Y-32) : 0);
-        _panel.Position = (Size - _panel.Size) / 2;
+        var scale = OutsideMatch ? 1 : DeviceUi.MenuScale(GetWindow()); var room = Size / scale;
+        _stand.Scale = Vector2.One * scale; _stand.Size = room;
+        _panel.Size = new Vector2(Math.Min(tall ? 660 : 460, room.X - 32), tall ? Math.Min(650, room.Y - 32) : 0);
+        _panel.Position = (room - _panel.Size) / 2;
     }
     private void Focus(Button button)
     {
@@ -414,7 +450,7 @@ public partial class MatchMenu : Control
         if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
             if (_page == "display") { RevertDisplay(); Options(Category.Device); }
-            else if (_page == "home" || _page == "controls" && _controlsDirect) Close(); else Home();
+            else if (_page == "home" || _page == "controls" && _controlsDirect || OutsideMatch && _page == "options") Close(); else Home();
             GetViewport().SetInputAsHandled();
         }
         else if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.F1 })

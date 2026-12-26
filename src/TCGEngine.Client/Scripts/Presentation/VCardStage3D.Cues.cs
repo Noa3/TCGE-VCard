@@ -50,6 +50,7 @@ public partial class VCardStage3D
         _floor?.SetShaderParameter(MirrorName, quality == 0 ? 0f : 1f);
         HouseParameter(MotionName, motion);
         ApplyHouseQuality();
+        ApplyWorldQuality();
         // Before the first view the stage follows the input seat, as the duel arena does.
         if (!_turnKnown) ApplyTurn(nearPriority);
         if (motion == 0)
@@ -57,7 +58,7 @@ public partial class VCardStage3D
             if (_flashNear > 0 || _flashFar > 0 || _cheerNear > 0 || _cheerFar > 0) { _flashNear = _flashFar = _cheerNear = _cheerFar = 0; ApplyFlash(); }
             StillBeat(); StillAnswers();
         }
-        SetProcess(Moves);
+        UpdateProcess();
     }
 
     /// <summary>True while anything on the stage may move.</summary>
@@ -128,11 +129,14 @@ public partial class VCardStage3D
         _screen?.SetShaderParameter(FlashName, Math.Max(_flashNear, _flashFar));
     }
 
-    public override void _Ready() => SetProcess(Moves);
+    public override void _Ready() => UpdateProcess();
 
     public override void _Process(double delta)
     {
         if (_floor is null || !IsVisibleInTree()) return;
+        // The World's look loads and changes also where nothing else moves (reduced motion, the lowest quality).
+        TickWorld(delta);
+        if (!Moves) return;
         _clock += delta;
         FadeFlash((float)delta);
         FollowBeat(delta);

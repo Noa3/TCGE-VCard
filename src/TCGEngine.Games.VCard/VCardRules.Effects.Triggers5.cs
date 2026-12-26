@@ -105,7 +105,8 @@ public sealed partial class VCardEffectContext
     public bool HoldsLedger5 => TurnOf.Count > 0 || PreviousCombat != -2 || Later.Count > 0 || SpotBars.Count > 0 || Silenced.Count > 0
         || FailNextCrit.Count > 0 || DrawInstead.Count > 0 || RevealDraws.Count > 0 || PlSeen.Count > 0
         || NoPlayUntilCombat.Count > 0 || NoSwapUntilCombat.Count > 0 || NoEvolve5.Count > 0 || SubmergeWatch5.Count > 0 || AllyReturn5.Count > 0 || StoreCoins5.Count > 0 // [choices5]
-        || BoostOnly6.Count > 0; // [final6]
+        || BoostOnly6.Count > 0 // [final6]
+        || Pairing8.Count > 0 || FoodMarks8.Count > 0; // [final8]
 }
 
 /// <summary>[v1] A bar on a board spot: the player it binds, the spot (<c>owner:kind:slot</c>), when it ends, the turn it began.</summary>
@@ -560,12 +561,13 @@ public sealed partial class VCardRules
             }
 
             var answer = TakeAnswer(entry);
-            var chosen = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).Take(step.Amount).ToList();
-            foreach (var card in chosen)
-                runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
-            if (only)
+            var picked = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).Take(step.Amount).ToList();
+            if (HoldDiscard9(state, entry, picked, answer)) // [final9] the World's discard question first
+                return StepOutcome.Waiting;
+            var chosen = picked.Where(card => Discard9(state, entry, runtime, card)).ToList(); // [final9] the ones not returned instead
+            if (only && chosen.Count > 0)
                 runtime.Log($"{state.Player(player).DisplayName} discards {string.Join(", ", chosen.Select(card => state.Cards.GetDefinition(card.Id).Name))}.");
-            else if (chosen.Count > 0)
+            else if (!only && chosen.Count > 0)
             {
                 runtime.Log($"{state.Player(player).DisplayName} discards {chosen.Count} card(s) and draws as many.");
                 DrawCards(state, runtime, player, chosen.Count);

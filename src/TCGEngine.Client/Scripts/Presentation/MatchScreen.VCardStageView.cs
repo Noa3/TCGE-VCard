@@ -87,6 +87,10 @@ public partial class MatchScreen
     {
         var stage = HasStageOverlay;
         _hand.SetRest(stage ? VCardHandDrop : 0, stage ? VCardHandScale : HandController.DefaultScale);
+        // What can be played, and the button that plays it, have to be seen on a phone as well.
+        _hand.GlowWeight = stage ? 2.2f : 1;
+        if (_glow is not null) _glow.Weight = stage ? 1.6f : 1;
+        if (_ring is not null) _ring.Bold = stage;
         if (!stage) return;
         // The opponent's panel starts at the upper edge (no header stands there), clear of the World platform below it.
         var panel = GetNode<Control>("Opponent");

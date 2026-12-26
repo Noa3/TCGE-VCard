@@ -90,6 +90,10 @@ public partial class LoginScreen : Control
         var shade = FrontendStyle.Wash([new Color(UiLook.Now.MenuShade + "e6"), new Color(UiLook.Now.MenuShade + "9c"), new Color(UiLook.Now.MenuShade + "00")], [0f, .36f, .62f],
             Vector2.Zero, Vector2.Right);
         AddChild(shade); shade.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        if (UiLook.Edition?.AmbienceScene is { } ambience && ResourceLoader.Exists(ambience) && GD.Load<PackedScene>(ambience) is { } ambient)
+        {
+            var air = ambient.Instantiate<Control>(); air.Name = "Ambience"; AddChild(air); air.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect);
+        }
         switch (UiLook.Edition?.EntryMenu)
         {
             case "vcard": BuildVCardMenu(); break;

@@ -57,7 +57,7 @@ public sealed partial class VCardEffectReader
         if (textKind != VCardTextKind.Rule || string.IsNullOrWhiteSpace(card.Text))
             return Refuse(card, VCardRefusal.NotARule, null, null);
 
-        var sentences = PrepareChoices5(Sentences(card.Text)); // [choices5] "Choose one: A. OR B.", Surge's X
+        var sentences = PrepareFinal8(PrepareChoices5(Sentences(card.Text))); // [choices5] "Choose one: A. OR B.", Surge's X
 
         try
         {
@@ -419,8 +419,8 @@ public sealed partial class VCardEffectReader
 
         foreach (var sentence in sentences)
         {
-            if (head is null && (Final6Rule(sentence, world, ally) ?? Final7Rule(sentence, world, ally)
-                    ?? Final7Cap(sentence, statics) ?? Final6Cap(sentence, statics)) is { } final6) // [final6] VCardEffectReader.Final6.cs; [final7]
+            if (head is null && (Final8Rule(sentence, world) ?? Final6Rule(sentence, world, ally) ?? Final7Rule(sentence, world, ally) ?? Final9Rule(sentence, world)
+                    ?? Final7Cap(sentence, statics) ?? Final6Cap(sentence, statics)) is { } final6) // [final6] VCardEffectReader.Final6.cs; [final7]; [final9]
             {
                 if (statics.Count > 0
                     && ((final6.Steps is [{ Fact: VCardFinal6.BackstageAttachPl }] && statics[^1].Steps is [{ Fact: VCardFinal6.BackstageAttachPl, Amount: 0 }])
@@ -469,6 +469,8 @@ public sealed partial class VCardEffectReader
     /// <summary>The Passive head a sentence opens with, or null; a known head a World cannot use refuses the card.</summary>
     private static HeadMatch? HeadOf(string sentence, bool world)
     {
+        if (Final8Head(sentence, world) is { } paired)
+            return paired; // [final8] VCardEffectReader.Final8.cs
         if (Triggers5Head(sentence, world) is { } watched)
             return watched; // [v1] VCardEffectReader.Triggers5.cs
 
@@ -886,6 +888,12 @@ public sealed partial class VCardEffectReader
                 [
                     new VCardInstruction(VCardInstructionKind.CritEach, body, amount, new VCardTarget(VCardSide.Opponent, VCardPlace.Any, All: true)),
                 ], Continues: continues));
+                continue;
+            }
+
+            if (ReadFinal8Line(body, sentence, allGates, early, continues) is { } final8) // [final8] VCardEffectReader.Final8.cs
+            {
+                lines.AddRange(final8);
                 continue;
             }
 
@@ -1575,7 +1583,7 @@ public sealed partial class VCardEffectReader
         }
 
         // Round 4: a phrase assembled from known parts (quantifier, owner, states, place, Element, level, conditions).
-        return ComposeTarget(text) ?? ReadChoices5Target(text) ?? ReadTriggers5Target(text); // [choices5] [v1]
+        return ComposeTarget(text) ?? ReadChoices5Target(text) ?? ReadTriggers5Target(text) ?? ReadFinal8Target(text); // [choices5] [v1] [final8]
     }
 
     private static readonly Regex FilterPhrase = new(

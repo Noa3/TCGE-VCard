@@ -75,6 +75,13 @@ public enum VCardTrigger
 
     /// <summary>[v1] A World's activated ability ("Players may use this ability once on their turn"): a Main Phase action.</summary>
     WorldAbility = 21,
+
+    /// <summary>[final8] "When this Mascot changes which VT it is Paired with" (4.1.2.6d, 8.1 Corrupt): while it is the Active Mascot.</summary>
+    PairingChanged8 = 22,
+
+    /// <summary>[final8] "When this Food is discarded" (Doki's True Form): a Food token this card's Feed placed left its VTuber - queued for the
+    /// card's controller wherever the card is now (<c>VCardRules.FoodCompared8</c>).</summary>
+    FoodDiscarded8 = 23,
 }
 
 /// <summary>One ability of a card: when it runs and what it does.</summary>
@@ -511,6 +518,9 @@ public enum VCardVtState
 
     /// <summary>[choices5] "VT's your Opp. controls that are the same element as your Opp's Mascot": the Element of its controller's Mascot.</summary>
     SameElementAsOwnMascot,
+
+    /// <summary>[final8] "VT's adjacent to a VT of the same element": a Backstage neighbour (8.3.5) has this VTuber's Element.</summary>
+    AdjacentSameElement8,
 }
 
 /// <summary>What a "for each ..." clause counts.</summary>
@@ -1031,6 +1041,10 @@ public enum VCardInstructionKind
     /// <summary>[final] "Undertow the attached Ally" (8.1 Undertow): the card the event named, an opponent's Unlocked card with Lock, is
     /// forced into a Locked state without its Lock effect.</summary>
     UndertowSubject,
+
+    /// <summary>[final8] D.A.D.: "Each player chooses a Backstage VT they control and take turns flipping a coin, starting with the Active
+    /// player. +1 PL to those VT's for every heads flipped by that player." - both choices first, then one coin each (not a Crit).</summary>
+    FlipForChosen8,
 }
 
 /// <summary>A card filter for a search (8.2.1): kinds, and optionally a level, an element or a subtype.</summary>

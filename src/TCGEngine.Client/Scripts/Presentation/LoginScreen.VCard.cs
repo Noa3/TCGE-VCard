@@ -2,6 +2,7 @@
 // No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
 
 using Godot;
+using TCGEngine.Client;
 
 namespace TCGEngine.Client.Presentation;
 
@@ -9,6 +10,9 @@ namespace TCGEngine.Client.Presentation;
 /// <remarks>The controls keep the names, events and guards of the shared menu; only what they show is this edition's.</remarks>
 public partial class LoginScreen
 {
+    /// <summary>The player asked for the device options (visuals, sound, display) outside a match.</summary>
+    public event Action? OptionsRequested;
+
     private void BuildVCardMenu()
     {
         _menu = FrontendStyle.Column(12); _menu.MouseFilter = MouseFilterEnum.Ignore; AddChild(_menu);
@@ -38,6 +42,11 @@ public partial class LoginScreen
         replays.TooltipText = "frontend.menu.replays_help"; others.AddChild(replays);
         replays.Pressed += () => { if (Ready(replays)) ReplaysRequested?.Invoke(); };
         _menu.AddChild(Spring());
+        if (VCardPictureFeed.Allowed)
+        {
+            var progress = new PictureProgressLine(); _menu.AddChild(progress);
+            progress.Pressed += () => OptionsRequested?.Invoke();
+        }
         var settings = FrontendStyle.Row(12); _menu.AddChild(settings);
         var language = Localization.UiLocalization.LanguageChoice();
         FrontendStyle.StyleField(language);
@@ -46,6 +55,9 @@ public partial class LoginScreen
         _host = Quiet("StartLocalServer", "frontend.menu.host", UiActionGlyph.Host); settings.AddChild(_host);
         _host.TooltipText = "frontend.menu.host_help";
         _host.Pressed += () => HostRequested?.Invoke();
+        var options = Quiet("OpenOptions", "frontend.menu.options", UiActionGlyph.Menu); settings.AddChild(options);
+        options.TooltipText = "frontend.menu.options_help";
+        options.Pressed += () => { if (IsInsideTree() && !IsQueuedForDeletion() && options.IsVisibleInTree()) OptionsRequested?.Invoke(); };
         settings.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
         // Which release this is: a report about a fault needs it. The full client names no version and shows none.
         var release = ProjectSettings.GetSetting("application/config/version", "").AsString();
@@ -53,6 +65,7 @@ public partial class LoginScreen
         {
             var version = FrontendStyle.Text(release, 14, MatchStyle.Muted); version.Name = "Version";
             version.AutoTranslateMode = AutoTranslateModeEnum.Disabled; version.VerticalAlignment = VerticalAlignment.Center;
+            FrontendStyle.OnPicture(version, framed: false);
             settings.AddChild(version);
         }
         var quit = Quiet("QuitClient", "frontend.menu.quit", UiActionGlyph.Quit); settings.AddChild(quit);
@@ -67,7 +80,7 @@ public partial class LoginScreen
     private static Button Quiet(string name, string text, UiActionGlyph glyph)
     {
         var button = FrontendStyle.Action(text); button.Name = name;
-        FrontendStyle.StyleQuiet(button); UiActionGlyphs.Apply(button, glyph);
+        FrontendStyle.StyleQuiet(button); FrontendStyle.OnPicture(button); UiActionGlyphs.Apply(button, glyph);
         return button;
     }
 }

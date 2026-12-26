@@ -2,15 +2,15 @@
 
 # TCGE VCard
 
-<img src="docs/screenshots/ja/table.webp" width="960" height="540" alt="コンサートステージ上の VCard の試合。両プレイヤーのカードが床に並び、手札が画面の下端にあります。">
+<img src="docs/screenshots/ja/table.webp" width="960" height="540" alt="3Dのコンサートステージで行われるVCardの対戦。フィールドと手札にVTuberのカードが並んでいる。">
 
-VTuber トレーディングカードゲーム「VCard」のパソコン用ゲームです。夜のコンサートステージで、ボットやネットワーク越しの友達と対戦できます。2つのレッスンとデッキ工房も備えています。
+推しのVTuberをフィールドへ！ VTuberトレーディングカードゲーム「VCard」をPCとAndroidで。ボットや友だちとの対戦、遊べるレッスン、デッキ工房、動くホロカードが楽しめます。
 
-[![紹介動画を見る](docs/screenshots/ja/presentation.webp)](https://noa3.github.io/TCGE-VCard/ja/#video)
+[![トレーラーを見る](docs/screenshots/ja/presentation.webp)](https://noa3.github.io/TCGE-VCard/ja/#video)
 
-**[紹介動画を見る](https://noa3.github.io/TCGE-VCard/ja/#video)**
+**[トレーラーを見る](https://noa3.github.io/TCGE-VCard/ja/#video)**
 
-全 549 種中 543 種のカードが、印刷されたテキストどおりに動作します。 カード名ごとに数えています。印刷されたテキストがすべて処理される場合にのみ、そのカードを数えます。
+**全549枚のカードを実装、すべてプレイ可能.** カードの効果もルールの処理もゲームにおまかせ。あなたは勝つことに集中するだけ。
 
 **ダウンロード：** [最新リリース](https://github.com/Noa3/TCGE-VCard/releases/latest)に Windows, macOS, Linux, Android 向けのパッケージがあり、それぞれに SHA-256 チェックサムが付いています。
 
@@ -23,33 +23,39 @@ VTuber トレーディングカードゲーム「VCard」のパソコン用ゲ�
 
 ## スクリーンショット
 
-### カードの上で選ぶ
+### デッキを輝かせよう
 
-行動できるカードが光ります。ゲームから質問があると、選べる答えがカードとして表示されます。
+Rare、Ultra Rare、Secret Rare、Paradox、World。特別なバージョンのカードをデッキに入れて、動くホロ演出を楽しもう。
 
-<img src="docs/screenshots/ja/decision.webp" width="960" height="540" alt="VCard の試合中の選択場面。選べるカードが横に並んでいます。">
+<img src="docs/screenshots/ja/foils.webp" width="960" height="540" alt="ステージの前に扇状に広げられた、ホロ効果付きのVCardカード5枚。">
 
-### 遊びながら覚える
+### ワールドがステージを変える
 
-レッスンでは、自分でプレイしながら一つひとつの手順を説明します。
+ワールドカードを出すと、会場全体がその世界に変わります。沈んだ都市から黄金の門まで、42のワールドにそれぞれの景色があります。
 
-<img src="docs/screenshots/ja/lesson.webp" width="960" height="540" alt="VCard の最初のレッスン。テーブルで次の一手をヒントが説明しています。">
+<img src="docs/screenshots/ja/worlds.webp" width="960" height="540" alt="溶岩、深海、祭り、ネオン街。4つのワールドステージで行われるVCardの対戦。">
 
-### デッキ工房
+### 効果をつなげて逆転
 
-カタログを検索してデッキを組み、次の試合のために保存できます。
+Snap、Lock、Passive、Echo。カードの効果をつなげて、たった一手で流れを変えよう。
+
+<img src="docs/screenshots/ja/decision.webp" width="960" height="540" alt="VCardの対戦で選んだカード。丸いシンボルとカードの全文が表示されている。">
+
+### 549枚のカード。自分だけのデッキ。
+
+デッキ工房で検索、絞り込み、組み合わせ。用意された4つのデッキですぐに始めることもできます。
 
 <img src="docs/screenshots/ja/workshop.webp" width="960" height="540" alt="カードカタログが表示された VCard のデッキ工房。">
 
-### 試合結果
+### かんたんに覚えられる
 
-試合が終わると勝者が表示され、すぐに次の試合を始められます。
+遊べるレッスンが、実際のテーブルで最初のラウンドを案内します。
 
-<img src="docs/screenshots/ja/result.webp" width="960" height="540" alt="VCard の試合後の結果画面。">
+<img src="docs/screenshots/ja/lesson.webp" width="960" height="540" alt="VCard の最初のレッスン。テーブルで次の一手をヒントが説明しています。">
 
-### メニュー
+### いつでも始められる
 
-試合、レッスン、デッキ工房、リプレイ。すべてひとつのメニューから始まります。
+対戦、レッスン、デッキ工房、リプレイ。選んですぐにプレイ。
 
 <img src="docs/screenshots/ja/menu.webp" width="960" height="540" alt="夜の無人のステージを背景に、イラスト付きのタイルが並ぶ VCard のメインメニュー。">
 
@@ -74,6 +80,6 @@ dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj --filter "FullyQualifie
 
 正式なライセンスは英語の `LICENSE.md` のみです。この翻訳は内容を理解するための参考です。
 
-VCard とそのカードの権利は、発行元とイラストレーターに帰属します。このゲームにはカード画像は含まれていません。各カードは独自に描いたカード面で表示され、画像はプレイヤーが求めたときにだけ取得されます。
+VCardとそのカードの権利は、発行元とアーティストに帰属します。本作はファンによるプロジェクトです。ダウンロードにカード画像は含まれません。同意すると発行元から読み込まれ、それまではすべてのカードがゲーム独自の絵柄で表示されます。
 
 すべての権利は Noa3 に帰属します。テキスト・データマイニングおよび AI の学習への利用を禁じます（EU 指令 2019/790 第4条第3項）。

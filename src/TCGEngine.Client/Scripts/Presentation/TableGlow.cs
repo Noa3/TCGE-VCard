@@ -28,6 +28,9 @@ public partial class TableGlow : Control
     private double _time;
 
     public bool ReducedMotion { get; set; }
+
+    /// <summary>How strong the light around a card that can act is; 1 is the thin line.</summary>
+    public float Weight { get; set; } = 1;
     public int Count => _count;
 
     public override void _Ready()
@@ -62,7 +65,7 @@ public partial class TableGlow : Control
     public override void _Draw()
     {
         var pulse = Pulse(_time, ReducedMotion);
-        for (var index = 0; index < _count; index++) DrawLoop(this, _loops[index], _states[index], pulse);
+        for (var index = 0; index < _count; index++) DrawLoop(this, _loops[index], _states[index], pulse, Weight);
     }
 
     /// <summary>A slow breath between dim and full; constant when motion is reduced.</summary>
@@ -86,9 +89,11 @@ public partial class TableGlow : Control
     };
 
     /// <summary>Layered outline: three soft passes and one crisp edge, shared by the hand and the board.</summary>
-    public static void DrawLoop(CanvasItem canvas, Vector2[] loop, GlowState state, float pulse)
+    /// <param name="weight">Widens the light of a playable card; the other states keep their width.</param>
+    public static void DrawLoop(CanvasItem canvas, Vector2[] loop, GlowState state, float pulse, float weight = 1)
     {
         if (state == GlowState.None) return;
+        if (state != GlowState.Actionable) weight = 1;
         var color = ColorOf(state);
         // Hover brackets are deliberately distinct from actionability. A target gets the
         // same shape plus its warm halo, so it is identifiable without colour alone.
@@ -105,9 +110,9 @@ public partial class TableGlow : Control
         }
         // A chosen card holds a steady light; only an invitation breathes.
         var strength = state == GlowState.Selected ? 1f : pulse;
-        canvas.DrawPolyline(loop, color with { A = .09f * strength }, 20, true);
-        canvas.DrawPolyline(loop, color with { A = .17f * strength }, 12, true);
-        canvas.DrawPolyline(loop, color with { A = .34f * strength }, 6, true);
-        canvas.DrawPolyline(loop, color with { A = .55f + .45f * strength }, state == GlowState.Selected ? 3.2f : 2.4f, true);
+        canvas.DrawPolyline(loop, color with { A = .09f * strength }, 20 * Mathf.Sqrt(weight), true);
+        canvas.DrawPolyline(loop, color with { A = .17f * strength }, 12 * Mathf.Sqrt(weight), true);
+        canvas.DrawPolyline(loop, color with { A = .34f * strength }, 6 * weight, true);
+        canvas.DrawPolyline(loop, color with { A = .55f + .45f * strength }, state == GlowState.Selected ? 3.2f : 2.4f * weight, true);
     }
 }

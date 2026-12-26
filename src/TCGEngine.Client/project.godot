@@ -2,10 +2,14 @@
 config_version=5
 
 [application]
-config/version="1.0.0"
+config/version="1.1.0"
 config/use_custom_user_dir=true
 config/custom_user_dir_name="TCGE VCard"
 config/icon="res://Assets/VCardEdition/icon.svg"
+boot_splash/image="res://Assets/VCardEdition/boot-splash.png"
+boot_splash/bg_color=Color(0.0235294, 0.0392157, 0.0784314, 1)
+boot_splash/stretch_mode=4
+boot_splash/use_filter=true
 
 config/name="TCGE VCard"
 config/description="TCGE VCard: lobby, room, table and lessons for VCard."

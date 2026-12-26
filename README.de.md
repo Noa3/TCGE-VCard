@@ -2,15 +2,15 @@
 
 # TCGE VCard
 
-<img src="docs/screenshots/de/table.webp" width="960" height="540" alt="Eine VCard-Partie auf der Konzertbühne: die Karten beider Spieler auf dem Boden, die Hand am unteren Rand.">
+<img src="docs/screenshots/de/table.webp" width="960" height="540" alt="Eine VCard-Partie auf der Konzertbühne in 3D, mit VTuber-Karten auf dem Feld und auf der Hand.">
 
-Das VTuber-Sammelkartenspiel VCard als Spiel für deinen Rechner: Partien gegen den Bot oder mit Freunden übers Netzwerk, auf einer Konzertbühne bei Nacht, mit zwei Lektionen und einer Deckwerkstatt.
+Spiel deine Lieblings-VTuber aufs Feld! Das VTuber-Sammelkartenspiel VCard für PC und Android: Partien gegen den Bot oder mit Freunden, spielbare Lektionen, eine Deckwerkstatt und animierte Holo-Karten.
 
-[![Präsentation ansehen](docs/screenshots/de/presentation.webp)](https://noa3.github.io/TCGE-VCard/de/#video)
+[![Trailer ansehen](docs/screenshots/de/presentation.webp)](https://noa3.github.io/TCGE-VCard/de/#video)
 
-**[Präsentation ansehen](https://noa3.github.io/TCGE-VCard/de/#video)**
+**[Trailer ansehen](https://noa3.github.io/TCGE-VCard/de/#video)**
 
-543 von 549 Karten funktionieren genau so, wie sie gedruckt sind. Gezählt nach Kartennamen: Eine Karte zählt nur, wenn ihr ganzer gedruckter Text ausgeführt wird.
+**Alle 549 Karten umgesetzt und spielbar.** Das Spiel kennt jeden Karteneffekt und kümmert sich um die Regeln. Du kümmerst dich ums Gewinnen.
 
 **Download:** Die [neueste Version](https://github.com/Noa3/TCGE-VCard/releases/latest) enthält Pakete für Windows, macOS, Linux, Android, jeweils mit SHA-256-Prüfsumme.
 
@@ -23,33 +23,39 @@ Projektseite: https://noa3.github.io/TCGE-VCard/de/
 
 ## Bilder
 
-### Entscheiden auf den Karten
+### Bring dein Deck zum Glänzen
 
-Karten, die etwas tun können, leuchten auf. Stellt das Spiel eine Frage, erscheinen die möglichen Antworten als Karten.
+Rare, Ultra Rare, Secret Rare, Paradox und World: Nimm besondere Fassungen deiner Karten ins Deck und erlebe ihre animierten Holo-Effekte.
 
-<img src="docs/screenshots/de/decision.webp" width="960" height="540" alt="Eine Entscheidung in einer VCard-Partie: die wählbaren Karten liegen nebeneinander.">
+<img src="docs/screenshots/de/foils.webp" width="960" height="540" alt="Fünf VCard-Karten mit Holo-Effekten, aufgefächert vor der Bühne.">
 
-### Lernen beim Spielen
+### Jede Welt verwandelt die Bühne
 
-Die Lektionen erklären jeden Schritt, während du ihn selbst spielst.
+Spiel eine Weltkarte aus und die ganze Bühne verwandelt sich: 42 Welten, von der versunkenen Stadt bis zu den goldenen Toren, jede mit eigenem Look.
 
-<img src="docs/screenshots/de/lesson.webp" width="960" height="540" alt="Die erste VCard-Lektion: Ein Hinweis erklärt am Tisch den nächsten Zug.">
+<img src="docs/screenshots/de/worlds.webp" width="960" height="540" alt="Vier VCard-Partien auf vier verschiedenen Weltbühnen: Lava, Tiefsee, Festival und Neonstadt.">
 
-### Deckwerkstatt
+### Zünde deine Kombos
 
-Durchsuche den Katalog, stell Decks zusammen und heb sie für die nächste Partie auf.
+Snap, Lock, Passive und Echo: Verkette Karteneffekte und dreh die Partie mit einem einzigen Zug.
+
+<img src="docs/screenshots/de/decision.webp" width="960" height="540" alt="Eine ausgewählte Karte in einer VCard-Partie mit rundem Symbol und vollständigem Text.">
+
+### 549 Karten. Dein Deck.
+
+Suche, filtere und kombiniere in der Deckwerkstatt, oder leg sofort mit einem von vier fertigen Decks los.
 
 <img src="docs/screenshots/de/workshop.webp" width="960" height="540" alt="Die VCard-Deckwerkstatt mit dem Kartenkatalog.">
 
-### Das Ergebnis
+### Leicht zu lernen
 
-Am Ende siehst du, wer gewonnen hat, und kannst gleich noch eine Runde spielen.
+Spielbare Lektionen begleiten dich direkt am Tisch durch deine erste Runde.
 
-<img src="docs/screenshots/de/result.webp" width="960" height="540" alt="Der Ergebnisbildschirm nach einer VCard-Partie.">
+<img src="docs/screenshots/de/lesson.webp" width="960" height="540" alt="Die erste VCard-Lektion: Ein Hinweis erklärt am Tisch den nächsten Zug.">
 
-### Das Menü
+### Bereit, wenn du es bist
 
-Alles beginnt in einem Menü: Partie, Lektionen, Deckwerkstatt und Wiederholungen.
+Partien, Lektionen, Deckwerkstatt und Wiederholungen: aussuchen und losspielen.
 
 <img src="docs/screenshots/de/menu.webp" width="960" height="540" alt="Das VCard-Hauptmenü mit Bildkacheln vor der leeren Bühne bei Nacht.">
 
@@ -74,6 +80,6 @@ Siehe `LICENSE.md`. Du darfst spielen, den Code studieren und beitragen; KI-Syst
 
 Verbindlich ist allein der englische Text der Lizenz in `LICENSE.md`; diese Übersetzung dient nur dem Verständnis.
 
-VCard und seine Karten gehören ihrem Herausgeber und ihren Künstlern. Dieses Spiel enthält keine Kartenbilder; es zeigt jede Karte mit einer eigenen gezeichneten Vorderseite und lädt Bilder nur, wenn ein Spieler sie anfordert.
+VCard und seine Karten gehören ihrem Verlag und den Künstlern; dies ist ein Fanprojekt. Der Download enthält keine Kartenbilder: Das Spiel lädt sie vom Verlag, nachdem du zugestimmt hast, und zeigt bis dahin jede Karte mit einem eigenen, gezeichneten Gesicht.
 
 Alle Rechte bei Noa3. Kein Text- und Data-Mining und kein KI-Training (Art. 4 Abs. 3 Richtlinie (EU) 2019/790, § 44b Abs. 3 UrhG).

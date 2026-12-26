@@ -150,6 +150,13 @@ public sealed class CardImageStore
     private readonly Dictionary<string, CardImage> _images = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _missing = new(StringComparer.OrdinalIgnoreCase);
 
+    // One lock for the two sets: the background picture feed saves on its own thread while the scene reads.
+    private readonly object _gate = new();
+
+    // Every store of the process that writes a manifest takes this one, so two stores over one folder (the feed and a
+    // download dialog) never interleave their read-merge-write of the file.
+    private static readonly object ManifestGate = new();
+
     /// <summary>Creates a store rooted at the given path, for one game.</summary>
     /// <param name="root">The folder holding one subfolder per game.</param>
     /// <param name="gameId">Which game this store is for.</param>
@@ -172,12 +179,12 @@ public sealed class CardImageStore
     public string ManifestPath => Path.Combine(Root, "manifest.json");
 
     /// <summary>How many illustrations are on disk.</summary>
-    public int Count => _images.Count;
+    public int Count { get { lock (_gate) return _images.Count; } }
 
     /// <summary>
     /// The picture for a card, or null when there is none and nothing has been asked yet.
     /// </summary>
-    public CardImage? Find(CardImageKey key) => _images.GetValueOrDefault(key.Key);
+    public CardImage? Find(CardImageKey key) { lock (_gate) return _images.GetValueOrDefault(key.Key); }
 
     /// <summary>Whether a card has been looked for and not found.</summary>
     /// <remarks>
@@ -185,10 +192,10 @@ public sealed class CardImageStore
     /// downloader: the first is a card to ask the provider about, the second is a card to leave
     /// alone. Confusing them means asking for a card the provider does not have on every start.
     /// </remarks>
-    public bool IsMissing(CardImageKey key) => _missing.Contains(key.Key);
+    public bool IsMissing(CardImageKey key) { lock (_gate) return _missing.Contains(key.Key); }
 
     /// <summary>Records that a card has no illustration, so it is not asked for again this session.</summary>
-    public void MarkMissing(CardImageKey key) => _missing.Add(key.Key);
+    public void MarkMissing(CardImageKey key) { lock (_gate) _missing.Add(key.Key); }
 
     /// <summary>
     /// Writes an illustration and returns where it landed.
@@ -274,7 +281,7 @@ public sealed class CardImageStore
             }
         }
 
-        _images[key.Key] = new CardImage(key, path, bytes.Length, CardImage.Compute(bytes))
+        var saved = new CardImage(key, path, bytes.Length, CardImage.Compute(bytes))
         {
             Finish = CardFinish.Sanitize(finish),
             FoilTreatment = CardFoilTreatment.Sanitize(foilTreatment, finish),
@@ -282,7 +289,11 @@ public sealed class CardImageStore
             Textless = textless,
             Artist = SanitizeArtist(artist),
         };
-        _missing.Remove(key.Key);
+        lock (_gate)
+        {
+            _images[key.Key] = saved;
+            _missing.Remove(key.Key);
+        }
 
         return path;
     }
@@ -295,10 +306,21 @@ public sealed class CardImageStore
     /// </remarks>
     public void Load()
     {
-        _images.Clear();
+        var loaded = ReadManifest();
+        lock (_gate)
+        {
+            _images.Clear();
+            foreach (var image in loaded) _images[image.Key.Key] = image;
+        }
+    }
+
+    /// <summary>The rows of the manifest on disk whose files still exist; empty when it is absent or damaged.</summary>
+    private List<CardImage> ReadManifest()
+    {
+        var found = new List<CardImage>();
 
         if (!File.Exists(ManifestPath))
-            return;
+            return found;
 
         List<ManifestRow>? rows;
 
@@ -310,7 +332,7 @@ public sealed class CardImageStore
         {
             // A damaged manifest means "I do not know what I have", which is safe: everything is
             // then treated as missing and the downloader asks again.
-            return;
+            return found;
         }
 
         foreach (var row in rows ?? new List<ManifestRow>())
@@ -323,15 +345,17 @@ public sealed class CardImageStore
 
             var key = new CardImageKey(row.CardName, row.SetCode, row.CollectorNumber);
 
-            _images[key.Key] = new CardImage(key, row.Path, row.Size, row.Checksum)
+            found.Add(new CardImage(key, row.Path, row.Size, row.Checksum)
             {
                 Finish = CardFinish.Sanitize(row.Finish),
                 FoilTreatment = CardFoilTreatment.Sanitize(row.FoilTreatment, row.Finish),
                 ArtLayout = CardArtLayout.Sanitize(row.ArtLayout),
                 Textless = row.Textless,
                 Artist = SanitizeArtist(row.Artist),
-            };
+            });
         }
+
+        return found;
     }
 
     /// <summary>
@@ -350,7 +374,7 @@ public sealed class CardImageStore
     /// </exception>
     public void SaveManifest()
     {
-        if (_images.Count == 0 && File.Exists(ManifestPath) && new FileInfo(ManifestPath).Length > 2)
+        if (Count == 0 && File.Exists(ManifestPath) && new FileInfo(ManifestPath).Length > 2)
             throw new InvalidOperationException(
                 "Refusing to write an empty manifest over an existing one. Call Load() first, or "
                 + "reuse the store that saved the images.");
@@ -361,8 +385,22 @@ public sealed class CardImageStore
     /// <summary>Writes whatever this instance knows, without the empty-over-populated guard.</summary>
     private void SaveManifestUngeprueft()
     {
+        lock (ManifestGate) WriteManifest();
+    }
+
+    private void WriteManifest()
+    {
+        // What another store over this folder saved since this one loaded stays: a row is only ever added here, so
+        // two writers (the background feed and a download dialog) cannot drop each other's pictures.
+        List<CardImage> rows;
+        lock (_gate)
+        {
+            foreach (var other in ReadManifest())
+                _images.TryAdd(other.Key.Key, other);
+            rows = _images.Values.ToList();
+        }
         var payload = JsonSerializer.Serialize(
-            _images.Values.Select(i => new ManifestRow(
+            rows.Select(i => new ManifestRow(
                 i.Key.CardName,
                 i.Key.SetCode,
                 i.Key.CollectorNumber,

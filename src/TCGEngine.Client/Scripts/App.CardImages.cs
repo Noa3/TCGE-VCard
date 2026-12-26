@@ -54,6 +54,8 @@ public partial class App
     /// </summary>
     private void OpenLessonPictures(IReadOnlyList<string> cardIds)
     {
+        // The background loading takes the lesson's cards first; its dialog is for a player who has not agreed to that.
+        if (VCardPictureFeed.Enabled) { PromoteLessonPictures(cardIds); return; }
         var catalogue = VCardPictureCatalogue.Value;
         var wanted = cardIds.Select(catalogue.Require)
             .Select(card => new CardImageKey(card.Name, card.SetCode, card.CollectorNumber ?? "")).ToArray();

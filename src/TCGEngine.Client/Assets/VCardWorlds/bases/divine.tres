@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="VCardWorldLook" format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/VCardWorldLook.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/particles/motes.tscn" id="2"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/VCardWorlds/sets/heaven.tscn" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/VCardWorlds/floors/marble.png" id="4"]
+
+[resource]
+script = ExtResource("1")
+Floor = ExtResource("4")
+Main = Color(1.0000, 0.8784, 0.5412, 1.0)
+Second = Color(1.0000, 1.0000, 1.0000, 1.0)
+Accent = Color(1.0000, 0.8157, 0.2902, 1.0)
+Pattern = 6
+PatternScale = 1.0
+PatternFill = 0.75
+PatternSpeed = 1.0
+Particles = Array[PackedScene]([ExtResource("2")])
+Surroundings = ExtResource("3")
+ScreenTint = Color(1.0000, 0.8784, 0.5412, 1.0)
+Strength = 0.85
+Sky = Color(0.0549, 0.0392, 0.0157, 1.0)

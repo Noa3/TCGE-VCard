@@ -1,0 +1,110 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Assets/VCardWorlds/materials/prop.tres" id="1"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/arch.obj" id="2"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/column-ruin.obj" id="3"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/kelp.obj" id="4"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/rock.obj" id="5"]
+
+[sub_resource type="MultiMesh" id="many_0"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("2")
+buffer = PackedFloat32Array(0.0803, 0.0000, -0.6110, 11.8532, 0.0000, 0.6163, 0.0000, -0.9000, 0.6110, 0.0000, 0.0803, -1.3857, 0.2002, 0.0000, 0.5519, -11.9000, 0.0000, 0.5871, 0.0000, -0.9000, -0.5519, 0.0000, 0.2002, 1.3329)
+
+[sub_resource type="MultiMesh" id="many_1"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(-0.2396, 0.0000, -0.6642, 12.3113, 0.0000, 0.7061, 0.0000, -0.9000, 0.6642, 0.0000, -0.2396, 1.6845, 0.0038, 0.0000, 0.6432, -12.4263, 0.0000, 0.6432, 0.0000, -0.9000, -0.6432, 0.0000, 0.0038, -1.7613)
+
+[sub_resource type="MultiMesh" id="many_2"]
+transform_format = 1
+instance_count = 6
+mesh = ExtResource("5")
+buffer = PackedFloat32Array(-0.1738, 0.0000, -0.2662, 9.7404, 0.0000, 0.3179, 0.0000, -0.9000, 0.2662, 0.0000, -0.1738, -5.4549, 0.1326, 0.0000, -0.2731, 9.8740, 0.0000, 0.3036, 0.0000, -0.9000, 0.2731, 0.0000, 0.1326, -1.7333, 0.0959, 0.0000, -0.3679, 9.7693, 0.0000, 0.3802, 0.0000, -0.9000, 0.3679, 0.0000, 0.0959, 0.8482, 0.0149, 0.0000, 0.3456, -9.8115, 0.0000, 0.3459, 0.0000, -0.9000, -0.3456, 0.0000, 0.0149, -5.6458, -0.0261, 0.0000, 0.3658, -9.8005, 0.0000, 0.3667, 0.0000, -0.9000, -0.3658, 0.0000, -0.0261, -1.9853, -0.1779, 0.0000, 0.2698, -9.8155, 0.0000, 0.3232, 0.0000, -0.9000, -0.2698, 0.0000, -0.1779, 0.9710)
+
+[sub_resource type="MultiMesh" id="many_3"]
+transform_format = 1
+instance_count = 8
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(0.0157, 0.0000, -0.5461, 12.1888, 0.0000, 0.5463, 0.0000, -0.9000, 0.5461, 0.0000, 0.0157, -5.9638, -0.0599, 0.0000, -0.2863, 9.7796, 0.0000, 0.2925, 0.0000, -0.9000, 0.2863, 0.0000, -0.0599, -0.4150, 0.0831, 0.0000, -0.3136, 9.8253, 0.0000, 0.3244, 0.0000, -0.9000, 0.3136, 0.0000, 0.0831, 2.1156, 0.1591, 0.0000, -0.2524, 9.8773, 0.0000, 0.2984, 0.0000, -0.9000, 0.2524, 0.0000, 0.1591, 5.8994, 0.1293, 0.0000, 0.5464, -12.1741, 0.0000, 0.5615, 0.0000, -0.9000, -0.5464, 0.0000, 0.1293, 6.3334, 0.0515, 0.0000, 0.3144, -9.7432, 0.0000, 0.3186, 0.0000, -0.9000, -0.3144, 0.0000, 0.0515, -0.6317, -0.1683, 0.0000, 0.2970, -9.8572, 0.0000, 0.3414, 0.0000, -0.9000, -0.2970, 0.0000, -0.1683, 2.0890, 0.0271, 0.0000, 0.2548, -9.8222, 0.0000, 0.2562, 0.0000, -0.9000, -0.2548, 0.0000, 0.0271, 5.7733)
+
+[sub_resource type="MultiMesh" id="many_4"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("4")
+buffer = PackedFloat32Array(0.1547, 0.0000, -0.6992, 12.1277, 0.0000, 0.7161, 0.0000, -0.9000, 0.6992, 0.0000, 0.1547, 6.0943, 0.1259, 0.0000, 0.7076, -12.1455, 0.0000, 0.7187, 0.0000, -0.9000, -0.7076, 0.0000, 0.1259, -5.8538)
+
+
+; The surroundings of a VCard World: sunken. Made by the art tools (VCardWorlds/make.py) from the props of props.py.
+; Big pieces stand among the audience (the Clear* markers make room, their gizmo size is the radius); Detail* is hidden
+; at the lowest quality. VCardStage3D.Worlds raises them from the pit when the World is played.
+
+[node name="Surroundings" type="Node3D"]
+
+[node name="Main" type="Node3D" parent="."]
+
+[node name="Detail" type="Node3D" parent="."]
+
+[node name="Arch0" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_0")
+
+[node name="ColumnRuin1" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_1")
+
+[node name="Rock2" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_2")
+
+[node name="ColumnRuin3" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_3")
+
+[node name="Kelp4" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.3
+multimesh = SubResource("many_4")
+
+[node name="Clear1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.853, -0.9, -1.386)
+gizmo_extents = 1.07
+
+[node name="Clear2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.311, -0.9, 1.685)
+gizmo_extents = 1.18
+
+[node name="Clear3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.128, -0.9, 6.094)
+gizmo_extents = 1.20
+
+[node name="Clear4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.189, -0.9, -5.964)
+gizmo_extents = 0.98
+
+[node name="Clear5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.900, -0.9, 1.333)
+gizmo_extents = 1.03
+
+[node name="Clear6" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.426, -0.9, -1.761)
+gizmo_extents = 1.10
+
+[node name="Clear7" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.145, -0.9, -5.854)
+gizmo_extents = 1.20
+
+[node name="Clear8" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.174, -0.9, 6.333)
+gizmo_extents = 1.00

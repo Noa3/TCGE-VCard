@@ -26,8 +26,11 @@ public sealed partial class VCardRules
         {
             var answer = TakeAnswer(entry);
             var chosen = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).Take(Math.Max(0, excess)).ToList();
-            foreach (var card in chosen.Concat(hand.Except(chosen).Take(Math.Max(0, excess - chosen.Count))))
-                runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
+            var batch = chosen.Concat(hand.Except(chosen).Take(Math.Max(0, excess - chosen.Count))).ToList();
+            if (HoldDiscard9(state, entry, batch, answer)) // [final9] the World's discard question first
+                return StepOutcome.Waiting;
+            foreach (var card in batch)
+                Discard9(state, entry, runtime, card); // a card returned to the deck instead leaves the hand too
             return StepOutcome.Done;
         }
 
@@ -122,13 +125,18 @@ public sealed partial class VCardRules
 
         var answer = TakeAnswer(entry);
         var chosen = hand.Where(card => answer.Contains($"card:{card.Id.Value}")).ToList();
+        if (HoldDiscard9(state, entry, chosen, answer)) // [final9] the World's discard question first
+            return LineVerdict.Wait;
+        var discarded = 0;
         foreach (var card in chosen)
         {
-            runtime.MoveCard(card.Id, ZoneId.Of(ZoneKind.Graveyard, card.Owner));
+            if (!Discard9(state, entry, runtime, card))
+                continue; // [final9] returned to the deck instead: Greed counts the cards discarded (8.1)
+            discarded++;
             BumpTurn(state, you, "greed-discarded");
         }
 
-        entry.Greed = chosen.Count / per;
+        entry.Greed = discarded / per;
         if (entry.Greed == 0)
             return LineVerdict.Skip;
         entry.CostStage = 3;

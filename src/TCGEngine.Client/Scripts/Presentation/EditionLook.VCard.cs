@@ -9,6 +9,7 @@ public sealed partial record EditionLook
     public static readonly EditionLook VCard = new("vcard", UiPalette.VCard, "res://Assets/VCardEdition/")
     {
         EntryMenu = "vcard",
+        AmbienceScene = "res://Scenes/Frontend/VCardConfetti.tscn",
         DefaultTable = "vcard",
     };
 

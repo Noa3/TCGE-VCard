@@ -164,9 +164,22 @@ public partial class HandController : Control
             corners[2] = transform * face.Size; corners[3] = transform * new Vector2(0, face.Size.Y);
             // The draw call copies the points, so one buffer serves every card.
             TableGlow.CloseLoop(corners, _glowLoop);
-            TableGlow.DrawLoop(this, _glowLoop, state, pulse);
+            TableGlow.DrawLoop(this, _glowLoop, state, pulse, _glowWeight);
         }
     }
+    /// <summary>How far a card the player reaches for rises above its place in the fan.</summary>
+    public float Lift => 46 + _restDrop;
+
+    /// <summary>Where the card being dragged is on screen, or null when none is.</summary>
+    public Rect2? DraggedRect => _dragging && _pressed is { } id && TryGetFaceRect(id, out var rect) ? rect : null;
+
+    /// <summary>How strong the light around a playable card is; 1 is the thin line of the other tables.</summary>
+    public float GlowWeight
+    {
+        get => _glowWeight;
+        set { if (_glowWeight == value) return; _glowWeight = value; QueueRedraw(); }
+    }
+    private float _glowWeight = 1;
     public bool HasActiveGesture => _pressed.HasValue || _dragging;
     public CardView? CardUnderPointer(Vector2 viewportPosition)
     {
@@ -297,7 +310,7 @@ public partial class HandController : Control
             rest.X *= scale; rest.Y *= scale;
             rest.Origin = position + new Vector2(120, 336) - rest * new Vector2(120, 336);
             _restHitInverses[id] = rest.AffineInverse();
-            if (_hover == id || _raised == id) { position.Y -= 46 + _restDrop; angle = 0; }
+            if (_hover == id || _raised == id) { position.Y -= Lift; angle = 0; }
             _poses[id] = (position, angle);
             if (ReducedMotion) { _faces[id].Position = position; _faces[id].Rotation = angle; }
             _faces[id].Scale = Vector2.One * scale;

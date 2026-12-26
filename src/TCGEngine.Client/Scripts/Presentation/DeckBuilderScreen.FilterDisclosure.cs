@@ -15,8 +15,10 @@ public partial class DeckBuilderScreen
     private void ApplyCatalogueFilterViewDefault(bool cardsMode)
     {
         if (_catalogueFilterVisibilityChosen) return;
-        _catalogueAdvancedFilters.Visible = !cardsMode;
-        _catalogueFilterDisclosure.SetPressedNoSignal(!cardsMode);
+        // A phone's list has room for a few names only: the filters start folded there too.
+        var shown = !cardsMode && !DeviceUi.IsMobile;
+        _catalogueAdvancedFilters.Visible = shown;
+        _catalogueFilterDisclosure.SetPressedNoSignal(shown);
         RefreshCatalogueFilterDisclosure();
     }
 

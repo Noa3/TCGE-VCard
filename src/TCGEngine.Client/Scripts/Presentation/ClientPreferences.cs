@@ -16,6 +16,12 @@ public sealed record ClientPreferences
     public bool FoilEffects { get; init; } = true;
     /// <summary>The light on a game's card versions: off, subtle (the default) or full.</summary>
     public int VCardHolo { get; init; } = VCardHoloLooks.Subtle;
+    /// <summary>Whether the question about loading the card pictures in the background was answered (either way).</summary>
+    public bool PicturesAnswered { get; init; }
+    /// <summary>Whether the card pictures are loaded in the background.</summary>
+    public bool BackgroundPictures { get; init; }
+    /// <summary>Whether that goes on over a metered network (mobile data); off by default.</summary>
+    public bool PicturesOnMobileData { get; init; }
     public float Volume { get; init; } = .75f;
     public float EffectsVolume { get; init; } = .7f;
     public float MusicVolume { get; init; } = .45f;
@@ -88,6 +94,8 @@ public sealed record ClientPreferences
             Quality = Math.Clamp(Int("quality", FirstQuality()), 0, 3), ReducedMotion = Bool("reduced_motion", false),
             FoilEffects = Bool("foil_effects", true),
             VCardHolo = Math.Clamp(Int("vcard_holo", VCardHoloLooks.Subtle), VCardHoloLooks.Off, VCardHoloLooks.Full),
+            PicturesAnswered = Bool("pictures_answered", false), BackgroundPictures = Bool("background_pictures", false),
+            PicturesOnMobileData = Bool("pictures_on_mobile_data", false),
             PreviewTextSize = Math.Clamp(Int("preview_text_size", 16), 14, 28),
             EffectsVolume = float.IsFinite(effectsLevel) ? Math.Clamp(effectsLevel, 0, 1) : .7f,
             Volume = float.IsFinite(level) ? Math.Clamp(level, 0, 1) : .75f, Muted = Bool("muted", false),
@@ -113,6 +121,8 @@ public sealed record ClientPreferences
         config.SetValue("device", "preview_text_size", Math.Clamp(PreviewTextSize, 14, 28));
         config.SetValue("device", "foil_effects", FoilEffects);
         config.SetValue("device", "vcard_holo", Math.Clamp(VCardHolo, VCardHoloLooks.Off, VCardHoloLooks.Full));
+        config.SetValue("device", "pictures_answered", PicturesAnswered); config.SetValue("device", "background_pictures", BackgroundPictures);
+        config.SetValue("device", "pictures_on_mobile_data", PicturesOnMobileData);
         config.SetValue("device", "effects_volume", EffectsVolume);
         config.SetValue("device","music_volume",MusicVolume);config.SetValue("device","ambience_volume",AmbienceVolume);
         config.SetValue("device", "volume", Volume); config.SetValue("device", "muted", Muted);

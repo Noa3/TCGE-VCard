@@ -199,9 +199,11 @@ public sealed class VCardEffectCoverageTests
     /// Bunnerd, Medicinal Herbs, For the Alliance), VCardAllyMoveTests; 281 - "Your Opp. may/can X" resolved by the opponent
     /// (Lampchamp, FeFe), VCardOpponentMayTests; round r1223: the turn ledger, standing effects, watched events and the optional
     /// Crit (VCardEffectTriggers5Tests), and what is chosen, moved or counted (VCardEffectChoices5Tests, ...MoreTests, ...PileTests, ...LeadTests); round 4 of r1223:
-    /// triggered effects, searches tied to another card, moved and removed tokens, a Crit for each player (VCardEffectChoices5Round4Tests).
+    /// triggered effects, searches tied to another card, moved and removed tokens, a Crit for each player (VCardEffectChoices5Round4Tests);
+    /// round r1226 (rules 13): 548 - Chibidoki, D.A.D., Sweet Doughmain, Chat and Doki's True Form under the lead's readings (VCardEffectFinal8Tests);
+    /// 549 - Artist Alley (VCardEffectFinal9Tests): every rule card runs.
     /// </summary>
-    public const int PinnedSupported = 543;
+    public const int PinnedSupported = 549;
 
     private static void WriteCoverage(IReadOnlyList<VCardReading> readings)
     {

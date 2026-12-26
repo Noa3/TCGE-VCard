@@ -12,6 +12,7 @@ render_mode diffuse_burley, specular_schlick_ggx;
 // or, while music plays, from its beat; the hexagons also answer cards and the pointer (vcard-answers.gdshaderinc).
 #include "res://Shaders/vcard-beat.gdshaderinc"
 #include "res://Shaders/vcard-answers.gdshaderinc"
+#include "res://Shaders/vcard-world-floor.gdshaderinc"
 
 uniform sampler2D albedo_map : source_color, filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D normal_map : hint_normal, filter_linear_mipmap_anisotropic, repeat_disable;
@@ -128,9 +129,16 @@ void fragment() {
     pixel *= pixels * mix(1.0, backstage_pixels, row) * show.y;
     vec3 pixel_tint = mix(tint, mix(vec3(0.36, 0.34, 1.0), vec3(1.0), step(0.90, seed)), step(0.72, seed) * 0.55);
     pixel_tint = mix(pixel_tint, show_colour(fract(seed * 17.3)), step(1.0 - 0.42 * mood.w, fract(seed * 7.7)));
+    // The World in play takes the pixels, the haze and the gloss; the LED lines keep the seats' colours.
+    World w = world_at(g);
+    vec2 pat = w.strength > 0.0 ? world_pattern(g, w.pattern, t) : vec2(0.0);
+    pixel_tint = mix(pixel_tint, world_dim(world_pick(w, fract(seed * 13.1))), w.strength * 0.85);
+    // Under a World the stage's own pixels step back; the World's floor carries the light.
+    pixel *= mix(1.0, 0.3, w.strength);
     pixel_tint = mix(pixel_tint, finale.rgb, 0.8 * finale.a);
 
     // Two beams per stage from the corners, crossing on the live spot; the seat whose turn it is has the brighter pair.
+    vec3 line_tint = mix(tint, w.a, w.strength * 0.22);
     float sweep = 0.55 * mix(sin(t * 0.27), sin(beat.x * PI * 0.125), beat.y);
     vec2 corner = deck_half - vec2(0.3, 0.9);
     vec2 live = vec2(0.0, active_depth);
@@ -154,11 +162,13 @@ void fragment() {
     vec2 hit = g + bounce.xz * (9.0 / max(bounce.y, 0.2));
     vec3 rig = mirror > 0.0 ? textureLod(rig_map, hit / (extent.x * 2.0) + 0.5 + vec2(0.0, 0.004 * sin(t * 0.3)), 1.8 + orm.g * 4.0).rgb : vec3(0.0);
     vec3 rig_tint = mix(vec3(1.0), mix(far_light, near_light, smoothstep(-2.0, 2.0, hit.y)), 0.72);
+    rig_tint = mix(rig_tint, world_dim(mix(w.b, w.a, 0.3)), w.strength * 0.7);
+    haze = mix(haze, dot(haze, vec3(0.3333)) * world_dim(mix(w.a, w.b, 0.3)) * 1.1, w.strength * 0.7);
     float gloss = (1.0 - smoothstep(0.12, 0.62, orm.g)) * mirror * mix(1.0, 0.55, calm);
     vec3 mirrored = rig_tint * (rig.r * 0.50 + rig.g * 0.022) * gloss * (level + 2.0 * flash) + vec3(0.32, 0.40, 0.52) * rig.b * 0.004 * gloss;
 
-    vec2 w = abs(g - vec2(world_x, 0.0)) - screen_half;
-    float spill = exp(-length(max(w, 0.0)) * 2.6);
+    vec2 off_screen = abs(g - vec2(world_x, 0.0)) - screen_half;
+    float spill = exp(-length(max(off_screen, 0.0)) * 2.6);
     float warm = lamps(g, 1.0, lamps_near) + lamps(g, -1.0, lamps_far);
 
     float texel = length(fwidth(g));
@@ -166,12 +176,21 @@ void fragment() {
     float run = rim > -0.52 && rim < -0.10 ? rail_run(g, deck_half) : 0.0;
 
     ALBEDO = texture(albedo_map, UV).rgb * 0.62;
-    EMISSION = mix(tint, vec3(1.0), 0.35 * run) * light.r * (0.95 * level * mix(1.0, 0.94 + 0.12 * beat.z, beat.y) + 1.6 * flash + 1.5 * run) * mix(1.0, 0.75, calm)
+    EMISSION = mix(line_tint, vec3(1.0), 0.35 * run) * light.r * (0.95 * level * mix(1.0, 0.94 + 0.12 * beat.z, beat.y) + 1.6 * flash + 1.5 * run) * mix(1.0, 0.75, calm)
              + pixel_tint * pixel
              + haze * (0.55 + 2.2 * light.g) * (1.0 - 0.35 * calm)
              + mirrored
              + vec3(1.0, 0.66, 0.32) * warm * 0.10
-             + world_gold.rgb * spill * 0.05;
+             + mix(world_gold.rgb, w.c, w.strength) * spill * 0.05
+             + mix(w.a, w.b, step(0.5, pat.y)) * pat.x * w.pattern.z * w.strength * 0.04 * (1.0 - 0.85 * calm);
+    // The World's own floor carries it: strongest between and around the places, calm under the cards.
+    vec2 deeper = -view.xz / max(-view.y, 0.35) * 0.45;
+    vec3 painted = w.strength > 0.0 ? world_floor(g, w, 1.0, deeper, t) : vec3(0.0);
+    // Strongest between and around the places, calm under the cards, fading towards the deck's edge.
+    float open = (1.0 - 0.92 * calm) * mix(0.35, 1.0, smoothstep(0.1, 3.0, -rim)) * step(rim, -0.1) * w.strength;
+    ALBEDO = mix(ALBEDO, painted * 0.25, 0.12 * open);
+    EMISSION += painted * open * 0.7;
+    EMISSION = EMISSION * world_level() + w.c * w.crest * (1.1 - 0.7 * calm) * step(rim, 0.0);
     if (answering > 0.0 && rim < -0.24) EMISSION += floor_answers(g, calm, texel);
     NORMAL_MAP = vec3(texture(normal_map, UV).rg, 1.0);
     NORMAL_MAP_DEPTH = 1.0;

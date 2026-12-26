@@ -31,9 +31,12 @@ void vertex() {
     VERTEX.z += lifted * fan.fore;
     VERTEX.x += VERTEX.y * fan.lean;
     VERTEX.y += fan.hop;
+    VERTEX *= 1.0 - fan.gone;
+    VERTEX.y -= 2.0 * fan.gone;
     stick = fan.stick * (0.75 + 0.35 * fan.eager + 0.9 * fan.cheer);
     stage = mix(mix(far_tone.rgb, near_tone.rgb, smoothstep(-0.6, 0.6, foot.z)), finale.rgb, finale.a)
           * (0.55 + 0.45 * fan.eager + 1.8 * fan.cheer) * show.y;
+    stage = mix(stage, fan.house * (0.8 + 0.45 * fan.eager), min(fan.house.r + fan.house.g + fan.house.b, 1.0)) * world_level();
     depth = exp(-max(fan.off - 0.9, 0.0) * 0.20);
 }
 

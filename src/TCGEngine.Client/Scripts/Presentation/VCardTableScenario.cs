@@ -142,6 +142,27 @@ public static class VCardTableScenario
             ?? offers.First(offer => offer.Action is PassPriorityAction);
     }
 
+    /// <summary>
+    /// The stacked decks of the Worlds' looks (<c>VCardTableCheck.WorldLooks</c>): the acting seat opens with one Power
+    /// Level 8 VTuber and <paramref name="world"/>; the rest of both decks are the starter decks.
+    /// </summary>
+    public static (string[] Mine, string[] Theirs) WorldDecks(string world)
+    {
+        var starters = VCardOffer.DeckLists();
+        var catalogue = VCardCatalog.Load();
+        var mine = Reorder(catalogue, starters[VCardStarterDecks.WaterId], [FlowVtubers[0]]);
+        return ([.. new[] { mine[0], world }, .. mine.Skip(1).Take(48)],
+            Reorder(catalogue, starters[VCardStarterDecks.FireId], [CampfireBuffpupId]));
+    }
+
+    /// <summary>A World first whenever one can be played, then the first offer that is not a pass or a concession.</summary>
+    public static LegalAction NextLookMove(IReadOnlyList<LegalAction> offers)
+    {
+        ArgumentNullException.ThrowIfNull(offers);
+        return offers.FirstOrDefault(offer => offer.Action is PlayCardAction && offer.CardName is { } name && TCGEngine.Client.Presentation.VCardWorldLooks.Of(name) is not null)
+            ?? offers.FirstOrDefault(offer => offer.Action is not PassPriorityAction and not ConcedeAction) ?? offers[0];
+    }
+
     private static string[] Reorder(VCardCatalog catalogue, IReadOnlyList<string> deck, IReadOnlyList<string> top)
     {
         var rest = deck.ToList();

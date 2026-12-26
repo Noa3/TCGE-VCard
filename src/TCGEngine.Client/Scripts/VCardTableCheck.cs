@@ -73,6 +73,14 @@ public partial class VCardTableCheck : Node
             // Optional and networked: fetch the starter decks' prints from the publisher through the same
             // provider and framing the picture dialog uses, so the table is pictured with real card art.
             if (arguments.Contains("--vcard-fetch-art")) await FetchStarterArt();
+            if (arguments.Contains("--vcard-world-check"))
+            {
+                await CheckWorldLooks(); // VCardTableCheck.WorldLooks: the stage wears the World in play
+                if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");
+                GD.Print($"VCARD_WORLD: PASS {_assertions} assertions");
+                GetTree().Quit(0);
+                return;
+            }
             await PlayAndLook();
             await CheckHudVerdicts(); // VCardTableCheck.Hud: the seat badges over the match and the result badge.
             await PlayQuestionScenario();

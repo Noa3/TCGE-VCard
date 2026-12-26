@@ -300,6 +300,9 @@ public partial class App : Control
 
     private Control _screen = null!;
     private ScreenTransition _transition = null!;
+    private LoadingCurtain _curtain = null!;
+    /// <summary>0: no table is being opened; 1: the curtain is up and the table's scene loads; 2: it is loaded, the next ShowTable builds.</summary>
+    private int _tableState;
 
 
 
@@ -346,6 +349,7 @@ public partial class App : Control
 
 
         Callable.From(CheckAndroidDeckFolderAtStart).CallDeferred();
+        StartVCardPictures();
         SetAnchorsPreset(LayoutPreset.FullRect);
 
 
@@ -362,6 +366,7 @@ public partial class App : Control
 
 
         ClientPreferences.Load().ApplyDevice(includeWindow: !IsVisualCheck);
+        DeviceUi.ScaleMenus(GetTree().Root);
         Localization.UiLocalization.Initialize(ClientEdition.CommandLineLanguage ?? ClientPreferences.Load().Language);
 
 
@@ -509,6 +514,10 @@ public partial class App : Control
 
         _screen = new Control { SizeFlagsVertical = SizeFlags.ExpandFill }; root.AddChild(_screen);
         _transition = new ScreenTransition { Shown = () => _screen.GetChildCount() > 0 ? _screen.GetChild(0).GetType() : null }; AddChild(_transition);
+        _curtain = GD.Load<PackedScene>("res://Scenes/Frontend/LoadingCurtain.tscn").Instantiate<LoadingCurtain>(); AddChild(_curtain);
+        // Quietly, some seconds after the menu is up: the first lesson then finds catalogue and table scene loaded. Never in a scripted run.
+        if (UiLook.VCardOnly && !IsVisualCheck) GetTree().CreateTimer(6).Timeout += () => VCardLessonScreen.Warm(this);
+        _curtain.Failed += reason => { _status.Text = Localization.UiLocalization.Text("curtain.failed", reason); _status.AddThemeColorOverride("font_color", MatchStyle.Danger); };
 
 
 
@@ -666,8 +675,9 @@ public partial class App : Control
         login.LessonRequested += ShowTutorialPicker;
         login.HostRequested += ShowHostServer;
         login.QuickVCardRequested += ShowQuickVCardSetup;
-        login.DeckBuilderRequested += ShowDeckBuilder;
-        login.ReplaysRequested += ShowReplayBrowser;
+        login.OptionsRequested += OpenMainMenuOptions;
+        login.DeckBuilderRequested += () => _ = _curtain.RunSync("curtain.workshop", ShowDeckBuilder);
+        login.ReplaysRequested += () => _ = _curtain.RunSync("curtain.replays", ShowReplayBrowser);
         login.QuitRequested += OnClientCloseRequested;
 
 
@@ -850,7 +860,14 @@ public partial class App : Control
     /// The VCard lesson: the learner plays the first round of a real match against the VCard bot, offline, with
     /// the tutorial's veil over the table (<see cref="VCardLessonScreen"/>).
     /// </summary>
-    private void ShowVCardLesson(string lessonId = "first-show")
+    private void ShowVCardLesson(string lessonId = "first-show") =>
+        _ = _curtain.Run("curtain.lesson", async progress =>
+        {
+            await VCardLessonScreen.PrepareAsync(this, progress);
+            ShowVCardLessonNow(lessonId);
+        });
+
+    private void ShowVCardLessonNow(string lessonId)
     {
         CancelEntryAttempt();
         Clear(UiPalette.VCard);
@@ -861,9 +878,10 @@ public partial class App : Control
             Progress = VCardLessonProgress.Open(IsVisualCheck),
             // Pictures come the way a room's do: a button that opens the download dialog, which shows the plan and
             // waits for the player's consent. A scripted run never offers it.
-            OfferPictures = !IsVisualCheck,
+            OfferPictures = !IsVisualCheck && !VCardPictureFeed.Enabled,
         };
         _screen.AddChild(screen);
+        PromoteLessonPictures(lesson.LearnerDeck.Concat(lesson.SparringDeck));
         // Back to the picker, as the other lessons do.
         screen.Finished += ShowTutorialPicker;
         screen.NextLessonRequested += ShowVCardLesson;
@@ -1177,8 +1195,8 @@ public partial class App : Control
 
 
         _lobbyScreen.SignOutRequested += SignOutFromLobby;
-        _lobbyScreen.ReplaysRequested += ShowReplayBrowser;
-        _lobbyScreen.DeckBuilderRequested += ShowDeckBuilder;
+        _lobbyScreen.ReplaysRequested += () => _ = _curtain.RunSync("curtain.replays", ShowReplayBrowser);
+        _lobbyScreen.DeckBuilderRequested += () => _ = _curtain.RunSync("curtain.workshop", ShowDeckBuilder);
         _lobbyScreen.InviteFriendRequested += () =>
         {
             if (CanInviteHostedServer && _server is { } server)
@@ -4846,12 +4864,27 @@ public partial class App
 
 
 
+    private async Task OpenTableBehindCurtain()
+    {
+        try
+        {
+            await _curtain.Drawn();
+            await ScenePreload.LoadAsync(this, "res://Scenes/Match/MatchScreen.tscn", _curtain.SetProgress);
+            if (_tableState != 1 || !IsInsideTree()) return;
+            _tableState = 2; ShowTable();
+        }
+        catch (Exception exception) { GD.PushWarning($"table: {exception}"); }
+        // Still 2: nothing was built (the match ended, or the view is gone). The curtain must not stay.
+        if (_tableState != 0) { _tableState = 0; _curtain.Release(1); }
+    }
+
     private void ShowTable()
 
 
 
 
     {
+        var builtNow = false;
 
 
 
@@ -4862,6 +4895,7 @@ public partial class App
 
 
         {
+            if (_tableState != 0) { _tableState = 0; _curtain.Release(1); }
 
 
 
@@ -4912,6 +4946,16 @@ public partial class App
 
 
         {
+            // The table's 3D stage is built in one piece on this thread: the curtain is drawn first, and the progress panel of a
+            // hosted start goes away in the same frame, so the player never sees a gap between them.
+            if (_tableState == 0)
+            {
+                _tableState = 1; _curtain.Show("curtain.table"); HideHostProgress();
+                _ = OpenTableBehindCurtain();
+                return;
+            }
+            if (_tableState == 1) return;
+            _tableState = 0; builtNow = true;
 
 
 
@@ -4992,6 +5036,7 @@ public partial class App
 
         _matchScreen.ApplyPresence(_model.Presence);
         ContinueEmptyVCardPhase(sicht);
+        if (builtNow) _curtain.Release();
 
 
 

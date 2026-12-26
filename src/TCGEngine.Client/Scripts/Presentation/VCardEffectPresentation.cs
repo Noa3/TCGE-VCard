@@ -161,7 +161,6 @@ public static class VCardEffectPresentation
         // The explanation begins with the printed badge itself ("LOCK: ..."), so it stands alone.
         if (Badge(state) is not null) lines.Add(BadgeHelp(state, text));
         if (state.Refused) lines.Add(text("match.vcard.refused_line", [RefusalReason(state.RefusalCode!, text)]));
-        else if (state.Supported) lines.Add(text("match.vcard.supported", []));
         if (state.Locked) lines.Add(text("match.vcard.locked_help", []));
         return lines;
     }

@@ -26,6 +26,9 @@ public sealed partial record EditionLook(string Id, UiPalette Palette, string Ar
     /// <summary>The entry menu this edition builds (see <c>LoginScreen</c>); null: the shared menu.</summary>
     public string? EntryMenu { get; init; }
 
+    /// <summary>A scene of particles that falls in front of the entry menu's picture and behind its buttons (<see cref="MenuAmbience"/>); null shows none.</summary>
+    public string? AmbienceScene { get; init; }
+
     /// <summary>The table profile a match of this edition falls back to; null: the profile of the format.</summary>
     public string? DefaultTable { get; init; }
 

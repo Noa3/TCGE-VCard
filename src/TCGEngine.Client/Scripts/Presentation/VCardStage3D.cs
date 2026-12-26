@@ -87,8 +87,8 @@ public partial class VCardStage3D : Node3D
         AddChild(_frameRoot);
         UpdateCalm(Array.Empty<DuelFieldSlot>());
         ApplyTurn(_nearTurn);
-        ConnectBeat(); ConnectAnswers();
-        SetProcess(Moves);
+        ConnectBeat(); ConnectAnswers(); ConnectWorlds();
+        UpdateProcess();
     }
 
     /// <summary>The part of the table the floor's picture covers (<c>sizes.json</c>, <c>floor</c>).</summary>
@@ -241,6 +241,7 @@ public partial class VCardStage3D : Node3D
     private T Own<T>(T resource) where T : Resource { _resources.Add(resource); return resource; }
     public override void _ExitTree()
     {
+        ForgetWorlds();
         foreach (var resource in _resources) resource.Dispose();
         _resources.Clear();
         // The caches hold the disposed resources too; a stage that entered the tree again must build fresh ones.

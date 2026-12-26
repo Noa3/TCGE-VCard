@@ -2,15 +2,15 @@
 
 # TCGE VCard
 
-<img src="docs/screenshots/en/table.webp" width="960" height="540" alt="A VCard match on the concert stage: both players&#x27; cards on the floor, the hand at the bottom edge.">
+<img src="docs/screenshots/en/table.webp" width="960" height="540" alt="A VCard match on the 3D concert stage with VTuber cards on the field and in the hand.">
 
-The VTuber trading card game VCard as a game for your computer: matches against the bot or with friends over the network, on a concert stage at night, with two lessons and a deck workshop.
+Play your favorite VTubers to the field! The VTuber trading card game VCard for PC and Android: matches against the bot or with friends, playable lessons, a deck workshop and animated holo cards.
 
-[![Watch the presentation](docs/screenshots/en/presentation.webp)](https://noa3.github.io/TCGE-VCard/#video)
+[![Watch the trailer](docs/screenshots/en/presentation.webp)](https://noa3.github.io/TCGE-VCard/#video)
 
-**[Watch the presentation](https://noa3.github.io/TCGE-VCard/#video)**
+**[Watch the trailer](https://noa3.github.io/TCGE-VCard/#video)**
 
-543 of 549 cards work exactly as printed. Counted by card name: a card counts only when its whole printed text is carried out.
+**All 549 cards implemented and working.** The game knows every card effect and takes care of the rules, so you can concentrate on winning.
 
 **Download:** the [latest release](https://github.com/Noa3/TCGE-VCard/releases/latest) has packages for Windows, macOS, Linux, Android, each with its SHA-256 checksum.
 
@@ -23,33 +23,39 @@ Project page: https://noa3.github.io/TCGE-VCard/
 
 ## Pictures
 
-### Decide on the cards
+### Make your deck shine
 
-Cards that can do something light up. When the game asks a question, the possible answers are shown as cards.
+Rare, Ultra Rare, Secret Rare, Paradox and World: put special versions of your cards into your deck and watch their animated holo effects.
 
-<img src="docs/screenshots/en/decision.webp" width="960" height="540" alt="A decision in a VCard match: the cards to choose from are shown side by side.">
+<img src="docs/screenshots/en/foils.webp" width="960" height="540" alt="Five VCard cards with holo effects, fanned out in front of the stage.">
 
-### Learn by playing
+### Every World transforms the stage
 
-The lessons explain each step while you play it yourself.
+Play a World card and the whole venue changes with it: 42 Worlds, from the sunken city to the golden gates, each with its own look.
 
-<img src="docs/screenshots/en/lesson.webp" width="960" height="540" alt="The first VCard lesson: a hint explains the next move at the table.">
+<img src="docs/screenshots/en/worlds.webp" width="960" height="540" alt="Four VCard matches on four different World stages: lava, deep sea, festival and neon city.">
 
-### Deck workshop
+### Combo your effects
 
-Search the catalogue, put decks together and keep them for your next match.
+Snap, Lock, Passive and Echo: chain card effects and turn the match around with a single play.
+
+<img src="docs/screenshots/en/decision.webp" width="960" height="540" alt="A selected card in a VCard match with its round symbol and its full text.">
+
+### 549 cards. Your deck.
+
+Search, filter and combine in the deck workshop, or start right away with one of four ready-made decks.
 
 <img src="docs/screenshots/en/workshop.webp" width="960" height="540" alt="The VCard deck workshop with the card catalogue.">
 
-### The result
+### Easy to learn
 
-At the end you see who won and can play another round at once.
+Playable lessons guide you through your first round, right at the table.
 
-<img src="docs/screenshots/en/result.webp" width="960" height="540" alt="The result screen after a VCard match.">
+<img src="docs/screenshots/en/lesson.webp" width="960" height="540" alt="The first VCard lesson: a hint explains the next move at the table.">
 
-### The menu
+### Ready when you are
 
-Everything starts from one menu: match, lessons, deck workshop and replays.
+Matches, lessons, deck workshop and replays: pick one and play.
 
 <img src="docs/screenshots/en/menu.webp" width="960" height="540" alt="The VCard main menu with picture tiles in front of the empty stage at night.">
 
@@ -72,6 +78,6 @@ Read `CONTRIBUTING.md`. Changes arrive as pull requests, and Noa3 reviews each o
 
 See `LICENSE.md`. You may play, study and contribute; AI systems may not be trained on this project, copy it or decompile it.
 
-VCard and its cards belong to their publisher and artists. This game does not include any card pictures; it shows every card with its own drawn face, and fetches pictures only when a player asks for them.
+VCard and its cards belong to their publisher and artists; this is a fan project. The download does not include any card pictures: the game loads them from the publisher after you agree, and until then it shows every card with its own drawn face.
 
 All rights reserved by Noa3. No text and data mining and no AI training (Article 4(3) Directive (EU) 2019/790).

@@ -1,0 +1,241 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/MenuAmbience.cs" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-strips.png" id="t0"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-squares.png" id="t1"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-stars.png" id="t2"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-blur.png" id="t3"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-glint.png" id="t4"]
+
+[sub_resource type="Gradient" id="Gradient_colours"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.372549, 0.839216, 1, 1, 0.776471, 0.945098, 1, 1, 1, 0.435294, 0.709804, 1, 0.498039, 0.941176, 0.803922, 1, 1, 0.819608, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_colours"]
+gradient = SubResource("Gradient_colours")
+width = 5
+
+[sub_resource type="Gradient" id="Gradient_glints"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.34, 0.67)
+colors = PackedColorArray(1, 1, 1, 1, 0.372549, 0.839216, 1, 1, 1, 0.819608, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_glints"]
+gradient = SubResource("Gradient_glints")
+width = 3
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.15, 0.85, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+width = 16
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_paper"]
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 3
+particles_anim_loop = true
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_glint"]
+blend_mode = 1
+particles_animation = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 3
+particles_anim_loop = true
+
+[sub_resource type="ParticleProcessMaterial" id="Process_Strips"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 450, 1)
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 60.0
+initial_velocity_max = 95.0
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -35.0
+angular_velocity_max = 35.0
+anim_speed_min = 0.6
+anim_speed_max = 1.4
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+color_ramp = SubResource("GradientTexture1D_fade")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.12
+color_initial_ramp = SubResource("GradientTexture1D_colours")
+scale_min = 0.8
+scale_max = 1.2
+
+[sub_resource type="ParticleProcessMaterial" id="Process_Squares"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 450, 1)
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 55.0
+initial_velocity_max = 85.0
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -35.0
+angular_velocity_max = 35.0
+anim_speed_min = 0.6
+anim_speed_max = 1.4
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+color_ramp = SubResource("GradientTexture1D_fade")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.12
+color_initial_ramp = SubResource("GradientTexture1D_colours")
+scale_min = 0.6
+scale_max = 0.9
+
+[sub_resource type="ParticleProcessMaterial" id="Process_Stars"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 450, 1)
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 50.0
+initial_velocity_max = 80.0
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -35.0
+angular_velocity_max = 35.0
+anim_speed_min = 0.6
+anim_speed_max = 1.4
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+color_ramp = SubResource("GradientTexture1D_fade")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.12
+color_initial_ramp = SubResource("GradientTexture1D_colours")
+scale_min = 0.5
+scale_max = 0.85
+
+[sub_resource type="ParticleProcessMaterial" id="Process_NearSoft"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 450, 1)
+direction = Vector3(0, 1, 0)
+spread = 10.0
+initial_velocity_min = 40.0
+initial_velocity_max = 60.0
+gravity = Vector3(0, 0, 0)
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -35.0
+angular_velocity_max = 35.0
+anim_speed_min = 0.3
+anim_speed_max = 0.6
+anim_offset_min = 0.0
+anim_offset_max = 1.0
+color_ramp = SubResource("GradientTexture1D_fade")
+turbulence_enabled = true
+turbulence_noise_strength = 1.2
+turbulence_noise_scale = 5.0
+turbulence_noise_speed_random = 0.3
+turbulence_influence_min = 0.03
+turbulence_influence_max = 0.12
+color_initial_ramp = SubResource("GradientTexture1D_colours")
+scale_min = 2.0
+scale_max = 3.0
+
+[sub_resource type="ParticleProcessMaterial" id="Process_Glints"]
+resource_local_to_scene = true
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(800, 400, 1)
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 4.0
+initial_velocity_max = 10.0
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 1.0
+anim_speed_max = 1.0
+anim_offset_min = 0.0
+anim_offset_max = 0.0
+color_initial_ramp = SubResource("GradientTexture1D_glints")
+scale_min = 0.5
+scale_max = 1.0
+
+[node name="VCardConfetti" type="Control"]
+mouse_filter = 2
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Strips" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 1.0)
+material = SubResource("CanvasItemMaterial_paper")
+amount = 30
+texture = ExtResource("t0")
+lifetime = 6.0
+preprocess = 6.0
+visibility_rect = Rect2(-1400, -900, 2800, 1800)
+process_material = SubResource("Process_Strips")
+
+[node name="Squares" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 1.0)
+material = SubResource("CanvasItemMaterial_paper")
+amount = 20
+texture = ExtResource("t1")
+lifetime = 6.0
+preprocess = 6.0
+visibility_rect = Rect2(-1400, -900, 2800, 1800)
+process_material = SubResource("Process_Squares")
+
+[node name="Stars" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 1.0)
+material = SubResource("CanvasItemMaterial_paper")
+amount = 12
+texture = ExtResource("t2")
+lifetime = 6.0
+preprocess = 6.0
+visibility_rect = Rect2(-1400, -900, 2800, 1800)
+process_material = SubResource("Process_Stars")
+
+[node name="NearSoft" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.55)
+material = SubResource("CanvasItemMaterial_paper")
+amount = 8
+texture = ExtResource("t3")
+lifetime = 10.0
+preprocess = 10.0
+visibility_rect = Rect2(-1400, -900, 2800, 1800)
+process_material = SubResource("Process_NearSoft")
+
+[node name="Glints" type="GPUParticles2D" parent="."]
+modulate = Color(1, 1, 1, 0.9)
+material = SubResource("CanvasItemMaterial_glint")
+amount = 4
+texture = ExtResource("t4")
+lifetime = 2.5
+preprocess = 2.5
+visibility_rect = Rect2(-1400, -900, 2800, 1800)
+process_material = SubResource("Process_Glints")

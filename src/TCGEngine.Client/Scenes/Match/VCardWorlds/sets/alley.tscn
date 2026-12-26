@@ -1,0 +1,96 @@
+[gd_scene format=3]
+
+[ext_resource type="Material" path="res://Assets/VCardWorlds/materials/prop.tres" id="1"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/easel.obj" id="2"]
+[ext_resource type="Mesh" path="res://Assets/VCardWorlds/models/stall.obj" id="3"]
+
+[sub_resource type="MultiMesh" id="many_0"]
+transform_format = 1
+instance_count = 8
+mesh = ExtResource("2")
+buffer = PackedFloat32Array(0.0579, 0.0000, -0.6821, 12.5101, 0.0000, 0.6846, 0.0000, -0.9000, 0.6821, 0.0000, 0.0579, 2.1880, 0.1710, 0.0000, -0.3830, 9.7774, 0.0000, 0.4195, 0.0000, -0.9000, 0.3830, 0.0000, 0.1710, -5.6383, 0.1872, 0.0000, -0.3797, 9.7682, 0.0000, 0.4234, 0.0000, -0.9000, 0.3797, 0.0000, 0.1872, -1.9303, -0.0718, 0.0000, -0.4131, 9.7873, 0.0000, 0.4193, 0.0000, -0.9000, 0.4131, 0.0000, -0.0718, 0.7373, 0.0853, 0.0000, 0.6929, -12.6580, 0.0000, 0.6981, 0.0000, -0.9000, -0.6929, 0.0000, 0.0853, -1.8899, 0.2286, 0.0000, 0.4105, -9.7950, 0.0000, 0.4699, 0.0000, -0.9000, -0.4105, 0.0000, 0.2286, -5.6111, 0.0616, 0.0000, 0.4808, -9.8676, 0.0000, 0.4848, 0.0000, -0.9000, -0.4808, 0.0000, 0.0616, -1.8155, 0.0910, 0.0000, 0.4681, -9.7256, 0.0000, 0.4769, 0.0000, -0.9000, -0.4681, 0.0000, 0.0910, 0.9822)
+
+[sub_resource type="MultiMesh" id="many_1"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(-0.0774, 0.0000, -0.6470, 11.7764, 0.0000, 0.6516, 0.0000, -0.9000, 0.6470, 0.0000, -0.0774, -1.2984, -0.1627, 0.0000, 0.6168, -11.6607, 0.0000, 0.6379, 0.0000, -0.9000, -0.6168, 0.0000, -0.1627, 1.6339)
+
+[sub_resource type="MultiMesh" id="many_2"]
+transform_format = 1
+instance_count = 8
+mesh = ExtResource("2")
+buffer = PackedFloat32Array(-0.0816, 0.0000, -0.6220, 12.2034, 0.0000, 0.6273, 0.0000, -0.9000, 0.6220, 0.0000, -0.0816, -6.2453, -0.0078, 0.0000, -0.4161, 9.8137, 0.0000, 0.4162, 0.0000, -0.9000, 0.4161, 0.0000, -0.0078, -0.6181, -0.0328, 0.0000, -0.4036, 9.7201, 0.0000, 0.4050, 0.0000, -0.9000, 0.4036, 0.0000, -0.0328, 2.0704, 0.2483, 0.0000, -0.4139, 9.8253, 0.0000, 0.4826, 0.0000, -0.9000, 0.4139, 0.0000, 0.2483, 5.6502, -0.1636, 0.0000, 0.5498, -11.7656, 0.0000, 0.5736, 0.0000, -0.9000, -0.5498, 0.0000, -0.1636, 6.3182, -0.1202, 0.0000, 0.4626, -9.8137, 0.0000, 0.4780, 0.0000, -0.9000, -0.4626, 0.0000, -0.1202, -0.6741, -0.1973, 0.0000, 0.4274, -9.8436, 0.0000, 0.4708, 0.0000, -0.9000, -0.4274, 0.0000, -0.1973, 2.2357, -0.1574, 0.0000, 0.3528, -9.7851, 0.0000, 0.3863, 0.0000, -0.9000, -0.3528, 0.0000, -0.1574, 5.8666)
+
+[sub_resource type="MultiMesh" id="many_3"]
+transform_format = 1
+instance_count = 2
+mesh = ExtResource("3")
+buffer = PackedFloat32Array(0.1228, 0.0000, -0.5938, 11.7891, 0.0000, 0.6063, 0.0000, -0.9000, 0.5938, 0.0000, 0.1228, 6.0420, 0.1260, 0.0000, 0.4909, -12.1260, 0.0000, 0.5068, 0.0000, -0.9000, -0.4909, 0.0000, 0.1260, -5.8617)
+
+
+; The surroundings of a VCard World: alley. Made by the art tools (VCardWorlds/make.py) from the props of props.py.
+; Big pieces stand among the audience (the Clear* markers make room, their gizmo size is the radius); Detail* is hidden
+; at the lowest quality. VCardStage3D.Worlds raises them from the pit when the World is played.
+
+[node name="Surroundings" type="Node3D"]
+
+[node name="Main" type="Node3D" parent="."]
+
+[node name="Detail" type="Node3D" parent="."]
+
+[node name="Easel0" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_0")
+
+[node name="Stall1" type="MultiMeshInstance3D" parent="Main"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_1")
+
+[node name="Easel2" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_2")
+
+[node name="Stall3" type="MultiMeshInstance3D" parent="Detail"]
+material_override = ExtResource("1")
+cast_shadow = 0
+instance_shader_parameters/sway = 0.0
+multimesh = SubResource("many_3")
+
+[node name="Clear1" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.776, -0.9, -1.298)
+gizmo_extents = 1.11
+
+[node name="Clear2" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.510, -0.9, 2.188)
+gizmo_extents = 1.16
+
+[node name="Clear3" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.789, -0.9, 6.042)
+gizmo_extents = 1.06
+
+[node name="Clear4" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.203, -0.9, -6.245)
+gizmo_extents = 1.08
+
+[node name="Clear5" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.661, -0.9, 1.634)
+gizmo_extents = 1.10
+
+[node name="Clear6" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.658, -0.9, -1.890)
+gizmo_extents = 1.17
+
+[node name="Clear7" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.126, -0.9, -5.862)
+gizmo_extents = 0.93
+
+[node name="Clear8" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -11.766, -0.9, 6.318)
+gizmo_extents = 1.02
