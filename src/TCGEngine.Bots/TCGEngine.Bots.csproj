@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Bots depend only on the rules core and the game modules they can play. There is deliberately
+    no reference to Godot, to a network stack, or to a UI: a bot must be playable in a test, in a
+    dedicated server, and in a match replay tool without any of them. Every module a bot exists
+    for is referenced, because the server picks the bot from the game it seats: a game without a
+    referenced bot has a seat that submits actions no engine accepts. Games/<Game>/ holds one game's
+    bot and helpers, with its reference in Games/<Game>/<Game>.props.
+  -->
+
+  <PropertyGroup>
+    <RootNamespace>TCGEngine.Bots</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TCGEngine.Core\TCGEngine.Core.csproj" />
+  </ItemGroup>
+
+  <!--
+    Games/<Game>/ holds what serves one game only. Each <Game>.props adds that folder's files and the game's
+    references; TcgeGames (Directory.Build.props) chooses which are imported.
+  -->
+  <ItemGroup>
+    <Compile Remove="Games/**" />
+  </ItemGroup>
+  <Import Project="Games/VCard/VCard.props" Condition="$(TcgeGames.Contains(';vcard;')) And Exists('$(MSBuildThisFileDirectory)Games/VCard/VCard.props')" />
+
+</Project>

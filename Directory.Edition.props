@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- This tree is the TCGE VCard edition of TCGE. Directory.Build.props reads the edition from here. -->
+  <PropertyGroup>
+    <TcgeEdition>vcard</TcgeEdition>
+    <Version>1.0.0</Version>
+  </PropertyGroup>
+
+</Project>

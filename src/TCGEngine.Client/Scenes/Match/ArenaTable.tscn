@@ -1,0 +1,226 @@
+[gd_scene load_steps=39 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/ArenaTable.cs" id="1"]
+[ext_resource type="Shader" path="res://Shaders/confluence-table.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-albedo.png" id="3"]
+
+[ext_resource type="PackedScene" path="res://Assets/Environment/confluence-sanctum.glb" id="4"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Match/PolygonTable.tscn" id="5"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Match/OpponentHands3D.tscn" id="6"]
+
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-normal.png" id="7"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-orm.png" id="8"]
+
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-albedo.png" id="9"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-normal.png" id="10"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-orm.png" id="28_basalt"]
+[ext_resource type="PackedScene" path="res://Assets/Environment/confluence-centre.glb" id="12"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/DuelCornerModules.tscn" id="13"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedNatureInset.tscn" id="14"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedTidalInset.tscn" id="15"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedEmberInset.tscn" id="16"]
+
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedSwampInset.tscn" id="17"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedRuinGarden.tscn" id="18"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/SharedSunlitInset.tscn" id="19"]
+[ext_resource type="Shader" path="res://Shaders/confluence-surround.gdshader" id="20"]
+[ext_resource type="PackedScene" path="res://Assets/Environment/moor-seam.glb" id="21"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/duel-strata.png" id="22"]
+[ext_resource type="PackedScene" path="res://Scenes/Match/duel-promontories.tscn" id="23"]
+[ext_resource type="ArrayMesh" path="res://Assets/Environment/Stone/duel-court-lips.obj" id="24_lips"]
+[ext_resource type="Shader" path="res://Shaders/duel-court-lip.gdshader" id="25_lip_shader"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/duel-cutstone-response.png" id="26_response"]
+[ext_resource type="Sky" path="res://Assets/Environment/Stone/duel-skylight.tres" id="27_sky"]
+
+[sub_resource type="ShaderMaterial" id="court_edge"]
+shader = ExtResource("25_lip_shader")
+shader_parameter/stone = ExtResource("3")
+shader_parameter/stone_normal = ExtResource("7")
+shader_parameter/stone_orm = ExtResource("8")
+
+[sub_resource type="ShaderMaterial" id="surround_material"]
+shader = ExtResource("20")
+shader_parameter/duel_strata = ExtResource("22")
+shader_parameter/stone = ExtResource("9")
+shader_parameter/stone_normal = ExtResource("10")
+shader_parameter/stone_orm = ExtResource("28_basalt")
+
+[sub_resource type="PlaneMesh" id="surround_mesh"]
+material = SubResource("surround_material")
+size = Vector2(144, 144)
+subdivide_width = 95
+subdivide_depth = 95
+
+[sub_resource type="Environment" id="environment"]
+sky = ExtResource("27_sky")
+background_mode = 1
+background_color = Color(0.028, 0.045, 0.065, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.65, 0.77, 0.86, 1)
+ambient_light_energy = 0.65
+tonemap_mode = 3
+glow_enabled = true
+glow_intensity = 0.24
+glow_bloom = 0.0
+glow_hdr_threshold = 1.3
+ssao_intensity = 1.35
+ssao_radius = 0.45
+ssao_light_affect = 0.3
+
+[sub_resource type="ShaderMaterial" id="surface"]
+shader = ExtResource("2")
+shader_parameter/cutstone_response = ExtResource("26_response")
+shader_parameter/duel_strata = ExtResource("22")
+shader_parameter/stone = ExtResource("3")
+shader_parameter/stone_normal = ExtResource("7")
+shader_parameter/stone_orm = ExtResource("8")
+
+[sub_resource type="PlaneMesh" id="table"]
+material = SubResource("surface")
+size = Vector2(22, 14)
+subdivide_width = 96
+subdivide_depth = 64
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+albedo_color = Color(0.34, 0.24, 0.12, 1)
+metallic = 0.65
+roughness = 0.45
+
+[sub_resource type="StandardMaterial3D" id="dark"]
+albedo_color = Color(0.09, 0.135, 0.16, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="plinth"]
+material = SubResource("dark")
+size = Vector3(22.8, 0.55, 14.8)
+
+[sub_resource type="BoxMesh" id="rail"]
+material = SubResource("brass")
+size = Vector3(0.12, 0.14, 14.2)
+
+[sub_resource type="TorusMesh" id="pedestal"]
+material = SubResource("brass")
+inner_radius = 0.6
+outer_radius = 0.68
+rings = 32
+ring_segments = 8
+
+[node name="ArenaTable" type="Node3D"]
+script = ExtResource("1")
+
+[node name="DuelCorners" parent="." instance=ExtResource("13")]
+
+[node name="SharedCentre" parent="." instance=ExtResource("12")]
+visible = false
+
+[node name="SharedNatureInset" parent="." instance=ExtResource("14")]
+visible = false
+
+[node name="SharedTidalInset" parent="." instance=ExtResource("15")]
+visible = false
+
+[node name="SharedEmberInset" parent="." instance=ExtResource("16")]
+visible = false
+
+[node name="SharedSwampInset" parent="." instance=ExtResource("17")]
+visible = false
+
+[node name="SharedSunlitInset" parent="." instance=ExtResource("19")]
+visible = false
+
+[node name="MoorSeam" parent="." instance=ExtResource("21")]
+visible = false
+
+[node name="NearLandforms" parent="." instance=ExtResource("23")]
+visible = false
+position = Vector3(10.48, 0.18, 2.75)
+rotation_degrees = Vector3(0, 180, 0)
+
+[node name="Blue" parent="NearLandforms" index="1"]
+position = Vector3(-0.14, 0, 0)
+
+[node name="Red" parent="NearLandforms" index="3"]
+position = Vector3(-0.14, 0, 0)
+
+[node name="FarLandforms" parent="." instance=ExtResource("23")]
+visible = false
+position = Vector3(10.48, 0.18, -2.75)
+
+[node name="Blue" parent="FarLandforms" index="1"]
+position = Vector3(0.14, 0, 0)
+
+[node name="Red" parent="FarLandforms" index="3"]
+position = Vector3(0.14, 0, 0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("environment")
+
+[node name="Camera" type="Camera3D" parent="."]
+position = Vector3(0, 17.5, 10.5)
+rotation_degrees = Vector3(-59.04, 0, 0)
+current = true
+fov = 58.0
+near = 0.1
+far = 70.0
+
+[node name="KeyLight" type="DirectionalLight3D" parent="."]
+rotation_degrees = Vector3(-65, -25, 0)
+light_color = Color(1, 0.94, 0.81, 1)
+light_energy = 1.3
+light_specular = 1.2
+shadow_enabled = true
+shadow_contact_shadows_allow = true
+shadow_contact_shadows_blur = 1.0
+directional_shadow_mode = 0
+directional_shadow_max_distance = 40.0
+
+[node name="RimLight" type="OmniLight3D" parent="."]
+position = Vector3(-9, 4, -3)
+light_color = Color(0.25, 0.73, 0.81, 1)
+light_energy = 2.0
+light_specular = 1.0
+omni_range = 13.0
+
+[node name="StoneSurround" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.82, 0)
+mesh = SubResource("surround_mesh")
+
+[node name="SharedRuinGarden" parent="." instance=ExtResource("18")]
+
+[node name="Base" type="MeshInstance3D" parent="."]
+position = Vector3(0, -0.3, 0)
+mesh = SubResource("plinth")
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+mesh = SubResource("table")
+
+[node name="CourtStoneLips" type="MeshInstance3D" parent="."]
+mesh = ExtResource("24_lips")
+material_override = SubResource("court_edge")
+visible = false
+
+[node name="LeftRail" type="MeshInstance3D" parent="."]
+position = Vector3(-11.1, 0.01, 0)
+mesh = SubResource("rail")
+
+[node name="RightRail" type="MeshInstance3D" parent="."]
+position = Vector3(11.1, 0.01, 0)
+mesh = SubResource("rail")
+
+[node name="NearSeal" type="MeshInstance3D" parent="."]
+position = Vector3(-9.5, 0.1, 5.3)
+mesh = SubResource("pedestal")
+
+[node name="FarSeal" type="MeshInstance3D" parent="."]
+position = Vector3(-9.5, 0.1, -5.3)
+mesh = SubResource("pedestal")
+
+[node name="Dressing" parent="." instance=ExtResource("4")]
+
+[node name="PolygonTable" parent="." instance=ExtResource("5")]
+
+[node name="Cards" type="Node3D" parent="."]
+
+[node name="OpponentHands" parent="." instance=ExtResource("6")]

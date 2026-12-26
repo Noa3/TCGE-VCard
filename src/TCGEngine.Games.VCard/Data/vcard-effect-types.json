@@ -1,0 +1,8246 @@
+{
+ "formatVersion": "1",
+ "catalogueDataVersion": "vcard-ffe98de25d2e",
+ "contentHash": "vcard-fx-8f45eb127c75",
+ "generator": "tools/vcard/extract_effect_types.py",
+ "labels": {
+  "Vt": [
+   "Snap",
+   "Lock",
+   "Passive",
+   "Echo"
+  ],
+  "Mascot": [
+   "Snap",
+   "Lock",
+   "Passive",
+   "Echo"
+  ],
+  "Support": [
+   "Boost",
+   "Ally",
+   "Reinforcement"
+  ],
+  "World": []
+ },
+ "counts": {
+  "cards": 549,
+  "byLabel": {
+   "Ally": 23,
+   "Boost": 42,
+   "Echo": 35,
+   "Lock": 149,
+   "Passive": 83,
+   "Reinforcement": 17,
+   "Snap": 157,
+   "none": 43
+  },
+  "byKind": {
+   "Mascot": {
+    "Echo": 35,
+    "Lock": 51,
+    "Passive": 34,
+    "Snap": 92
+   },
+   "Support": {
+    "Ally": 23,
+    "Boost": 42,
+    "Reinforcement": 17
+   },
+   "Vt": {
+    "Lock": 98,
+    "Passive": 49,
+    "Snap": 65,
+    "none": 1
+   },
+   "World": {
+    "none": 42
+   }
+  },
+  "byMethod": {
+   "errata": 12,
+   "none-printed": 42,
+   "ocr": 413,
+   "plate-colour": 2,
+   "plate-colour+ocr": 80
+  },
+  "textPrefixes": {
+   "Lock on Ally": 8,
+   "Passive on Ally": 6
+  },
+  "textClassDecisions": {
+   "flavour": 1,
+   "rule": 18
+  }
+ },
+ "cards": [
+  {
+   "id": "vcard:aw-001",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/CottontailVA.png"
+   }
+  },
+  {
+   "id": "vcard:aw-004",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Fluffer.png"
+   }
+  },
+  {
+   "id": "vcard:aw-005",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/CyYu-Shark-Mode.png"
+   }
+  },
+  {
+   "id": "vcard:aw-008",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/B-Shark-mode.png"
+   }
+  },
+  {
+   "id": "vcard:aw-009",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/FREAM.png"
+   }
+  },
+  {
+   "id": "vcard:aw-012",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Spike.png"
+   }
+  },
+  {
+   "id": "vcard:aw-013",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Captain-Hannah.png"
+   }
+  },
+  {
+   "id": "vcard:aw-016",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/First-Mate-Ollie.png"
+   }
+  },
+  {
+   "id": "vcard:aw-017",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Laimu.png"
+   }
+  },
+  {
+   "id": "vcard:aw-020",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Limon.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:aw-021",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Poseidon.png"
+   }
+  },
+  {
+   "id": "vcard:aw-024",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Ikamaru.png"
+   }
+  },
+  {
+   "id": "vcard:aw-025",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Rainhoe.png"
+   }
+  },
+  {
+   "id": "vcard:aw-028",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Pool-Party-Droid.png"
+   }
+  },
+  {
+   "id": "vcard:aw-029",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Spite.png"
+   }
+  },
+  {
+   "id": "vcard:aw-032",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Rawr-xD.png"
+   }
+  },
+  {
+   "id": "vcard:aw-033",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Yenko.png"
+   }
+  },
+  {
+   "id": "vcard:aw-036",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Bunnerd.png"
+   }
+  },
+  {
+   "id": "vcard:aw-037",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Akumi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-040",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Onifan.png"
+   }
+  },
+  {
+   "id": "vcard:aw-041",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Yuzu-Lady-of-the-Lake.png"
+   }
+  },
+  {
+   "id": "vcard:aw-044",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Koga.png"
+   }
+  },
+  {
+   "id": "vcard:aw-045",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/deme.png"
+   }
+  },
+  {
+   "id": "vcard:aw-048",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Boomi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-049",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/FeFe.png"
+   }
+  },
+  {
+   "id": "vcard:aw-052",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Feet-Feet.png"
+   }
+  },
+  {
+   "id": "vcard:aw-053",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Heavenly.png"
+   }
+  },
+  {
+   "id": "vcard:aw-056",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Freakbot.png"
+   }
+  },
+  {
+   "id": "vcard:aw-057",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/KokoNuts.png"
+   }
+  },
+  {
+   "id": "vcard:aw-060",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Axel.png"
+   }
+  },
+  {
+   "id": "vcard:aw-061",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/obkatiekat.png"
+   }
+  },
+  {
+   "id": "vcard:aw-064",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Kattens.png"
+   }
+  },
+  {
+   "id": "vcard:aw-065",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Egg.png"
+   }
+  },
+  {
+   "id": "vcard:aw-068",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Yolk.png"
+   }
+  },
+  {
+   "id": "vcard:aw-069",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Shylily.png"
+   }
+  },
+  {
+   "id": "vcard:aw-072",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Spoof.png"
+   }
+  },
+  {
+   "id": "vcard:aw-073",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/SquChan.png"
+   }
+  },
+  {
+   "id": "vcard:aw-076",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Pokatto.png"
+   }
+  },
+  {
+   "id": "vcard:aw-077",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Totless.png"
+   }
+  },
+  {
+   "id": "vcard:aw-080",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Shocked-Mimi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-081",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Ghost-Trickywi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-084",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Trickster.png"
+   }
+  },
+  {
+   "id": "vcard:aw-085",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Spring-Bao.png"
+   }
+  },
+  {
+   "id": "vcard:aw-088",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Baobble-Buddy.png"
+   }
+  },
+  {
+   "id": "vcard:aw-089",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/FroggyLoch.png"
+   }
+  },
+  {
+   "id": "vcard:aw-092",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Froglodytes.png"
+   }
+  },
+  {
+   "id": "vcard:aw-093",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Juniper-Actias.png"
+   }
+  },
+  {
+   "id": "vcard:aw-096",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Baby-Moth.png"
+   }
+  },
+  {
+   "id": "vcard:aw-097",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Garden-Keeper-Sky.png"
+   }
+  },
+  {
+   "id": "vcard:aw-100",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Haze.png"
+   }
+  },
+  {
+   "id": "vcard:aw-101",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Milky.png"
+   }
+  },
+  {
+   "id": "vcard:aw-104",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "errata",
+   "ocr": "BRJ",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Astro.png"
+   }
+  },
+  {
+   "id": "vcard:aw-105",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/OniKanzei.png"
+   }
+  },
+  {
+   "id": "vcard:aw-108",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Nobu.png"
+   }
+  },
+  {
+   "id": "vcard:aw-109",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Porcelainmaid.png"
+   }
+  },
+  {
+   "id": "vcard:aw-112",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Blockheads.png"
+   }
+  },
+  {
+   "id": "vcard:aw-113",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Sansin.png"
+   }
+  },
+  {
+   "id": "vcard:aw-116",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Forest-Ollie.png"
+   }
+  },
+  {
+   "id": "vcard:aw-117",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Gardener-Shoto.png"
+   }
+  },
+  {
+   "id": "vcard:aw-120",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Guildie.png"
+   }
+  },
+  {
+   "id": "vcard:aw-121",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Suko.png"
+   }
+  },
+  {
+   "id": "vcard:aw-124",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Sukopath.png"
+   }
+  },
+  {
+   "id": "vcard:aw-125",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Toma.png"
+   }
+  },
+  {
+   "id": "vcard:aw-128",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Tomaniac.png"
+   }
+  },
+  {
+   "id": "vcard:aw-129",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Campfire-Buffpup.png"
+   }
+  },
+  {
+   "id": "vcard:aw-132",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Burnt-Pup.png"
+   }
+  },
+  {
+   "id": "vcard:aw-133",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Camila.png"
+   }
+  },
+  {
+   "id": "vcard:aw-136",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Cimp.png"
+   }
+  },
+  {
+   "id": "vcard:aw-137",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Chachayourvmom.png"
+   }
+  },
+  {
+   "id": "vcard:aw-140",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Cutie-Pie.png"
+   }
+  },
+  {
+   "id": "vcard:aw-141",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Gambler-Dya-Rikku.png"
+   }
+  },
+  {
+   "id": "vcard:aw-144",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Giga-Gamblin.png"
+   }
+  },
+  {
+   "id": "vcard:aw-145",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Elly.png"
+   }
+  },
+  {
+   "id": "vcard:aw-148",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Bandit-And-Ace.png"
+   }
+  },
+  {
+   "id": "vcard:aw-149",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Ikumi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-152",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Guumi.png"
+   }
+  },
+  {
+   "id": "vcard:aw-153",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Lucy-Pyre.png"
+   }
+  },
+  {
+   "id": "vcard:aw-156",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Dark-Demonite.png"
+   }
+  },
+  {
+   "id": "vcard:aw-157",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Nanoless.png"
+   }
+  },
+  {
+   "id": "vcard:aw-160",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Yakimono.png"
+   }
+  },
+  {
+   "id": "vcard:aw-161",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Sun-Goddess-Silvervale.png"
+   }
+  },
+  {
+   "id": "vcard:aw-164",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Petal-Pals.png"
+   }
+  },
+  {
+   "id": "vcard:aw-165",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Vei.png"
+   }
+  },
+  {
+   "id": "vcard:aw-168",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Gary.png"
+   }
+  },
+  {
+   "id": "vcard:aw-169",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Vexoria-the-Sun-Eater.png"
+   }
+  },
+  {
+   "id": "vcard:aw-172",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Cleo.png"
+   }
+  },
+  {
+   "id": "vcard:aw-173",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/AICANDII.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:aw-176",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Labchat.png"
+   }
+  },
+  {
+   "id": "vcard:aw-177",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/AmaLee.png"
+   }
+  },
+  {
+   "id": "vcard:aw-180",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Scuffling.png"
+   }
+  },
+  {
+   "id": "vcard:aw-181",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Arielle.png"
+   }
+  },
+  {
+   "id": "vcard:aw-184",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Glowstick.png"
+   }
+  },
+  {
+   "id": "vcard:aw-185",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Crowki.png"
+   }
+  },
+  {
+   "id": "vcard:aw-188",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/DAD-Doki-Amber-Doge.png"
+   }
+  },
+  {
+   "id": "vcard:aw-189",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Ein.png"
+   }
+  },
+  {
+   "id": "vcard:aw-192",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Bro.png"
+   }
+  },
+  {
+   "id": "vcard:aw-193",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Lord-Aethelstan.png"
+   }
+  },
+  {
+   "id": "vcard:aw-196",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Metal-Bradley.png"
+   }
+  },
+  {
+   "id": "vcard:aw-197",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Numi-40.png"
+   }
+  },
+  {
+   "id": "vcard:aw-200",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Benson.png"
+   }
+  },
+  {
+   "id": "vcard:aw-201",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Nyanners.png"
+   }
+  },
+  {
+   "id": "vcard:aw-204",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Goro.png"
+   }
+  },
+  {
+   "id": "vcard:aw-205",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Saruei.png"
+   }
+  },
+  {
+   "id": "vcard:aw-208",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Cerberus.png"
+   }
+  },
+  {
+   "id": "vcard:aw-209",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/UNCOMMONS/Vienna.png"
+   }
+  },
+  {
+   "id": "vcard:aw-212",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/MASCOTS/Noodle.png"
+   }
+  },
+  {
+   "id": "vcard:aw-213",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Shimmering-Depths.png"
+   }
+  },
+  {
+   "id": "vcard:aw-214",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Crystal-Cove.png"
+   }
+  },
+  {
+   "id": "vcard:aw-215",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Cosmic-Lighthouse.png"
+   }
+  },
+  {
+   "id": "vcard:aw-216",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Power-Grid.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:aw-217",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Sacred-Grove.png"
+   }
+  },
+  {
+   "id": "vcard:aw-218",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Spring-Path.png"
+   }
+  },
+  {
+   "id": "vcard:aw-219",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Crimson-Festival.png"
+   }
+  },
+  {
+   "id": "vcard:aw-220",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Strombolian-Cradle.png"
+   }
+  },
+  {
+   "id": "vcard:aw-221",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Service-Corridor.png"
+   }
+  },
+  {
+   "id": "vcard:aw-222",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Vaulted-Treasury.png"
+   }
+  },
+  {
+   "id": "vcard:aw-223",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Grand-Quarter.png"
+   }
+  },
+  {
+   "id": "vcard:aw-224",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Velvet-Concord.png"
+   }
+  },
+  {
+   "id": "vcard:aw-225",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Sporelit-Cavern.png"
+   }
+  },
+  {
+   "id": "vcard:aw-226",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Sweet-Doughmain.png"
+   }
+  },
+  {
+   "id": "vcard:aw-227",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "gold box [150, 613, 246, 639]:",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/WORLDS/Konbini.png"
+   }
+  },
+  {
+   "id": "vcard:aw-228",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Press-Your-Luck.png"
+   }
+  },
+  {
+   "id": "vcard:aw-229",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Pyro-Baddie.png"
+   }
+  },
+  {
+   "id": "vcard:aw-230",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Bibimbap.png"
+   }
+  },
+  {
+   "id": "vcard:aw-231",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Brick-by-Brick.png"
+   }
+  },
+  {
+   "id": "vcard:aw-232",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Cyanide-Chans-Revenge.png"
+   }
+  },
+  {
+   "id": "vcard:aw-233",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Soaked-in-Happiness.png"
+   }
+  },
+  {
+   "id": "vcard:aw-234",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Catatonic.png"
+   }
+  },
+  {
+   "id": "vcard:aw-235",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/World-Premiere.png"
+   }
+  },
+  {
+   "id": "vcard:aw-236",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Fourplay.png"
+   }
+  },
+  {
+   "id": "vcard:aw-237",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Underworld.png"
+   }
+  },
+  {
+   "id": "vcard:aw-238",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Pretty-Privilege.png"
+   }
+  },
+  {
+   "id": "vcard:aw-239",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Hot-Pot.png"
+   }
+  },
+  {
+   "id": "vcard:aw-240",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Out-to-Pasture.png"
+   }
+  },
+  {
+   "id": "vcard:aw-241",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Massive-Legend.png"
+   }
+  },
+  {
+   "id": "vcard:aw-242",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Tit-for-Tat.png"
+   }
+  },
+  {
+   "id": "vcard:aw-243",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Academic-Advisor.png"
+   }
+  },
+  {
+   "id": "vcard:aw-244",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Restraining-Order.png"
+   }
+  },
+  {
+   "id": "vcard:aw-245",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Critical-Condition.png"
+   }
+  },
+  {
+   "id": "vcard:aw-246",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/GG-EZ.png"
+   }
+  },
+  {
+   "id": "vcard:aw-247",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Lets-Play.png"
+   }
+  },
+  {
+   "id": "vcard:aw-248",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Gassing-Up.png"
+   }
+  },
+  {
+   "id": "vcard:aw-249",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Splash-Damage.png"
+   }
+  },
+  {
+   "id": "vcard:aw-250",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Awakened_Worlds/unlimited/SUPPORTS/Swaggers-Helmet.png"
+   }
+  },
+  {
+   "id": "vcard:dc-001",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Aquwa.png"
+   }
+  },
+  {
+   "id": "vcard:dc-004",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Atlas.png"
+   }
+  },
+  {
+   "id": "vcard:dc-005",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Bikini-Ikumi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-008",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Abyssal-Guumi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-009",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Momote.png"
+   }
+  },
+  {
+   "id": "vcard:dc-012",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Woodchat.png"
+   }
+  },
+  {
+   "id": "vcard:dc-013",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Suto.png"
+   }
+  },
+  {
+   "id": "vcard:dc-016",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Tonie.png"
+   }
+  },
+  {
+   "id": "vcard:dc-017",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Wet-FeFe.png"
+   }
+  },
+  {
+   "id": "vcard:dc-020",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Rancid-&-Glitchy.png"
+   }
+  },
+  {
+   "id": "vcard:dc-021",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Alluux.png"
+   }
+  },
+  {
+   "id": "vcard:dc-024",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Toany.png"
+   }
+  },
+  {
+   "id": "vcard:dc-025",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Heavenly.png"
+   }
+  },
+  {
+   "id": "vcard:dc-028",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Chillbot.png"
+   }
+  },
+  {
+   "id": "vcard:dc-029",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Kairyu-Crocodile.png"
+   }
+  },
+  {
+   "id": "vcard:dc-032",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Little-Croc.png"
+   }
+  },
+  {
+   "id": "vcard:dc-033",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Rosedoodle.png"
+   }
+  },
+  {
+   "id": "vcard:dc-036",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Beepu.png"
+   }
+  },
+  {
+   "id": "vcard:dc-037",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Sykkuno.png"
+   }
+  },
+  {
+   "id": "vcard:dc-040",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/SykkCat.png"
+   }
+  },
+  {
+   "id": "vcard:dc-041",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/FREAM.png"
+   }
+  },
+  {
+   "id": "vcard:dc-044",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Spike.png"
+   }
+  },
+  {
+   "id": "vcard:dc-045",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/FroggyLoch.png"
+   }
+  },
+  {
+   "id": "vcard:dc-048",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Froglodytes.png"
+   }
+  },
+  {
+   "id": "vcard:dc-049",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/K9KURO.png"
+   }
+  },
+  {
+   "id": "vcard:dc-052",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Whisper.png"
+   }
+  },
+  {
+   "id": "vcard:dc-053",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/SmugAlana.png"
+   }
+  },
+  {
+   "id": "vcard:dc-056",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Smuggler.png"
+   }
+  },
+  {
+   "id": "vcard:dc-057",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Spite.png"
+   }
+  },
+  {
+   "id": "vcard:dc-060",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Rawr-xD.png"
+   }
+  },
+  {
+   "id": "vcard:dc-061",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/GX-Aura.png"
+   }
+  },
+  {
+   "id": "vcard:dc-064",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Rambit.png"
+   }
+  },
+  {
+   "id": "vcard:dc-065",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Arielle.png"
+   }
+  },
+  {
+   "id": "vcard:dc-068",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Glowsticks.png"
+   }
+  },
+  {
+   "id": "vcard:dc-069",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Bao-The-Whale.png"
+   }
+  },
+  {
+   "id": "vcard:dc-072",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Baobble-Buddy.png"
+   }
+  },
+  {
+   "id": "vcard:dc-073",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Idol-Yenko.png"
+   }
+  },
+  {
+   "id": "vcard:dc-076",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Bunnerd.png"
+   }
+  },
+  {
+   "id": "vcard:dc-077",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Raijin-Yocci.png"
+   }
+  },
+  {
+   "id": "vcard:dc-080",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Onifan.png"
+   }
+  },
+  {
+   "id": "vcard:dc-081",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "QM",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Zentreya.png"
+   }
+  },
+  {
+   "id": "vcard:dc-084",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Geckos.png"
+   }
+  },
+  {
+   "id": "vcard:dc-085",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Diamond-Heist-Elly.png"
+   }
+  },
+  {
+   "id": "vcard:dc-088",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Bandit-&-Ace.png"
+   }
+  },
+  {
+   "id": "vcard:dc-089",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Geega.png"
+   }
+  },
+  {
+   "id": "vcard:dc-092",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Boris.png"
+   }
+  },
+  {
+   "id": "vcard:dc-093",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Grimmi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-096",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Gaspar-&-Skelter.png"
+   }
+  },
+  {
+   "id": "vcard:dc-097",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Space-Invader-Juniper.png"
+   }
+  },
+  {
+   "id": "vcard:dc-100",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Unidentified-Flying-Moth.png"
+   }
+  },
+  {
+   "id": "vcard:dc-101",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Tob.png"
+   }
+  },
+  {
+   "id": "vcard:dc-104",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Batsard-Cat.png"
+   }
+  },
+  {
+   "id": "vcard:dc-105",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Camila.png"
+   }
+  },
+  {
+   "id": "vcard:dc-108",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Cimp.png"
+   }
+  },
+  {
+   "id": "vcard:dc-109",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Chaos-Queen-Trickywi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-112",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Trickywi's-Ghosts.png"
+   }
+  },
+  {
+   "id": "vcard:dc-113",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Clumsy-Totless.png"
+   }
+  },
+  {
+   "id": "vcard:dc-116",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Clumsy-Mimi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-117",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/CottontailVA.png"
+   }
+  },
+  {
+   "id": "vcard:dc-120",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Fluffer.png"
+   }
+  },
+  {
+   "id": "vcard:dc-121",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Crimson-Bloom.png"
+   }
+  },
+  {
+   "id": "vcard:dc-124",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/H4ND-0325.png"
+   }
+  },
+  {
+   "id": "vcard:dc-125",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Dokibird.png"
+   }
+  },
+  {
+   "id": "vcard:dc-128",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Jovial-Dokiment.png"
+   }
+  },
+  {
+   "id": "vcard:dc-129",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Evil-Buffpup.png"
+   }
+  },
+  {
+   "id": "vcard:dc-132",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Evil-Pup.png"
+   }
+  },
+  {
+   "id": "vcard:dc-133",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Giwi.png"
+   }
+  },
+  {
+   "id": "vcard:dc-136",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Wiggler.png"
+   }
+  },
+  {
+   "id": "vcard:dc-137",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Michi-Mochievee.png"
+   }
+  },
+  {
+   "id": "vcard:dc-140",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Jared.png"
+   }
+  },
+  {
+   "id": "vcard:dc-141",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Nihmune.png"
+   }
+  },
+  {
+   "id": "vcard:dc-144",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Benson.png"
+   }
+  },
+  {
+   "id": "vcard:dc-145",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Nyanners.png"
+   }
+  },
+  {
+   "id": "vcard:dc-148",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Goro.png"
+   }
+  },
+  {
+   "id": "vcard:dc-149",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Rainhoe.png"
+   }
+  },
+  {
+   "id": "vcard:dc-152",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/MEGACORP-Droid.png"
+   }
+  },
+  {
+   "id": "vcard:dc-153",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Saiiren.png"
+   }
+  },
+  {
+   "id": "vcard:dc-156",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Squishies.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:dc-157",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Saruei.png"
+   }
+  },
+  {
+   "id": "vcard:dc-160",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/GZ-MG0-Harbinger.png"
+   }
+  },
+  {
+   "id": "vcard:dc-161",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Shoto.png"
+   }
+  },
+  {
+   "id": "vcard:dc-164",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/The-Guildies.png"
+   }
+  },
+  {
+   "id": "vcard:dc-165",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Shylily.png"
+   }
+  },
+  {
+   "id": "vcard:dc-168",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Spoof.png"
+   }
+  },
+  {
+   "id": "vcard:dc-169",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Vexoria-The-Sun-Eater.png"
+   }
+  },
+  {
+   "id": "vcard:dc-172",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Cleo.png"
+   }
+  },
+  {
+   "id": "vcard:dc-173",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/AmaLee.png"
+   }
+  },
+  {
+   "id": "vcard:dc-176",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Scuffling.png"
+   }
+  },
+  {
+   "id": "vcard:dc-177",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Chibidoki.png"
+   }
+  },
+  {
+   "id": "vcard:dc-180",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Chat.png"
+   }
+  },
+  {
+   "id": "vcard:dc-181",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/CyFy.png"
+   }
+  },
+  {
+   "id": "vcard:dc-184",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Bee.png"
+   }
+  },
+  {
+   "id": "vcard:dc-185",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Dreamer-Vienna.png"
+   }
+  },
+  {
+   "id": "vcard:dc-188",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Dreamer-Cosmate.png"
+   }
+  },
+  {
+   "id": "vcard:dc-189",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Golden-Hour-DyaRikku.png"
+   }
+  },
+  {
+   "id": "vcard:dc-192",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Golden-Blin.png"
+   }
+  },
+  {
+   "id": "vcard:dc-193",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Laimu.png"
+   }
+  },
+  {
+   "id": "vcard:dc-196",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Limón.png"
+   }
+  },
+  {
+   "id": "vcard:dc-197",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Lord-Aethelstan.png"
+   }
+  },
+  {
+   "id": "vcard:dc-200",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Cherub-Bradley.png"
+   }
+  },
+  {
+   "id": "vcard:dc-201",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Luciel.png"
+   }
+  },
+  {
+   "id": "vcard:dc-204",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Heavenite.png"
+   }
+  },
+  {
+   "id": "vcard:dc-205",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Maiden-in-Heaven.png"
+   }
+  },
+  {
+   "id": "vcard:dc-208",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Monoway-to-Heaven.png"
+   }
+  },
+  {
+   "id": "vcard:dc-209",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Milky.png"
+   }
+  },
+  {
+   "id": "vcard:dc-212",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Astro.png"
+   }
+  },
+  {
+   "id": "vcard:dc-213",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Nyannie.png"
+   }
+  },
+  {
+   "id": "vcard:dc-216",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Goonie.png"
+   }
+  },
+  {
+   "id": "vcard:dc-217",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Reine-of-the-Sacred-Light.png"
+   }
+  },
+  {
+   "id": "vcard:dc-220",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Foxcalibur.png"
+   }
+  },
+  {
+   "id": "vcard:dc-221",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Sakura-Dragon-Silvervale.png"
+   }
+  },
+  {
+   "id": "vcard:dc-224",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Dragon-Pals.png"
+   }
+  },
+  {
+   "id": "vcard:dc-225",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/ShiaBun.png"
+   }
+  },
+  {
+   "id": "vcard:dc-228",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Bun.png"
+   }
+  },
+  {
+   "id": "vcard:dc-229",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/SquChan.png"
+   }
+  },
+  {
+   "id": "vcard:dc-232",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Pokattos-&-L.png"
+   }
+  },
+  {
+   "id": "vcard:dc-233",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Vei.png"
+   }
+  },
+  {
+   "id": "vcard:dc-236",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Gary.png"
+   }
+  },
+  {
+   "id": "vcard:dc-237",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/UNCOMMONS/Yuzu.png"
+   }
+  },
+  {
+   "id": "vcard:dc-240",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/MASCOTS/Lampchamps.png"
+   }
+  },
+  {
+   "id": "vcard:dc-241",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "gold box [362, 613, 450, 646]:",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Jade-Reflection.png"
+   }
+  },
+  {
+   "id": "vcard:dc-242",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Neon-Clawcade.png"
+   }
+  },
+  {
+   "id": "vcard:dc-243",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Morning-Wood.png"
+   }
+  },
+  {
+   "id": "vcard:dc-244",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Charred-Dominion.png"
+   }
+  },
+  {
+   "id": "vcard:dc-245",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Chestplate-Chamber.png"
+   }
+  },
+  {
+   "id": "vcard:dc-246",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Holy-Grail.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:dc-247",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Guilded-Paradox.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:dc-248",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Stream-Room.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:dc-249",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Goon-Cave.png"
+   }
+  },
+  {
+   "id": "vcard:dc-250",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/A-Kitchen.png"
+   }
+  },
+  {
+   "id": "vcard:dc-251",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/WORLDS/Shitposters-HQ.png"
+   }
+  },
+  {
+   "id": "vcard:dc-252",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Shift-D.png"
+   }
+  },
+  {
+   "id": "vcard:dc-253",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Two-Faced.png"
+   }
+  },
+  {
+   "id": "vcard:dc-254",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/The-Pass.png"
+   }
+  },
+  {
+   "id": "vcard:dc-255",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Playback-Error.png"
+   }
+  },
+  {
+   "id": "vcard:dc-256",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Lucky-Pull.png"
+   }
+  },
+  {
+   "id": "vcard:dc-257",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Sinful-Search.png"
+   }
+  },
+  {
+   "id": "vcard:dc-258",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Looking-(Respectfully).png"
+   }
+  },
+  {
+   "id": "vcard:dc-259",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Storyboard.png"
+   }
+  },
+  {
+   "id": "vcard:dc-260",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Dreamscape.png"
+   }
+  },
+  {
+   "id": "vcard:dc-261",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Secret-Recipe.png"
+   }
+  },
+  {
+   "id": "vcard:dc-262",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Chaos-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:dc-263",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Divine-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:dc-264",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/For-the-Alliance.png"
+   }
+  },
+  {
+   "id": "vcard:dc-265",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Narrator.png"
+   }
+  },
+  {
+   "id": "vcard:dc-266",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Neapolitan.png"
+   }
+  },
+  {
+   "id": "vcard:dc-267",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Frouge-Ambush.png"
+   }
+  },
+  {
+   "id": "vcard:dc-268",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Medicinal-Herbs.png"
+   }
+  },
+  {
+   "id": "vcard:dc-269",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Green-Gang.png"
+   }
+  },
+  {
+   "id": "vcard:dc-270",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Lesson-Learned.png"
+   }
+  },
+  {
+   "id": "vcard:dc-271",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Divine_Chaos/unlimited/SUPPORTS/Bard's-Favor.png"
+   }
+  },
+  {
+   "id": "vcard:fp-001",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Toany.png"
+   }
+  },
+  {
+   "id": "vcard:fp-002",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Alluux.png"
+   }
+  },
+  {
+   "id": "vcard:fp-005",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Purin.png"
+   }
+  },
+  {
+   "id": "vcard:fp-006",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Berry.png"
+   }
+  },
+  {
+   "id": "vcard:fp-009",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Pirate-Whisper.png"
+   }
+  },
+  {
+   "id": "vcard:fp-010",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/K9KURO.png"
+   }
+  },
+  {
+   "id": "vcard:fp-013",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Puddle-Pals.png"
+   }
+  },
+  {
+   "id": "vcard:fp-014",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Siren-Silvervale.png"
+   }
+  },
+  {
+   "id": "vcard:fp-017",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Smuggler.png"
+   }
+  },
+  {
+   "id": "vcard:fp-018",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/SmugAlana.png"
+   }
+  },
+  {
+   "id": "vcard:fp-021",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Sykkcat.png"
+   }
+  },
+  {
+   "id": "vcard:fp-022",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Sykkuno.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:fp-025",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Perry.png"
+   }
+  },
+  {
+   "id": "vcard:fp-026",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Melissa-Belladonna.png"
+   }
+  },
+  {
+   "id": "vcard:fp-029",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/The-T1Ms.png"
+   }
+  },
+  {
+   "id": "vcard:fp-030",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Projekt-Melody.png"
+   }
+  },
+  {
+   "id": "vcard:fp-033",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Scuffling.png"
+   }
+  },
+  {
+   "id": "vcard:fp-034",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/AmaLee.png"
+   }
+  },
+  {
+   "id": "vcard:fp-037",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Fluffer.png"
+   }
+  },
+  {
+   "id": "vcard:fp-038",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/CottontailVA.png"
+   }
+  },
+  {
+   "id": "vcard:fp-041",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "errata",
+   "ocr": "VAR",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Lucky,-Pip-and-Buck.png"
+   }
+  },
+  {
+   "id": "vcard:fp-042",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Crelly.png"
+   }
+  },
+  {
+   "id": "vcard:fp-045",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/BRO-NIN.png"
+   }
+  },
+  {
+   "id": "vcard:fp-046",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Kunoichi-Reine.png"
+   }
+  },
+  {
+   "id": "vcard:fp-049",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/SPIKE.png"
+   }
+  },
+  {
+   "id": "vcard:fp-050",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Fream.png"
+   }
+  },
+  {
+   "id": "vcard:fp-053",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Sashimi.png"
+   }
+  },
+  {
+   "id": "vcard:fp-054",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/MegalodonVT.png"
+   }
+  },
+  {
+   "id": "vcard:fp-057",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Chicken-Mono.png"
+   }
+  },
+  {
+   "id": "vcard:fp-058",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Azalea-Field-Nanoless.png"
+   }
+  },
+  {
+   "id": "vcard:fp-061",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Cleo.png"
+   }
+  },
+  {
+   "id": "vcard:fp-062",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Vexoria,-Queen-of-Thorns.png"
+   }
+  },
+  {
+   "id": "vcard:fp-065",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Glowstick.png"
+   }
+  },
+  {
+   "id": "vcard:fp-066",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Arielle.png"
+   }
+  },
+  {
+   "id": "vcard:fp-069",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Gwub-(&-the-Panko-pops).png"
+   }
+  },
+  {
+   "id": "vcard:fp-070",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Ebiko.png"
+   }
+  },
+  {
+   "id": "vcard:fp-073",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Baby-Moth.png"
+   }
+  },
+  {
+   "id": "vcard:fp-074",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Hunter's-Moon-Juniper.png"
+   }
+  },
+  {
+   "id": "vcard:fp-076",
+   "kind": "Vt",
+   "labels": [],
+   "method": "errata",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "PARADOX",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/PARADOXES/Hunter's-Moon-Juniper.png"
+   },
+   "textClass": "flavour"
+  },
+  {
+   "id": "vcard:fp-077",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Blood-Hands.png"
+   }
+  },
+  {
+   "id": "vcard:fp-078",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Layna.png"
+   }
+  },
+  {
+   "id": "vcard:fp-081",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Limón.png"
+   }
+  },
+  {
+   "id": "vcard:fp-082",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Laimu.png"
+   }
+  },
+  {
+   "id": "vcard:fp-085",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Woodchat.png"
+   }
+  },
+  {
+   "id": "vcard:fp-086",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Momotexx.png"
+   }
+  },
+  {
+   "id": "vcard:fp-089",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Spoof.png"
+   }
+  },
+  {
+   "id": "vcard:fp-090",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Shylily.png"
+   }
+  },
+  {
+   "id": "vcard:fp-093",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Geckos.png"
+   }
+  },
+  {
+   "id": "vcard:fp-094",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Eternal-Flamed-Zentreya.png"
+   }
+  },
+  {
+   "id": "vcard:fp-097",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Cimp.png"
+   }
+  },
+  {
+   "id": "vcard:fp-098",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Camila.png"
+   }
+  },
+  {
+   "id": "vcard:fp-101",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/ReBlin.png"
+   }
+  },
+  {
+   "id": "vcard:fp-102",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/DyaRikku-'n-Roll.png"
+   }
+  },
+  {
+   "id": "vcard:fp-105",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Noomba.png"
+   }
+  },
+  {
+   "id": "vcard:fp-106",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Numi.png"
+   }
+  },
+  {
+   "id": "vcard:fp-109",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Goro.png"
+   }
+  },
+  {
+   "id": "vcard:fp-110",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Nyanners.png"
+   }
+  },
+  {
+   "id": "vcard:fp-113",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Little-Bird-&-Ollie.png"
+   }
+  },
+  {
+   "id": "vcard:fp-114",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Goddess-Sansin.png"
+   }
+  },
+  {
+   "id": "vcard:fp-117",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Batsard.png"
+   }
+  },
+  {
+   "id": "vcard:fp-118",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Tob.png"
+   }
+  },
+  {
+   "id": "vcard:fp-121",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Koga.png"
+   }
+  },
+  {
+   "id": "vcard:fp-122",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Yuzu.png"
+   }
+  },
+  {
+   "id": "vcard:fp-125",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Atlas-Pup.png"
+   }
+  },
+  {
+   "id": "vcard:fp-126",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Gym-Buffpup.png"
+   }
+  },
+  {
+   "id": "vcard:fp-129",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Borgi.png"
+   }
+  },
+  {
+   "id": "vcard:fp-130",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/CyYu.png"
+   }
+  },
+  {
+   "id": "vcard:fp-133",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Rancid.png"
+   }
+  },
+  {
+   "id": "vcard:fp-134",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/FeFe.png"
+   }
+  },
+  {
+   "id": "vcard:fp-137",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Boo.png"
+   }
+  },
+  {
+   "id": "vcard:fp-138",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/heyimbee.png"
+   }
+  },
+  {
+   "id": "vcard:fp-141",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Shineitais.png"
+   }
+  },
+  {
+   "id": "vcard:fp-142",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/kson.png"
+   }
+  },
+  {
+   "id": "vcard:fp-145",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Demoknight.png"
+   }
+  },
+  {
+   "id": "vcard:fp-146",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Lucy-Pyre.png"
+   }
+  },
+  {
+   "id": "vcard:fp-149",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/DROID.png"
+   }
+  },
+  {
+   "id": "vcard:fp-150",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/MEGACORP-RAINHOE.png"
+   }
+  },
+  {
+   "id": "vcard:fp-153",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Gym-Rat-Guildie.png"
+   }
+  },
+  {
+   "id": "vcard:fp-154",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Gym-Bro-Shoto.png"
+   }
+  },
+  {
+   "id": "vcard:fp-157",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Chat.png"
+   }
+  },
+  {
+   "id": "vcard:fp-158",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Chibidoki.png"
+   }
+  },
+  {
+   "id": "vcard:fp-161",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Froog.png"
+   }
+  },
+  {
+   "id": "vcard:fp-162",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Apricot.png"
+   }
+  },
+  {
+   "id": "vcard:fp-165",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/HEN隊-NEKO.png"
+   }
+  },
+  {
+   "id": "vcard:fp-166",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Henya-the-Genius.png"
+   }
+  },
+  {
+   "id": "vcard:fp-169",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Nekomorph.png"
+   }
+  },
+  {
+   "id": "vcard:fp-170",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Lilyggoth.png"
+   }
+  },
+  {
+   "id": "vcard:fp-173",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Dark-Bradley.png"
+   }
+  },
+  {
+   "id": "vcard:fp-174",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Lord-Aethelstan.png"
+   }
+  },
+  {
+   "id": "vcard:fp-177",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Kattens.png"
+   }
+  },
+  {
+   "id": "vcard:fp-178",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/OBKHAOSKAT.png"
+   }
+  },
+  {
+   "id": "vcard:fp-181",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Jelly,-Lifelong-Companion.png"
+   }
+  },
+  {
+   "id": "vcard:fp-182",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Saeko.png"
+   }
+  },
+  {
+   "id": "vcard:fp-185",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Pokatto.png"
+   }
+  },
+  {
+   "id": "vcard:fp-186",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/SquChan.png"
+   }
+  },
+  {
+   "id": "vcard:fp-189",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Abyssal-Cosmate.png"
+   }
+  },
+  {
+   "id": "vcard:fp-190",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Abyssal-Vienna.png"
+   }
+  },
+  {
+   "id": "vcard:fp-193",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Baobble-Buddy.png"
+   }
+  },
+  {
+   "id": "vcard:fp-194",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Bao-The-Whale.png"
+   }
+  },
+  {
+   "id": "vcard:fp-197",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Cutie-Pie.png"
+   }
+  },
+  {
+   "id": "vcard:fp-198",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Chachayourvmom.png"
+   }
+  },
+  {
+   "id": "vcard:fp-201",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Catastrobean-Gary.png"
+   }
+  },
+  {
+   "id": "vcard:fp-202",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Black-Hole-Sun-Fufu.png"
+   }
+  },
+  {
+   "id": "vcard:fp-205",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Boris.png"
+   }
+  },
+  {
+   "id": "vcard:fp-206",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Templar-GEEGA.png"
+   }
+  },
+  {
+   "id": "vcard:fp-209",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Jared.png"
+   }
+  },
+  {
+   "id": "vcard:fp-210",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Michi-Mochievee.png"
+   }
+  },
+  {
+   "id": "vcard:fp-213",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Curator.png"
+   }
+  },
+  {
+   "id": "vcard:fp-214",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Snuffy.png"
+   }
+  },
+  {
+   "id": "vcard:fp-217",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Enlightened-Mimi.png"
+   }
+  },
+  {
+   "id": "vcard:fp-218",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Tenshi-Totless.png"
+   }
+  },
+  {
+   "id": "vcard:fp-221",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Tricky's-Twin-Snakes.png"
+   }
+  },
+  {
+   "id": "vcard:fp-222",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Goddess-Nephasis.png"
+   }
+  },
+  {
+   "id": "vcard:fp-225",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/MASCOTS/Onifan.png"
+   }
+  },
+  {
+   "id": "vcard:fp-226",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/UNCOMMONS/Yoclesh.png"
+   }
+  },
+  {
+   "id": "vcard:fp-229",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Sunken-City.png"
+   }
+  },
+  {
+   "id": "vcard:fp-230",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Kitty-Pool.png"
+   }
+  },
+  {
+   "id": "vcard:fp-231",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/The-Atrium.png"
+   }
+  },
+  {
+   "id": "vcard:fp-232",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Waifu-Gardens.png"
+   }
+  },
+  {
+   "id": "vcard:fp-233",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Molten-Outlet.png"
+   }
+  },
+  {
+   "id": "vcard:fp-234",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/The-Fire-Place.png"
+   }
+  },
+  {
+   "id": "vcard:fp-235",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Cyber-City.png"
+   }
+  },
+  {
+   "id": "vcard:fp-236",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/County-Fair.png"
+   }
+  },
+  {
+   "id": "vcard:fp-237",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Lab.png"
+   }
+  },
+  {
+   "id": "vcard:fp-238",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Station-8008-S.png"
+   }
+  },
+  {
+   "id": "vcard:fp-239",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Art-Block.png"
+   }
+  },
+  {
+   "id": "vcard:fp-240",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Withered-Hollow.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:fp-241",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Artist-Alley.png"
+   }
+  },
+  {
+   "id": "vcard:fp-242",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Golden-Gates.png"
+   }
+  },
+  {
+   "id": "vcard:fp-243",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/Cosplay-Closet.png"
+   }
+  },
+  {
+   "id": "vcard:fp-244",
+   "kind": "World",
+   "labels": [],
+   "method": "none-printed",
+   "ocr": "",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "WORLD",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/WORLDS/WIP.png"
+   }
+  },
+  {
+   "id": "vcard:fp-245",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Aggressive-Mutation.png"
+   }
+  },
+  {
+   "id": "vcard:fp-246",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Final-Saw.png"
+   }
+  },
+  {
+   "id": "vcard:fp-247",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Midnight-Snack.png"
+   }
+  },
+  {
+   "id": "vcard:fp-248",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Cosmic-Influence.png"
+   }
+  },
+  {
+   "id": "vcard:fp-249",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Rage-Quit.png"
+   }
+  },
+  {
+   "id": "vcard:fp-250",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Stacked-Formation.png"
+   }
+  },
+  {
+   "id": "vcard:fp-251",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Bag-of-Bricks.png"
+   }
+  },
+  {
+   "id": "vcard:fp-252",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Passive",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Cash-Withdraw.png"
+   }
+  },
+  {
+   "id": "vcard:fp-253",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Energy-Feedback.png"
+   }
+  },
+  {
+   "id": "vcard:fp-254",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Hot-Swap.png"
+   }
+  },
+  {
+   "id": "vcard:fp-255",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Penalty-Shot.png"
+   }
+  },
+  {
+   "id": "vcard:fp-256",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Elemental-Harmony.png"
+   }
+  },
+  {
+   "id": "vcard:fp-257",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Wild-Ride.png"
+   }
+  },
+  {
+   "id": "vcard:fp-258",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Rep-A-Rations.png"
+   }
+  },
+  {
+   "id": "vcard:fp-259",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Bust-Down.png"
+   }
+  },
+  {
+   "id": "vcard:fp-260",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Locked-Up.png"
+   }
+  },
+  {
+   "id": "vcard:fp-261",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Fractured_Paradox/unlimited/SUPPORTS/Time-Shift.png"
+   }
+  },
+  {
+   "id": "vcard:rs-001",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Rising_Stars/unlimited/UNCOMMONS/Monarch.png"
+   }
+  },
+  {
+   "id": "vcard:rs-004",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Bao-The-Whale.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-007",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Ebiko.png"
+   }
+  },
+  {
+   "id": "vcard:rs-010",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Foxyreine.png"
+   }
+  },
+  {
+   "id": "vcard:rs-013",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Froggyloch.png"
+   }
+  },
+  {
+   "id": "vcard:rs-016",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Megalodonvt.png"
+   }
+  },
+  {
+   "id": "vcard:rs-019",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Nyanners.png"
+   }
+  },
+  {
+   "id": "vcard:rs-022",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Shylily.png"
+   }
+  },
+  {
+   "id": "vcard:rs-025",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Buffpup.png"
+   }
+  },
+  {
+   "id": "vcard:rs-028",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Coqui.png"
+   }
+  },
+  {
+   "id": "vcard:rs-031",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Dokis-True-Form.png"
+   }
+  },
+  {
+   "id": "vcard:rs-034",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Laimu.png"
+   }
+  },
+  {
+   "id": "vcard:rs-037",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Meat.png"
+   }
+  },
+  {
+   "id": "vcard:rs-040",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Silvervale.png"
+   }
+  },
+  {
+   "id": "vcard:rs-043",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Tob.png"
+   }
+  },
+  {
+   "id": "vcard:rs-046",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Farmer-Vienna.png"
+   }
+  },
+  {
+   "id": "vcard:rs-049",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Fefe.png"
+   }
+  },
+  {
+   "id": "vcard:rs-052",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Lord-Aethelstan.png"
+   }
+  },
+  {
+   "id": "vcard:rs-055",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/University-Numi.png"
+   }
+  },
+  {
+   "id": "vcard:rs-058",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Punkalopi.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-061",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Akumi.png"
+   }
+  },
+  {
+   "id": "vcard:rs-064",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Pirate-Trickywi.png"
+   }
+  },
+  {
+   "id": "vcard:rs-067",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Sinder.png"
+   }
+  },
+  {
+   "id": "vcard:rs-070",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Yuzu.png"
+   }
+  },
+  {
+   "id": "vcard:rs-073",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Codemiko.png"
+   }
+  },
+  {
+   "id": "vcard:rs-076",
+   "kind": "Vt",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Cottontailva.png"
+   }
+  },
+  {
+   "id": "vcard:rs-079",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Cyyu.png"
+   }
+  },
+  {
+   "id": "vcard:rs-082",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Juniper-Actias.png"
+   }
+  },
+  {
+   "id": "vcard:rs-085",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Lucy-Pyre.png"
+   }
+  },
+  {
+   "id": "vcard:rs-088",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Quinn-Benet.png"
+   }
+  },
+  {
+   "id": "vcard:rs-091",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Rainhoe.png"
+   }
+  },
+  {
+   "id": "vcard:rs-094",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Sky.png"
+   }
+  },
+  {
+   "id": "vcard:rs-097",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Shoto.png"
+   }
+  },
+  {
+   "id": "vcard:rs-100",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Camila.png"
+   }
+  },
+  {
+   "id": "vcard:rs-103",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Dya-Rikku.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-106",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Fream.png"
+   }
+  },
+  {
+   "id": "vcard:rs-109",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Heavenly-Father.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-112",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Layna-Lazar.png"
+   }
+  },
+  {
+   "id": "vcard:rs-115",
+   "kind": "Vt",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Nanoless.png"
+   }
+  },
+  {
+   "id": "vcard:rs-118",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Sansin.png"
+   }
+  },
+  {
+   "id": "vcard:rs-121",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Totless.png"
+   }
+  },
+  {
+   "id": "vcard:rs-124",
+   "kind": "Vt",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "UNCOMMON",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/UNCOMMONS/Vei.png"
+   }
+  },
+  {
+   "id": "vcard:rs-127",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Monarch-Messenger-Clone.png"
+   }
+  },
+  {
+   "id": "vcard:rs-128",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Pestonini.png"
+   }
+  },
+  {
+   "id": "vcard:rs-129",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Gwub.png"
+   }
+  },
+  {
+   "id": "vcard:rs-130",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Bro.png"
+   }
+  },
+  {
+   "id": "vcard:rs-131",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Froglodyte.png"
+   }
+  },
+  {
+   "id": "vcard:rs-132",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Sashimi.png"
+   }
+  },
+  {
+   "id": "vcard:rs-133",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Goro.png"
+   }
+  },
+  {
+   "id": "vcard:rs-134",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Orca-Pup.png"
+   }
+  },
+  {
+   "id": "vcard:rs-135",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Pup.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-136",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Tad-And-Cannoli.png"
+   }
+  },
+  {
+   "id": "vcard:rs-137",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Dragoons.png"
+   }
+  },
+  {
+   "id": "vcard:rs-138",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Limon.png"
+   }
+  },
+  {
+   "id": "vcard:rs-139",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Meathead.png"
+   }
+  },
+  {
+   "id": "vcard:rs-140",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Petal-Pals.png"
+   }
+  },
+  {
+   "id": "vcard:rs-141",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Batsard-Cat.png"
+   }
+  },
+  {
+   "id": "vcard:rs-142",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Farmer-Cosmate.png"
+   }
+  },
+  {
+   "id": "vcard:rs-143",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Rancid.png"
+   }
+  },
+  {
+   "id": "vcard:rs-144",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Bradley.png"
+   }
+  },
+  {
+   "id": "vcard:rs-145",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Benson.png"
+   }
+  },
+  {
+   "id": "vcard:rs-146",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Chabbit.png"
+   }
+  },
+  {
+   "id": "vcard:rs-147",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Smolcci.png"
+   }
+  },
+  {
+   "id": "vcard:rs-148",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Tricky.png"
+   }
+  },
+  {
+   "id": "vcard:rs-149",
+   "kind": "Mascot",
+   "labels": [
+    "Echo"
+   ],
+   "method": "ocr",
+   "ocr": "ECHO",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Pyro-Pup.png"
+   }
+  },
+  {
+   "id": "vcard:rs-150",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Lampchamp.png"
+   }
+  },
+  {
+   "id": "vcard:rs-151",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Potat.png"
+   }
+  },
+  {
+   "id": "vcard:rs-152",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Fluffer.png"
+   }
+  },
+  {
+   "id": "vcard:rs-153",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/B.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-154",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Baby-Moth.png"
+   }
+  },
+  {
+   "id": "vcard:rs-155",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Demonite.png"
+   }
+  },
+  {
+   "id": "vcard:rs-156",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Electrobytes.png"
+   }
+  },
+  {
+   "id": "vcard:rs-157",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Droid.png"
+   }
+  },
+  {
+   "id": "vcard:rs-158",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Haze.png"
+   }
+  },
+  {
+   "id": "vcard:rs-159",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Guildie.png"
+   }
+  },
+  {
+   "id": "vcard:rs-160",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Cimp.png"
+   }
+  },
+  {
+   "id": "vcard:rs-161",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Chatblin.png"
+   }
+  },
+  {
+   "id": "vcard:rs-162",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://gamersupps.s3.us-east-2.amazonaws.com/VCARD/Rising_Stars/unlimited/MASCOTS/Spike.png"
+   }
+  },
+  {
+   "id": "vcard:rs-163",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Evilbot.png"
+   }
+  },
+  {
+   "id": "vcard:rs-164",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Chibi-Layna.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-165",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Nanomono.png"
+   }
+  },
+  {
+   "id": "vcard:rs-166",
+   "kind": "Mascot",
+   "labels": [
+    "Snap"
+   ],
+   "method": "ocr",
+   "ocr": "SNAP",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Ollie.png"
+   }
+  },
+  {
+   "id": "vcard:rs-167",
+   "kind": "Mascot",
+   "labels": [
+    "Passive"
+   ],
+   "method": "ocr",
+   "ocr": "PASSIVE",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Mimi.png"
+   }
+  },
+  {
+   "id": "vcard:rs-168",
+   "kind": "Mascot",
+   "labels": [
+    "Lock"
+   ],
+   "method": "ocr",
+   "ocr": "LOCK",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "MASCOT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/MASCOTS/Tenki.png"
+   }
+  },
+  {
+   "id": "vcard:rs-169",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Fire-Shield.png"
+   }
+  },
+  {
+   "id": "vcard:rs-170",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Water-Shield.png"
+   }
+  },
+  {
+   "id": "vcard:rs-171",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Grass-Shield.png"
+   }
+  },
+  {
+   "id": "vcard:rs-172",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Electric-Shield.png"
+   }
+  },
+  {
+   "id": "vcard:rs-173",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Platinum-Shield.png"
+   }
+  },
+  {
+   "id": "vcard:rs-174",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Fire-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:rs-175",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Water-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:rs-176",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Grass-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:rs-177",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Electric-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:rs-178",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Platinum-Guardian.png"
+   }
+  },
+  {
+   "id": "vcard:rs-179",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Harpoon.png"
+   }
+  },
+  {
+   "id": "vcard:rs-180",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Exposed.png"
+   }
+  },
+  {
+   "id": "vcard:rs-181",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Cyanide-Chan.png"
+   }
+  },
+  {
+   "id": "vcard:rs-182",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Happiness-Chan.png"
+   }
+  },
+  {
+   "id": "vcard:rs-183",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Snack-Cat.png"
+   }
+  },
+  {
+   "id": "vcard:rs-184",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Work-Life-Balance.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-185",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/White-Knight.png"
+   },
+   "textClass": "rule"
+  },
+  {
+   "id": "vcard:rs-186",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Butchers-Blade.png"
+   }
+  },
+  {
+   "id": "vcard:rs-187",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Doppelganger.png"
+   }
+  },
+  {
+   "id": "vcard:rs-188",
+   "kind": "Support",
+   "labels": [
+    "Boost"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "BOOST",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Double-Down.png"
+   }
+  },
+  {
+   "id": "vcard:rs-189",
+   "kind": "Support",
+   "labels": [
+    "Ally"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "ALLY",
+   "textPrefix": "Lock",
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Battle-Cry.png"
+   }
+  },
+  {
+   "id": "vcard:rs-190",
+   "kind": "Support",
+   "labels": [
+    "Reinforcement"
+   ],
+   "method": "plate-colour+ocr",
+   "ocr": "REINFORCEMENT",
+   "textPrefix": null,
+   "printing": {
+    "edition": "unlimited",
+    "rarity": "SUPPORT",
+    "art": "https://cdn.gamersupps.gg/VCARD/Rising_Stars/unlimited/SUPPORTS/Reaper.png"
+   }
+  }
+ ]
+}

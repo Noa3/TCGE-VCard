@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>tcgengine-server</AssemblyName>
+    <RootNamespace>TCGEngine.Server</RootNamespace>
+    <!--
+      The server is the authority for every match, so it hosts the engine directly rather than
+      talking to another process. That is what makes "one MatchEngine per match" enforceable: there is
+      exactly one place a match can exist.
+    -->
+    <InvariantGlobalization>true</InvariantGlobalization>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TCGEngine.Core/TCGEngine.Core.csproj" />
+    <ProjectReference Include="../TCGEngine.Bots/TCGEngine.Bots.csproj" />
+    <ProjectReference Include="../TCGEngine.Protocol/TCGEngine.Protocol.csproj" />
+</ItemGroup>
+
+  <!-- A module that offers itself is only offered if the program ships it, so each game the server
+       registers is referenced by its Games/<Game>/<Game>.props. -->
+  <!--
+    Games/<Game>/ holds what serves one game only. Each <Game>.props adds that folder's files and the game's
+    references; TcgeGames (Directory.Build.props) chooses which are imported.
+  -->
+  <ItemGroup>
+    <Compile Remove="Games/**" />
+  </ItemGroup>
+  <Import Project="Games/VCard/VCard.props" Condition="$(TcgeGames.Contains(';vcard;')) And Exists('$(MSBuildThisFileDirectory)Games/VCard/VCard.props')" />
+
+  <!-- The edition's name, data folder and default game: one file per edition. -->
+  <ItemGroup>
+    <Compile Remove="Editions/**" />
+    <Compile Include="Editions/ServerEdition.$(TcgeEdition).cs" />
+    <!-- An edition without another game's deck-text module carries the records the deck import passes on. -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="TCGEngine.Tests" />
+  </ItemGroup>
+
+</Project>

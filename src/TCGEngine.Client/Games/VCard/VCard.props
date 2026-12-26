@@ -1,0 +1,17 @@
+<Project>
+
+  <!--
+    VCard in the client: the rules module (its formats, goal points, table and game id) and the client code of its
+    table, stage, lessons, quick match and workshop. That code still lives under Scripts/ with VCard in its file name;
+    this file chooses it. In a single-game edition the VCard check scenes other than the table and lesson checks stay
+    out. Imported by TCGEngine.Client.csproj when TcgeGames lists vcard.
+  -->
+  <ItemGroup>
+    <Compile Include="Games/VCard/**/*.cs" />
+    <EmbeddedResource Include="Assets/Audio/Soundscape/vcard/party.json" LogicalName="TCGEngine.Client.VCardParty.json" />
+    <Compile Include="Scripts/**/*VCard*.cs" Exclude="Scripts/*Check*.cs;Scripts/*Probe*.cs;Scripts/*Repro*.cs;Scripts/*Smoke*.cs" Condition="'$(TcgeEdition)' != 'all'" />
+    <Compile Include="Scripts/VCardTableCheck*.cs;Scripts/VCardLessonCheck*.cs" Condition="'$(TcgeEdition)' != 'all'" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../../TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />
+  </ItemGroup>
+
+</Project>

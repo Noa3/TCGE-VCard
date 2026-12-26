@@ -1,0 +1,16 @@
+[gd_resource type="ORMMaterial3D" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-albedo.png" id="color"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-normal.png" id="normal"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/basalt-orm.png" id="orm"]
+
+[resource]
+albedo_color = Color(0.55, 0.62, 0.71, 1)
+metallic_specular = 0.25
+albedo_texture = ExtResource("color")
+normal_enabled = true
+normal_scale = 0.36
+normal_texture = ExtResource("normal")
+orm_texture = ExtResource("orm")
+uv1_triplanar = true
+uv1_scale = Vector3(0.59, 0.59, 0.59)

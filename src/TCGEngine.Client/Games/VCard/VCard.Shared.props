@@ -1,0 +1,10 @@
+<Project>
+  <!--
+    VCard's client code that still lives under Scripts/ with VCard in its file name: left out of the compile of every
+    edition, and chosen again by VCard.props where TcgeGames lists vcard. Imported by TCGEngine.Client.csproj for every
+    edition (an edition without VCard does not carry this file, and its export drops the import with it).
+  -->
+  <ItemGroup>
+    <Compile Remove="Scripts/**/*VCard*.cs" />
+  </ItemGroup>
+</Project>

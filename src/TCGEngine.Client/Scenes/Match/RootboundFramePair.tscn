@@ -1,0 +1,11 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Environment/RootboundFrame/rootbound-frame.glb" id="1"]
+
+[node name="RootboundFramePair" type="Node3D"]
+
+[node name="RootboundTrimLeft" parent="." instance=ExtResource("1")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -3.3, 0, 0)
+
+[node name="RootboundTrimRight" parent="." instance=ExtResource("1")]
+position = Vector3(3.3, 0, 0)

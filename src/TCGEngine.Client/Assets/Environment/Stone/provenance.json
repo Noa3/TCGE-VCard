@@ -1,0 +1,35 @@
+{
+  "source": "stone-material-atlas.png (not part of this edition)",
+  "provenance": "Original image-generated albedo; derived normals/roughness are approximate.",
+  "materials": [
+    {
+      "name": "slate",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "obsidian",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "brass",
+      "size": [
+        1024,
+        1024
+      ]
+    },
+    {
+      "name": "basalt",
+      "size": [
+        1024,
+        1024
+      ]
+    }
+  ],
+  "slate_source": "honed-slate-source.png (not part of this edition)"
+}

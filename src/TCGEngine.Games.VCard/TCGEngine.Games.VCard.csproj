@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      VCard TCG rules module. References TCGEngine.Core and the .NET base library, nothing else:
+      no Godot, no server, no client, and in particular no other game module. That is what keeps
+      another game's test from saying anything about VCard - the dependency edge does not exist.
+    -->
+    <RootNamespace>TCGEngine.Games.VCard</RootNamespace>
+    <AssemblyName>TCGEngine.Games.VCard</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\TCGEngine.Core\TCGEngine.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      The card catalogue ships as an embedded resource: names, sets, power levels, elements,
+      strength/weakness, the printed rules text and one art URL per printing. No images - card art
+      belongs to the artists and GamerSupps and is not part of the source.
+
+      A file rather than static C# because it is data. It is generated from the publisher's
+      published card list by the catalogue generator, and hand-editing is forbidden: the generator's
+      verify mode fails if the committed file differs from a fresh generation. The logical name is
+      pinned so the loader does not depend on the folder layout inside the assembly.
+    -->
+    <EmbeddedResource Include="Data\vcard-cards.json">
+      <LogicalName>TCGEngine.Games.VCard.Data.vcard-cards.json</LogicalName>
+    </EmbeddedResource>
+    <!--
+      The printed label of every rule card (Effect Type for VTubers and Mascots, subtype for Supports), read from
+      the publisher's card images by the effect-type extractor. Generated like the catalogue and bound
+      to its dataVersion; its check mode regenerates and diffs. No image is shipped, only the words on the label.
+    -->
+    <EmbeddedResource Include="Data\vcard-effect-types.json">
+      <LogicalName>TCGEngine.Games.VCard.Data.vcard-effect-types.json</LogicalName>
+    </EmbeddedResource>
+  </ItemGroup>
+
+</Project>

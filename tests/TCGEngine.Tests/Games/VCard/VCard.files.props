@@ -1,0 +1,8 @@
+<Project>
+
+  <!-- The VCard tests: the VCard lane, compiled by an edition whose TcgeGames lists the game. -->
+  <ItemGroup>
+    <TcgeTestFile Include="VCard/**/*.cs" Exclude="VCard/FullEdition/**" TcgeGame="vcard" />
+  </ItemGroup>
+
+</Project>

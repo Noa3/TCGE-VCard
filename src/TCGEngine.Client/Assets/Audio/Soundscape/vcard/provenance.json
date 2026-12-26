@@ -1,0 +1,219 @@
+{
+  "provenance": "Original composition and synthesis computed by the generator. No samples, no recordings, no generated takes, no third-party material.",
+  "generator": "build.py (not part of this edition)",
+  "authoring_numpy": "2.5.5",
+  "encoder": "ffmpeg libvorbis, quality 5",
+  "subjective_listening_approved": false,
+  "tempo": 124.01574803149606,
+  "key": "A minor",
+  "bars": 32,
+  "rate": 44100,
+  "channels": 2,
+  "levels": {
+    "Warmup": {
+      "lufs": -29.0,
+      "true_peak_dbtp": -16.2
+    },
+    "Groove": {
+      "lufs": -23.6,
+      "true_peak_dbtp": -12.2
+    },
+    "Show": {
+      "lufs": -21.8,
+      "true_peak_dbtp": -10.4
+    },
+    "Combat": {
+      "lufs": -25.7,
+      "true_peak_dbtp": -11.9
+    },
+    "MatchPoint": {
+      "lufs": -19.9,
+      "true_peak_dbtp": -8.6
+    },
+    "Finale": {
+      "lufs": -30.8,
+      "true_peak_dbtp": -18.6
+    }
+  },
+  "envelope_sha256": "718f86b8e3d8ef4cbdf0a20bdc75d5dbe15fc419e1b077ba7f7f7b9e23f8073e",
+  "bytes_together": 6979303,
+  "music": {
+    "pads": {
+      "sha256": "c337fcc48e6df3689a576e12ab11f4d89c7c093f14cc3f54313507e76be8b8f9",
+      "samples_sha256": "d0a1961aa37675cc2128bb73de52852f207216e7e12a49fb8f389c876a537e25",
+      "bytes": 1132220,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -29.5,
+      "true_peak_dbtp": -17.3,
+      "seam_step": 0.0022889599204063416,
+      "largest_step_inside": 0.016815779730677605,
+      "median_step_inside": 0.00218387134373188
+    },
+    "hats": {
+      "sha256": "80e4354cd13ba4968781ef086b6c15d721bbeef407c2ef37ae40728381a91cb1",
+      "samples_sha256": "489be4af9cac8b83cd8294dd1a588cc0f7142056ffea51982d931117b42fca5b",
+      "bytes": 1094276,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -34.7,
+      "true_peak_dbtp": -14.2,
+      "seam_step": 0.0023458637297153473,
+      "largest_step_inside": 0.0937903942540288,
+      "median_step_inside": 0.0025730691850185394
+    },
+    "kick": {
+      "sha256": "fe52014363c96578b6df17545190879452f5107291fc854d8fb32286f963415c",
+      "samples_sha256": "fda511e54d4b0d1364b09befb5868b9a40bb3688f6653422d07558c6984f8e8a",
+      "bytes": 211290,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -23.4,
+      "true_peak_dbtp": -13.8,
+      "seam_step": 0.0003283275291323662,
+      "largest_step_inside": 0.03181145340204239,
+      "median_step_inside": 0.0001885928213596344
+    },
+    "bass": {
+      "sha256": "ad4c8f7043afbcea80c19fc4520426ec48ea586792bc9301ecdf78fbbdb02970",
+      "samples_sha256": "5212faa58c32c11a6c7d4b5d941a38f7ba9c3b29e7a653b8ff4db2415b859fdb",
+      "bytes": 224487,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -26.0,
+      "true_peak_dbtp": -18.6,
+      "seam_step": 7.063150405883789e-06,
+      "largest_step_inside": 0.009863811545073986,
+      "median_step_inside": 0.00011071562767028809
+    },
+    "chords": {
+      "sha256": "219f0349d35d455ea4bc7316555c4f3c7b3aee0127b0f2bdbaddc9b3fdbbcd9b",
+      "samples_sha256": "91a79abb04deba369c4c852aefb9ab695009440c51e2ae8f77b16cbde6d19b6e",
+      "bytes": 1080274,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -29.5,
+      "true_peak_dbtp": -14.4,
+      "seam_step": 0.0022678400855511427,
+      "largest_step_inside": 0.030012480914592743,
+      "median_step_inside": 0.0023378804326057434
+    },
+    "lead": {
+      "sha256": "46707798fbf2dc1c36d877abc870522cd37b5b59412dcf0ac660b0e4e0905482",
+      "samples_sha256": "2d5dfa301c8bcf37747811ba5ba2ec41a386857285582ff0ee0202607211ecdf",
+      "bytes": 655680,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -30.4,
+      "true_peak_dbtp": -18.9,
+      "seam_step": 0.0002568678464740515,
+      "largest_step_inside": 0.02540995366871357,
+      "median_step_inside": 0.00261566779226996
+    },
+    "crowd": {
+      "sha256": "b9a857a25a5fa309c834536ce530d5ff50c4680e6b6a43b15a2de8e6b01f6ffd",
+      "samples_sha256": "d5f230cdf9f124581ed6d64a7ba339d993b36a608ffdba314c46cf14fa7f51f3",
+      "bytes": 1058785,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -34.1,
+      "true_peak_dbtp": -16.2,
+      "seam_step": 0.0004459107294678688,
+      "largest_step_inside": 0.051466792821884155,
+      "median_step_inside": 0.0018790424801409245
+    },
+    "riser": {
+      "sha256": "bb10f795b67b99e3277ca1d474bf09619c747e97483528b81b6e5a24e8fd09d5",
+      "samples_sha256": "a8abbc4c9f8dda56856a3c46d6c2004faa3f200860d525319246498b7791c558",
+      "bytes": 1072428,
+      "frames": 2731008,
+      "seconds": 61.92761904761905,
+      "lufs": -28.1,
+      "true_peak_dbtp": -15.6,
+      "seam_step": 0.01010654866695404,
+      "largest_step_inside": 0.035291312262415886,
+      "median_step_inside": 0.00510769709944725
+    },
+    "point-won": {
+      "sha256": "8fa2494c64d6277428c5d32ffdb0b0851b8c0313a8b67f88cadec2a2040f7f46",
+      "samples_sha256": "f403cdcc12906729f8467a72e65b391eeadb48987dd1c84e379efabbd50bdfa4",
+      "bytes": 70253,
+      "frames": 192024,
+      "seconds": 4.354285714285714,
+      "lufs": -19.3,
+      "true_peak_dbtp": -4.8
+    },
+    "point-lost": {
+      "sha256": "7bd558a037efd546bc435dcdf5a2808a1b2907172407dfb1a1b938e4d77447d3",
+      "samples_sha256": "261ff9cc02d0fefa8844504c96f6b7de41005b0f8fc5b55231dc66e1530fd6dd",
+      "bytes": 52091,
+      "frames": 170688,
+      "seconds": 3.8704761904761904,
+      "lufs": -21.6,
+      "true_peak_dbtp": -9.5
+    },
+    "victory": {
+      "sha256": "61c23ac16b6ea3b25ee5b2c262bd22435dd2e33bf2d24abf6b816e872da74b3a",
+      "samples_sha256": "c5ddbbd8a9e60c87fdd7d849b3f15dad40121b339238953a8888b03050f28d3d",
+      "bytes": 181925,
+      "frames": 448056,
+      "seconds": 10.16,
+      "lufs": -19.3,
+      "true_peak_dbtp": -6.0
+    },
+    "defeat": {
+      "sha256": "285c94a7c580efbe3546b6ed0c523c28b7fb451bcefe0b2a21eaabe47e730e49",
+      "samples_sha256": "d3c901d9d7f28387a7fe9bd5530d26691afd05e121df985419d17bf2c44b7f46",
+      "bytes": 145594,
+      "frames": 405384,
+      "seconds": 9.192380952380953,
+      "lufs": -22.0,
+      "true_peak_dbtp": -9.7
+    }
+  },
+  "files": {
+    "vcard/arrival.wav": {
+      "sha256": "f7a98638f5f7ecfde20f898becf716d2c1985707455e2f5af679a63af4e9a518",
+      "frames": 24365,
+      "seconds": 0.5524943310657596,
+      "peak": 0.55,
+      "rms": 0.16145655153845545
+    },
+    "vcard/reveal.wav": {
+      "sha256": "eae5f6be2ab9526071d2f97d9329dbcecd19db50de055c67e03bdfab815e84aa",
+      "frames": 16625,
+      "seconds": 0.376984126984127,
+      "peak": 0.55,
+      "rms": 0.16289680326596132
+    },
+    "vcard/stack.wav": {
+      "sha256": "2680fb6274bf1abdfef81e0eaffcdb11bc4fdc32cbbad76fd72612abcec81944",
+      "frames": 13759,
+      "seconds": 0.3119954648526077,
+      "peak": 0.55,
+      "rms": 0.1256827373618625
+    },
+    "vcard/attack.wav": {
+      "sha256": "e531cc2f7bf7beade6b2cf4b564ef62999c56e275d6009373cdb685830b9d2e0",
+      "frames": 13472,
+      "seconds": 0.3054875283446712,
+      "peak": 0.55,
+      "rms": 0.14615502410330028
+    },
+    "vcard/block.wav": {
+      "sha256": "a87af9db4fc32c2eed6891a883c36d042418010cad82e89ba98cf250ddf8bd51",
+      "frames": 10892,
+      "seconds": 0.24698412698412697,
+      "peak": 0.55,
+      "rms": 0.1124407615968543
+    },
+    "Soundscape/vcard/ambience.wav": {
+      "sha256": "71d5d80a13b25a846f6d734e85a5d105dd2a24ea4e1ca62ac1dd30725a81bc6f",
+      "frames": 176400,
+      "seconds": 8.0,
+      "peak": 0.4934865717583592,
+      "rms": 0.09550000000000002,
+      "boundary_step": 4.034779151895762e-05
+    }
+  }
+}

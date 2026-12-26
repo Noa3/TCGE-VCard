@@ -1,0 +1,22 @@
+{
+  "provenance": "Original synthetic compositions and circular spectral ambience. No external samples, recordings, copied melodies or proprietary assets.",
+  "generator": "build_soundscapes.py (not part of this edition)",
+  "authoring_numpy": "2.4.3",
+  "rate": 22050,
+  "channels": 2,
+  "pcm_bits": 16,
+  "purpose": "Profile-only atmosphere; no gameplay claims or card-conditioned information.",
+  "atmospheres": {
+    "neutral": "Restrained air"
+  },
+  "loops": {
+    "neutral/ambience.wav": {
+      "sha256": "d50ec3cca1ccd3dd3f5d1b3ad308955c34f240420fb02bf455c4692c81830074",
+      "frames": 176400,
+      "seconds": 8.0,
+      "peak": 0.47999511703848385,
+      "rms": 0.09605456017557046,
+      "boundary_step": 3.0518509475996325e-05
+    }
+  }
+}

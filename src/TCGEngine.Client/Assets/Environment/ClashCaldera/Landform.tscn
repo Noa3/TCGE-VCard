@@ -1,0 +1,65 @@
+[gd_scene load_steps=12 format=3]
+
+[ext_resource type="ArrayMesh" path="res://Assets/Environment/ClashCaldera/Cone.obj" id="1"]
+[ext_resource type="ArrayMesh" path="res://Assets/Environment/ClashCaldera/Glaze.obj" id="2"]
+[ext_resource type="ArrayMesh" path="res://Assets/Environment/ClashCaldera/Flow.obj" id="3"]
+[ext_resource type="Shader" path="res://Assets/Environment/ClashCaldera/Basalt.gdshader" id="4"]
+[ext_resource type="Shader" path="res://Assets/Environment/ClashCaldera/Melt.gdshader" id="5"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/ClashCaldera/Minerals.png" id="6"]
+
+[sub_resource type="ShaderMaterial" id="Basalt"]
+shader = ExtResource("4")
+shader_parameter/minerals = ExtResource("6")
+
+[sub_resource type="ShaderMaterial" id="Glassy"]
+shader = ExtResource("4")
+shader_parameter/minerals = ExtResource("6")
+shader_parameter/lining = 1.0
+
+[sub_resource type="ShaderMaterial" id="Lava"]
+resource_local_to_scene = true
+shader = ExtResource("5")
+shader_parameter/minerals = ExtResource("6")
+
+[sub_resource type="StandardMaterial3D" id="Ember"]
+albedo_color = Color(0.93, 0.18, 0.015, 1)
+emission_enabled = true
+emission = Color(1, 0.29, 0.035, 1)
+emission_energy_multiplier = 1.7
+
+[sub_resource type="SphereMesh" id="Spatter"]
+material = SubResource("Ember")
+radius = 0.019
+height = 0.055
+radial_segments = 5
+rings = 1
+
+[node name="Landform" type="Node3D"]
+
+[node name="Cone" type="MeshInstance3D" parent="."]
+material_override = SubResource("Basalt")
+mesh = ExtResource("1")
+
+[node name="Glaze" type="MeshInstance3D" parent="."]
+material_override = SubResource("Glassy")
+mesh = ExtResource("2")
+
+[node name="Flow" type="MeshInstance3D" parent="."]
+material_override = SubResource("Lava")
+mesh = ExtResource("3")
+cast_shadow = 0
+
+[node name="Cinders" type="Node3D" parent="."]
+visible = false
+
+[node name="A" type="MeshInstance3D" parent="Cinders"]
+mesh = SubResource("Spatter")
+cast_shadow = 0
+
+[node name="B" type="MeshInstance3D" parent="Cinders"]
+mesh = SubResource("Spatter")
+cast_shadow = 0
+
+[node name="C" type="MeshInstance3D" parent="Cinders"]
+mesh = SubResource("Spatter")
+cast_shadow = 0

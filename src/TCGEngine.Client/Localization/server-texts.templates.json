@@ -1,0 +1,7493 @@
+{
+  "generator": "server-text scanner of the private repository (do not edit by hand); reduced to this edition's sources by its export",
+  "templates": [
+    {
+      "template": "'{0}' has an invalid count",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckList.cs:244"
+      ]
+    },
+    {
+      "template": "'{0}' has no card name",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckList.cs:264"
+      ]
+    },
+    {
+      "template": "'{0}' is not a card this game knows.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "cardName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SignatureSpell.cs:55"
+      ]
+    },
+    {
+      "template": "/roll 2d6 rolls two six-sided dice (d4, d6, d8, d10, d12, d20, d100; up to 10); /flip 2 flips two coins (up to 5).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Protocol/Protocol.TableRolls.cs:31"
+      ]
+    },
+    {
+      "template": "1 Coin",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2985"
+      ]
+    },
+    {
+      "template": "1 card",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+      ]
+    },
+    {
+      "template": "1 status effect",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1860"
+      ]
+    },
+    {
+      "template": "A Support can only attach to a VTuber in play.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1274"
+      ]
+    },
+    {
+      "template": "A Support needs a VTuber to attach to, and the Active Spot is empty.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1261"
+      ]
+    },
+    {
+      "template": "A bot could not answer a decision in this match. Its state was preserved.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A bot could not perform an action in this match. Its state was preserved.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.BotActionFailures.cs"
+      ]
+    },
+    {
+      "template": "A bounded card-back request ID is required.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:51"
+      ]
+    },
+    {
+      "template": "A card back must contain exactly the fixed RGB8 pixel payload.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:49"
+      ]
+    },
+    {
+      "template": "A card effect is still resolving; its question must be answered first.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1140"
+      ]
+    },
+    {
+      "template": "A die can have {0} sides.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "string.Join(\", \", DieSides)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Protocol/Protocol.TableRolls.cs:71"
+      ]
+    },
+    {
+      "template": "A display name is required.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "A game needs between 2 and 6 seats; {0} asks for {1}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "A game needs between 2 and 6 seats; {0} was requested.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "A name needs 3 to 24 characters: letters, digits, space, dash, underscore or dot.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/AccountStore.cs:141"
+      ]
+    },
+    {
+      "template": "A password must contain something, or use null to remove it.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A password needs at least 8 characters.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/AccountStore.cs:149"
+      ]
+    },
+    {
+      "template": "A random card from {0}'s hand is shuffled into their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:166"
+      ]
+    },
+    {
+      "template": "A required decision has no supported passive answer. Waiting for that player to reconnect.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Presence.cs"
+      ]
+    },
+    {
+      "template": "A rollback goes back at least one point.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:270"
+      ]
+    },
+    {
+      "template": "A room name is at most {0} characters.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A room needs a name.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A running game cannot have seats kicked.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A running game keeps the name it started with.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "A selection list is required.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1227"
+      ]
+    },
+    {
+      "template": "A stored deck record is unreadable and was left untouched.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:236"
+      ]
+    },
+    {
+      "template": "A team game needs an even number of seats; the format asks for {0}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "A token was destroyed ({0}).",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "source"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1844"
+      ]
+    },
+    {
+      "template": "Account registration requires HTTPS.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "Account sign-in requires HTTPS.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "Activate {0} on {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "AbilityId",
+        "Card"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:141"
+      ]
+    },
+    {
+      "template": "After combat: choose a card to discard down to 7 cards in hand (7.4.1.4).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:914"
+      ]
+    },
+    {
+      "template": "After combat: choose the Backstage VT that moves to your Active Spot (7.4.1.2).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:880"
+      ]
+    },
+    {
+      "template": "After combat: choose the attached Ally to return to your hand instead of discarding it.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2413"
+      ]
+    },
+    {
+      "template": "After combat: choose {0} cards to discard down to 7 cards in hand (7.4.1.4).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "excess"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:915"
+      ]
+    },
+    {
+      "template": "Aktiviere Faehigkeit von {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "de",
+      "arguments": [
+        "Card.Value"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:62"
+      ]
+    },
+    {
+      "template": "All options must be included exactly once when ordering.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1244"
+      ]
+    },
+    {
+      "template": "An ability on the stack could not be rebuilt from the snapshot and did nothing.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/UnreadableAbilityEffect.cs:29"
+      ]
+    },
+    {
+      "template": "An account ticket needs a secure transport and a configured account store.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "An effect lets this player play only one Support this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1093"
+      ]
+    },
+    {
+      "template": "An effect stopped this card's Lock: it cannot be Locked this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:495"
+      ]
+    },
+    {
+      "template": "An effect stops this VT from evolving until your Opp. plays a Mascot or until after combat.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1079"
+      ]
+    },
+    {
+      "template": "An effect stops this card from being played this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1074"
+      ]
+    },
+    {
+      "template": "An effect stops this card from being played until after combat.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1076"
+      ]
+    },
+    {
+      "template": "An effect stops this player from attaching Allies this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:170"
+      ]
+    },
+    {
+      "template": "An effect stops this player from attaching Allies to their Active VTuber this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:172"
+      ]
+    },
+    {
+      "template": "An effect stops this player from playing a Mascot this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1083"
+      ]
+    },
+    {
+      "template": "An effect stops this player from playing a World this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1085"
+      ]
+    },
+    {
+      "template": "An effect stops this player from playing a second Support of the same subtype this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1096"
+      ]
+    },
+    {
+      "template": "An empty seat cannot be ready.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "An unexpected server error occurred. Reference: {0}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Answer {0} decision {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Request.Kind",
+        "Request.Id"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1192"
+      ]
+    },
+    {
+      "template": "Assign blocking damage with {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Attacker"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:369"
+      ]
+    },
+    {
+      "template": "Assign combat damage from {0} attackers",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Allocations.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:382"
+      ]
+    },
+    {
+      "template": "Assign combat damage with {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Attacker"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:369"
+      ]
+    },
+    {
+      "template": "At most {0} decks can be kept for this game and format.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [
+        "MaxDecksPerOwner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:249"
+      ]
+    },
+    {
+      "template": "At the bottom: {0}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "Named(order[0])"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:969"
+      ]
+    },
+    {
+      "template": "At the bottom: {0}, then {1}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "Named(order[0])",
+        "Named(order[1])"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:969"
+      ]
+    },
+    {
+      "template": "Attack the defending player with {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Attacker.Value"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:431"
+      ]
+    },
+    {
+      "template": "Attack with {0} creature(s)",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Attackers.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:318"
+      ]
+    },
+    {
+      "template": "Attack {0} with {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:431"
+      ]
+    },
+    {
+      "template": "Backstage Spot {0}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "slot + 1"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:320"
+      ]
+    },
+    {
+      "template": "Board Setup: choose a Power Level 8 VTuber to place face down on your Backstage, or none to finish.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:300"
+      ]
+    },
+    {
+      "template": "Board Setup: choose the Backstage Spot for this VTuber.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:319"
+      ]
+    },
+    {
+      "template": "Board Setup: choose the Power Level 8 VTuber you place face down in your Active Spot.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:262"
+      ]
+    },
+    {
+      "template": "Bolster cancels \"{0}\" on {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "text",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2448"
+      ]
+    },
+    {
+      "template": "Bot seat {0} could not answer decision {1} ({2}).",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Bot seat {0} could not perform an action.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.BotActionFailures.cs"
+      ]
+    },
+    {
+      "template": "Bottom of the deck",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:315",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3195"
+      ]
+    },
+    {
+      "template": "Bye.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Card-back access denied.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 4,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.CardBacks.cs:7",
+        "src/TCGEngine.Server/LobbyRegistry.CardBacks.cs:15",
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:32",
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:46"
+      ]
+    },
+    {
+      "template": "Card-back request rate limit: please wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:36",
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:55"
+      ]
+    },
+    {
+      "template": "Card-back upload rate limit: please wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:71"
+      ]
+    },
+    {
+      "template": "Cards may only be played in the Main Phase, not in '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Phase"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1173"
+      ]
+    },
+    {
+      "template": "Chat access denied.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:48",
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:27",
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Chat rate limit: please wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:85"
+      ]
+    },
+    {
+      "template": "Chat request id conflict.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:81"
+      ]
+    },
+    {
+      "template": "Chat request rate limit: please wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:51"
+      ]
+    },
+    {
+      "template": "Chat requires 1–500 plain-text characters without control characters.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:77"
+      ]
+    },
+    {
+      "template": "Choose the leader first.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SecondLeader.cs:21"
+      ]
+    },
+    {
+      "template": "Choose three cards to discard; then you draw two (6.2.2.2a).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:533"
+      ]
+    },
+    {
+      "template": "Communication suspended for 60 minutes. Playing and reading remain available.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatModeration.cs:32"
+      ]
+    },
+    {
+      "template": "Communication suspended: {0} minutes remaining (60-minute suspension).",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "Math.Ceiling((end - now).TotalMinutes)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatModeration.cs:21"
+      ]
+    },
+    {
+      "template": "Concede",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:394"
+      ]
+    },
+    {
+      "template": "Concede was refused.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Conceded",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:527"
+      ]
+    },
+    {
+      "template": "Continue",
+      "kinds": [
+        "action",
+        "option"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1327"
+      ]
+    },
+    {
+      "template": "Crit",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:624"
+      ]
+    },
+    {
+      "template": "Crit({0}): {1} success(es), {2} fail(s).",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "crit",
+        "entry.Successes",
+        "entry.Fails"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:120"
+      ]
+    },
+    {
+      "template": "Crit: fail.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:120",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184"
+      ]
+    },
+    {
+      "template": "Crit: success.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:120",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:184"
+      ]
+    },
+    {
+      "template": "Das Deck gehört zu einem anderen TCG oder Spielmodus.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Das Spiel '{0}' ist bereits registriert. Zwei Module mit derselben Kennung würden verschiedenes unter demselben Namen anbieten.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "arguments": [
+        "angebot.Id"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/SpielRegistry.cs:305"
+      ]
+    },
+    {
+      "template": "Das TCG oder der Spielmodus wird nicht unterstützt.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "Decision id mismatch.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1223"
+      ]
+    },
+    {
+      "template": "Declare {0} block(s)",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Assignments.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:331"
+      ]
+    },
+    {
+      "template": "Der Import benötigt den aktuellen Raum.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "Die Partie wurde bereits gestartet.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "Dieses Deck gehört einem anderen Benutzer.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Discard it",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3194"
+      ]
+    },
+    {
+      "template": "Discard three cards and draw two",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1343"
+      ]
+    },
+    {
+      "template": "Discard {0}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:570"
+      ]
+    },
+    {
+      "template": "Disconnected for longer than the room waits.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Do not search",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:541"
+      ]
+    },
+    {
+      "template": "Done",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1520"
+      ]
+    },
+    {
+      "template": "Draw {0}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:572"
+      ]
+    },
+    {
+      "template": "Drew from an empty library.",
+      "kinds": [
+        "loss"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1721"
+      ]
+    },
+    {
+      "template": "Du bist nicht in diesem Raum.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Duplicate selections are not allowed.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1248"
+      ]
+    },
+    {
+      "template": "Ein Spiel braucht eine Kennung.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/SpielRegistry.cs:299"
+      ]
+    },
+    {
+      "template": "End the Main Phase",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1327"
+      ]
+    },
+    {
+      "template": "Invalid chat request id.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:75"
+      ]
+    },
+    {
+      "template": "Invalid decision answer.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:588"
+      ]
+    },
+    {
+      "template": "Life total",
+      "kinds": [
+        "score"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/ScoreSystem.cs:107"
+      ]
+    },
+    {
+      "template": "Life total reached 0 or less",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/ScoreSystem.cs:125"
+      ]
+    },
+    {
+      "template": "Lobby access denied.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Lock {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:474"
+      ]
+    },
+    {
+      "template": "Lock {0} (its effect is not supported yet)",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:474"
+      ]
+    },
+    {
+      "template": "Match already finished.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:445",
+        "src/TCGEngine.Core/MatchEngine.cs:574"
+      ]
+    },
+    {
+      "template": "Name or password is wrong.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "No",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "count": 5,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:751",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1110",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1693",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1694",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
+      ]
+    },
+    {
+      "template": "No VCard effect is waiting for this answer.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3265",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3270"
+      ]
+    },
+    {
+      "template": "No action was sent.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "No body.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs",
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "No card source for this deck.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "No cards could be read from that deck.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "No lobby '{0}'.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 6,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "No lobby.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs"
+      ]
+    },
+    {
+      "template": "No pending decision {0}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "answer.Id"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:578"
+      ]
+    },
+    {
+      "template": "No seat {0}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.DeckPolicy.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "No snapshot path was given.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1079"
+      ]
+    },
+    {
+      "template": "No such lobby.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "None",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+      ]
+    },
+    {
+      "template": "None of these cards are in this server's catalogue: {0}",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Not enough {0}: need {1}, have {2}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "type",
+        "amount",
+        "this[type]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Resources.cs:46"
+      ]
+    },
+    {
+      "template": "Not started.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Nothing",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:591"
+      ]
+    },
+    {
+      "template": "Nur der Host darf einem vorhandenen Bot-Platz ein Deck zuweisen.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "OK",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3082"
+      ]
+    },
+    {
+      "template": "On top: {0}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "Named(order[0])"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:967"
+      ]
+    },
+    {
+      "template": "On top: {0}, then {1}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "Named(order[0])",
+        "Named(order[1])"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:967"
+      ]
+    },
+    {
+      "template": "Only a card in hand can be played.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1177"
+      ]
+    },
+    {
+      "template": "Only a card you control on the board can be Locked (4.4.2.5).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:489"
+      ]
+    },
+    {
+      "template": "Only a seated player can save a point.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only a seated player may throw.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:91"
+      ]
+    },
+    {
+      "template": "Only the active player may Lock a card (6.2.2.2g).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:485"
+      ]
+    },
+    {
+      "template": "Only the active player may act.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1170"
+      ]
+    },
+    {
+      "template": "Only the active player may pass; the other seat has no turn to end.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1163"
+      ]
+    },
+    {
+      "template": "Only the active player may take a Turn Action (6.2.2.1).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:688"
+      ]
+    },
+    {
+      "template": "Only the active player may use the Active World's ability, in their Main Phase.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1250"
+      ]
+    },
+    {
+      "template": "Only the host can decline this game's replay.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only the host can save this game's replay.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only the host can start another game at this table.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only the host can take turns back in this game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only the host may assign a bot deck.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs",
+        "src/TCGEngine.Server/MatchRoom.DeckPolicy.cs"
+      ]
+    },
+    {
+      "template": "Only the host may change seats.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Only the host may kick a seat.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Only the host may rename the room.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Only the host may start the game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Only the host may upload a deck for a seat.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs"
+      ]
+    },
+    {
+      "template": "Only the last connected active player can choose whether to wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Presence.cs"
+      ]
+    },
+    {
+      "template": "Only the player who was asked may answer.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3272"
+      ]
+    },
+    {
+      "template": "Opening-hand assist is not supported for this game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Opponent's Active Spot (empty)",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2843"
+      ]
+    },
+    {
+      "template": "Opponent's Active Spot ({0})",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "occupant"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2843"
+      ]
+    },
+    {
+      "template": "Opponent's Backstage Spot {0} (empty)",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "spot.Slot + 1"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:368",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2844"
+      ]
+    },
+    {
+      "template": "Opponent's Backstage Spot {0} ({1})",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "spot.Slot + 1",
+        "occupant"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2844"
+      ]
+    },
+    {
+      "template": "Option '{0}' is not available.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "id"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1257"
+      ]
+    },
+    {
+      "template": "Pass",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:656"
+      ]
+    },
+    {
+      "template": "Pass priority",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:157"
+      ]
+    },
+    {
+      "template": "Play card {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Card"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:114"
+      ]
+    },
+    {
+      "template": "Play {0}",
+      "kinds": [
+        "action",
+        "option"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Board.cs:239"
+      ]
+    },
+    {
+      "template": "Play {0} onto Backstage Spot {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "target.Zone.Slot + 1"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Board.cs:240",
+        "src/TCGEngine.Games.VCard/VCardRules.Board.cs:271"
+      ]
+    },
+    {
+      "template": "Play {0}, discarding {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Cards.GetDefinition(other).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:69"
+      ]
+    },
+    {
+      "template": "Player presence changed. Choose again using the current table state.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Presence.cs"
+      ]
+    },
+    {
+      "template": "Players may use this ability once on their turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1255"
+      ]
+    },
+    {
+      "template": "Points",
+      "kinds": [
+        "score"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardScoreSystem.cs:41"
+      ]
+    },
+    {
+      "template": "Put it back on top",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3194"
+      ]
+    },
+    {
+      "template": "Ran out of time.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Rejoin token access denied.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Rejoining needs the token the server gave you when it held your seat.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Replay complete: {0}/{1} steps, undecided.",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "ReplayedSteps",
+        "TotalSteps"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/ReplayPlayer.cs:448"
+      ]
+    },
+    {
+      "template": "Replay diverged at step {0}/{1}: {2}.",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "ReplayedSteps + 1",
+        "TotalSteps",
+        "Divergence?.Reason"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/ReplayPlayer.cs:448"
+      ]
+    },
+    {
+      "template": "Replay rejected before playback: {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Divergence?.Reason"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/ReplayPlayer.cs:448"
+      ]
+    },
+    {
+      "template": "Retreat {0} to the bench, {1} becomes Active",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "From",
+        "To"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:215"
+      ]
+    },
+    {
+      "template": "Rule 3.1.3.1: all {0} Backstage Spots are taken, and rule 3.1.2.1 allows one Active Spot.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "BackstageSlots"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1212"
+      ]
+    },
+    {
+      "template": "Rule 4.1.1.4a: a Power Level 8 VTuber is played onto an empty Backstage Spot when the Active Spot is taken.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1201"
+      ]
+    },
+    {
+      "template": "Rule 4.1.2.4: a player may play one Mascot per turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1241"
+      ]
+    },
+    {
+      "template": "Rule 4.1.4.2: a player may play one World per turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1194"
+      ]
+    },
+    {
+      "template": "Rule 4.4.2.5: cards are Locked in the Main Phase.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:487"
+      ]
+    },
+    {
+      "template": "Rule 4.4.2.5: only an Unlocked card can be Locked.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:493"
+      ]
+    },
+    {
+      "template": "Rule 4.4.2.7: a card that does not have Lock cannot be Locked.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:491"
+      ]
+    },
+    {
+      "template": "Rule 4.6.3.1: a Reinforcement is played in response to the opponent, when its condition is met.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1184"
+      ]
+    },
+    {
+      "template": "Rule 6.1.1.1: the Setup Phase is not a turn, and no Turn Action can be taken in it.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1148"
+      ]
+    },
+    {
+      "template": "Rule 6.2.2.2a: discarding three cards to draw two is a Main Phase Turn Action.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:690"
+      ]
+    },
+    {
+      "template": "Rule 6.2.2.2a: this Turn Action is only allowed when no other Turn Action was taken this turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:692"
+      ]
+    },
+    {
+      "template": "Rule 6.2.2.2a: three cards in hand are needed to discard three.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:694"
+      ]
+    },
+    {
+      "template": "Rule 6.2.2.2b: at most {0} Supports may be played in a Main Phase.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "SupportsPerTurn"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1249"
+      ]
+    },
+    {
+      "template": "Rule 8.1 (Submerge): a Submerged VTuber may not have Allies attached to it.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1282"
+      ]
+    },
+    {
+      "template": "Say hello first.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Search",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:190"
+      ]
+    },
+    {
+      "template": "Seat {0} does not exist.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seat {0} is empty.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seat {0} is held by a player.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seat {0} is not a bot seat.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.DeckPolicy.cs"
+      ]
+    },
+    {
+      "template": "Seat {0} is not connected.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seat {0} is not ready.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seat {0}: {1}",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Seats {0} are empty.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Select at least {0} option(s).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "request.MinSelections"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1234"
+      ]
+    },
+    {
+      "template": "Select at most {0} option(s).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "request.MaxSelections"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1237"
+      ]
+    },
+    {
+      "template": "Set {0} face down",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Card.Value"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:187"
+      ]
+    },
+    {
+      "template": "Sign-in temporarily unavailable. Try again later.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "Sonderbeschwörung von {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "de",
+      "arguments": [
+        "Ziel.Value"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:33"
+      ]
+    },
+    {
+      "template": "Speichern fehlgeschlagen.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "Submit every blocker pile, including empty piles, using the offered creatures.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1231"
+      ]
+    },
+    {
+      "template": "Table-roll rate limit: please wait.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:97"
+      ]
+    },
+    {
+      "template": "Take special action {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "PermissionId"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:152"
+      ]
+    },
+    {
+      "template": "That action belongs to another player.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "That card-back request ID was already used for a different image.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.CardBacks.cs:64"
+      ]
+    },
+    {
+      "template": "That decision is not available to this player.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "That deck is not available for a bot seat.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.DeckPolicy.cs"
+      ]
+    },
+    {
+      "template": "That deck is not yours to assign.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Decks.cs"
+      ]
+    },
+    {
+      "template": "That deck is not yours to choose.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "That game no longer exists.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "That is not a replay file name.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "That name is already registered.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/AccountStore.cs:157"
+      ]
+    },
+    {
+      "template": "That point has been replaced.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:154"
+      ]
+    },
+    {
+      "template": "That point is no longer there.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:146",
+        "src/TCGEngine.Core/Rollback.cs:233"
+      ]
+    },
+    {
+      "template": "That replay is not available to this participant.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "That token does not match a seat being held in this game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The Active World has no ability a player can use.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1253"
+      ]
+    },
+    {
+      "template": "The Active World lets each player evolve only {0} VT on their turn.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "evolutions"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1089"
+      ]
+    },
+    {
+      "template": "The Active World makes players discard 1 other card from their hand before playing a Boost: the play must name the card {0} discards.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(play.Player).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:55"
+      ]
+    },
+    {
+      "template": "The Signature Spell header and main-deck printing disagree; use the Signature Spell's exact definition id in the header.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:721"
+      ]
+    },
+    {
+      "template": "The account store could not be written. Nothing was changed.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/AccountStore.cs:178"
+      ]
+    },
+    {
+      "template": "The account store exists but cannot be read. Accounts are not being changed.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/AccountStore.cs:135"
+      ]
+    },
+    {
+      "template": "The account ticket is not valid.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The answer names an option the question did not offer.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3275"
+      ]
+    },
+    {
+      "template": "The answer was not accepted.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The answer was refused.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:607",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3284"
+      ]
+    },
+    {
+      "template": "The card count exceeds the supported range.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SignatureSpell.cs:62"
+      ]
+    },
+    {
+      "template": "The deck carries a sideboard or extra section, which is not supported here.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/Games/VCard/UploadedDeckParser.VCard.cs",
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck contains no cards.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck could not be remembered as selected.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:398",
+        "src/TCGEngine.Server/UserDeckStore.cs:426"
+      ]
+    },
+    {
+      "template": "The deck could not be stored.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:198",
+        "src/TCGEngine.Server/UserDeckStore.cs:204",
+        "src/TCGEngine.Server/UserDeckStore.cs:261"
+      ]
+    },
+    {
+      "template": "The deck holds more than {0} cards.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck is empty.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck is larger than {0} characters.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck is not stored for this owner.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:411"
+      ]
+    },
+    {
+      "template": "The deck is too large to store.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UserDeckStore.cs:210"
+      ]
+    },
+    {
+      "template": "The deck names '{0}' with an invalid count.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck names a card this game does not have: '{0}'.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 4,
+      "sources": [
+        "src/TCGEngine.Server/Games/VCard/UploadedDeckParser.VCard.cs",
+        "src/TCGEngine.Server/UploadedDeckParser.cs",
+        "src/TCGEngine.Server/UploadedDeckParser.cs",
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck names an unavailable or ambiguous printing: '{0}' ({1}) {2}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The deck's explicit format does not match the room format.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "The game '{0}' is already registered (existing formats: {1}).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardOffer.cs:80"
+      ]
+    },
+    {
+      "template": "The game could not be restarted.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The game has already started.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 6,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.DeckPolicy.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The game has ended.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The game has moved on since that point was offered.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:239"
+      ]
+    },
+    {
+      "template": "The game has not started.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 5,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The game is already over.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The game is not over yet.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The lobby is full.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The match could not be rewound.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The match was refused before it started: a seat named a deck that is registered with different cards.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The message could not be parsed as JSON.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The message named no known type, or carried no type field at all.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The move was not accepted.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The name '{0}' belongs to an account. Sign in, or pick another name.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The name '{0}' is in use. Pick another one.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The number of copies to add must be at least 1, not {0}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:342"
+      ]
+    },
+    {
+      "template": "The replay could not be declined.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The replay could not be prepared: {0}",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "The replay could not be saved.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The replay could not be saved: {0}",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "e.Message"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/ReplayArchive.cs:71",
+        "src/TCGEngine.Core/ReplayArchive.cs:115"
+      ]
+    },
+    {
+      "template": "The replay has no verified participants.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Replays.cs:47"
+      ]
+    },
+    {
+      "template": "The replay was saved locally, but its participant access could not be recorded. Retry saving.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Replays.cs:71"
+      ]
+    },
+    {
+      "template": "The request body was not readable JSON.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs",
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "The saved replay is not readable.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.Replays.cs:45"
+      ]
+    },
+    {
+      "template": "The session id does not match this connection.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "The snapshot contains a null card tag list.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:809"
+      ]
+    },
+    {
+      "template": "The snapshot contains a null combat relationship list.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:800"
+      ]
+    },
+    {
+      "template": "The snapshot contains an invalid coin flip or die roll.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:841"
+      ]
+    },
+    {
+      "template": "The snapshot contains an invalid payment answer list.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:822"
+      ]
+    },
+    {
+      "template": "The snapshot contains an invalid suspended resolution decision.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:876"
+      ]
+    },
+    {
+      "template": "The snapshot contains an invalid view log entry.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:815"
+      ]
+    },
+    {
+      "template": "The snapshot contains an unknown card participant.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:831"
+      ]
+    },
+    {
+      "template": "The snapshot contains an unknown stack-object kind.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:857"
+      ]
+    },
+    {
+      "template": "The snapshot contains invalid resolution player targets.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:871",
+        "src/TCGEngine.Core/Snapshot.cs:884"
+      ]
+    },
+    {
+      "template": "The snapshot could not be read: {0}",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "e.Message"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1095"
+      ]
+    },
+    {
+      "template": "The snapshot file is empty.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1036"
+      ]
+    },
+    {
+      "template": "The snapshot is missing its state.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1052"
+      ]
+    },
+    {
+      "template": "The snapshot is not valid JSON: {0}",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "e.Message"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1046"
+      ]
+    },
+    {
+      "template": "The snapshot phase context could not be read: {0}",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "exception . Message"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:746",
+        "src/TCGEngine.Core/Snapshot.cs:911"
+      ]
+    },
+    {
+      "template": "The snapshot random state is missing, invalid or incompatible.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:733",
+        "src/TCGEngine.Core/Snapshot.cs:792"
+      ]
+    },
+    {
+      "template": "The snapshot was taken against card data {0}; this engine is {1}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "snapshot.CardDataVersion",
+        "engine.CardDataVersion"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:781"
+      ]
+    },
+    {
+      "template": "The snapshot was taken under other rules or card data.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:727"
+      ]
+    },
+    {
+      "template": "The snapshot was taken under rules version {0}; this engine is {1}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "snapshot.RulesVersion",
+        "requiredRulesVersion"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:771"
+      ]
+    },
+    {
+      "template": "The snapshot was taken under rules version {0}; this engine requires {1} for these snapshot contents.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "snapshot.RulesVersion",
+        "requiredRulesVersion"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:771"
+      ]
+    },
+    {
+      "template": "The throw could not be posted.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:105"
+      ]
+    },
+    {
+      "template": "The {0} header and main-deck printing disagree; use the {1}'s exact definition id in the header.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "word",
+        "word"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:715"
+      ]
+    },
+    {
+      "template": "There is no game '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs",
+        "src/TCGEngine.Server/WebSocketSession.cs",
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "There is no point to go back to.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:117",
+        "src/TCGEngine.Core/Rollback.cs:248"
+      ]
+    },
+    {
+      "template": "There is no replay waiting to be saved.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "There is no snapshot at {0}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "path"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Snapshot.cs:1085"
+      ]
+    },
+    {
+      "template": "There is nothing to roll back to yet.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:276"
+      ]
+    },
+    {
+      "template": "This game has not started yet - join it instead.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "This game was not created with rollback enabled.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "This game's decks name no leader card in a header.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "This rules module cannot inspect snapshots with isolated state.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:161"
+      ]
+    },
+    {
+      "template": "This rules module does not support player targets.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:924"
+      ]
+    },
+    {
+      "template": "This server does not offer that room option.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "This server reads no deck text of that game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/UploadedDeckParser.cs"
+      ]
+    },
+    {
+      "template": "This view policy cannot inspect snapshots with isolated state.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Rollback.cs:168"
+      ]
+    },
+    {
+      "template": "Too many accounts from this address. Try again later.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "Too many attempts. Try again later.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/Program.cs"
+      ]
+    },
+    {
+      "template": "Top of the deck",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:315",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3195"
+      ]
+    },
+    {
+      "template": "Ungültige Deckliste.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "Unknown deck '{0}'.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Unknown format '{0}'. Known: {1}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Unknown game format '{0}'. Known: {1}.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Unknown message type '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Unknown option '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "id"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1255"
+      ]
+    },
+    {
+      "template": "Unknown or unsupported mulligan rule for this game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Unknown player {0}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:448"
+      ]
+    },
+    {
+      "template": "Use {0}: \"{1}\"",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "printed.Name",
+        "printed.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1243"
+      ]
+    },
+    {
+      "template": "VCard has no ability '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "action.AbilityId"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:483"
+      ]
+    },
+    {
+      "template": "VCard has no special action '{0}'.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "action.PermissionId"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:686"
+      ]
+    },
+    {
+      "template": "VCard supports playing a card from hand, Locking a card, discarding three to draw two and passing.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1167"
+      ]
+    },
+    {
+      "template": "Waiting for {0} to answer decision {1} ({2}).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "blocking.Player",
+        "blocking.Id",
+        "blocking.Kind"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:470"
+      ]
+    },
+    {
+      "template": "Warning: another severe violation causes a 60-minute communication suspension.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatModeration.cs:29"
+      ]
+    },
+    {
+      "template": "While the Queue waits, a player may only play a Reinforcement or pass (4.6.4.3).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:678"
+      ]
+    },
+    {
+      "template": "While the Queue waits, only a Reinforcement whose condition is met can be played (4.6.3.1, 4.6.4.3).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:677"
+      ]
+    },
+    {
+      "template": "Wrong password for this room.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "Yes",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "count": 5,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:751",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1110",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1693",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1694",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
+      ]
+    },
+    {
+      "template": "You are already in a lobby. Leave it first.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "You are already in another lobby.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "You are already in this game.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "You are not connected.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "You are not in a game.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs",
+        "src/TCGEngine.Server/WebSocketSession.cs",
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "You are not in a lobby.",
+      "kinds": [
+        "refusal",
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "You are not seated in this game - ask for the token before you lose the connection.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "You are not seated in this game.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs",
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "You are not seated in this lobby.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "You can flip between {0} and {1} coins at once.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "MinCount",
+        "MaxCoins"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Protocol/Protocol.TableRolls.cs:56"
+      ]
+    },
+    {
+      "template": "You can roll between {0} and {1} dice at once.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "MinCount",
+        "MaxDice"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Protocol/Protocol.TableRolls.cs:73"
+      ]
+    },
+    {
+      "template": "You do not hold a seat in this room.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "Your Active Spot (empty)",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:517"
+      ]
+    },
+    {
+      "template": "Your Active Spot ({0})",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "occupant"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:517"
+      ]
+    },
+    {
+      "template": "Your Active Spot is empty: choose the Backstage VT that moves to your Active Spot (1.1.0.5).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:484"
+      ]
+    },
+    {
+      "template": "Your Backstage Spot {0} (empty)",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "number"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:518"
+      ]
+    },
+    {
+      "template": "Your Backstage Spot {0} ({1})",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "number",
+        "occupant"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:518"
+      ]
+    },
+    {
+      "template": "Your opponent holds priority in the Queue; only they may act now (4.6.5.1).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:670"
+      ]
+    },
+    {
+      "template": "Zuschauer müssen zuerst einen Platz am Tisch nehmen.",
+      "kinds": [
+        "server"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "by {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "cannot read '{0}' - expected a count followed by a card name, e.g. '4 Forest (LEA) 123'",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "line"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckList.cs:238"
+      ]
+    },
+    {
+      "template": "das Deck gehört nicht zu diesem TCG.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "das Deck gehört zu einem anderen Spielmodus.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "das Deck gehört zu einem anderen TCG.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "das Regelwerk fehlt.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.OwnedDecks.cs"
+      ]
+    },
+    {
+      "template": "discard {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Resources.cs:154"
+      ]
+    },
+    {
+      "template": "game start",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "kein Deck zugewiesen.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "de",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.cs"
+      ]
+    },
+    {
+      "template": "longer than {0} characters - no card line is that long, so it was not read",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "MaxLineLength"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckList.cs:230"
+      ]
+    },
+    {
+      "template": "mill {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Resources.cs:164"
+      ]
+    },
+    {
+      "template": "nothing - this ability could not be rebuilt from the snapshot",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/UnreadableAbilityEffect.cs:26"
+      ]
+    },
+    {
+      "template": "pay {0} life",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "LifeAmount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Resources.cs:134"
+      ]
+    },
+    {
+      "template": "sacrifice {0}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Resources.cs:144"
+      ]
+    },
+    {
+      "template": "target opponent",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/PlayerTargetSpec.cs:23"
+      ]
+    },
+    {
+      "template": "target player",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/PlayerTargetSpec.cs:23"
+      ]
+    },
+    {
+      "template": "they must Crit: On fail, they do not search",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:144"
+      ]
+    },
+    {
+      "template": "{0} (Active Spot)",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2569"
+      ]
+    },
+    {
+      "template": "{0} (Active Spot): {1}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "token"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2879"
+      ]
+    },
+    {
+      "template": "{0} (Backstage Spot {1})",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "card.Zone.Slot + 1"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2570"
+      ]
+    },
+    {
+      "template": "{0} (Backstage Spot {1}): {2}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "slot",
+        "token"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2879"
+      ]
+    },
+    {
+      "template": "{0} (Power Level {1}) can only be played onto a VTuber you control that is its own lower form (4.1.1.3b, 6.2.2.2h).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "vcard.Name",
+        "vcard.PowerLevel"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1234"
+      ]
+    },
+    {
+      "template": "{0} (Power Level {1}) is an Evolution: it must be played onto its own lower form, and you control no such VTuber (4.1.1.3b, 4.1.1.3h).",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "vcard.Name",
+        "vcard.PowerLevel"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1228"
+      ]
+    },
+    {
+      "template": "{0} (static)",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Abilities.cs:675"
+      ]
+    },
+    {
+      "template": "{0} (trigger: {1}{2})",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Name",
+        "Trigger",
+        "(Step.Length > 0 ? \" in \" + Step : string.Empty)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Abilities.cs:457"
+      ]
+    },
+    {
+      "template": "{0} Coins",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "n"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:340",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2985"
+      ]
+    },
+    {
+      "template": "{0} Corrupts {1}'s Mascot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(vt.Id).Name",
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:354"
+      ]
+    },
+    {
+      "template": "{0} Crits before searching their deck: fail, they do not search.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:160"
+      ]
+    },
+    {
+      "template": "{0} Crits before searching their deck: success, the search goes ahead.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:156"
+      ]
+    },
+    {
+      "template": "{0} Undertows {1}'s {2}: it is Locked without its Lock effect.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Player(ally.Controller).DisplayName",
+        "state.Cards.GetDefinition(ally.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final5.cs:114"
+      ]
+    },
+    {
+      "template": "{0} allows at most {1}× {2}, and the deck would hold {3}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "_source.DisplayName",
+        "cap",
+        "definition.Name",
+        "namedCount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:394"
+      ]
+    },
+    {
+      "template": "{0} allows only one copy of {1}, because every card other than a basic land must have a different English name (CR 903.5b), and the deck holds {2}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "_source.DisplayName",
+        "cardName",
+        "copies"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:635"
+      ]
+    },
+    {
+      "template": "{0} allows only one copy of {1}, because every card other than a basic land must have a different English name (CR 903.5b), and the deck would hold {2}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "_source.DisplayName",
+        "definition.Name",
+        "namedCount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:384"
+      ]
+    },
+    {
+      "template": "{0} and {1}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1402",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1518"
+      ]
+    },
+    {
+      "template": "{0} attacks with {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "Attacker",
+        "Attack"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:249"
+      ]
+    },
+    {
+      "template": "{0} attempts the Crit again.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(flipper).DisplayName"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:264",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:95"
+      ]
+    },
+    {
+      "template": "{0} becomes a copy of {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(self.Id).Name",
+        "copied.Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:575",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:581"
+      ]
+    },
+    {
+      "template": "{0} cannot draw more cards this turn.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:134",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:129"
+      ]
+    },
+    {
+      "template": "{0} cannot evolve until {1} plays a Mascot or until after combat.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(barred.Id).Name",
+        "state.Player(OpponentOf(state, you)).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:901"
+      ]
+    },
+    {
+      "template": "{0} cannot move or swap while {1} is attached to it.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(vt.Id).Name",
+        "state.Cards.GetDefinition(anchor.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:107"
+      ]
+    },
+    {
+      "template": "{0} cannot stand beside {1}.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "card.Name",
+        "leader.Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/IDeckEditPolicy.cs:35"
+      ]
+    },
+    {
+      "template": "{0} cannot swap their VTubers until after combat.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1012"
+      ]
+    },
+    {
+      "template": "{0} card(s) shuffled into {1}'s library.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "cards.Count",
+        "owner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:2273"
+      ]
+    },
+    {
+      "template": "{0} cards",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "n"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1054"
+      ]
+    },
+    {
+      "template": "{0} chooses nothing.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:825"
+      ]
+    },
+    {
+      "template": "{0} chooses to Crit.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:812"
+      ]
+    },
+    {
+      "template": "{0} chooses: {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "string.Join(\", \", alternatives[entry.Alternat..."
+      ],
+      "count": 4,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:386",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:803",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2009",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3017"
+      ]
+    },
+    {
+      "template": "{0} copies the effect of {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "_catalogue.Require(program).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:209"
+      ]
+    },
+    {
+      "template": "{0} discards the attached {1} and {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "names[0]",
+        "names[1]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+      ]
+    },
+    {
+      "template": "{0} discards the attached {1}, {2} and {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "names[0]",
+        "names[1]",
+        "names[2]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+      ]
+    },
+    {
+      "template": "{0} discards the attached {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "names[0]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:662"
+      ]
+    },
+    {
+      "template": "{0} discards the revealed {1} from {2}'s deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(picked.Id).Name",
+        "state.Player(picked.Owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:581"
+      ]
+    },
+    {
+      "template": "{0} discards three cards to draw two.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(action.Player).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:538"
+      ]
+    },
+    {
+      "template": "{0} discards {1} card(s) and draws as many.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName",
+        "chosen.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:567"
+      ]
+    },
+    {
+      "template": "{0} discards {1} from their hand to play {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(play.Player).DisplayName",
+        "state.Cards.GetDefinition(chosen).Name",
+        "card.Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:84"
+      ]
+    },
+    {
+      "template": "{0} discards {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:564"
+      ]
+    },
+    {
+      "template": "{0} does not Lock.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(locked.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:152"
+      ]
+    },
+    {
+      "template": "{0} draws the card instead of discarding it.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:641"
+      ]
+    },
+    {
+      "template": "{0} draws the revealed {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(picked.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:581"
+      ]
+    },
+    {
+      "template": "{0} draws {1} from their discard pile.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(top).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:142"
+      ]
+    },
+    {
+      "template": "{0} evolves {1} into {2} by an effect.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(current.Id).Name",
+        "evolution.Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:481"
+      ]
+    },
+    {
+      "template": "{0} flipped a coin: heads.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "rollerName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.TableRolls.cs:49"
+      ]
+    },
+    {
+      "template": "{0} flipped a coin: tails.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "rollerName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.TableRolls.cs:49"
+      ]
+    },
+    {
+      "template": "{0} flipped {1} coins: {2} × heads, {3} × tails.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "rollerName",
+        "results.Count",
+        "heads",
+        "results.Count - heads"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.TableRolls.cs:51"
+      ]
+    },
+    {
+      "template": "{0} goes first.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "chosen.DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:103"
+      ]
+    },
+    {
+      "template": "{0} has no Power Level 8 VTuber in hand and places no VTuber.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:245"
+      ]
+    },
+    {
+      "template": "{0} has no Power Level 8 VTuber in their deck; the opening hand stands.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:160",
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:181"
+      ]
+    },
+    {
+      "template": "{0} has no other card in hand to discard, and the Active World makes players discard 1 card before playing a Boost.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(play.Player).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:53"
+      ]
+    },
+    {
+      "template": "{0} has no team rules; a team table cannot be started.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "{0} has the card type {1}, which {2} does not allow.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "definition.Name",
+        "banned",
+        "_source.DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:400"
+      ]
+    },
+    {
+      "template": "{0} is Locked.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:505",
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:529"
+      ]
+    },
+    {
+      "template": "{0} is already the leader.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "card.Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SecondLeader.cs:22"
+      ]
+    },
+    {
+      "template": "{0} is attached to {1}: additional Allies cannot be attached to that VTuber.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(closer.Id).Name",
+        "state.Cards.GetDefinition(host.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:205"
+      ]
+    },
+    {
+      "template": "{0} is cancelled.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:542",
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:512"
+      ]
+    },
+    {
+      "template": "{0} is discarded at random from {1}'s hand.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(card).Name",
+        "state.Player(owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:159"
+      ]
+    },
+    {
+      "template": "{0} is played by exactly {1} players; {2} seats were requested.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "{0} is played by {1} to {2} players; {3} seats were requested.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs",
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "{0} is played with one leader card.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "_source.DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SecondLeader.cs:20"
+      ]
+    },
+    {
+      "template": "{0} is played without a Signature Spell.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "_source.DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Decks/DeckBuilder.SignatureSpell.cs:51"
+      ]
+    },
+    {
+      "template": "{0} looks at the top {1} card(s) of their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "DisplayName",
+        "names.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+      ]
+    },
+    {
+      "template": "{0} looks at the top {1} card(s) of {2} deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(looker).DisplayName",
+        "names.Count",
+        "whose"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+      ]
+    },
+    {
+      "template": "{0} looks at the top {1} card(s) of {2}'s deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "DisplayName",
+        "names.Count",
+        "owner DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3066"
+      ]
+    },
+    {
+      "template": "{0} moves 1 {1} token from {2} to {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Fact",
+        "from",
+        "to"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1224"
+      ]
+    },
+    {
+      "template": "{0} moves to {1}'s Active Spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(chosen[0].Id).Name",
+        "state.Player(you).DisplayName"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:199",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1332",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:503"
+      ]
+    },
+    {
+      "template": "{0} moves to {1}'s Backstage Spot {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(vt.Id).Name",
+        "state.Player(you).DisplayName",
+        "to.Slot + 1"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1332",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:503"
+      ]
+    },
+    {
+      "template": "{0} moves to {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(moving.Id).Name",
+        "state.Cards.GetDefinition(host.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:290"
+      ]
+    },
+    {
+      "template": "{0} moves {1} {2} tokens from {3} to {4}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "moved",
+        "step.Fact",
+        "from",
+        "to"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1224"
+      ]
+    },
+    {
+      "template": "{0} must be attached to a {1} VTuber.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "ally.Name",
+        "element"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:168"
+      ]
+    },
+    {
+      "template": "{0} on {1} and {2} on {3}",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "CardLabel(state, pair.First.Ally)",
+        "CardLabel(state, pair.First.Host!)",
+        "CardLabel(state, pair.Second.Ally)",
+        "CardLabel(state, pair.Second.Host!)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:644"
+      ]
+    },
+    {
+      "template": "{0} orders {1} cards in their library.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "prefix.Length"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:1262"
+      ]
+    },
+    {
+      "template": "{0} places a VTuber face down in their Active Spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:267"
+      ]
+    },
+    {
+      "template": "{0} places a VTuber face down on their Backstage.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:325"
+      ]
+    },
+    {
+      "template": "{0} places {1} VTubers face down on their Backstage.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "entry.Done"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:327"
+      ]
+    },
+    {
+      "template": "{0} plays {1} in response.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:562"
+      ]
+    },
+    {
+      "template": "{0} puts a card on the bottom of their library.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "card.Owner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/Actions.cs:1239"
+      ]
+    },
+    {
+      "template": "{0} puts a card on top of their library.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "libraryOwner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1567"
+      ]
+    },
+    {
+      "template": "{0} puts the revealed cards at the bottom of their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+      ]
+    },
+    {
+      "template": "{0} puts the revealed cards at the bottom of {1}'s deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "owner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+      ]
+    },
+    {
+      "template": "{0} puts the revealed cards back on top of their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+      ]
+    },
+    {
+      "template": "{0} puts the revealed cards back on top of {1}'s deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "owner"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2271"
+      ]
+    },
+    {
+      "template": "{0} puts {1} cards back on top of their deck in an order of their choice.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "ordered.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:917"
+      ]
+    },
+    {
+      "template": "{0} puts {1} cards back on top of {2}'s deck in an order of their choice.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "ordered.Count",
+        "state.Player(new PlayerId(entry.RevealedOwner..."
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:917"
+      ]
+    },
+    {
+      "template": "{0} removes a {1} token from {2}'s Active Spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Fact",
+        "state.Player(pair.Owner).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1266"
+      ]
+    },
+    {
+      "template": "{0} removes a {1} token from {2}'s Backstage Spot {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Fact",
+        "state.Player(pair.Owner).DisplayName",
+        "pair.Spot.Slot + 1"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1266"
+      ]
+    },
+    {
+      "template": "{0} removes an Exalt token from {1} and one from {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "from[0]",
+        "from[1]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+      ]
+    },
+    {
+      "template": "{0} removes an Exalt token from {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "from[0]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+      ]
+    },
+    {
+      "template": "{0} removes {1} Exalt tokens from {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "player",
+        "picked.Count",
+        "from[0]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:701"
+      ]
+    },
+    {
+      "template": "{0} removes {1} from {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Fact",
+        "state.Cards.GetDefinition(vt.Id).Name"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:246",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:795",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:847"
+      ]
+    },
+    {
+      "template": "{0} returns {1} from their discard pile to their hand.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(last.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:211"
+      ]
+    },
+    {
+      "template": "{0} returns {1} to their deck; {2} stays in its spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "topName",
+        "belowName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:889"
+      ]
+    },
+    {
+      "template": "{0} returns {1} to their hand instead of discarding it.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(player).DisplayName",
+        "state.Cards.GetDefinition(ally.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2399"
+      ]
+    },
+    {
+      "template": "{0} returns {1} to their hand.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1312"
+      ]
+    },
+    {
+      "template": "{0} returns {1} to {2}'s deck; {3} stays in its spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "topName",
+        "state.Player(owner).DisplayName",
+        "belowName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:889"
+      ]
+    },
+    {
+      "template": "{0} reveals an opening hand without a Power Level 8 VTuber: {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "string.Join(\", \", shown)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:194"
+      ]
+    },
+    {
+      "template": "{0} reveals the top {1} card(s) of their deck: {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "DisplayName",
+        "names.Count",
+        "names"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+      ]
+    },
+    {
+      "template": "{0} reveals the top {1} card(s) of {2} deck: {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "names.Count",
+        "whose",
+        "string.Join(\", \", names)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+      ]
+    },
+    {
+      "template": "{0} reveals the top {1} card(s) of {2}'s deck: {3}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "top.Count",
+        "state.Player(player).DisplayName",
+        "string.Join(\", \", top.Select(id => state.Card..."
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:558",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3068"
+      ]
+    },
+    {
+      "template": "{0} reveals {1} and puts it on top of their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:61"
+      ]
+    },
+    {
+      "template": "{0} reveals {1} from their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(searcher).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:505",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2688"
+      ]
+    },
+    {
+      "template": "{0} reveals {1} in their Active Spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "cardName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:405"
+      ]
+    },
+    {
+      "template": "{0} reveals {1} on Backstage Spot {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "cardName",
+        "card.Zone.Slot + 1"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:407"
+      ]
+    },
+    {
+      "template": "{0} reveals {1}, drawn.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(card.Owner).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:649"
+      ]
+    },
+    {
+      "template": "{0} rolled a d{1}: {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "rollerName",
+        "sides",
+        "results[0]"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.TableRolls.cs:55"
+      ]
+    },
+    {
+      "template": "{0} rolled {1}d{2}: {3} = {4}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "rollerName",
+        "results.Count",
+        "sides",
+        "string.Join(\" + \", results)",
+        "results.Sum()"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.TableRolls.cs:56"
+      ]
+    },
+    {
+      "template": "{0} shuffles {1} and {2} from their discard pile into their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(chosen[0].Id).Name",
+        "state.Cards.GetDefinition(chosen[1].Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:999"
+      ]
+    },
+    {
+      "template": "{0} shuffles {1} card(s) from their hand into their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "chosen.Count"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:523"
+      ]
+    },
+    {
+      "template": "{0} shuffles {1} from their discard pile into their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(top).Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:35",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:999"
+      ]
+    },
+    {
+      "template": "{0} status effects",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "n"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1860"
+      ]
+    },
+    {
+      "template": "{0} still has no Power Level 8 VTuber after {1} redraws; the opening hand stands.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "MaxRedraws"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:187"
+      ]
+    },
+    {
+      "template": "{0} stops the move.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:184"
+      ]
+    },
+    {
+      "template": "{0} stores 1 Coin for after combat.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+      ]
+    },
+    {
+      "template": "{0} stores no Coins.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+      ]
+    },
+    {
+      "template": "{0} stores {1} Coins for after combat.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "stored"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:346"
+      ]
+    },
+    {
+      "template": "{0} swaps {1} and {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(first.Id).Name",
+        "state.Cards.GetDefinition(second.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1547"
+      ]
+    },
+    {
+      "template": "{0} swaps {1} for {2} from their hand.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(attached.Id).Name",
+        "state.Cards.GetDefinition(incoming.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1600"
+      ]
+    },
+    {
+      "template": "{0} swaps {1} on {2} and {3} on {4}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(a.Ally.Id).Name",
+        "state.Cards.GetDefinition(a.Host.Id).Name",
+        "state.Cards.GetDefinition(b.Ally.Id).Name",
+        "state.Cards.GetDefinition(b.Host.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:621"
+      ]
+    },
+    {
+      "template": "{0} takes {1} from their discard pile.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2731"
+      ]
+    },
+    {
+      "template": "{0} targets {1}'s Active Spot.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:405"
+      ]
+    },
+    {
+      "template": "{0} targets {1}'s Backstage Spot {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Player(owner).DisplayName",
+        "target.Slot + 1"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:375",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:405"
+      ]
+    },
+    {
+      "template": "{0} tosses for {1}: heads.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "who",
+        "why"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/CoinTosser.cs:172"
+      ]
+    },
+    {
+      "template": "{0} tosses for {1}: tails.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "who",
+        "why"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Core/CoinTosser.cs:172"
+      ]
+    },
+    {
+      "template": "{0} triggers the Bloom of {1}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(you).DisplayName",
+        "state.Cards.GetDefinition(card.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:2508"
+      ]
+    },
+    {
+      "template": "{0} triggers the {1} effect of {2}.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Fact",
+        "state.Cards.GetDefinition(chosen[0].Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:287"
+      ]
+    },
+    {
+      "template": "{0} was destroyed ({1}).",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "def.Name",
+        "source"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Core/MatchEngine.cs:1861",
+        "src/TCGEngine.Core/MatchEngine.cs:1895",
+        "src/TCGEngine.Core/MatchEngine.cs:1914"
+      ]
+    },
+    {
+      "template": "{0} wins the coin flip and goes first.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "starter.DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:112"
+      ]
+    },
+    {
+      "template": "{0}'s Active Spot: {1}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName",
+        "token[\"vcard:\".Length..]"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1798",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1915",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2889"
+      ]
+    },
+    {
+      "template": "{0}'s Backstage Spot {1}: {2}",
+      "kinds": [
+        "action"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(owner).DisplayName",
+        "vt.Zone.Slot + 1",
+        "token[\"vcard:\".Length..]"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1798",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1915",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2889"
+      ]
+    },
+    {
+      "template": "{0}'s Crit fails: an effect made it fail.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Player(flipper).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:626"
+      ]
+    },
+    {
+      "template": "{0}'s Snap does not trigger.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "printed.Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:620"
+      ]
+    },
+    {
+      "template": "{0}'s ability is used.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(world.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1264"
+      ]
+    },
+    {
+      "template": "{0}: Crit for {1}? (\"{2}\")",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "CardLabel(state, vt)",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:750"
+      ]
+    },
+    {
+      "template": "{0}: Exalt",
+      "kinds": [
+        "option"
+      ],
+      "language": "en",
+      "arguments": [
+        "CardLabel(state, token.Vt)"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:713"
+      ]
+    },
+    {
+      "template": "{0}: attempt the failed Crit again? If you do, {1} PL to a VT you control.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "CritRetryName7(state)",
+        "price"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:49"
+      ]
+    },
+    {
+      "template": "{0}: choose 1 card to discard from your hand (\"{1}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:553"
+      ]
+    },
+    {
+      "template": "{0}: choose a Support to take from your deck ({1} of {2}, a subtype not taken yet).",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "entry.Touched5.Count + 1",
+        "step.Amount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:531"
+      ]
+    },
+    {
+      "template": "{0}: choose a VT you control to get {1} PL.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "CritRetryName7(state)",
+        "price"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:59"
+      ]
+    },
+    {
+      "template": "{0}: choose a board spot for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:369",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:399",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2833"
+      ]
+    },
+    {
+      "template": "{0}: choose a card to discard from your hand.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2615"
+      ]
+    },
+    {
+      "template": "{0}: choose a card to take from the discard pile.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2754"
+      ]
+    },
+    {
+      "template": "{0}: choose a card to take from your deck.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2716"
+      ]
+    },
+    {
+      "template": "{0}: choose an empty Backstage Spot for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1095"
+      ]
+    },
+    {
+      "template": "{0}: choose any number of cards to discard from your hand (\"{1}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:95"
+      ]
+    },
+    {
+      "template": "{0}: choose one for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:374",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:837",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3010"
+      ]
+    },
+    {
+      "template": "{0}: choose the Ally to discard for Fuel.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1522"
+      ]
+    },
+    {
+      "template": "{0}: choose the VTuber {1} moves to.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Cards.GetDefinition(moving.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Restrictions.cs:282"
+      ]
+    },
+    {
+      "template": "{0}: choose the cards to discard for Greed({1}); every {2} cards trigger \"{3}\" once.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "per",
+        "per",
+        "line.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Round4.cs:114"
+      ]
+    },
+    {
+      "template": "{0}: choose the empty spot {1} moves to.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Cards.GetDefinition(vt.Id).Name"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1350",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:494"
+      ]
+    },
+    {
+      "template": "{0}: choose the revealed card to discard (\"{1}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+      ]
+    },
+    {
+      "template": "{0}: choose the revealed card to put on the bottom of the deck (\"{1}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+      ]
+    },
+    {
+      "template": "{0}: choose the revealed card to take into the hand (\"{1}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3236"
+      ]
+    },
+    {
+      "template": "{0}: choose the spot for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:486",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1285"
+      ]
+    },
+    {
+      "template": "{0}: choose the status effect for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1890",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1949",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2927"
+      ]
+    },
+    {
+      "template": "{0}: choose the status effect to remove for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:866"
+      ]
+    },
+    {
+      "template": "{0}: choose the target for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "instruction"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2559"
+      ]
+    },
+    {
+      "template": "{0}: choose the two Allies to swap for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:642"
+      ]
+    },
+    {
+      "template": "{0}: choose the two VTubers for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1403"
+      ]
+    },
+    {
+      "template": "{0}: choose the two VTubers to swap for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1521"
+      ]
+    },
+    {
+      "template": "{0}: choose two for \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1999"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} Exalt tokens to remove (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Amount",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:712"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} cards to discard from your hand; you draw as many (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "most",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:555"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} of the revealed cards to discard (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} of the revealed cards to put on the bottom of the deck (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} of the revealed cards to take into the hand (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3234"
+      ]
+    },
+    {
+      "template": "{0}: choose up to {1} targets for \"{2}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "max",
+        "instruction"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2557"
+      ]
+    },
+    {
+      "template": "{0}: choose {1} cards to discard from your hand.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Amount"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2616"
+      ]
+    },
+    {
+      "template": "{0}: choose {1} of the revealed cards to discard (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+      ]
+    },
+    {
+      "template": "{0}: choose {1} of the revealed cards to put on the bottom of the deck (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+      ]
+    },
+    {
+      "template": "{0}: choose {1} of the revealed cards to take into the hand (\"{2}\").",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "count",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3237"
+      ]
+    },
+    {
+      "template": "{0}: choose {1} targets for \"{2}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "max",
+        "instruction"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2560"
+      ]
+    },
+    {
+      "template": "{0}: discard an attached Ally to trigger \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "line.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1509"
+      ]
+    },
+    {
+      "template": "{0}: do you want to Crit for \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "line.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:1482"
+      ]
+    },
+    {
+      "template": "{0}: how many Coins do you spend for \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:2986"
+      ]
+    },
+    {
+      "template": "{0}: how many Coins do you store for after combat?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:339"
+      ]
+    },
+    {
+      "template": "{0}: how many cards do you discard from the top of your deck for \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1056"
+      ]
+    },
+    {
+      "template": "{0}: how many status effects do you remove for \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1859"
+      ]
+    },
+    {
+      "template": "{0}: put the cards back on top of the deck in any order, the first one on top.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:929"
+      ]
+    },
+    {
+      "template": "{0}: spend {1} Mana to trigger \"{2}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "cost",
+        "line.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1570"
+      ]
+    },
+    {
+      "template": "{0}: the revealed cards left - \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:314"
+      ]
+    },
+    {
+      "template": "{0}: use the effect \"{1}\"?",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 3,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1109",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1695",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:1847"
+      ]
+    },
+    {
+      "template": "{0}: where the revealed cards go, and their order - \"{1}\".",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "step.Text"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:972"
+      ]
+    },
+    {
+      "template": "{0}: you look at the top of your deck: {1}.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "seen"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3080"
+      ]
+    },
+    {
+      "template": "{0}: you look at the top of {1}'s deck: {2}.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "owner DisplayName",
+        "seen"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:3081"
+      ]
+    },
+    {
+      "template": "{0}: you may take a Support of a subtype {1} did not search for from your deck.",
+      "kinds": [
+        "prompt"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Player(you).DisplayName"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:543"
+      ]
+    },
+    {
+      "template": "{0}: {1} and {2} swap their status effects.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Cards.GetDefinition(one.Id).Name",
+        "state.Cards.GetDefinition(two.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1454"
+      ]
+    },
+    {
+      "template": "{0}: {1} gets {2} PL.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "state.Cards.GetDefinition(bonus.Id).Name",
+        "state.Cards.GetDefinition(active.Id).Name",
+        "gain"
+      ],
+      "count": 2,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final6.cs:240",
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:73"
+      ]
+    },
+    {
+      "template": "{0}: {1} returns {2} to their deck.",
+      "kinds": [
+        "notice"
+      ],
+      "language": "en",
+      "arguments": [
+        "name",
+        "state.Player(vt.Owner).DisplayName",
+        "state.Cards.GetDefinition(vt.Id).Name"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Triggers5.cs:749"
+      ]
+    }
+  ]
+}

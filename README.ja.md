@@ -12,7 +12,12 @@ VTuber トレーディングカードゲーム「VCard」のパソコン用ゲ�
 
 全 549 種中 543 種のカードが、印刷されたテキストどおりに動作します。 カード名ごとに数えています。印刷されたテキストがすべて処理される場合にのみ、そのカードを数えます。
 
-**準備中。** 最初のリリースはまだ公開されていないため、ダウンロードできるものはありません。
+**ダウンロード：** [最新リリース](https://github.com/Noa3/TCGE-VCard/releases/latest)に Windows, macOS, Linux, Android 向けのパッケージがあり、それぞれに SHA-256 チェックサムが付いています。
+
+- **Windows** – 動作環境: Windows 10 以降（64 ビット）、Direct3D 12 または Vulkan 1.0 対応のグラフィックス. Windows版のパッケージには署名がありません。Windows SmartScreen に「WindowsによってPCが保護されました」と表示された場合は、「詳細情報」を選んでから「実行」を押してください。
+- **macOS** – 動作環境: Intel Mac は macOS 12 以降、Apple シリコン搭載 Mac は macOS 13 以降、Metal 3 対応のグラフィックス. macOS版のパッケージは Apple の公証を受けていないため、初回起動は macOS に止められます。その後「システム設定」>「プライバシーとセキュリティ」を開き、「このまま開く」を選んでください。macOS 14 までは、control キーを押しながらアプリをクリックして「開く」を選ぶだけで起動できます。
+- **Linux** – 動作環境: 2019 年以降の Linux ディストリビューション（64 ビット）、Vulkan 1.0 対応のグラフィックス. アーカイブを展開し、中のプログラムを起動してください。
+- **Android** – 動作環境: Android 9 以降、Vulkan 1.0 対応のグラフィックス. 初回のみ、ブラウザまたはファイルマネージャーにアプリのインストールを許可するか Android が確認します。このインストールのために許可してください。
 
 プロジェクトページ：https://noa3.github.io/TCGE-VCard/ja/
 
@@ -48,7 +53,16 @@ VTuber トレーディングカードゲーム「VCard」のパソコン用ゲ�
 
 <img src="docs/screenshots/ja/menu.webp" width="960" height="540" alt="夜の無人のステージを背景に、イラスト付きのタイルが並ぶ VCard のメインメニュー。">
 
-ソースコードはまだここにありません。今後このリポジトリで公開します。
+## ビルドとテスト
+
+.NET 10 SDK と .NET 8 ランタイムが必要です（ライブラリのターゲットは `net8.0`）。ゲーム本体は .NET 版の Godot 4.8 で開きます。`src/TCGEngine.Client/project.godot` をインポートし、ビルドして実行してください。
+
+```bash
+dotnet build TCGE-VCard.slnx
+dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj --filter "FullyQualifiedName~TCGEngine.Tests.VCard"
+```
+
+専用サーバー：`tools/edition/server/publish-server.sh <出力フォルダー>`（対応プラットフォームはスクリプト内に記載）。
 
 ## コントリビュート
 

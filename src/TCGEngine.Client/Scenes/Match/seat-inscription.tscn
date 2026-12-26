@@ -1,0 +1,40 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Environment/Stone/seat-inscription.glb" id="1"]
+[ext_resource type="Shader" path="res://Shaders/seat-inscription.gdshader" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-albedo.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-normal.png" id="4"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-orm.png" id="5"]
+
+[sub_resource type="ShaderMaterial" id="die"]
+shader = ExtResource("2")
+shader_parameter/slate = ExtResource("3")
+shader_parameter/slate_normal = ExtResource("4")
+shader_parameter/slate_orm = ExtResource("5")
+
+[sub_resource type="ORMMaterial3D" id="quay"]
+albedo_color = Color(0.60, 0.52, 0.49, 1)
+albedo_texture = ExtResource("3")
+orm_texture = ExtResource("5")
+normal_enabled = true
+normal_texture = ExtResource("4")
+normal_scale = 0.72
+
+[sub_resource type="StandardMaterial3D" id="inkstone"]
+albedo_color = Color(0.054, 0.067, 0.073, 1)
+metallic_specular = 0.12
+roughness = 0.75
+
+[node name="SeatInscription" instance=ExtResource("1")]
+
+[node name="Counter" parent="." index="0"]
+surface_material_override/0 = SubResource("inkstone")
+
+[node name="FarDie" parent="." index="1"]
+material_override = SubResource("die")
+
+[node name="NearDie" parent="." index="3"]
+material_override = SubResource("die")
+
+[node name="WaterStair" parent="." index="7"]
+material_override = SubResource("quay")

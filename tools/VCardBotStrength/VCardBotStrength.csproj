@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!-- Deliberately not in the solution: a bot-vs-bot measurement, run by hand (see Program.cs). -->
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TCGEngine.Bots\TCGEngine.Bots.csproj" />
+    <ProjectReference Include="..\..\src\TCGEngine.Games.VCard\TCGEngine.Games.VCard.csproj" />
+  </ItemGroup>
+
+</Project>

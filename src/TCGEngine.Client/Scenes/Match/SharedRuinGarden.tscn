@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/SharedRuinGarden.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/Environment/swaying-fern-ruin.glb" id="2"]
+
+[node name="SharedRuinGarden" type="Node3D"]
+visible = false
+script = ExtResource("1")
+
+[node name="Corner1" parent="." instance=ExtResource("2")]
+
+[node name="Corner2" parent="." instance=ExtResource("2")]
+
+[node name="Corner3" parent="." instance=ExtResource("2")]
+
+[node name="Corner4" parent="." instance=ExtResource("2")]
+
+[node name="Corner5" parent="." instance=ExtResource("2")]
+
+[node name="Corner6" parent="." instance=ExtResource("2")]

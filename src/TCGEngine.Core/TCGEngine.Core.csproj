@@ -1,0 +1,23 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      A plain .NET library: no Godot reference, no rendering or engine dependency. Only the
+      standard library, so the same rules engine runs in the server, the bots, the tests and the
+      client.
+    -->
+    <RootNamespace>TCGEngine.Core</RootNamespace>
+    <AssemblyName>TCGEngine.Core</AssemblyName>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+
+
+  <!--
+    Games/<Game>/ holds what serves one game only. Each <Game>.props adds that folder's files and the game's
+    references; TcgeGames (Directory.Build.props) chooses which are imported.
+  -->
+  <ItemGroup>
+    <Compile Remove="Games/**" />
+  </ItemGroup>
+
+</Project>

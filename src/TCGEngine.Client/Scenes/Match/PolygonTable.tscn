@@ -1,0 +1,30 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/PolygonTable.cs" id="1"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/confluence-slate.png" id="2"]
+
+[sub_resource type="StandardMaterial3D" id="edge"]
+albedo_color = Color(0.24, 0.29, 0.31, 1)
+albedo_texture = ExtResource("2")
+roughness = 0.78
+
+[sub_resource type="StandardMaterial3D" id="brass"]
+vertex_color_use_as_albedo = true
+albedo_color = Color(0.52, 0.36, 0.16, 1)
+metallic = 0.72
+roughness = 0.36
+
+[node name="PolygonTable" type="Node3D"]
+script = ExtResource("1")
+visible = false
+
+[node name="Surface" type="MeshInstance3D" parent="."]
+
+[node name="Body" type="MeshInstance3D" parent="."]
+material_override = SubResource("edge")
+
+[node name="Rim" type="MeshInstance3D" parent="."]
+material_override = SubResource("brass")
+
+[node name="Water" type="MeshInstance3D" parent="."]
+cast_shadow = 0

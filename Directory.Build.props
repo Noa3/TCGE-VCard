@@ -1,0 +1,46 @@
+<Project>
+
+  <!-- An exported edition tree carries Directory.Edition.props, which sets TcgeEdition for it. -->
+  <Import Project="Directory.Edition.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Edition.props')" />
+
+  <PropertyGroup>
+    <!--
+      Shared target framework of the non-Godot projects. The Godot client overrides it in its own
+      project file (Godot 4.8 ships GodotSharp for net10.0); the server, rules and test libraries stay
+      on net8.0 and are referenced by the net10.0 application.
+    -->
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <!--
+      Card texts carry typographic characters (dashes, bullets). Without an explicit code page the
+      compiler may read sources as Latin-1 and stop with CS1056, so UTF-8 is forced.
+    -->
+    <CodePage>65001</CodePage>
+    <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <!--
+      The edition this build produces. "all" (the default) builds every game exactly as before; every other edition builds
+      one game's application alone. TcgeGames lists what an edition contains; projects choose files and references by it,
+      and code by the symbol of the game it serves (TCGE_GAME_<GAME>), never by the name of an edition it is missing from.
+      An exported edition tree sets TcgeEdition in Directory.Edition.props.
+    -->
+    <TcgeGames Condition="'$(TcgeEdition)' == 'vcard'">;vcard;</TcgeGames>
+    <DefineConstants Condition="$(TcgeGames.Contains(';vcard;'))">$(DefineConstants);TCGE_GAME_VCARD</DefineConstants>
+    <DefineConstants Condition="'$(TcgeEdition)' == 'vcard'">$(DefineConstants);TCGE_VCARD</DefineConstants> <!-- the stand-alone application's own name, look and menu -->
+    <!-- Each edition keeps its own build output (same folder depth), so switching never mixes the compile sets. -->
+    <BaseIntermediateOutputPath Condition="'$(TcgeEdition)' != 'all'">obj-$(TcgeEdition)\</BaseIntermediateOutputPath>
+    <BaseOutputPath Condition="'$(TcgeEdition)' != 'all'">bin-$(TcgeEdition)\</BaseOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);bin/**;obj/**;bin-*/**;obj-*/**</DefaultItemExcludes>
+  </PropertyGroup>
+
+  <Target Name="TcgeCheckEdition" BeforeTargets="Build">
+  </Target>
+
+</Project>

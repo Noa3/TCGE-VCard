@@ -1,0 +1,17 @@
+{
+ "about": "Human answers for VCard cards whose printed label tools/vcard/extract_effect_types.py cannot read confidently. Each entry was read by a person looking at the publisher's card image named in the generated file's printing; 'labels' is what the label plate says (empty when the card prints no label). The tool fails when an entry is redundant (the reader already agrees) or contradicts a confident read.",
+ "entries": [
+  {"id": "vcard:aw-104", "labels": ["Echo"], "reason": "Mascot plate reads ECHO; the label row sits lower in this frame and a gold art area above it is found first, so OCR reads the art (BRJ)."},
+  {"id": "vcard:aw-112", "labels": ["Passive"], "reason": "Mascot plate reads PASSIVE; gold art above the plate is found first, OCR reads nothing."},
+  {"id": "vcard:aw-133", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; a translucent watermark covers the plate's left end, so no plate-shaped gold area is found."},
+  {"id": "vcard:aw-189", "labels": ["Snap"], "reason": "VT plate reads SNAP; a metal prop overlaps the plate's right end, so no plate-shaped gold area is found."},
+  {"id": "vcard:dc-033", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; only one OCR variant reads it, the others read ELSSIVE/FLISIWE (thin lettering of this set)."},
+  {"id": "vcard:dc-081", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; only one OCR variant reads it, the others read PLSSIVE/FLSSIVE."},
+  {"id": "vcard:dc-113", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; OCR variants read FLSSIVE/PLSSIVE but never agree twice."},
+  {"id": "vcard:dc-165", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; OCR variants read PLISIVE/FLISIVE/PASGIVE."},
+  {"id": "vcard:dc-209", "labels": ["Passive"], "reason": "VT plate reads PASSIVE; only one OCR variant reads it, the others read PLSSIVE/FLSSIVE/FLISIVE."},
+  {"id": "vcard:fp-041", "labels": ["Lock"], "reason": "Mascot plate reads LOCK; gold art (bread rolls) above the plate is found first."},
+  {"id": "vcard:fp-073", "labels": ["Lock"], "reason": "Mascot plate reads LOCK; orange-gold art above the plate is found first."},
+  {"id": "vcard:fp-076", "labels": [], "reason": "No label is printed. The card (Hunter's Moon Juniper, textKind maybe-rule) carries a quotation, not an effect: \"Burn it down! Burn it all! ...\"."}
+ ]
+}

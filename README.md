@@ -12,7 +12,12 @@ The VTuber trading card game VCard as a game for your computer: matches against 
 
 543 of 549 cards work exactly as printed. Counted by card name: a card counts only when its whole printed text is carried out.
 
-**In preparation.** The first release is not out yet, so there is nothing to download.
+**Download:** the [latest release](https://github.com/Noa3/TCGE-VCard/releases/latest) has packages for Windows, macOS, Linux, Android, each with its SHA-256 checksum.
+
+- **Windows** – Requires: Windows 10 or later, 64-bit; graphics with Direct3D 12 or Vulkan 1.0. The Windows package is not signed. Windows SmartScreen may show “Windows protected your PC”: choose “More info”, then “Run anyway”.
+- **macOS** – Requires: macOS 12 or later on Intel Macs, macOS 13 or later on Apple silicon; graphics with Metal 3. The macOS package is not notarised by Apple, so macOS stops the first start. Then open System Settings > Privacy & Security and choose “Open Anyway”. Up to macOS 14 it is enough to Control-click the app and choose “Open”.
+- **Linux** – Requires: A Linux distribution from 2019 or later, 64-bit; graphics with Vulkan 1.0. Unpack the archive and start the program inside it.
+- **Android** – Requires: Android 9 or later; graphics with Vulkan 1.0. Android asks once whether your browser or file manager may install apps; allow it for this installation.
 
 Project page: https://noa3.github.io/TCGE-VCard/
 
@@ -48,7 +53,16 @@ Everything starts from one menu: match, lessons, deck workshop and replays.
 
 <img src="docs/screenshots/en/menu.webp" width="960" height="540" alt="The VCard main menu with picture tiles in front of the empty stage at night.">
 
-The source code is not here yet; it will follow in this repository.
+## Build and test
+
+Requires the .NET 10 SDK and the .NET 8 runtime (the libraries target `net8.0`). The game itself opens in Godot 4.8 with .NET: import `src/TCGEngine.Client/project.godot`, build and run.
+
+```bash
+dotnet build TCGE-VCard.slnx
+dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj --filter "FullyQualifiedName~TCGEngine.Tests.VCard"
+```
+
+The dedicated server: `tools/edition/server/publish-server.sh <output folder>` (the script lists the platforms).
 
 ## Contributing
 

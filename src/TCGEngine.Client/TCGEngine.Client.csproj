@@ -1,0 +1,96 @@
+<Project Sdk="Godot.NET.Sdk/4.8.0">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <EnableDynamicLoading>true</EnableDynamicLoading>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TCGEngine.Client</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Der Client startet den Server in diesem Prozess (Kriterium 2). Die Server-
+         Assembly ist ein Web-SDK-Projekt und bringt ihre Framework-Referenz nicht mit,
+         also muss der Client sie selbst nennen, sonst laedt der Export die Assembly und
+         scheitert beim ersten Zugriff auf Microsoft.AspNetCore. -->
+    <FrameworkReference Include='Microsoft.AspNetCore.App' Condition="'$(GodotTargetPlatform)' != 'android'" />
+  </ItemGroup>
+
+  <!--
+    Android. Microsoft ships no ASP.NET Core runtime pack for android-* RIDs, so the framework
+    reference above fails a self-contained Android publish with NETSDK1082. The ASP.NET Core
+    assemblies are plain managed IL that the Mono runtime can load, so the Android build stops
+    asking for the shared framework (also the one TCGEngine.Server and the bridges pass on
+    transitively) and references the same framework's assemblies from the SDK that builds it.
+    They are copied into the publish output, which is what Godot packs into the APK. This is what
+    lets the Android client run a bridge server in its own process: a phone cannot start a second
+    executable.
+  -->
+  <PropertyGroup Condition="'$(GodotTargetPlatform)' == 'android'">
+    <DisableTransitiveFrameworkReferences>true</DisableTransitiveFrameworkReferences>
+    <_AndroidAspNetCoreDir>$(NetCoreRoot)shared/Microsoft.AspNetCore.App/$(BundledNETCoreAppPackageVersion)/</_AndroidAspNetCoreDir>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(GodotTargetPlatform)' == 'android'">
+    <Reference Include="$(_AndroidAspNetCoreDir)*.dll" Private="true" />
+  </ItemGroup>
+  <Target Name="_CheckAndroidAspNetCore" BeforeTargets="ResolveAssemblyReferences" Condition="'$(GodotTargetPlatform)' == 'android'">
+    <Error Condition="!Exists('$(_AndroidAspNetCoreDir)Microsoft.AspNetCore.dll')"
+           Text="Android build: the ASP.NET Core shared framework $(BundledNETCoreAppPackageVersion) was not found at $(_AndroidAspNetCoreDir). Build with a full .NET SDK install (it ships the ASP.NET Core runtime)." />
+  </Target>
+  <ItemGroup>
+    <!-- Gelesen, nicht gebaut: TutorialEntryCheck liest die Knopf-Namen aus dem
+         Quelltext, weil LoginScreen am Netzwerk-Client haengt. -->
+    <Compile Remove="Quelltext/**" />
+    <None Include="Quelltext/**" />
+
+    <EmbeddedResource Include="Localization/ui.*.json" LogicalName="TCGEngine.Client.Localization.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="Localization/server-texts.*.json" Exclude="Localization/server-texts.deferred.json" LogicalName="TCGEngine.Client.Localization.%(Filename)%(Extension)" WithCulture="false" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The engine, the rules, the protocol and the server. The server IS referenced, on purpose:
+         the client starts one in its own process so a player can host without installing
+         anything (that is what ShowDeckBuilder and HostedServer are for). The earlier version of
+         this comment said the opposite while the reference below was already there, which is a
+         note that contradicts its own file. The protocol types come from the shared assembly so
+         that a message and the code that reads it cannot drift apart. -->
+    <ProjectReference Include="../TCGEngine.Core/TCGEngine.Core.csproj" />
+    <!-- The bots: the offline matches and the lessons seat a bot in this process. -->
+    <ProjectReference Include="../TCGEngine.Bots/TCGEngine.Bots.csproj" />
+    <ProjectReference Include="../TCGEngine.Server/TCGEngine.Server.csproj" />
+    <ProjectReference Include="../TCGEngine.Protocol/TCGEngine.Protocol.csproj" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(GodotTargetPlatform)' == 'android'">
+    <!-- An Android publish passes -r android-arm64 down to referenced executables, and a Web SDK
+         executable then asks for the ASP.NET Core runtime pack that does not exist (NETSDK1082).
+         Only their framework-dependent assembly is needed here; the client brings the framework. -->
+    <ProjectReference Update="../TCGEngine.Server/TCGEngine.Server.csproj" UndefineProperties="%(UndefineProperties);RuntimeIdentifier;SelfContained" />
+  </ItemGroup>
+  <!--
+    Editions and games. Editions/<Edition>/ holds what one stand-alone application is (its name, its data
+    folder, its look); Games/<Game>/ holds the client code of one game, and <Game>.props its references.
+    Each is compiled only when TcgeEdition / TcgeGames (Directory.Build.props) include it. Native check
+    scenes are left out of the single-game editions by name, except the checks a game's own props file keeps
+    and the shared check code they run on.
+  -->
+  <PropertyGroup>
+    <TcgeEditionFolder Condition="'$(TcgeEdition)' == 'vcard'">VCard</TcgeEditionFolder>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(TcgeEdition)' != 'all'">
+    <!-- A single-game edition sees only the games it references itself, not those the server still carries along. -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Remove="Games/**;Editions/**" />
+  </ItemGroup>
+  <Import Project="Games/VCard/VCard.Shared.props" Condition="Exists('Games/VCard/VCard.Shared.props')" />
+  <ItemGroup>
+    <Compile Include="Editions/$(TcgeEditionFolder)/**/*.cs" />
+  </ItemGroup>
+  <ItemGroup Condition="'$(TcgeEdition)' != 'all'">
+    <Compile Remove="Scripts/*Check*.cs;Scripts/*Probe*.cs;Scripts/*Repro*.cs;Scripts/*Smoke*.cs;Scripts/Demo*.cs" />
+    <Compile Include="Scripts/App.VisualCheck*.cs" />
+    <Compile Include="Scripts/App.PlayCheck*.cs" />
+  </ItemGroup>
+
+  <Import Project="Games/VCard/VCard.props" Condition="$(TcgeGames.Contains(';vcard;'))" />
+
+</Project>

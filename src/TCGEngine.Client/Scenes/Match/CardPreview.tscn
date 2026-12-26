@@ -1,0 +1,157 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/CardFace.cs" id="1"]
+
+[node name="CardPreview" type="PanelContainer"]
+visible = false
+z_index = 200
+offset_left = 20.0
+offset_top = 205.0
+offset_right = 595.0
+offset_bottom = 602.0
+
+[node name="Content" type="HBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="Face" type="Control" parent="Content"]
+custom_minimum_size = Vector2(240, 336)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+script = ExtResource("1")
+
+[node name="Details" type="VBoxContainer" parent="Content"]
+custom_minimum_size = Vector2(275, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Heading" type="Label" parent="Content/Details"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+autowrap_mode = 3
+
+[node name="FinishNotice" type="Label" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="Pin" type="CheckButton" parent="Content/Details"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+text = "match.inspection.pin"
+tooltip_text = "match.inspection.pin_help"
+
+[node name="InspectionNotice" type="Label" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="CompactReading" type="CheckButton" parent="Content/Details"]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 8
+text = "preview.reading.compact"
+tooltip_text = "preview.reading.compact_help"
+
+[node name="TextSize" type="HBoxContainer" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Label" type="Label" parent="Content/Details/TextSize"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+
+[node name="Value" type="HSlider" parent="Content/Details/TextSize"]
+custom_minimum_size = Vector2(90, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 14.0
+max_value = 28.0
+step = 1.0
+value = 16.0
+tooltip_text = "preview.reading.help"
+
+[node name="TextSizeStatus" type="Label" parent="Content/Details"]
+visible = false
+layout_mode = 2
+autowrap_mode = 3
+theme_override_font_sizes/font_size = 14
+mouse_filter = 2
+
+[node name="AltHint" type="Label" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+text = "preview.zoom.help"
+mouse_filter = 2
+
+[node name="ArtworkNotice" type="Label" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+mouse_filter = 2
+
+[node name="AttachmentNavigation" type="HBoxContainer" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Host" type="Button" parent="Content/Details/AttachmentNavigation"]
+layout_mode = 2
+text = "match.attachments.inspect_host"
+clip_text = true
+
+[node name="Members" type="Button" parent="Content/Details/AttachmentNavigation"]
+layout_mode = 2
+size_flags_horizontal = 3
+auto_translate_mode = 2
+clip_text = true
+
+[node name="AttachmentList" type="ItemList" parent="Content/Details"]
+visible = false
+custom_minimum_size = Vector2(0, 80)
+layout_mode = 2
+size_flags_horizontal = 3
+auto_translate_mode = 2
+
+[node name="AttachmentPager" type="HBoxContainer" parent="Content/Details"]
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Previous" type="Button" parent="Content/Details/AttachmentPager"]
+layout_mode = 2
+text = "match.decision.previous"
+
+[node name="Page" type="Label" parent="Content/Details/AttachmentPager"]
+layout_mode = 2
+size_flags_horizontal = 3
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Next" type="Button" parent="Content/Details/AttachmentPager"]
+layout_mode = 2
+text = "match.decision.next"
+
+[node name="Scroll" type="ScrollContainer" parent="Content/Details"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 4
+
+[node name="Text" type="Label" parent="Content/Details/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 16
+autowrap_mode = 3
+mouse_filter = 2

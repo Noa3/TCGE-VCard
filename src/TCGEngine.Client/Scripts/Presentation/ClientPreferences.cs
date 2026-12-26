@@ -1,0 +1,149 @@
+// Author: Noa3. Copyright (c) 2026 Noa3. SPDX-License-Identifier: LicenseRef-TCGE-1.0 (see LICENSE.md)
+// No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
+
+using Godot;
+
+namespace TCGEngine.Client.Presentation;
+
+/// <summary>Local device preferences. No match state or network credentials belong here.</summary>
+public sealed record ClientPreferences
+{
+    public int Quality { get; init; } = 1;
+    public string TableStyle { get; init; } = UiLook.Edition?.TableStyle ?? TableTheme.DefaultId;
+    public string Language { get; init; } = "auto";
+    public int PreviewTextSize { get; init; } = 16;
+    public bool ReducedMotion { get; init; }
+    public bool FoilEffects { get; init; } = true;
+    /// <summary>The light on a game's card versions: off, subtle (the default) or full.</summary>
+    public int VCardHolo { get; init; } = VCardHoloLooks.Subtle;
+    public float Volume { get; init; } = .75f;
+    public float EffectsVolume { get; init; } = .7f;
+    public float MusicVolume { get; init; } = .45f;
+    public float AmbienceVolume { get; init; } = .5f;
+    public bool Muted { get; init; }
+    public bool Vsync { get; init; } = true;
+    public int Fps { get; init; } = 120;
+    public bool AlwaysOnTop { get; init; }
+    public bool TurnNotifications { get; init; } = true;
+    public int ChatIdleSeconds { get; init; } = 15;
+    public int ChatIdleTransparencyPercent { get; init; } = 88;
+    /// <summary>
+    /// True restores the side list of every offered action. The default is acting on the cards themselves.
+    /// </summary>
+    public bool ClassicActionList { get; init; }
+    /// <summary>
+    /// True lets the client pass priority for the player in a combat step of a priority table where passing or tapping for mana is all
+    /// they could do. On by default.
+    /// </summary>
+    public bool SkipEmptyCombatSteps { get; init; } = true;
+    /// <summary>
+    /// 3D miniatures on revealed cards in play (Visuals page of the match menu). On by default and kept for the next
+    /// match. Scripted <c>--visual-check</c> runs ignore the saved value and start every match without them.
+    /// </summary>
+    public bool CardMiniatures { get; init; } = true;
+    public bool Fullscreen { get; init; }
+    public int Width { get; init; }
+    public int Height { get; init; }
+    public static bool IsVisualCheck => OS.GetCmdlineUserArgs().Contains("--visual-check");
+    public static string Path => IsVisualCheck ? "user://device-check.cfg" : "user://device.cfg";
+
+    /// <summary>
+    /// The graphics level before the player chose one. Without a graphics card the processor draws and its memory holds the
+    /// pictures: on Windows' software renderer the medium table asked for 5 GB and the game went down on a PC with 8 GB;
+    /// the low one stays under 1 GB. That renderer is told by its name as well, because the copy of it that Windows lists
+    /// for a PC without a graphics driver does not say that it is software.
+    /// </summary>
+    private static int FirstQuality() => RenderingServer.GetVideoAdapterType() == RenderingDevice.DeviceType.Cpu
+        || RenderingServer.GetVideoAdapterName().Contains("Basic Render Driver", StringComparison.OrdinalIgnoreCase) ? 0 : 1;
+
+    public static ClientPreferences Load()
+    {
+        using var config = new ConfigFile();
+        var error = config.Load(Path);
+        if (error != Error.Ok)
+        {
+            if (error != Error.FileNotFound) GD.PushWarning("Device preferences could not be loaded: " + error);
+            return new() { Quality = FirstQuality() };
+        }
+        int Int(string key, int fallback) => config.GetValue("device", key, fallback).VariantType == Variant.Type.Int
+            ? config.GetValue("device", key, fallback).AsInt32() : fallback;
+        bool Bool(string key, bool fallback) => config.GetValue("device", key, fallback).VariantType == Variant.Type.Bool
+            ? config.GetValue("device", key, fallback).AsBool() : fallback;
+        var volume = config.GetValue("device", "volume", .75f);
+        var level = volume.VariantType is Variant.Type.Float or Variant.Type.Int ? volume.AsSingle() : .75f;
+        using var effects = config.GetValue("device", "effects_volume", .7f);
+        var effectsLevel = effects.VariantType is Variant.Type.Float or Variant.Type.Int ? effects.AsSingle() : .7f;
+        float Level(string key,float fallback)
+        {
+            using var value=config.GetValue("device",key,fallback);
+            var number=value.VariantType is Variant.Type.Float or Variant.Type.Int?value.AsSingle():fallback;
+            return float.IsFinite(number)?Math.Clamp(number,0,1):fallback;
+        }
+        return new ClientPreferences
+        {
+            Language = config.GetValue("device", "language", "auto").VariantType == Variant.Type.String
+                ? config.GetValue("device", "language", "auto").AsString() : "auto",
+            MusicVolume=Level("music_volume",.45f),AmbienceVolume=Level("ambience_volume",.5f),
+            TableStyle = TableTheme.Resolve(config.GetValue("device", "table_theme", UiLook.Edition?.TableStyle ?? TableTheme.DefaultId).AsString()),
+            Quality = Math.Clamp(Int("quality", FirstQuality()), 0, 3), ReducedMotion = Bool("reduced_motion", false),
+            FoilEffects = Bool("foil_effects", true),
+            VCardHolo = Math.Clamp(Int("vcard_holo", VCardHoloLooks.Subtle), VCardHoloLooks.Off, VCardHoloLooks.Full),
+            PreviewTextSize = Math.Clamp(Int("preview_text_size", 16), 14, 28),
+            EffectsVolume = float.IsFinite(effectsLevel) ? Math.Clamp(effectsLevel, 0, 1) : .7f,
+            Volume = float.IsFinite(level) ? Math.Clamp(level, 0, 1) : .75f, Muted = Bool("muted", false),
+            Vsync = Bool("vsync", true), Fps = Int("fps", 120) is 0 or 60 or 120 or 144 or 240 ? Int("fps",120) : 120,
+            ChatIdleSeconds = Math.Clamp(Int("chat_idle_seconds", 15), 5, 120),
+            ChatIdleTransparencyPercent = Math.Clamp(Int("chat_idle_transparency", 88), 0, 95),
+            AlwaysOnTop = Bool("always_on_top", false), TurnNotifications = Bool("turn_notifications", true),
+            ClassicActionList = Bool("classic_action_list", false),
+            SkipEmptyCombatSteps = Bool("skip_empty_combat_steps", true),
+            CardMiniatures = Bool("card_miniatures", true),
+            Fullscreen = Bool("fullscreen", false), Width = Math.Clamp(Int("width", 0), 0, 7680), Height = Math.Clamp(Int("height", 0), 0, 4320),
+        };
+    }
+
+    public Error Save()
+    {
+        using var config = new ConfigFile();
+        var error = config.Load(Path);
+        if (error != Error.Ok && error != Error.FileNotFound) return error;
+        config.SetValue("device", "table_theme", TableStyle);
+        config.SetValue("device", "quality", Quality); config.SetValue("device", "reduced_motion", ReducedMotion);
+        config.SetValue("device", "language", Language);
+        config.SetValue("device", "preview_text_size", Math.Clamp(PreviewTextSize, 14, 28));
+        config.SetValue("device", "foil_effects", FoilEffects);
+        config.SetValue("device", "vcard_holo", Math.Clamp(VCardHolo, VCardHoloLooks.Off, VCardHoloLooks.Full));
+        config.SetValue("device", "effects_volume", EffectsVolume);
+        config.SetValue("device","music_volume",MusicVolume);config.SetValue("device","ambience_volume",AmbienceVolume);
+        config.SetValue("device", "volume", Volume); config.SetValue("device", "muted", Muted);
+        config.SetValue("device", "vsync", Vsync); config.SetValue("device", "fps", Fps);
+        config.SetValue("device", "chat_idle_seconds", ChatIdleSeconds);
+        config.SetValue("device", "chat_idle_transparency", Math.Clamp(ChatIdleTransparencyPercent, 0, 95));
+        config.SetValue("device", "always_on_top", AlwaysOnTop);
+        config.SetValue("device", "turn_notifications", TurnNotifications);
+        config.SetValue("device", "classic_action_list", ClassicActionList);
+        config.SetValue("device", "skip_empty_combat_steps", SkipEmptyCombatSteps);
+        config.SetValue("device", "card_miniatures", CardMiniatures);
+        config.SetValue("device", "fullscreen", Fullscreen); config.SetValue("device", "width", Width); config.SetValue("device", "height", Height);
+        return config.Save(Path);
+    }
+
+    public void ApplyDevice(bool includeWindow = false)
+    {
+        VCardHoloSettings.Apply(VCardHolo, Quality);
+        CardFoilSettings.Apply(FoilEffects, ReducedMotion); UiMotion.Reduced = ReducedMotion;
+        AudioServer.SetBusVolumeDb(0, Mathf.LinearToDb(Math.Max(.0001f, Volume)));
+        AudioServer.SetBusMute(0, Muted || Volume <= 0);
+        DisplayServer.WindowSetVsyncMode(Vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
+        Engine.MaxFps = Fps;
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.AlwaysOnTop, AlwaysOnTop);
+        if (!includeWindow) return;
+        if (Fullscreen) DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
+        else if (Width >= 1280 && Height >= 720)
+        {
+            DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+            var usable = DisplayServer.ScreenGetUsableRect();
+            DisplayServer.WindowSetSize(new Vector2I(Math.Min(Width, usable.Size.X), Math.Min(Height, usable.Size.Y)));
+        }
+    }
+}

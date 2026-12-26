@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="672" viewBox="0 0 480 672">
+  <!-- Original CONFLUENCE sample. Edit the shapes and palette, then export an 8-bit PNG. -->
+  <rect width="480" height="672" fill="#101b2a"/>
+  <path d="M24 24H456V648H24Z M40 40V632H440V40Z" fill="#bd9658" fill-rule="evenodd"/>
+  <path d="M52 52H428V620H52Z" fill="#163b48"/>
+  <path d="M52 52L428 620H52Z" fill="#112b38"/>
+  <g fill="none" stroke="#306273" stroke-width="2">
+    <path d="M52 172L172 52M52 292L292 52M52 412L412 52M52 532L428 156M88 620L428 280M208 620L428 400M328 620L428 520"/>
+    <path d="M428 172L308 52M428 292L188 52M428 412L68 52M428 532L52 156M392 620L52 280M272 620L52 400M152 620L52 520"/>
+  </g>
+  <path d="M240 144L390 336L240 528L90 336Z" fill="#101b2a" stroke="#bd9658" stroke-width="5"/>
+  <path d="M240 170L368 336L240 502L112 336Z" fill="none" stroke="#306273" stroke-width="2"/>
+  <circle cx="240" cy="336" r="78" fill="#193847" stroke="#d2b375" stroke-width="3"/>
+  <path d="M240 231L263 313L329 336L263 359L240 441L217 359L151 336L217 313Z" fill="#d2b375"/>
+  <path d="M240 272L254 322L286 336L254 350L240 400L226 350L194 336L226 322Z" fill="#101b2a"/>
+  <circle cx="240" cy="336" r="11" fill="#66d5ce"/>
+  <g fill="#d2b375"><path d="M240 76L254 94L240 112L226 94Z"/><path d="M240 560L254 578L240 596L226 578Z"/>
+    <path d="M66 66H106L66 106ZM414 66V106L374 66ZM66 606V566L106 606ZM414 606H374L414 566Z"/></g>
+  <path d="M200 128H280M200 544H280" stroke="#66d5ce" stroke-width="3"/>
+</svg>

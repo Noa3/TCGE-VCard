@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/Environment/duel-promontories.glb" id="1_reliefs"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-albedo.png" id="2_grain"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-normal.png" id="3_normal"]
+[ext_resource type="Texture2D" path="res://Assets/Environment/Stone/slate-orm.png" id="4_orm"]
+
+[sub_resource type="ORMMaterial3D" id="sheltered"]
+albedo_color = Color(0.60, 0.62, 0.62, 1)
+albedo_texture = ExtResource("2_grain")
+orm_texture = ExtResource("4_orm")
+normal_enabled = true
+normal_scale = 0.92
+normal_texture = ExtResource("3_normal")
+uv1_scale = Vector3(1.0, 1.35, 0.74)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 5.0
+
+[sub_resource type="ORMMaterial3D" id="tidal_face"]
+albedo_color = Color(0.80, 0.96, 0.98, 1)
+albedo_texture = ExtResource("2_grain")
+orm_texture = ExtResource("4_orm")
+normal_enabled = true
+normal_scale = 0.85
+normal_texture = ExtResource("3_normal")
+uv1_scale = Vector3(1.0, 1.35, 0.74)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 5.0
+
+[sub_resource type="ORMMaterial3D" id="basalt_face"]
+albedo_color = Color(1.0, 0.78, 0.67, 1)
+albedo_texture = ExtResource("2_grain")
+orm_texture = ExtResource("4_orm")
+normal_enabled = true
+normal_scale = 1.12
+normal_texture = ExtResource("3_normal")
+uv1_scale = Vector3(1.0, 1.35, 0.74)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 5.0
+
+[node name="DuelPromontories" instance=ExtResource("1_reliefs")]
+
+[node name="Blue" parent="." index="1"]
+surface_material_override/0 = SubResource("sheltered")
+surface_material_override/1 = SubResource("tidal_face")
+
+[node name="Red" parent="." index="3"]
+surface_material_override/0 = SubResource("sheltered")
+surface_material_override/1 = SubResource("basalt_face")

@@ -1,0 +1,40 @@
+; Engine configuration file.
+config_version=5
+
+[application]
+config/version="1.0.0"
+config/use_custom_user_dir=true
+config/custom_user_dir_name="TCGE VCard"
+config/icon="res://Assets/VCardEdition/icon.svg"
+
+config/name="TCGE VCard"
+config/description="TCGE VCard: lobby, room, table and lessons for VCard."
+run/main_scene="res://Scenes/Main.tscn"
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
+
+[dotnet]
+
+project/assembly_name="TCGEngine.Client"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+window/handheld/orientation=4
+
+[gui]
+
+theme/custom="res://Assets/UI/client-theme.tres"
+
+[rendering]
+
+renderer/rendering_method="forward_plus"
+textures/vram_compression/import_etc2_astc=true
+textures/streaming/enabled=true
+textures/streaming/memory_budget_enabled=true
+textures/streaming/memory_budget_mb=256
+lights_and_shadows/contact_shadow/enabled=true
+lights_and_shadows/contact_shadow/shadow_length=1.0
+lights_and_shadows/multi_bounce_occlusion/enabled=true

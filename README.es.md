@@ -12,7 +12,12 @@ VCard, el juego de cartas coleccionables de VTubers, para tu ordenador: partidas
 
 543 de 549 cartas funcionan exactamente como están impresas. Contadas por nombre: una carta solo cuenta si se ejecuta todo su texto impreso.
 
-**En preparación.** La primera versión aún no ha salido, así que todavía no hay nada que descargar.
+**Descarga:** la [última versión](https://github.com/Noa3/TCGE-VCard/releases/latest) incluye paquetes para Windows, macOS, Linux, Android, cada uno con su suma SHA-256.
+
+- **Windows** – Requisitos: Windows 10 o posterior, 64 bits; gráficos con Direct3D 12 o Vulkan 1.0. El paquete de Windows no está firmado. Puede que Windows SmartScreen muestre «Windows protegió su PC»: elige «Más información» y después «Ejecutar de todas formas».
+- **macOS** – Requisitos: macOS 12 o posterior en Mac con Intel, macOS 13 o posterior en Mac con Apple silicon; gráficos con Metal 3. El paquete de macOS no está notarizado por Apple, por eso macOS detiene el primer inicio. Abre después «Ajustes del Sistema» > «Privacidad y seguridad» y elige «Abrir igualmente». Hasta macOS 14 basta con hacer clic en la app con la tecla Control pulsada y elegir «Abrir».
+- **Linux** – Requisitos: Una distribución de Linux de 2019 o posterior, 64 bits; gráficos con Vulkan 1.0. Descomprime el archivo y abre el programa que contiene.
+- **Android** – Requisitos: Android 9 o posterior; gráficos con Vulkan 1.0. Android pregunta una vez si tu navegador o tu gestor de archivos puede instalar apps; permíteselo para esta instalación.
 
 Página del proyecto: https://noa3.github.io/TCGE-VCard/es/
 
@@ -48,7 +53,16 @@ Todo empieza en un menú: partida, lecciones, taller de mazos y repeticiones.
 
 <img src="docs/screenshots/es/menu.webp" width="960" height="540" alt="El menú principal de VCard con mosaicos ilustrados delante del escenario vacío de noche.">
 
-El código fuente aún no está aquí; llegará a este repositorio.
+## Compilar y probar
+
+Requiere el SDK de .NET 10 y el runtime de .NET 8 (las bibliotecas usan `net8.0`). El juego se abre en Godot 4.8 con .NET: importa `src/TCGEngine.Client/project.godot`, compílalo y ejecútalo.
+
+```bash
+dotnet build TCGE-VCard.slnx
+dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj --filter "FullyQualifiedName~TCGEngine.Tests.VCard"
+```
+
+El servidor dedicado: `tools/edition/server/publish-server.sh <carpeta de salida>` (el script indica las plataformas).
 
 ## Contribuir
 

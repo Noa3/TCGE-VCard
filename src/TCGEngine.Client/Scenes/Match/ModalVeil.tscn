@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Shader" path="res://Shaders/table-veil.gdshader" id="1"]
+
+[sub_resource type="ShaderMaterial" id="Ink"]
+shader = ExtResource("1")
+
+[node name="ModalVeil" type="ColorRect"]
+material = SubResource("Ink")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.8)

@@ -1,0 +1,57 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <RootNamespace>TCGEngine.Tests</RootNamespace>
+    <AssemblyName>TCGEngine.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="xunit" Version="2.9.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\TCGEngine.Core\TCGEngine.Core.csproj" />
+    <ProjectReference Include="..\..\src\TCGEngine.Bots\TCGEngine.Bots.csproj" />
+    <!-- The server is an Exe, but its lobby, room and protocol types are what the server tests
+         exercise, so the test project references it directly rather than through a shim. -->
+    <ProjectReference Include="..\..\src\TCGEngine.Server\TCGEngine.Server.csproj" />
+  </ItemGroup>
+
+  <!--
+    xunit.runner.json is copied next to the test assembly, because that is where the runner
+    looks for it. It turns off parallel collections.
+
+    Measured, with the file present and the reference in place: four runs of the full suite,
+    parallel, gave 930 / 929 / 929 / 930 - the failures landing in one duel test, and not in the
+    same place every time. With collections serialised the same suite is 930/930, in 1m 8s against
+    30s. What the failure is, honestly: an InvalidOperationException - "Collection was modified;
+    enumeration operation may not execute" - rare enough that a serial run has not reproduced it.
+    So this is a mitigation, not a fix: the known shape of a rules module that walks a zone's live
+    list while something else moves a card on it, and the fix for that is to enumerate a copy.
+  -->
+  <ItemGroup>
+    <None Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+  <!--
+    One lane per game. Games/<Game>/<Game>.props references the game's module and the fixtures its tests
+    read; Games/<Game>/<Game>.files.props lists its tests (TcgeTestFile). The full edition compiles every
+    file. Another edition compiles GlobalUsings.cs, Shared/ (what every edition runs) and the lanes of its games: the listed files of each game,
+    and, with the game that owns the unlisted lanes, every file no list names. A shared list names the tests that put several games side by
+    side; only the full edition has them all.
+  -->
+
+  <Import Project="Games/VCard/VCard.files.props" Condition="Exists('$(MSBuildThisFileDirectory)Games/VCard/VCard.files.props')" />
+  <Import Project="Games/VCard/VCard.props" Condition="$(TcgeGames.Contains(';vcard;')) And Exists('$(MSBuildThisFileDirectory)Games/VCard/VCard.props')" />
+
+  <ItemGroup Condition="'$(TcgeEdition)' != 'all'">
+    <Compile Remove="**/*.cs" />
+    <Compile Include="GlobalUsings.cs;Shared/**/*.cs" />
+    <Compile Include="@(TcgeTestFile->WithMetadataValue('TcgeGame','vcard'))" Condition="$(TcgeGames.Contains(';vcard;'))" />
+  </ItemGroup>
+
+</Project>

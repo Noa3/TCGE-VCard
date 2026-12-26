@@ -1,0 +1,5 @@
+[
+  "{0} looks at the top {1} card(s) of {2} deck.",
+  "{0} reveals the top {1} card(s) of {2} deck: {3}.",
+  "The {0} header and main-deck printing disagree; use the {1}'s exact definition id in the header."
+]

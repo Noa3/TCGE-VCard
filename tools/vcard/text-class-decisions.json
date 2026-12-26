@@ -1,0 +1,24 @@
+{
+ "about": "Reviewed text class of every VCard card whose printed text the catalogue generator could only classify as 'maybe-rule' (tools/vcard/generate_catalog.py, text_kind: a structurally unexpected text with too few rule words). Each decision was made by a person looking at the publisher's card image named in the printing of src/TCGEngine.Games.VCard/Data/vcard-effect-types.json: 'rule' when the text is printed in the card's effect box as an effect (rules lettering, keywords underlined, under an Effect Type plate, a SUPPORT subtype plate or the WORLD plate), 'flavour' when it is flavour text (4.5.3; a PL9/PL10 prints flavour, 4.1.1.5d/4.1.1.6d). tools/vcard/extract_effect_types.py copies the decision into the generated file and fails when a maybe-rule card has no decision, when a decision names a card that is not maybe-rule, or when a value is neither 'rule' nor 'flavour'. The catalogue itself is never edited.",
+ "decisions": [
+  {"id": "vcard:rs-004", "textClass": "rule", "reason": "Bao The Whale: LOCK plate; the effect box prints 'Undertow 1.' with Undertow underlined (8.1 keyword)."},
+  {"id": "vcard:rs-058", "textClass": "rule", "reason": "Punkalopi: LOCK plate; the effect box prints 'Fuel: Draw 2 cards.' with Fuel underlined."},
+  {"id": "vcard:rs-103", "textClass": "rule", "reason": "Dya Rikku: LOCK plate; the effect box prints 'Coin Pile twice.' with Coin Pile underlined."},
+  {"id": "vcard:rs-109", "textClass": "rule", "reason": "Heavenly Father: LOCK plate; the effect box prints 'Bolster a VT you control.' with Bolster underlined."},
+  {"id": "vcard:rs-135", "textClass": "rule", "reason": "Pup: MASCOT plate with ECHO; the effect box prints 'Feed up to 3 VT's you control.' with Feed underlined (the database text lacks the space in '3VT's')."},
+  {"id": "vcard:rs-153", "textClass": "rule", "reason": "B: MASCOT plate with LOCK; the effect box prints 'Aftershock: Draw 1 card.' with Aftershock underlined."},
+  {"id": "vcard:rs-164", "textClass": "rule", "reason": "Chibi Layna: MASCOT plate with SNAP; the effect box prints 'You may remove a status effect.' in rules lettering."},
+  {"id": "vcard:rs-184", "textClass": "rule", "reason": "Work-Life Balance: SUPPORT plate with BOOST; the effect box prints 'Discard one card from your hand to clear a status effect.' in rules lettering."},
+  {"id": "vcard:rs-185", "textClass": "rule", "reason": "White Knight: SUPPORT plate with BOOST; the effect box prints 'Swap the position of 2 of your VT's.' in rules lettering."},
+  {"id": "vcard:aw-020", "textClass": "rule", "reason": "Limón: MASCOT plate with ECHO; the effect box prints 'Draw 2 cards. Your Opp. draws 1 card.' in rules lettering."},
+  {"id": "vcard:aw-173", "textClass": "rule", "reason": "AICANDII: PASSIVE plate; the effect box prints 'When your Bolster blocks an effect, you may draw 1 card.' with Bolster underlined."},
+  {"id": "vcard:aw-216", "textClass": "rule", "reason": "Power Grid: WORLD plate (no label, 4.1.4.4); the effect box prints 'Players may draw 1 card at the end of their turn.'"},
+  {"id": "vcard:dc-156", "textClass": "rule", "reason": "Squishies: MASCOT plate with SNAP; the effect box prints 'Swap all status effects affecting 2 VT's.' in rules lettering."},
+  {"id": "vcard:dc-246", "textClass": "rule", "reason": "Holy Grail: WORLD plate; the effect box prints 'At the end of a player's turn, if that player has more than 8 cards in their hand, they discard down to 8 cards.'"},
+  {"id": "vcard:dc-247", "textClass": "rule", "reason": "Guilded Paradox: WORLD plate; the effect box prints 'Players may not Lock cards they control the turn they are played.'"},
+  {"id": "vcard:dc-248", "textClass": "rule", "reason": "Stream Room: WORLD plate; the effect box prints 'At the start of a player's turn, that player discards 1 card from their hand and draws 1 card.'"},
+  {"id": "vcard:fp-022", "textClass": "rule", "reason": "Sykkuno: PASSIVE plate; the effect box prints 'VT's that are Submerged cannot have Buffs applied to them.' with Submerged and Buffs underlined."},
+  {"id": "vcard:fp-076", "textClass": "flavour", "reason": "Hunter's Moon Juniper: a Power Level 10 VTuber without an Effect Type plate; the box prints a quotation ('Burn it down! Burn it all! ...'), the flavour text of 4.1.1.6d."},
+  {"id": "vcard:fp-240", "textClass": "rule", "reason": "Withered Hollow: WORLD plate; the effect box prints 'Reinforcements do not count towards the Support Limit during a player's turn.'"}
+ ]
+}

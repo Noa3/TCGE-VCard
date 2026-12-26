@@ -1,0 +1,120 @@
+// Author: Noa3. Copyright (c) 2026 Noa3. SPDX-License-Identifier: LicenseRef-TCGE-1.0 (see LICENSE.md)
+// No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
+
+using Godot;
+using TCGEngine.Core;
+
+namespace TCGEngine.Client.Presentation;
+
+/// <summary>Scene-owned, bounded one-shot audio. No queues, rule inference or private-card inputs.</summary>
+public partial class MatchAudio : Node
+{
+    private sealed class Voice
+    {
+        public AudioStreamPlayer Player = null!;
+        public MatchSoundCue Cue;
+    }
+    private readonly List<Voice> _voices = new();
+    private readonly Dictionary<MatchSoundKind, AudioStream> _streams = new();
+    private readonly Dictionary<MatchSoundKind, ulong> _next = new();
+    private readonly HashSet<MatchSoundKind> _missing = new();
+    private string _bank = "neutral";
+    private float _level = .7f;
+    private bool _muted, _suppressed;
+    private static readonly MatchSoundKind[] WarmOrder =
+        [MatchSoundKind.Arrival, MatchSoundKind.Reveal, MatchSoundKind.Stack, MatchSoundKind.Attack, MatchSoundKind.Block];
+    private int _warmIndex;
+    public int ActiveCount => _voices.Count(v => v.Player.Playing);
+    public int TotalStarted { get; private set; }
+    public const int VoiceLimit = 4;
+    public string Bank => _bank;
+
+    public override void _Ready()
+    {
+        for (var i = 0; i < VoiceLimit; i++)
+        {
+            var player = new AudioStreamPlayer { Name = "Voice" + i, MaxPolyphony = 1, Bus = "Master", VolumeDb = -12 };
+            AddChild(player); _voices.Add(new Voice { Player = player });
+        }
+        ScheduleWarmup();
+    }
+    private void ScheduleWarmup() => SetProcess(!_muted && !_suppressed && _warmIndex < WarmOrder.Length);
+
+    public override void _Process(double delta)
+    {
+        // Warm only this table's local cues, one per frame. A cue can still play on demand.
+        if (!_muted && !_suppressed && _warmIndex < WarmOrder.Length) Stream(WarmOrder[_warmIndex++]);
+        ScheduleWarmup();
+    }
+    public void SetProfile(MatchPresentationProfile profile)
+    {
+        if (_bank == profile.SoundBank) return;
+        ReleaseStreams(); _bank = profile.SoundBank; _missing.Clear();
+        _warmIndex = 0; ScheduleWarmup();
+    }
+    public void SetPreferences(ClientPreferences preferences)
+    {
+        _level = float.IsFinite(preferences.EffectsVolume) ? Math.Clamp(preferences.EffectsVolume, 0, 1) : .7f;
+        _muted = preferences.Muted || !float.IsFinite(preferences.Volume) || preferences.Volume <= 0 || _level <= 0;
+        foreach (var voice in _voices) voice.Player.VolumeDb = -12 + Mathf.LinearToDb(Math.Max(.0001f, _level));
+        if (_muted) Stop();
+        ScheduleWarmup();
+    }
+    public void Suppress() { _suppressed = true; Stop(); ScheduleWarmup(); }
+    public void Stop()
+    {
+        foreach (var voice in _voices) voice.Player.Stop();
+        _next.Clear();
+    }
+    public void Apply(PlayerView view, PublicPresentationDelta delta, MatchPresentationProfile profile)
+    {
+        SetProfile(profile);
+        foreach (var voice in _voices)
+            if (voice.Player.Playing && !MatchSoundCues.StillPublic(voice.Cue, view)) voice.Player.Stop();
+        if (delta.IsBaseline) { Stop(); return; }
+        if (_muted || _suppressed || view.Outcome is not null) return;
+        var now = Time.GetTicksMsec();
+        foreach (var cue in MatchSoundCues.Select(delta))
+        {
+            if (!MatchSoundCues.StillPublic(cue, view) || now < _next.GetValueOrDefault(cue.Kind)) continue;
+            var voice = _voices.FirstOrDefault(v => !v.Player.Playing);
+            // A confirmed block or attack can displace a cosmetic cue, never the reverse.
+            if (voice is null && cue.Kind is (MatchSoundKind.Block or MatchSoundKind.Attack))
+                voice = _voices.FirstOrDefault(v => v.Cue.Kind is MatchSoundKind.Arrival or MatchSoundKind.Reveal or MatchSoundKind.Stack);
+            if (voice is null) continue;
+            var stream = Stream(cue.Kind);
+            if (stream is null) continue;
+            if (voice.Player.Playing) voice.Player.Stop();
+            voice.Cue = cue; voice.Player.Stream = stream;
+            // Local variation only; keep the timing and pitch of combat cues stable. A table's own sounds are tuned to its music.
+            voice.Player.PitchScale =
+                _bank != VCardPartyMusic.Bank &&
+                cue.Kind is MatchSoundKind.Arrival or MatchSoundKind.Reveal
+                ? 0.98f + System.Random.Shared.NextSingle() * 0.04f : 1f;
+            voice.Player.Play();
+            _next[cue.Kind] = now + 180; TotalStarted++;
+        }
+    }
+    private AudioStream? Stream(MatchSoundKind kind)
+    {
+        if (_streams.TryGetValue(kind, out var stream)) return stream;
+        if (_missing.Contains(kind)) return null;
+        var path = $"res://Assets/Audio/{_bank}/{kind.ToString().ToLowerInvariant()}.wav";
+        if (!ResourceLoader.Exists(path))
+        {
+            _missing.Add(kind); GD.PushWarning("Missing presentation audio: " + path); return null;
+        }
+        // A different match may overlap this one: never dispose its cached stream wrapper.
+        stream = ResourceLoader.Load<AudioStream>(path, cacheMode:ResourceLoader.CacheMode.Ignore);
+        if (stream is null) { _missing.Add(kind); return null; }
+        _streams.Add(kind, stream); return stream;
+    }
+    private void ReleaseStreams()
+    {
+        Stop();
+        foreach (var voice in _voices) voice.Player.Stream = null;
+        foreach (var stream in _streams.Values) stream.Dispose();
+        _streams.Clear();
+    }
+    public override void _ExitTree() => ReleaseStreams();
+}

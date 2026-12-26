@@ -1,0 +1,10 @@
+<Project>
+
+  <!-- The VCard module, which the VCard tests exercise. -->
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../../../src/TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+  </ItemGroup>
+
+</Project>

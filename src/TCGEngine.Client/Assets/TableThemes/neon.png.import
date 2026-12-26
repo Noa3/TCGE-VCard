@@ -1,0 +1,27 @@
+[remap]
+
+importer="streamed_texture_2d"
+type="StreamedTexture2D"
+uid="uid://d27e7mic5c12c"
+path.s3tc="res://.godot/imported/neon.png-10381418661d83d3ad8e1f2066535e82.s3tc.stex"
+path.etc2="res://.godot/imported/neon.png-10381418661d83d3ad8e1f2066535e82.etc2.stex"
+metadata={
+"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"vram_texture": true
+}
+
+[deps]
+
+source_file="res://Assets/TableThemes/neon.png"
+dest_files=["res://.godot/imported/neon.png-10381418661d83d3ad8e1f2066535e82.s3tc.stex", "res://.godot/imported/neon.png-10381418661d83d3ad8e1f2066535e82.etc2.stex"]
+
+[params]
+
+compress/high_quality=false
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+roughness/mode=0
+roughness/src_normal=""
+streaming/min_lod_override=0
+streaming/max_lod_override=0

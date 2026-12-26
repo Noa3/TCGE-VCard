@@ -1,0 +1,35 @@
+{
+  "provenance": "Actual locally generated ComfyUI ACE-Step 1.5 source, selected unclipped passage, phase-continuous pre-roll crossfade, conservative gain. Not the earlier procedural music.",
+  "generator": "generate_soundscape_music.py (not part of this edition)",
+  "preparation": "prepare_soundscape_music.py (not part of this edition)",
+  "checkpoint": "ace_step_1.5_turbo_aio.safetensors",
+  "comfy_repack_license": "Apache-2.0 per model card",
+  "upstream_license": "MIT per upstream model card",
+  "licensing_note": "Model metadata is not a legal guarantee of copyright, uniqueness or ownership of generated audio.",
+  "rate": 44100,
+  "channels": 2,
+  "pcm_bits": 16,
+  "subjective_listening_approved": false,
+  "loops": {
+    "neutral": {
+      "source_start_seconds": 7.75,
+      "seconds": 39.0,
+      "crossfade_seconds": 3.0,
+      "nominal_prompt_bpm": 80,
+      "detected_bpm": null,
+      "seam_search_cost": 0.9737510559985028,
+      "gain": 0.6942999194677089,
+      "peak": 0.6000000238418579,
+      "rms": 0.06568284332752228,
+      "source_full_scale_frames": 0,
+      "selected_source_full_scale_frames": 0,
+      "boundary_step": 0.0008613420650362968,
+      "source_sha256": "464c04f82465504c2d468be589f82b8507704e9a9e59e3a38cc4ed086e2869e9",
+      "prompt_id": "6378ed34-b362-4344-b9ce-b8fbf156921c",
+      "source_seconds": 80.0,
+      "sha256": "2cf68ee30e98b16ba4dbf2059301ea3c2a8a363db0171e25257765d4b0801c3a",
+      "frames": 1719900,
+      "bytes": 6879644
+    }
+  }
+}

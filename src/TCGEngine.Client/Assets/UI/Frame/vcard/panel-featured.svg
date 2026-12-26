@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="112" height="112" viewBox="0 0 112 112">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#152748" stop-opacity="0.97"/><stop offset="1" stop-color="#0a1122" stop-opacity="0.97"/></linearGradient></defs>
+<path d="M14.5 1.5H105.5Q111.5 1.5 111.5 7.5V97.5L97.5 111.5H6.5Q0.5 111.5 0.5 105.5V15.5Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M15.1 2.5H104.5Q110.5 2.5 110.5 8.5V96.9L96.9 110.5H7.5Q1.5 110.5 1.5 104.5V16.1Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M15.7 3.5H103.5Q109.5 3.5 109.5 9.5V96.3L96.3 109.5H8.5Q2.5 109.5 2.5 103.5V16.7Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M16.3 4.5H102.5Q108.5 4.5 108.5 10.5V95.7L95.7 108.5H9.5Q3.5 108.5 3.5 102.5V17.3Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M16.9 5.5H101.5Q107.5 5.5 107.5 11.5V95.1L95.1 107.5H10.5Q4.5 107.5 4.5 101.5V17.9Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M17.5 6.5H100.5Q106.5 6.5 106.5 12.5V94.5L94.5 106.5H11.5Q5.5 106.5 5.5 100.5V18.5Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M18.1 7.5H99.5Q105.5 7.5 105.5 13.5V93.9L93.9 105.5H12.5Q6.5 105.5 6.5 99.5V19.1Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M18.7 8.5H98.5Q104.5 8.5 104.5 14.5V93.3L93.3 104.5H13.5Q7.5 104.5 7.5 98.5V19.7Z" fill="#01030a" fill-opacity=".05"/>
+<path d="M21 8H100Q104 8 104 12V91L91 104H12Q8 104 8 100V21Z" fill="url(#g)" stroke="#4b74a8" stroke-width="1.4"/>
+<path d="M8 40V21L21 8H40" fill="none" stroke="#5fd6ff" stroke-width="2.2"/>
+<path d="M104 72V91L91 104H72" fill="none" stroke="#ff6fb5" stroke-width="2.2"/>
+</svg>

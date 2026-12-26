@@ -1,0 +1,9 @@
+<Project>
+
+  <!-- The VCard bot. TCGEngine.*.csproj imports this file when TcgeGames lists the game. -->
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)**/*.cs" Exclude="$(MSBuildThisFileDirectory)**/bin/**;$(MSBuildThisFileDirectory)**/obj/**" />
+    <ProjectReference Include="$(MSBuildThisFileDirectory)../../../TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />
+  </ItemGroup>
+
+</Project>

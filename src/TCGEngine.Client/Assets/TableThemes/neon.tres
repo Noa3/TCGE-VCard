@@ -1,0 +1,22 @@
+[gd_resource type="Resource" script_class="TableTheme" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://Scripts/Presentation/TableTheme.cs" id="1"]
+[ext_resource type="PackedScene" path="res://Assets/TableLights/neon.glb" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/TableThemes/neon.png" id="3"]
+
+[resource]
+script = ExtResource("1")
+Caption = "match.theme.neon"
+Accent = Color(0.2353, 0.902, 1.0, 1)
+Lantern = ExtResource("2")
+Inlay = ExtResource("3")
+Felt = Color(0.0941, 0.0941, 0.1922, 1)
+Metal = Color(0.502, 0.5529, 0.8667, 1)
+Key = Color(0.8549, 0.7961, 1.0, 1)
+Fill = Color(0.3529, 0.8392, 1.0, 1)
+Rail = Color(0.2235, 0.1529, 0.3294, 1)
+LampEnergy = 3.8
+Saturation = 1.07
+Sparkle = 0.83
+Motes = 14
+SoundBank = "master"

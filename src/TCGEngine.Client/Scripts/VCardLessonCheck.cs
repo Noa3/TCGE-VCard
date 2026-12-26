@@ -1,0 +1,352 @@
+// Author: Noa3. Copyright (c) 2026 Noa3. SPDX-License-Identifier: LicenseRef-TCGE-1.0 (see LICENSE.md)
+// No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
+
+using Godot;
+using TCGEngine.Client.Localization;
+using TCGEngine.Client.Presentation;
+using TCGEngine.Core;
+using TCGEngine.Games.VCard;
+
+namespace TCGEngine.Client;
+
+/// <summary>
+/// Native check of the VCard lesson: the real lesson screen, the real table, played through to its last step by
+/// rendered pointer input - every click goes through the veil the way a learner's would.
+/// </summary>
+/// <remarks>
+/// <para>
+/// <b>What it proves.</b> Every step's lit areas exist on the screen (no missing anchor), the panel never covers
+/// them and stays on screen, a click outside the lit areas reaches nothing, and the learner can do every Act step
+/// with the pointer alone: the card the step names is clicked in the hand through the veil, its round button
+/// plays it, and the step moves on. The waiting combat step is ended with the button the end-turn step names
+/// until the round's combat gives the learner the point, and the lesson reaches its last page.
+/// </para>
+/// <para>
+/// Usage: <c>--vcard-lesson-check [--vcard-lesson=1|2] [--vcard-keyboard] [--vcard-interrupt] [--vcard-language=en] [--vcard-shots=&lt;dir&gt;]</c>. Questions the cards
+/// ask (a coin's target, a discard, a spot to Burn) are answered on the table by clicks and the main button. No server, no network.
+/// </para>
+/// </remarks>
+public partial class VCardLessonCheck : Node
+{
+    private int _assertions, _failures;
+    private string? _shots;
+    private VCardLessonScreen _lesson = null!;
+    private int _shot, _presses;
+    private bool _keyboard;
+    private VCardLessonProgress _progress = null!;
+    private readonly HashSet<string> _askedShots = new(StringComparer.Ordinal);
+
+    public override async void _Ready()
+    {
+        var arguments = OS.GetCmdlineUserArgs();
+        if (!arguments.Contains("--vcard-lesson-check") || DisplayServer.GetName() == "headless") { GetTree().Quit(2); return; }
+        try
+        {
+            const string prefix = "--vcard-shots=";
+            _shots = arguments.FirstOrDefault(argument => argument.StartsWith(prefix, StringComparison.Ordinal))?[prefix.Length..];
+            if (_shots is not null) System.IO.Directory.CreateDirectory(_shots);
+            const string language = "--vcard-language=";
+            UiLocalization.Initialize(arguments.FirstOrDefault(argument => argument.StartsWith(language, StringComparison.Ordinal))?[language.Length..] ?? "de");
+            const string which = "--vcard-lesson=";
+            var number = int.TryParse(arguments.FirstOrDefault(argument => argument.StartsWith(which, StringComparison.Ordinal))?[which.Length..], out var n) ? n : 1;
+            _keyboard = arguments.Contains("--vcard-keyboard");
+            var progressFile = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"vcard-lesson-check-{System.Environment.ProcessId}.json");
+            System.IO.File.Delete(progressFile);
+            _progress = new VCardLessonProgress(progressFile);
+            _lesson = new VCardLessonScreen { Lesson = VCardLessons.All[number - 1], Progress = _progress };
+            AddChild(_lesson);
+            await Frames(30);
+            if (arguments.Contains("--vcard-interrupt")) await Interrupt();
+            else await PlayThrough();
+            if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");
+            GD.Print($"VCARD_LESSON: PASS {_assertions} assertions; {(arguments.Contains("--vcard-interrupt") ? "language change, skip, free play, restart and leave" : "the lesson played to its last step")} by pointer input through the veil, on the real rules and the real table; no server");
+            GetTree().Quit(0);
+        }
+        catch (Exception error)
+        {
+            GD.PrintErr("VCARD_LESSON: FAIL " + error.Message);
+            GD.PrintErr(error.StackTrace);
+            try { await Shot("failure"); } catch (Exception) { /* The verdict above is what matters. */ }
+            GetTree().Quit(1);
+        }
+    }
+
+    private void Check(bool condition, string what)
+    {
+        _assertions++;
+        if (condition) { GD.Print("VCARD_LESSON: OK " + what); return; }
+        _failures++;
+        GD.PrintErr("VCARD_LESSON: FAIL " + what);
+    }
+
+    private VCardTutorialSession Session => _lesson.Session!;
+    private MatchEngine Engine => _lesson.Engine!;
+    private MatchScreen Table => _lesson.Table!;
+    private LessonVeil Veil => _lesson.GetNode<LessonVeil>("VCardLessonVeil");
+    private Control Panel => _lesson.GetNode<Control>("VCardLessonPanel");
+    private Button Button(string name) => _lesson.GetNode<Control>("VCardLessonPanel").FindChild(name, true, false) as Button
+        ?? throw new InvalidOperationException($"No lesson button {name}");
+
+    private async Task PlayThrough()
+    {
+        var learner = Engine.State.Players[0].Id;
+        var seen = new HashSet<string>(StringComparer.Ordinal);
+        for (var guard = 0; guard < 400 && !Session.IsComplete; guard++)
+        {
+            await AnswerQuestions();
+            var step = Session.Current!;
+            await Frames(12);
+            if (seen.Add(step.Id))
+            {
+                LookAt(step);
+                await Shot(step.Id);
+            }
+
+            switch (step.Kind)
+            {
+                case VCardTutorialKind.Read:
+                {
+                    if (step.Id == "hand")
+                    {
+                        // A Read step is a page: a click on a hand card reaches nothing.
+                        var card = Table.TableCardsOnScreen().FirstOrDefault(entry => entry["hand"].AsBool());
+                        if (card is not null)
+                        {
+                            await Click(card["rect"].AsRect2().GetCenter());
+                            Check(!Table.ActionRingOpen, "A click on a hand card during a Read step reaches nothing");
+                        }
+                    }
+                    var before = Session.Index;
+                    var next = Button("VCardLessonNext");
+                    if (_keyboard)
+                    {
+                        Check(next.HasFocus(), $"'{step.Id}': the page's Next button has the keyboard focus");
+                        await Press(Key.Enter);
+                    }
+                    else await Click(next.GetGlobalRect().GetCenter());
+                    if (Session.Index != before + 1)
+                    {
+                        GD.Print($"VCARD_LESSON: debug next rect={next.GetGlobalRect()} visible={next.IsVisibleInTree()} disabled={next.Disabled} hovered={GetViewport().GuiGetHoveredControl()?.GetPath()}");
+                        await Shot(step.Id + "-next-failed");
+                        throw new InvalidOperationException($"'{step.Id}': Next did not turn the page");
+                    }
+                    Check(Session.Index == before + 1, $"'{step.Id}': the panel's Next button turns the page");
+                    break;
+                }
+
+                case VCardTutorialKind.Act:
+                {
+                    var before = Session.Index;
+                    if (step.ExpectsAction!.StartsWith("PassPriorityAction", StringComparison.Ordinal))
+                    {
+                        await WaitForLearnersMain(learner);
+                        var end = Table.TutorialAnchorRect("EndTurn.P" + learner.Value) ?? throw new InvalidOperationException($"'{step.Id}': no main button");
+                        Check(Veil.ClickThrough.Any(lit => lit.HasPoint(end.GetCenter())), $"'{step.Id}': the main button lies in a lit, clickable area");
+                        await Click(end.GetCenter());
+                        _presses++;
+                        await Frames(20);
+                        Check(Session.Index == before + 1, $"'{step.Id}': pressing the main button completes the step");
+                        break;
+                    }
+                    var window = step.CardId == "vcard:rs-190";
+                    await WaitForLearnersTurn(learner, window);
+                    await AnswerQuestions();
+                    var target = FindCard(step.CardId!);
+                    Check(target.IsValid, $"'{step.Id}': {step.CardId} is in the learner's hand or on the board");
+                    var body = Table.TableCardsOnScreen().FirstOrDefault(entry => entry["id"].AsInt64() == target.Value)
+                        ?? throw new InvalidOperationException($"'{step.Id}': the named card has no body on screen");
+                    var rect = body["rect"].AsRect2();
+                    var point = body["hand"].AsBool() ? rect.Position + rect.Size * new Vector2(.5f, .3f) : rect.GetCenter();
+                    Check(Veil.ClickThrough.Any(lit => lit.HasPoint(point)), $"'{step.Id}': the named card lies in a lit, clickable area");
+                    if (body["hand"].AsBool()) { await Move(point); await Frames(8); }
+                    await Click(point);
+                    Check(Table.ActionRingOpen, $"'{step.Id}': a click on the card through the veil opens its round buttons");
+                    var ring = Table.GetNode<CardActionRing>("TableLayer/ActionRing").Buttons;
+                    Check(ring.Count == 1, $"'{step.Id}': the lesson offers exactly the step's move on that card ({ring.Count} buttons)");
+                    await Frames(10);
+                    await Click(ring[0].GetGlobalRect().GetCenter());
+                    await Frames(20);
+                    Check(Session.Index == before + 1, $"'{step.Id}': {(step.ExpectsAction.StartsWith("Activate", StringComparison.Ordinal) ? "locking" : "playing")} {step.CardId} by pointer completes the step");
+                    break;
+                }
+
+                case VCardTutorialKind.Event:
+                {
+                    // The seat panel counts the turns until combat (7.1.0.1), on its own line under the Supports.
+                    var resources = Table.FindChild("PlayerHud_" + learner.Value, true, false)?.GetNode<Label>("Resources");
+                    var countdown = UiLocalization.Text("match.hud.vcard_combat_turns", 6 - _presses);
+                    Check(resources is not null && resources.Text.Contains(countdown, StringComparison.Ordinal),
+                        $"'combat': the learner's panel shows '{countdown}' ({resources?.Text.Replace("\n", " / ")})");
+                    Check(resources is not null && resources.GetVisibleLineCount() >= resources.GetLineCount(),
+                        $"'combat': every line of the panel's counters is visible ({resources?.GetVisibleLineCount()} of {resources?.GetLineCount()}, height {resources?.Size.Y})");
+                    // End turns with the button the end-turn step names until the round's combat is resolved.
+                    var before = Session.Index;
+                    var presses = 0;
+                    var already = _presses;
+                    for (var wait = 0; wait < 3000 && Session.Index == before; wait++)
+                    {
+                        await Frames(2);
+                        if (_lesson.LearnerAsked) { await AnswerQuestions(); continue; }
+                    if (Engine.State.ActivePlayer != learner || Engine.State.Phase != VCardRules.PhaseMain) continue;
+                        var end = Table.TutorialAnchorRect("EndTurn.P" + learner.Value);
+                        if (end is not { } rect) continue;
+                        if (presses == 0) Check(Veil.ClickThrough.Any(lit => lit.HasPoint(rect.GetCenter())), "'combat': the end-turn button lies in a lit, clickable area");
+                        await Click(rect.GetCenter());
+                        presses++;
+                        await Frames(20);
+                        await AnswerQuestions();
+                    }
+                    Check(Session.Index == before + 1, $"'combat': the step ends when the round's combat is resolved (after {presses} presses)");
+                    Check(presses + already == 6, $"'combat': six turns each before combat, so six presses of the end-turn button ({presses + already})");
+                    break;
+                }
+            }
+        }
+
+        await AnswerQuestions();
+        Check(Session.IsComplete, "The lesson reached its last page");
+        var learnerPoints = Engine.Rules.ScoreSystem.ScoreOf(Engine.State, learner);
+        var first = _lesson.Lesson.Number == 1;
+        Check(learnerPoints == 1, $"The learner has the one point the lesson explains ({learnerPoints})");
+        Check(first ? Engine.Outcome == MatchOutcome.PlayerAWin : Engine.Outcome is null, $"The match is {(first ? "won" : "still open (round two)")} ({Engine.Outcome})");
+        await Frames(20);
+        await Shot("complete");
+        var rawEnd = Panel.FindChildren("*", "Button", true, false).OfType<Button>().Where(button => button.Visible && button.Tr(button.Text).StartsWith("lesson.", StringComparison.Ordinal)).ToArray();
+        Check(rawEnd.Length == 0, $"The last page shows no raw catalogue key ({string.Join(", ", rawEnd.Select(button => button.Tr(button.Text)))})");
+        Check(Button("VCardLessonLeave").IsVisibleInTree() && Button("VCardLessonRestart").IsVisibleInTree(),
+            "The last page offers to leave or to play the lesson again");
+        Check(first ? Button("VCardLessonNextLesson").IsVisibleInTree() && !Button("VCardLessonPlayBot").IsVisibleInTree()
+                    : Button("VCardLessonPlayBot").IsVisibleInTree() && !Button("VCardLessonNextLesson").IsVisibleInTree(),
+            first ? "The last page of lesson 1 offers lesson 2" : "The last page of lesson 2 offers a match against the bot");
+        Check(_progress.IsDone(_lesson.Lesson.Id), "The finished lesson is remembered as done");
+        Check(!_progress.IsDone("effects-and-tricks") || !first, "The other lesson is not ticked");
+    }
+
+    private CardInstanceId FindCard(string definition)
+    {
+        var learner = Engine.State.Players[0].Id;
+        foreach (var zone in Engine.State.Zones)
+            foreach (var id in zone.Order)
+                if (Engine.State.Cards.GetDefinition(id).Id == definition && Engine.State.Cards.Get(id).Controller == learner && zone.Kind != ZoneKind.Library)
+                    return id;
+        return default;
+    }
+
+    private async Task WaitForLearnersTurn(PlayerId learner, bool reinforcementWindow)
+    {
+        if (!reinforcementWindow) { await WaitForLearnersMain(learner); return; }
+        // The sparring partner plays a Support in its own turn; the window then waits for the learner.
+        for (var wait = 0; wait < 900 && !(Engine.State.PriorityPlayer == learner && Engine.State.ActivePlayer != learner && Engine.State.PendingDecisions.Count == 0); wait++)
+            await Frames(2);
+        await Frames(25);
+    }
+
+    /// <summary>Answers every question the cards ask the learner, on the table: the card or the spot, then the main button.</summary>
+    private async Task AnswerQuestions()
+    {
+        var learner = Engine.State.Players[0].Id;
+        for (var guard = 0; guard < 8; guard++)
+        {
+            for (var wait = 0; wait < 40 && !_lesson.LearnerAsked; wait++) await Frames(2);
+            if (!_lesson.LearnerAsked) return;
+            await Frames(25);
+            var view = Engine.ViewFor(learner);
+            if (view.PendingDecisions.FirstOrDefault() is not { } decision) return;
+            var allowed = VCardTutorial.AllowedOptions(Session.Current, decision.Options,
+                id => Engine.State.Cards.TryGet(id) is null ? null : Engine.State.Cards.GetDefinition(id).Id);
+            var count = Math.Max(decision.MinSelections, Math.Min(1, decision.MaxSelections));
+            var picks = allowed.Where(option => option.Enabled).Take(count).ToArray();
+            var bodies = Table.TableCardsOnScreen().ToDictionary(entry => entry["id"].AsInt64(), entry => entry);
+            var spots = VCardEffectPresentation.SpotOptions(view, decision);
+            foreach (var pick in picks)
+            {
+                CardInstanceId? card = pick.Card;
+                if (card is null && spots.FirstOrDefault(pair => pair.Value == pick.Id) is { Value: not null } spot)
+                    card = view.Zones.FirstOrDefault(zone => zone.Zone == spot.Key)?.Cards.FirstOrDefault()?.Id;
+                if (card is { } id && bodies.TryGetValue(id.Value, out var body))
+                {
+                    var rect = body["rect"].AsRect2();
+                    var point = body["hand"].AsBool() ? rect.Position + rect.Size * new Vector2(.3f, .4f) : rect.GetCenter();
+                    if (body["hand"].AsBool()) { await Move(point); await Frames(8); }
+                    await Click(point);
+                }
+                else Check(false, $"question '{decision.Prompt}': the chosen option has a body to click");
+            }
+            if (_askedShots.Add(decision.Prompt.Split(':')[0] + decision.Options.Count)) await Shot("question");
+            var confirm = Table.GetNode<Button>("Rail/Content/Buttons/Confirm");
+            Check(!confirm.Disabled, $"question '{decision.Prompt}': the main button can confirm the answer chosen on the table");
+            await Click(confirm.GetGlobalRect().GetCenter());
+            await Frames(20);
+            Check(Engine.State.PendingDecisions.Count == 0 || Engine.State.PendingDecisions[0].Id != decision.Id, $"question '{decision.Prompt}': answered by pointer");
+        }
+    }
+
+    private async Task Move(Vector2 point)
+    {
+        using var motion = new InputEventMouseMotion { Position = point, GlobalPosition = point };
+        GetViewport().PushInput(motion, true);
+        await Frames(1);
+    }
+
+    private async Task Press(Key key)
+    {
+        using (var down = new InputEventKey { Keycode = key, PhysicalKeycode = key, Pressed = true })
+            GetViewport().PushInput(down, true);
+        await Frames(1);
+        using (var up = new InputEventKey { Keycode = key, PhysicalKeycode = key, Pressed = false })
+            GetViewport().PushInput(up, true);
+        await Frames(6);
+    }
+
+    private async Task WaitForLearnersMain(PlayerId learner)
+    {
+        for (var wait = 0; wait < 600 && !(Engine.State.ActivePlayer == learner && Engine.State.Phase == VCardRules.PhaseMain); wait++)
+            await Frames(2);
+        await Frames(20);
+    }
+
+    /// <summary>The checks every step gets: its areas exist, the panel stays clear of them and on screen.</summary>
+    private void LookAt(VCardTutorialStep step)
+    {
+        Check(_lesson.MissingAnchors.Count == 0, $"'{step.Id}': every anchor is on the screen ({string.Join(", ", _lesson.MissingAnchors)})");
+        Check(Veil.Holes.Count > 0 && Veil.Visible, $"'{step.Id}': the veil lights {Veil.Holes.Count} area(s)");
+        var panel = Panel.GetGlobalRect();
+        Check(!Veil.Holes.Any(hole => hole.Intersects(panel)), $"'{step.Id}': the panel covers no lit area");
+        Check(GetViewport().GetVisibleRect().Encloses(panel), $"'{step.Id}': the panel is on screen");
+        var title = _lesson.GetNode<Control>("VCardLessonPanel").FindChild("VCardLessonTitle", true, false) as Label;
+        Check(title is { Text.Length: > 0 } && !title.Text.StartsWith("vcard.", StringComparison.Ordinal), $"'{step.Id}': the panel shows a title ({title?.Text})");
+        var raw = Panel.FindChildren("*", "Button", true, false).OfType<Button>().Where(button => button.Visible && button.Tr(button.Text).StartsWith("lesson.", StringComparison.Ordinal)).ToArray();
+        Check(raw.Length == 0, $"'{step.Id}': no button shows a raw catalogue key ({string.Join(", ", raw.Select(button => button.Tr(button.Text)))})");
+        Check(step.Kind != VCardTutorialKind.Read || Veil.ClickThrough.Count == 0, $"'{step.Id}': a Read step lets no click through");
+    }
+
+    private async Task Click(Vector2 point)
+    {
+        using (var motion = new InputEventMouseMotion { Position = point, GlobalPosition = point })
+            GetViewport().PushInput(motion, true);
+        await Frames(8);
+        using (var press = new InputEventMouseButton { Position = point, GlobalPosition = point, ButtonIndex = MouseButton.Left,
+                   ButtonMask = MouseButtonMask.Left, Pressed = true })
+            GetViewport().PushInput(press, true);
+        await Frames(1);
+        using (var release = new InputEventMouseButton { Position = point, GlobalPosition = point, ButtonIndex = MouseButton.Left, Pressed = false })
+            GetViewport().PushInput(release, true);
+        await Frames(6);
+    }
+
+    private async Task Frames(int count)
+    {
+        for (var i = 0; i < count; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+    }
+
+    private async Task Shot(string name)
+    {
+        if (_shots is null) return;
+        await Frames(4);
+        await ToSignal(RenderingServer.Singleton, RenderingServer.SignalName.FramePostDraw);
+        using var image = GetViewport().GetTexture().GetImage();
+        var path = System.IO.Path.Combine(_shots, $"{++_shot:00}-{name}.png");
+        image.SavePng(path);
+        GD.Print("VCARD_LESSON: shot " + path);
+    }
+}

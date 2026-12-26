@@ -1,0 +1,33 @@
+# Builds and tests every pull request and every change of main. Read-only: no secret, no write token, only GitHub's own
+# actions, each pinned to a commit. A stranger's pull request runs only after the author allowed it (repository setting).
+name: build and test
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@26b0ec14cb23fa6904739307f278c14f94c95bf1 # v5.4.0
+        with:
+          dotnet-version: |
+            8.0.x
+            10.0.x
+      - name: build
+        run: dotnet build TCGE-VCard.slnx -c Release -p:NuGetAudit=false
+      - name: test
+        run: dotnet test tests/TCGEngine.Tests/TCGEngine.Tests.csproj -c Release --no-build --filter "FullyQualifiedName~TCGEngine.Tests.VCard"
