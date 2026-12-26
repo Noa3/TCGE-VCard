@@ -23,6 +23,12 @@ namespace TCGEngine.Games.VCard;
 /// <param name="SparringDeck">The sparring partner's deck in draw order.</param>
 /// <param name="Seed">The match seed: the same seed and the same moves give the same coin flips.</param>
 /// <param name="Minutes">The length the lessons list shows.</param>
+/// <param name="StartingSeat">The agreed Starting Player (6.1.1.2): 0 the learner, 1 the sparring partner.</param>
+/// <param name="OpeningTurn">
+/// The turn of the round the match begins with (<see cref="VCardRules.OpeningTurnKey"/>). Every lesson begins with the last
+/// one: a round has six turns each, and a learner who has played their cards would only press "end turn" five times before
+/// the combat that says what those cards were good for.
+/// </param>
 public sealed record VCardLesson(
     string Id,
     int Number,
@@ -33,7 +39,9 @@ public sealed record VCardLesson(
     IReadOnlyList<string> LearnerDeck,
     IReadOnlyList<string> SparringDeck,
     ulong Seed,
-    int Minutes)
+    int Minutes,
+    int StartingSeat = 0,
+    int OpeningTurn = 6)
 {
     /// <summary>Both decks by id, for <see cref="VCardRules"/> and <see cref="MatchEngine"/>.</summary>
     public IReadOnlyDictionary<string, IReadOnlyList<string>> Decks => new Dictionary<string, IReadOnlyList<string>>(StringComparer.Ordinal)
@@ -44,7 +52,7 @@ public sealed record VCardLesson(
 
     /// <summary>
     /// The lesson's match: the learner in the first seat, the sparring partner in the second, stacked libraries, the pinned
-    /// seed - and the learner as the agreed Starting Player (6.1.1.2), so the lesson's first turn is the learner's.
+    /// seed, the agreed Starting Player (6.1.1.2) and the turn of the round it begins with.
     /// </summary>
     public MatchConfig CreateMatchConfig(string learnerName, string sparringName) => new()
     {
@@ -57,7 +65,8 @@ public sealed record VCardLesson(
         {
             ["format"] = Format.Name,
             [VCardRules.StackedLibraryKey] = "true",
-            [VCardRules.StartingPlayerKey] = "0",
+            [VCardRules.StartingPlayerKey] = StartingSeat.ToString(System.Globalization.CultureInfo.InvariantCulture),
+            [VCardRules.OpeningTurnKey] = OpeningTurn.ToString(System.Globalization.CultureInfo.InvariantCulture),
         },
         RulesVersion = VCardRules.Version,
     };
@@ -66,10 +75,7 @@ public sealed record VCardLesson(
     public VCardRules CreateRules(VCardCatalog catalogue) => new(catalogue, Decks);
 
     /// <summary>Every localization id the script needs, in order, without duplicates.</summary>
-    public IReadOnlyList<string> TextIds() =>
-        Steps.SelectMany(step => new[] { step.TitleId, step.BodyId })
-            .Distinct(StringComparer.Ordinal)
-            .ToList();
+    public IReadOnlyList<string> TextIds() => VCardTutorial.TextIds(Steps);
 
     /// <summary>Checks the script against itself and returns the first problem or null (see <see cref="VCardTutorial.Validate"/>).</summary>
     public string? Validate() => VCardTutorial.Validate(Steps);
@@ -84,8 +90,11 @@ public static class VCardLessons
     /// <summary>Lesson 2, "Effects and tricks": Lock, Crit, Supports, Burn, a Reinforcement, the element ring, After Combat.</summary>
     public static VCardLesson Effects { get; } = VCardEffectsLesson.Lesson;
 
+    /// <summary>Lesson 3, "Final turn": a puzzle - behind in the round's last turn, every card offered, find the win.</summary>
+    public static VCardLesson FinalTurn { get; } = VCardPuzzleLesson.Lesson;
+
     /// <summary>All lessons, in order.</summary>
-    public static IReadOnlyList<VCardLesson> All { get; } = [First, Effects];
+    public static IReadOnlyList<VCardLesson> All { get; } = [First, Effects, FinalTurn];
 
     /// <summary>A lesson by id, or null.</summary>
     public static VCardLesson? ById(string? id) => All.FirstOrDefault(lesson => string.Equals(lesson.Id, id, StringComparison.Ordinal));

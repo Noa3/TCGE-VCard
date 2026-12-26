@@ -23,6 +23,18 @@
 
 ## スクリーンショット
 
+### さあ、開演
+
+会場が暗くなり、スポットライトがステージを照らすと、あなたのVTuberがスターのように登場します。
+
+<img src="docs/screenshots/ja/entrance.webp" width="960" height="540" alt="暗いステージの上でスポットライトを浴びるVCardのVTuberカード。名前とPower Levelが表示されている。">
+
+### 決着の瞬間
+
+2人のVTuberが激突。Power Levelの高いほうが勝ち、会場が沸き上がります。
+
+<img src="docs/screenshots/ja/combat.webp" width="960" height="540" alt="2枚のVCard VTuberカードが激突。勝者のPower Levelが輝き、敗者は後ろへ下がる。">
+
 ### デッキを輝かせよう
 
 Rare、Ultra Rare、Secret Rare、Paradox、World。特別なバージョンのカードをデッキに入れて、動くホロ演出を楽しもう。
@@ -49,7 +61,7 @@ Snap、Lock、Passive、Echo。カードの効果をつなげて、たった一�
 
 ### かんたんに覚えられる
 
-遊べるレッスンが、実際のテーブルで最初のラウンドを案内します。
+劣勢で、残りは1ターン。逆転の方法を、レッスンが実際のテーブルで教えます。
 
 <img src="docs/screenshots/ja/lesson.webp" width="960" height="540" alt="VCard の最初のレッスン。テーブルで次の一手をヒントが説明しています。">
 

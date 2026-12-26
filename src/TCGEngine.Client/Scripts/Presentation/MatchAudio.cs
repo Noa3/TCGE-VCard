@@ -95,6 +95,14 @@ public partial class MatchAudio : Node
             _next[cue.Kind] = now + 180; TotalStarted++;
         }
     }
+    /// <summary>A sound whose moment the picture decides, not the view that brought it.</summary>
+    public void PlayNow(MatchSoundCue cue)
+    {
+        if (_muted || _suppressed || _voices.FirstOrDefault(v => !v.Player.Playing) is not { } voice || Stream(cue.Kind) is not { } stream) return;
+        voice.Cue = cue; voice.Player.Stream = stream; voice.Player.PitchScale = 1; voice.Player.Play();
+        TotalStarted++;
+    }
+
     private AudioStream? Stream(MatchSoundKind kind)
     {
         if (_streams.TryGetValue(kind, out var stream)) return stream;

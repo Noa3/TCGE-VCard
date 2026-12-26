@@ -38,6 +38,7 @@ public partial class MatchScreen
         if (!TravelEnabled) { _flights.Finish(); _turnSplash.Dismiss(); _travelStarts.Clear(); return; }
         _flights.SetProfile(_presentation);
         var travels = previous is null ? CardTravels.OpeningDeal(view) : baseline ? Array.Empty<CardTravel>() : CardTravels.Between(previous, view);
+        if (previous is null) travels = VCardOpeningTravels(view).Concat(travels).ToArray();
         var dealt = 0;
         foreach (var travel in travels)
         {
@@ -62,7 +63,12 @@ public partial class MatchScreen
         }
 
         _travelStarts.Clear();
-        if (!baseline && !_replayMode && TurnSplash.Begins(previous, view)) _turnSplash.Announce(view, _presentation, PlaySurfaceRect());
+        if (!baseline && !_replayMode && TurnSplash.Begins(previous, view))
+        {
+            // An entrance or a combat comes first, and only the turn that still runs then is announced.
+            AfterVCardShow(() => { if (IsInsideTree() && ReferenceEquals(_view, view) || !VCardShowPlaying && _view?.TurnNumber == view.TurnNumber) Announce(); });
+            void Announce() => _turnSplash.Announce(view, _presentation, PlaySurfaceRect());
+        }
         else if (view.Outcome is not null) _turnSplash.Dismiss();
     }
 

@@ -1,0 +1,92 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/cone.png" id="cone"]
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/dark.png" id="dark"]
+
+[sub_resource type="CanvasItemMaterial" id="Material_light"]
+blend_mode = 1
+
+[sub_resource type="StyleBoxFlat" id="Style_band"]
+resource_local_to_scene = true
+content_margin_left = 34.0
+content_margin_top = 8.0
+content_margin_right = 46.0
+content_margin_bottom = 10.0
+bg_color = Color(0.0117647, 0.0470588, 0.0941176, 0.93)
+border_width_left = 6
+border_width_bottom = 3
+border_color = Color(0.372549, 0.839216, 1, 1)
+skew = Vector2(0.24, 0)
+shadow_color = Color(0, 0, 0, 0.45)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="Style_level"]
+resource_local_to_scene = true
+content_margin_left = 14.0
+content_margin_top = 2.0
+content_margin_right = 14.0
+content_margin_bottom = 2.0
+bg_color = Color(0.372549, 0.839216, 1, 1)
+skew = Vector2(0.24, 0)
+
+[node name="Entrance" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Dark" type="TextureRect" parent="."]
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("dark")
+expand_mode = 1
+
+[node name="Cone" type="TextureRect" parent="."]
+material = SubResource("Material_light")
+layout_mode = 0
+mouse_filter = 2
+texture = ExtResource("cone")
+expand_mode = 1
+
+[node name="Band" type="PanelContainer" parent="."]
+layout_mode = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_band")
+
+[node name="Row" type="HBoxContainer" parent="Band"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 24
+
+[node name="Words" type="VBoxContainer" parent="Band/Row"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = -4
+
+[node name="Owner" type="Label" parent="Band/Row/Words"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.8, 0.88, 1)
+theme_override_font_sizes/font_size = 17
+
+[node name="Name" type="Label" parent="Band/Row/Words"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_font_sizes/font_size = 46
+
+[node name="Level" type="PanelContainer" parent="Band/Row"]
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_styles/panel = SubResource("Style_level")
+
+[node name="Value" type="Label" parent="Band/Row/Level"]
+auto_translate_mode = 2
+layout_mode = 2
+theme_override_colors/font_color = Color(0.0117647, 0.0470588, 0.0941176, 1)
+theme_override_font_sizes/font_size = 34

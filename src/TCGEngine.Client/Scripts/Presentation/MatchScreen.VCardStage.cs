@@ -112,9 +112,17 @@ public partial class MatchScreen
         var ordered = _pendingFlips.OrderBy(flip => RevealRank(view, flip.Id)).ToArray();
         _pendingFlips.Clear();
         LastRevealOrder = ordered.Select(flip => flip.Id).ToArray();
-        for (var index = 0; index < ordered.Length; index++) FlipUp(ordered[index].Actor, ordered[index].Id, index * RevealStagger);
+        // The Active VTuber's turning up is an entrance of its own; the others stand on their edge until it is over.
+        var entering = ordered.Count(flip => EntersWithShow(view, flip.Id));
+        if (entering > 0)
+        {
+            _show?.Finish();
+            VCardFlips += entering;
+            foreach (var flip in ordered.Where(flip => !EntersWithShow(view, flip.Id))) { StandOnEdge(flip.Actor); _flipsAfterShow.Add(flip); }
+        }
+        else for (var index = 0; index < ordered.Length; index++) FlipUp(ordered[index].Actor, ordered[index].Id, index * RevealStagger);
         if (_world.ReducedMotion || view.PendingDecisions.Count == 0) return;
-        var hold = (ordered.Length - 1) * RevealStagger + .5f;
+        var hold = entering * VCardShowLayer.EntranceSeconds + (ordered.Length - 1) * RevealStagger + .5f;
         _revealHoldUntil = Time.GetTicksMsec() + (ulong)(hold * 1000);
     }
 
@@ -148,12 +156,15 @@ public partial class MatchScreen
         };
     }
 
+    private static void StandOnEdge(CardActor3D actor) =>
+        actor.SetCombatPose(new Transform3D(new Basis(Vector3.Back, Mathf.Pi / 2), new Vector3(0, .3f, 0)));
+
     private void FlipUp(CardActor3D actor, CardInstanceId id, float delay = 0)
     {
         VCardFlips++;
         if (_world.ReducedMotion) return;
         // Waiting for its turn, the card stands on its long edge; then it falls face up with a small hop.
-        actor.SetCombatPose(new Transform3D(new Basis(Vector3.Back, Mathf.Pi / 2), new Vector3(0, .3f, 0)));
+        StandOnEdge(actor);
         var tween = actor.CreateTween();
         if (delay > 0) tween.TweenInterval(delay);
         tween.TweenMethod(Callable.From<float>(t =>

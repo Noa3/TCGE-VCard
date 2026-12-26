@@ -58,7 +58,7 @@ public sealed class VCardTutorialSessionTests
         // The defect this covers: hard-coded P0 meant a learner in seat 1 was shown the opponent's score.
         var session = Session(learner: Seat1, opponent: Seat0);
 
-        session.Advance(); // "goal" -> "hand"
+        session.Advance(); // "goal" -> "rival"
         Assert.Equal("goal", VCardTutorial.Steps[0].Id);
 
         Assert.Contains("Score.P1", VCardTutorial.Steps[0].Anchors
@@ -108,10 +108,7 @@ public sealed class VCardTutorialSessionTests
     {
         var session = Session();
 
-        session.Advance(); // goal (Read)
-        session.Advance(); // hand (Read)
-        session.Advance(); // board-setup (Read, rules version 10)
-        session.Advance(); // read-power-level (Read)
+        session.Restore(VCardTutorial.Steps.ToList().FindIndex(step => step.Id == "play-mascot"));
         Assert.Equal("play-mascot", session.Current!.Id);
 
         // A VTuber is not what this step asks for.
@@ -140,31 +137,25 @@ public sealed class VCardTutorialSessionTests
         Assert.Equal("play-mascot", session.Current!.Id);
 
         Assert.True(session.Observe(play, VCardCardKind.Mascot, anchor => anchor == "MascotSpot.P0"));
-        Assert.Equal("element-bonus", session.Current!.Id);
+        Assert.Equal("evolve", session.Current!.Id);
     }
 
     [Fact]
     public void TwoStepsExpectingTheSameActionAreToldApartByTheirAnchor()
     {
-        // This is the defect the condition exists for: "evolve" and "play-backstage" both expect
+        // This is the defect the condition exists for: a play into the Active Spot and one onto the Backstage are both
         // PlayCardAction:Vt, so only the occupied anchor says which one just happened.
-        var session = Session();
-        session.Restore(VCardTutorial.Steps.ToList().FindIndex(step => step.Id == "evolve"));
-        Assert.Equal("PlayCardAction:Vt", session.Current!.ExpectsAction);
-
+        var active = VCardTutorial.Steps.Single(step => step.Id == "evolve") with { CardId = null };
+        var backstage = VCardLessons.Effects.Steps.Single(step => step.Id == "backstage") with { CardId = null };
+        Assert.Equal(active.ExpectsAction, backstage.ExpectsAction);
         var play = new PlayCardAction { Card = new CardInstanceId(1), Player = Seat0 };
+        bool Done(VCardTutorialStep step, string occupied) =>
+            new VCardTutorialSession(Seat0, Seat1, [step]).Observe(play, VCardCardKind.Vt, 9, anchor => anchor == occupied);
 
-        // The Backstage anchor being occupied does not satisfy the Active Spot step.
-        Assert.False(session.Observe(play, VCardCardKind.Vt, 9, anchor => anchor == "Backstage.P0.0"));
-        Assert.Equal("evolve", session.Current!.Id);
-
-        // And the later step is not satisfied by the Active Spot either.
-        session.Restore(VCardTutorial.Steps.ToList().FindIndex(step => step.Id == "play-backstage"));
-        Assert.Equal("PlayCardAction:Vt", session.Current!.ExpectsAction);
-        Assert.False(session.Observe(play, VCardCardKind.Vt, anchor => anchor == "ActiveSpot.P0"));
-        Assert.Equal("play-backstage", session.Current!.Id);
-
-        Assert.True(session.Observe(play, VCardCardKind.Vt, anchor => anchor == "Backstage.P0.0"));
+        Assert.False(Done(active, "Backstage.P0.0"));
+        Assert.False(Done(backstage, "ActiveSpot.P0"));
+        Assert.True(Done(active, "ActiveSpot.P0"));
+        Assert.True(Done(backstage, "Backstage.P0.0"));
     }
 
     [Fact]
@@ -180,6 +171,37 @@ public sealed class VCardTutorialSessionTests
 
         Assert.False(advanced);
         Assert.Equal(0, session.Index);
+    }
+
+    // ------------------------------------------------------------------ pace
+
+    [Fact]
+    public void AnEventStepEndsOnlyOnWhatItWaitsForAndAPageHoldsTheSparringPartner()
+    {
+        var steps = new[] { "goal", "rival", "curtain", "entrance", "combat" }.Select(id => VCardTutorial.Steps.Single(step => step.Id == id)).ToArray();
+        var session = new VCardTutorialSession(Seat0, Seat1, steps);
+        Assert.True(session.HoldsSparring);
+        Assert.False(session.ObserveCombat(learnerScored: true)); // a page is turned by its reader only
+        session.Advance();
+
+        Assert.Equal("rival", session.Current!.Id);
+        Assert.False(session.HoldsSparring);
+        Assert.False(session.ObserveCombat(learnerScored: true));
+        Assert.Equal("rival", session.Current!.Id);
+
+        session.Restore(4);
+        Assert.True(session.ObserveCombat(learnerScored: false));
+        Assert.True(session.IsComplete);
+    }
+
+    [Fact]
+    public void AStepMayNotPromiseWhatItsKindNeverShows()
+    {
+        var goal = VCardTutorial.Steps[0];
+        Assert.Contains("Next button", VCardTutorial.Validate([VCardTutorial.Steps[1] with { NextId = "vcard.tutorial.x" }]));
+        Assert.Contains("hints", VCardTutorial.Validate([goal with { HintIds = ["vcard.tutorial.x"] }]));
+        Assert.Contains("hints", VCardTutorial.Validate([goal with { Kind = VCardTutorialKind.Solve }]));
+        Assert.Contains("waits for", VCardTutorial.Validate([goal with { Until = VCardTutorialUntil.LearnerTurn }]));
     }
 
     // ------------------------------------------------------------------ comfort
@@ -214,7 +236,7 @@ public sealed class VCardTutorialSessionTests
         var session = Session();
         session.Restore(5);
 
-        Assert.Equal("element-bonus", session.Current!.Id);
+        Assert.Equal("play-mascot", session.Current!.Id);
 
         // Out of range is refused rather than clamped: a saved index from another script version is a
         // bug, and silently landing on a different step would teach the wrong thing.
@@ -268,7 +290,7 @@ public sealed class VCardTutorialSessionTests
         Assert.Equal("evolve", session.Current!.Id);
 
         Assert.True(session.Observe(play, VCardCardKind.Vt, 9, anchor => anchor == "ActiveSpot.P0"));
-        Assert.Equal("supports", session.Current!.Id);
+        Assert.Equal("world", session.Current!.Id);
     }
 
     // ------------------------------------------------------------------ the words
@@ -277,7 +299,7 @@ public sealed class VCardTutorialSessionTests
     public void EveryIdTheScriptNamesResolvesInEveryShippedLanguage()
     {
         var ids = VCardLessons.All.SelectMany(lesson => lesson.TextIds()).ToList();
-        Assert.Equal(2 * VCardLessons.All.Sum(lesson => lesson.Steps.Count), ids.Count);
+        Assert.Equal(VCardLessons.All.Sum(lesson => lesson.Steps.Sum(step => 2 + (step.NextId is null ? 0 : 1) + (step.HintIds?.Count ?? 0))), ids.Count);
         Assert.Equal(["en", "de", "es", "ja", "zh_CN"], VCardTutorialText.Locales);
 
         foreach (var locale in VCardTutorialText.Locales)

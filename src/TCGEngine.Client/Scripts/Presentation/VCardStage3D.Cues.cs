@@ -94,6 +94,14 @@ public partial class VCardStage3D
         ReadFinale(view);
     }
 
+    /// <summary>A VTuber has entered a live stage: it lights up for a moment and the seat's side of the audience cheers.</summary>
+    public void Cheer(bool near)
+    {
+        if (!Moves) return;
+        if (near) { _flashNear = Math.Max(_flashNear, .75f); _cheerNear = 1; } else { _flashFar = Math.Max(_flashFar, .75f); _cheerFar = 1; }
+        ApplyFlash();
+    }
+
     private void ApplyTurn(bool nearTurn)
     {
         _nearTurn = nearTurn;

@@ -86,7 +86,8 @@ public partial class VCardTableCheck : Node
             await PlayQuestionScenario();
             CheckEveryQuestionKindAnswered();
             await CheckStage(); // VCardTableCheck.Stage: the live-stage set, the VCard back, face-down VTubers
-            await CheckFloor(); // VCardTableCheck.Floor: rings from landed cards, the pointer's light, the beat
+            // Its rings are those of views without movement: a carried or entering card sends its own when it lands.
+            if (!UiMotion.Enabled) await CheckFloor(); // VCardTableCheck.Floor: rings from landed cards, the pointer's light, the beat
             await PlayFlow(); // VCardTableCheck.Flow: setup, reveal, places on the stage, response windows, discard three
             await PlayWorldAbility(); // VCardTableCheck.Worlds: a World's own ability, a question for two alternatives
             if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");

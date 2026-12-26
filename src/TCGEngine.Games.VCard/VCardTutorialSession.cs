@@ -76,6 +76,59 @@ public sealed class VCardTutorialSession
     public int Remaining => Math.Max(0, _steps.Length - Index);
 
     /// <summary>
+    /// True while the page is read: the sparring partner waits, so nothing happens on the table that the page does not
+    /// speak of, and what follows (a VTuber's entrance, a combat) begins when the learner turns the page.
+    /// </summary>
+    public bool HoldsSparring => Current is { Kind: VCardTutorialKind.Read };
+
+    /// <summary>A <see cref="VCardTutorialKind.Solve"/> step's turn is over and it did not win: only a new start helps.</summary>
+    public bool HasFailed { get; private set; }
+
+    private int? _solveTurn;
+
+    /// <summary>
+    /// Reports the action the sparring partner is about to take. True when it would end its Main Phase and the current step
+    /// waited for exactly that: the step is done and the action must not be sent yet.
+    /// </summary>
+    public bool ObserveSparring(MatchState state, GameAction next) =>
+        next is PassPriorityAction && state.ActivePlayer == Opponent && state.Phase == VCardRules.PhaseMain
+        && !VCardRules.AwaitsResponse(state) && Reached(VCardTutorialUntil.SparringReady);
+
+    /// <summary>Looks at the table after anything happened on it: whether the learner's turn began, or a try is over.</summary>
+    public bool ObserveTable(MatchState state)
+    {
+        ArgumentNullException.ThrowIfNull(state);
+        if (Current is { Kind: VCardTutorialKind.Solve })
+        {
+            _solveTurn ??= state.TurnNumber;
+            HasFailed = state.TurnNumber > _solveTurn;
+            return false;
+        }
+
+        return state.ActivePlayer == Learner && state.Phase == VCardRules.PhaseMain && state.PendingDecisions.Count == 0
+            && Reached(VCardTutorialUntil.LearnerTurn);
+    }
+
+    /// <summary>Reports a combat that gave a point; a <see cref="VCardTutorialKind.Solve"/> step only counts the learner's.</summary>
+    public bool ObserveCombat(bool learnerScored)
+    {
+        if (Current is not { Kind: VCardTutorialKind.Solve })
+            return Reached(VCardTutorialUntil.Combat);
+        if (!learnerScored)
+            return false;
+        Index++;
+        return true;
+    }
+
+    private bool Reached(VCardTutorialUntil until)
+    {
+        if (Current is not { Kind: VCardTutorialKind.Event } step || step.Until != until)
+            return false;
+        Index++;
+        return true;
+    }
+
+    /// <summary>
     /// Advances a <see cref="VCardTutorialKind.Read"/> or <see cref="VCardTutorialKind.Event"/> step.
     /// </summary>
     /// <returns>True when the step advanced; false when the current step needs something else.</returns>
@@ -193,7 +246,7 @@ public sealed class VCardTutorialSession
     /// nothing true to say; then the caller offers a restart.
     /// </remarks>
     public bool IsStuck(MatchOutcome? outcome, bool learnerWon) =>
-        outcome is not null && !IsComplete
+        !IsComplete && HasFailed || outcome is not null && !IsComplete
         && (!learnerWon || _steps.Skip(Index).Any(step => step.Kind == VCardTutorialKind.Act));
 
     /// <summary>

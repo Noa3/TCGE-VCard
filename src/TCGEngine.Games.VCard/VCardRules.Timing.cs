@@ -303,6 +303,9 @@ public sealed partial class VCardRules
     /// <summary>A Queue waits for the player with priority to respond or pass.</summary>
     private static bool WindowOpen(MatchState state) => Window(state) is { Resolving: false };
 
+    /// <summary>True while a pass answers a Queue (4.6.4.5) instead of ending a phase.</summary>
+    public static bool AwaitsResponse(MatchState state) => WindowOpen(state);
+
     /// <summary>[cards3] A window opened while an effect resolves waits for a response (the effect is paused meanwhile).</summary>
     private static bool InterruptOpen(MatchState state) => Effects(state)?.Interrupt is { Resolving: false };
 

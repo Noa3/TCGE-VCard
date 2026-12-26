@@ -31,13 +31,15 @@ public sealed class VCardLessonPlayTests
     [Fact]
     public void TheLessonsAreListedInOrderWithStableIds()
     {
-        Assert.Equal(["first-show", "effects-and-tricks"], VCardLessons.All.Select(lesson => lesson.Id));
-        Assert.Equal([1, 2], VCardLessons.All.Select(lesson => lesson.Number));
+        Assert.Equal(["first-show", "effects-and-tricks", "final-turn"], VCardLessons.All.Select(lesson => lesson.Id));
+        Assert.Equal([1, 2, 3], VCardLessons.All.Select(lesson => lesson.Number));
         Assert.Same(VCardLessons.Effects, VCardLessons.After("first-show"));
-        Assert.Null(VCardLessons.After("effects-and-tricks"));
+        Assert.Same(VCardLessons.FinalTurn, VCardLessons.After("effects-and-tricks"));
+        Assert.Null(VCardLessons.After("final-turn"));
         Assert.Null(VCardLessons.ById("nope"));
         Assert.Equal(VCardFormat.Quick, VCardLessons.First.Format);
         Assert.Equal(VCardFormat.Standard, VCardLessons.Effects.Format);
+        Assert.Equal(VCardFormat.Quick, VCardLessons.FinalTurn.Format);
     }
 
     [RulebookTheory]
@@ -87,25 +89,23 @@ public sealed class VCardLessonPlayTests
         {
             var run = new VCardLessonRun(lesson);
             var order = new List<string>();
-            run.PlayThrough(after: step => order.Add(step.Id));
+            run.PlayThrough(after: step => order.Add(step.Id), solve: VCardPuzzleLessonTests.Solve);
             Assert.Equal(lesson.Steps.Select(step => step.Id), order);
-            Assert.Equal(lesson.Id == "first-show" ? MatchOutcome.PlayerAWin : null, run.Engine.Outcome);
+            Assert.Equal(lesson.Format == VCardFormat.Quick ? MatchOutcome.PlayerAWin : null, run.Engine.Outcome);
             return string.Join("\n", run.Engine.ViewFor(run.Learner).Log) + "\n" + string.Join("\n", run.Trace);
         }
 
         Assert.Equal(Play(), Play());
     }
 
-    [Fact]
-    public void LessonOneNeverSeesShimmeringDepthsWork()
+    [Theory]
+    [MemberData(nameof(Lessons))]
+    public void NoLessonLetsItsLearnerWaitForACombat(string id)
     {
-        // The World step says its text works after combat and that the short lesson ends first (the match ends at the point, so no
-        // After Combat Phase runs - VCardRules.OnAfterCombat is skipped after the deciding point).
-        var run = new VCardLessonRun(VCardLessons.First);
-        run.PlayThrough();
-        Assert.Contains("After combat", Catalogue.Require("vcard:aw-213").Text, StringComparison.OrdinalIgnoreCase);
-        Assert.DoesNotContain(run.Log, line => line.Contains("Submerge", StringComparison.OrdinalIgnoreCase));
-        Assert.Equal(MatchOutcome.PlayerAWin, run.Engine.Outcome);
+        // The combat comes after the one turn the lesson plays: the learner ends a turn once.
+        var run = new VCardLessonRun(VCardLessons.ById(id)!);
+        run.PlayThrough(solve: VCardPuzzleLessonTests.Solve);
+        Assert.Equal(1, run.TurnsEnded);
     }
 
     [Fact]
@@ -172,8 +172,6 @@ public sealed class VCardLessonPlayTests
                         Assert.Equal("Hunter's Moon Juniper", run.NameOf(run.State.Zone(VCardRules.ActiveSpot(me)).Order.Single()));
                         Assert.Equal(0, run.State.Zone(VCardRules.BackstageSlot(me, 0)).Count);
                         Assert.Equal(0, rules.PowerLevelOf(run.State, me).ValueOf("Allies"));
-                        // The hand was cut down to seven by the table's own question (7.4.1.4); the new round's draw comes after it.
-                        Assert.Contains(run.Trace, line => line.StartsWith("answer: After combat: choose a card to discard down to 7", StringComparison.Ordinal));
                         break;
                     case "roundTwo":
                         Assert.Equal(me, run.State.ActivePlayer);
@@ -208,7 +206,7 @@ public sealed class VCardLessonPlayTests
     {
         var run = new VCardLessonRun(VCardLessons.Effects);
         run.PlayThrough();
-        // 1 coin target, the discard, the Burn target and the discard down to seven after combat.
-        Assert.InRange(run.Questions, 3, 6);
+        // The coin's target, the discard and the Burn's target.
+        Assert.Equal(3, run.Questions);
     }
 }

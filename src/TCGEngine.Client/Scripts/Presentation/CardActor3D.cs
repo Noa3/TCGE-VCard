@@ -21,6 +21,9 @@ public partial class CardActor3D : Node3D
     private Node3D _pose = null!;
     public Transform3D CombatPose => _pose.Transform;
     public void SetCombatPose(Transform3D pose) => _pose.Transform = pose;
+
+    /// <summary>The card is shown, lies in its own place and nothing carries it.</summary>
+    public bool AtRest => _pose.Visible && !EntryMotionActive && _pose.Transform.IsEqualApprox(Transform3D.Identity);
     private bool _snap;
     private Vector3 _motionFrom, _motionTarget;
     private float _motionYawFrom, _motionAge;

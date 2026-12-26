@@ -24,6 +24,12 @@ public partial class MenuTile : Button
     private Func<string> _markText = () => "";
     private bool _markDone;
 
+    /// <summary>
+    /// For a tile about as high as it is wide: the words stand under the picture's subject, which these pictures have on
+    /// their right, instead of beside it. Set before the tile enters the tree.
+    /// </summary>
+    public bool WordsBelow { get; set; }
+
     public MenuTile() { }
 
     /// <param name="picture">A file name in <c>Assets/UI/Menu</c>.</param>
@@ -48,6 +54,11 @@ public partial class MenuTile : Button
         {
             using var empty = new StyleBoxEmpty();
             AddThemeStyleboxOverride(state, empty);
+        }
+        if (WordsBelow && _shade.Texture is GradientTexture2D { Gradient: { } wash } shade)
+        {
+            shade.FillFrom = Vector2.Zero; shade.FillTo = Vector2.Down;
+            wash.Offsets = [.30f, .62f, 1f]; wash.Colors = [new Color(UiLook.Now.TileShade + "00"), new Color(UiLook.Now.TileShade + "d0"), new Color(UiLook.Now.TileShade + "fa")];
         }
         foreach (var layer in new Control[] { _picture, _shade, _copy, _rim, _lit })
         { AddChild(layer); layer.SetAnchorsAndOffsetsPreset(LayoutPreset.FullRect); }
@@ -89,6 +100,11 @@ public partial class MenuTile : Button
     // The words stay on the picture's quiet side.
     private void Fit()
     {
+        if (WordsBelow && _picture.Texture is { } art && Size.Y > 0)
+        {
+            var width = Math.Max(Size.X, Size.Y * art.GetWidth() / art.GetHeight());
+            _picture.SetAnchorsPreset(LayoutPreset.TopLeft); _picture.Size = new Vector2(width, Size.Y); _picture.Position = new Vector2(Size.X - width, 0);
+        }
         _picture.PivotOffset = _picture.Size * new Vector2(.7f, .5f);
         _copy.AddThemeConstantOverride("margin_right", Size.X > 420 ? (int)(Size.X * .3f) : 14);
         FitTitle();

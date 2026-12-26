@@ -51,7 +51,10 @@ public partial class VCardLessonScreen : Control
     internal static void Warm(Node host) { _ = Task.Run(() => Catalogue.Value); ScenePreload.Warm(host, TableScene); }
 
 
-    private const double BotPause = .55, ContinuePause = .35;
+    private const double BotPause = .75, ContinuePause = .35;
+
+    /// <summary>The sparring partner's pace while a page speaks of what it does: long enough to read the page's one sentence.</summary>
+    private const double WatchedPause = 1.6;
     private const float FreePlayTop = 76;
 
     private MatchScreen? _match;
@@ -60,13 +63,13 @@ public partial class VCardLessonScreen : Control
     private VCardBot _bot = new(seed: 11);
     private PlayerId _learner, _opponent;
     private double _wait;
-    private int _lastCombatRound;
+    private int _lastCombatRound, _learnerPoints, _hintsShown;
     private bool _freePlay;
 
     private LessonVeil _veil = null!;
     private PanelContainer _panel = null!;
     private Label _title = null!, _body = null!, _progress = null!, _hint = null!, _rule = null!;
-    private Button _next = null!, _back = null!, _skip = null!, _leave = null!, _restart = null!, _pictures = null!, _nextLesson = null!, _playBot = null!;
+    private Button _next = null!, _back = null!, _skip = null!, _leave = null!, _restart = null!, _pictures = null!, _nextLesson = null!, _playBot = null!, _tip = null!;
     private bool _doneMarked;
 
     /// <summary>The lesson played; set before the screen enters the tree.</summary>
@@ -132,6 +135,8 @@ public partial class VCardLessonScreen : Control
         _next = coach.Add("lesson.vcard.next", "Next", true);
         _nextLesson = coach.Add("lesson.vcard.next_lesson", "NextLesson", true);
         _playBot = coach.Add("lesson.vcard.play_bot", "PlayBot", true);
+        _tip = coach.Add("lesson.vcard.hint", "Tip");
+        _tip.AutoTranslateMode = AutoTranslateModeEnum.Disabled;
         _restart = coach.Add("lesson.vcard.restart", "Restart");
         _pictures = coach.Add("lesson.vcard.pictures", "Pictures");
         _pictures.TooltipText = "lesson.vcard.pictures_help";
@@ -141,14 +146,21 @@ public partial class VCardLessonScreen : Control
         _back.Pressed += () => { if (_session?.Back() == true) Refresh(); };
         _skip.Pressed += () => { _freePlay = true; _session?.Skip(); Refresh(); };
         _leave.Pressed += () => Finished?.Invoke();
-        _restart.Pressed += () => { if (LoadingCurtain.Current is { } curtain) _ = curtain.RunSync("curtain.lesson", StartLesson); else StartLesson(); };
+        _tip.Pressed += () => { _hintsShown++; Refresh(); };
+        _restart.Pressed += () =>
+        {
+            // A puzzle is tried again from its own turn; a guided lesson and a finished one begin with their first page.
+            var retry = _session?.Current is { Kind: VCardTutorialKind.Solve };
+            if (LoadingCurtain.Current is { } curtain) _ = curtain.RunSync("curtain.lesson", () => StartLesson(retry)); else StartLesson(retry);
+        };
         _nextLesson.Pressed += () => { if (VCardLessons.After(Lesson.Id) is { } following) NextLessonRequested?.Invoke(following.Id); };
         _playBot.Pressed += () => BotRequested?.Invoke();
         _pictures.Pressed += () => PicturesRequested?.Invoke(Lesson.LearnerDeck.Concat(Lesson.SparringDeck).Distinct(StringComparer.Ordinal).ToArray());
     }
 
     /// <summary>A fresh match and a fresh script; the old table goes.</summary>
-    private void StartLesson()
+    /// <param name="retry">Goes on at the script's puzzle: what comes before it is the same every time and is not shown again.</param>
+    private void StartLesson(bool retry = false)
     {
         if (_match is { } old) { RemoveChild(old); old.QueueFree(); }
         var config = Lesson.CreateMatchConfig(UiLocalization.Text("lesson.vcard.you"), UiLocalization.Text("lesson.vcard.sparring"));
@@ -160,8 +172,9 @@ public partial class VCardLessonScreen : Control
         _hint.Text = "";
         _bot = new VCardBot(seed: 11);
         _freePlay = false;
-        _lastCombatRound = 0;
+        _lastCombatRound = _learnerPoints = 0;
         _wait = 0;
+        if (retry) GoToPuzzle(); else _hintsShown = 0;
 
         _match = GD.Load<PackedScene>(TableScene).Instantiate<MatchScreen>();
         AddChild(_match);
@@ -172,6 +185,18 @@ public partial class VCardLessonScreen : Control
         _match.Bind(Send, Answer);
         _match.TableMode = true;
         Refresh();
+    }
+
+    /// <summary>Turns the pages and lets the sparring partner play until the script's puzzle begins.</summary>
+    private void GoToPuzzle()
+    {
+        for (var guard = 0; guard < 400 && _session is { Current: { Kind: not VCardTutorialKind.Solve } step } session; guard++)
+        {
+            if (step.Kind == VCardTutorialKind.Read) { session.Advance(); continue; }
+            var move = VCardLessonTurns.Next(_engine!, _learner, _opponent, AutoWindows(session));
+            if (move is not (VCardLessonMove.BotAnswers or VCardLessonMove.BotActs or VCardLessonMove.Continue)) return;
+            Move(move);
+        }
     }
 
     // ------------------------------------------------------------------ the match
@@ -239,31 +264,18 @@ public partial class VCardLessonScreen : Control
     public override void _Process(double delta)
     {
         if (_engine is not { } engine || _session is not { } session || _match is null) return;
+        // An entrance or a combat is watched, not talked over: the lesson's pages and the sparring partner wait for it.
+        if (_match.VCardShowPlaying) { _wait = 0; PlaceVeil(); return; }
         // A question comes before every action, and whose question it is decides who answers (VCardLessonTurns).
         var move = VCardLessonTurns.Next(engine, _learner, _opponent, AutoWindows(session));
-        if (move is VCardLessonMove.BotAnswers or VCardLessonMove.BotActs or VCardLessonMove.Continue)
+        var sparring = move is VCardLessonMove.BotAnswers or VCardLessonMove.BotActs;
+        if (move == VCardLessonMove.Continue || sparring && (_freePlay || !session.HoldsSparring))
         {
             _wait += delta;
-            if (_wait < (move == VCardLessonMove.Continue ? ContinuePause : BotPause)) { PlaceVeil(); return; }
+            var watched = !_freePlay && session.Current is { Kind: VCardTutorialKind.Event, Until: VCardTutorialUntil.SparringReady };
+            if (_wait < (move == VCardLessonMove.Continue ? ContinuePause : watched ? WatchedPause : BotPause)) { PlaceVeil(); return; }
             _wait = 0;
-            if (move == VCardLessonMove.BotAnswers)
-            {
-                var asked = engine.State.PendingDecisions[0];
-                // The bot answers from its own view; without an answer it takes the first options the question needs.
-                var answer = _bot.DecideDecision(engine.ViewFor(_opponent), asked.Id)
-                    ?? new DecisionAnswer(asked.Id, asked.Options.Where(option => option.Enabled)
-                        .Take(Math.Max(asked.MinSelections, Math.Min(1, asked.MaxSelections))).Select(option => option.Id).ToArray());
-                engine.SubmitAnswer(answer);
-            }
-            else
-            {
-                var seat = engine.State.PriorityPlayer;
-                var view = engine.ViewFor(seat);
-                var chosen = move == VCardLessonMove.BotActs ? _bot.DecideAction(view) : null;
-                chosen ??= view.LegalActions.First(offer => offer.Action is PassPriorityAction && offer.Action.Player == seat).Action;
-                engine.Submit(chosen);
-            }
-            ObserveCombat();
+            Move(move);
             Refresh();
             return;
         }
@@ -271,17 +283,45 @@ public partial class VCardLessonScreen : Control
         PlaceVeil();
     }
 
-    /// <summary>The waiting combat step ends when a round's combat has been resolved (7.1.0.1, 7.3.0.1).</summary>
+    /// <summary>One move that is not the learner's: the sparring partner's answer or action, or a phase that only continues.</summary>
+    private void Move(VCardLessonMove move)
+    {
+        var engine = _engine!; var session = _session!;
+        if (move == VCardLessonMove.BotAnswers)
+        {
+            var asked = engine.State.PendingDecisions[0];
+            // The bot answers from its own view; without an answer it takes the first options the question needs.
+            var answer = _bot.DecideDecision(engine.ViewFor(_opponent), asked.Id)
+                ?? new DecisionAnswer(asked.Id, asked.Options.Where(option => option.Enabled)
+                    .Take(Math.Max(asked.MinSelections, Math.Min(1, asked.MaxSelections))).Select(option => option.Id).ToArray());
+            engine.SubmitAnswer(answer);
+        }
+        else
+        {
+            var seat = engine.State.PriorityPlayer;
+            var view = engine.ViewFor(seat);
+            var chosen = move == VCardLessonMove.BotActs ? _bot.DecideAction(view) : null;
+            chosen ??= view.LegalActions.First(offer => offer.Action is PassPriorityAction && offer.Action.Player == seat).Action;
+            // Its turn is played out: the step that waited for that is done, and the turn ends once the next page is read.
+            if (session.ObserveSparring(engine.State, chosen)) return;
+            engine.Submit(chosen);
+        }
+        ObserveCombat();
+    }
+
+    /// <summary>
+    /// Tells the script what the table shows now: a combat that gave a point (7.1.0.1, 7.3.0.1), and whose turn it is.
+    /// </summary>
     private void ObserveCombat()
     {
-        var state = _engine!.State;
-        // Every seat's turn counter goes back to zero at combat; the points or the outcome say it was decided.
-        var points = state.Players.Sum(player => _engine.Rules.ScoreSystem.ScoreOf(state, player.Id));
-        if (points > _lastCombatRound || _engine.Outcome is not null)
-        {
-            _lastCombatRound = points;
-            if (_session?.Current is { Kind: VCardTutorialKind.Event }) _session.Advance();
-        }
+        if (_engine is not { } engine || _session is not { } session) return;
+        var state = engine.State;
+        // Every seat's turn counter goes back to zero at combat; the points say who won it.
+        var points = state.Players.Sum(player => engine.Rules.ScoreSystem.ScoreOf(state, player.Id));
+        var mine = engine.Rules.ScoreSystem.ScoreOf(state, _learner);
+        if (points > _lastCombatRound) session.ObserveCombat(mine > _learnerPoints);
+        (_lastCombatRound, _learnerPoints) = (points, mine);
+        session.ObserveTable(state);
     }
 
     // ------------------------------------------------------------------ what is shown
@@ -297,7 +337,7 @@ public partial class VCardLessonScreen : Control
     /// <summary>The learner's view with only the offers the current step allows.</summary>
     private PlayerView Guided(PlayerView view, VCardTutorialSession session)
     {
-        if (_freePlay || session.IsComplete || session.Current is not { } step) return view;
+        if (_freePlay || session.IsComplete || session.Current is not { Kind: not VCardTutorialKind.Solve } step) return view;
         var state = _engine!.State;
         string Definition(CardInstanceId id) => state.Cards.GetDefinition(id).Id;
         var offers = view.LegalActions.Where(offer => step.Kind switch
@@ -337,10 +377,19 @@ public partial class VCardLessonScreen : Control
         _back.Visible = !_freePlay && step is { Kind: VCardTutorialKind.Read } && session.Index > 0
             && Lesson.Steps[session.Index - 1].Kind == VCardTutorialKind.Read;
         _next.Visible = !stuck && !_freePlay && step is { Kind: VCardTutorialKind.Read };
+        // A page that begins something says so on its button.
+        var own = step?.NextId is { } caption ? VCardTutorialText.Text(caption, Locale) ?? VCardTutorialText.Text(caption) : null;
+        _next.AutoTranslateMode = own is null ? AutoTranslateModeEnum.Inherit : AutoTranslateModeEnum.Disabled;
+        _next.Text = own ?? "lesson.vcard.next";
+        var puzzle = !_freePlay && step is { Kind: VCardTutorialKind.Solve };
+        var hints = puzzle ? step!.HintIds! : Array.Empty<string>();
+        _tip.Visible = puzzle && _hintsShown < hints.Count;
+        _tip.Text = UiLocalization.Text("lesson.vcard.hint", _hintsShown + 1, hints.Count);
         // The lesson's last page leads out (or round again); a skipped lesson leaves the match to play freely.
         var last = VCardLessons.After(Lesson.Id) is null;
         var complete = !stuck && !_freePlay && session.IsComplete;
-        _restart.Visible = stuck || session.IsComplete;
+        _restart.Visible = stuck || session.IsComplete || puzzle;
+        _restart.Text = puzzle ? "lesson.vcard.retry" : "lesson.vcard.restart";
         // The next step is offered, not forced: the next lesson, and after the last one a match against the bot.
         _nextLesson.Visible = complete && !last;
         _playBot.Visible = complete && last;
@@ -349,25 +398,29 @@ public partial class VCardLessonScreen : Control
         // In free play the whole table is the player's: only the title and the two buttons stay, out of the way (PlaceVeil).
         var small = _freePlay && !stuck;
         _body.Visible = !small;
-        _panel.CustomMinimumSize = new Vector2(small ? 0 : 440, 0);
+        // The puzzle's panel stands beside the table it leaves to the player, so it is narrower than a page.
+        var width = puzzle && !stuck ? 330 : 440;
+        _panel.CustomMinimumSize = new Vector2(small ? 0 : width, 0);
+        _body.CustomMinimumSize = new Vector2(width - 40, 0); _hint.CustomMinimumSize = new Vector2(width - 40, 0);
         if (complete && !_doneMarked) { _doneMarked = true; Progress?.MarkDone(Lesson.Id); }
         if (stuck)
         {
             _progress.Text = "";
-            _title.Text = UiLocalization.Text("lesson.vcard.stuck_title");
-            _body.Text = UiLocalization.Text("lesson.vcard.stuck");
+            _title.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed_title" : "lesson.vcard.stuck_title");
+            _body.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed" : "lesson.vcard.stuck");
         }
         else if (_freePlay || step is null)
         {
             _progress.Text = "";
             _title.Text = UiLocalization.Text(_freePlay ? "lesson.vcard.free_title" : "lesson.vcard.complete_title");
-            _body.Text = UiLocalization.Text(_freePlay ? "lesson.vcard.free" : last ? "lesson.vcard.complete_last" : "lesson.vcard.complete");
+            _body.Text = UiLocalization.Text(_freePlay ? "lesson.vcard.free" : last ? "lesson.vcard.complete_last" : Lesson.Number == 1 ? "lesson.vcard.complete" : "lesson.vcard.complete2");
         }
         else
         {
             _progress.Text = UiLocalization.Text("lesson.vcard.progress", session.Index + 1, Lesson.Steps.Count);
             _title.Text = VCardTutorialText.Text(step.TitleId, Locale) ?? VCardTutorialText.Text(step.TitleId) ?? step.Id;
-            _body.Text = VCardTutorialText.Text(step.BodyId, Locale) ?? VCardTutorialText.Text(step.BodyId) ?? "";
+            var said = puzzle && _hintsShown > 0 ? hints[_hintsShown - 1] : step.BodyId;
+            _body.Text = VCardTutorialText.Text(said, Locale) ?? VCardTutorialText.Text(said) ?? "";
             _rule.Text = UiLocalization.Text("lesson.vcard.rule", step.Rule);
             _rule.Visible = true;
             if (step.Kind == VCardTutorialKind.Event && engine.State.PriorityPlayer == _opponent)
@@ -408,6 +461,14 @@ public partial class VCardLessonScreen : Control
             var back = WindowDragRule.Inside((_panel.Position.X, _panel.Position.Y, size.X, size.Y), 0, 0, (0, 0, viewport.Size.X, viewport.Size.Y));
             _panel.Position += new Vector2(back.X, back.Y);
         }
+        // While something is shown on the stage nothing lies over it.
+        if (_match.VCardShowPlaying)
+        {
+            _panel.Visible = false; _match.ReadingKeepOut = null;
+            _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: false);
+            _panelPlacement = null; MissingAnchors = Array.Empty<string>();
+            return;
+        }
         // A question a card effect asks the learner is answered on the table: its cards (hand and stage), its spots
         // and the side list with the main button, which shows the question. No step may cover any of them, so the
         // veil and the panel step aside until it is answered, and come back where the step had them.
@@ -421,12 +482,16 @@ public partial class VCardLessonScreen : Control
             MissingAnchors = Array.Empty<string>();
             return;
         }
-        if (step is null || stuck)
+        var free = _freePlay || step is { Kind: VCardTutorialKind.Solve };
+        if (step is null || stuck || free)
         {
             _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: stuck);
+            MissingAnchors = Array.Empty<string>();
+            // The table is the player's: the card being read keeps clear of the panel, not the other way round.
+            if (free && !stuck) _match.ReadingKeepOut = _panel.GetGlobalRect();
             // Free play leaves the hand, the Backstage and the seat panels clear: the corner under the menu buttons shows only the house.
             if (!moved)
-                _panel.Position = _freePlay && !stuck
+                _panel.Position = free && !stuck
                     ? new Vector2(viewport.Size.X - size.X - 24, Math.Max(FreePlayTop, clear is { } taken ? taken.End.Y + 12 : 0))
                     : new Vector2(24, viewport.Size.Y - size.Y - 24);
             _panelPlacement = null;

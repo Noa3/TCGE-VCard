@@ -822,12 +822,14 @@ public partial class App : Control
         // A lesson played by the learner on the real table is not a TutorialCatalogue entry
         // (those are watched bot games over another game's pool); it has an entry of its own.
         var progress = VCardLessonProgress.Open(IsVisualCheck);
+        // Alone on the page the three lessons stand side by side: a second row would push the way back off a phone.
+        const bool sideBySide = true; bilder.Columns = VCardLessons.All.Count;
         foreach (var vcardLesson in VCardLessons.All)
         {
-            var key = vcardLesson.Number == 1 ? "lesson.vcard" : "lesson.vcard2";
+            var key = VCardLessonKey(vcardLesson);
             var vcard = new MenuTile(vcardLesson.Number == 1 ? "OpenVCardLesson" : "OpenVCardLesson" + vcardLesson.Number,
-                "vcard/tile-lesson-" + vcardLesson.Number, key + ".title", key + ".summary", 32)
-                { CustomMinimumSize = new Vector2(0, 300) };
+                "vcard/tile-lesson-" + vcardLesson.Number, key + ".title", key + ".summary", sideBySide ? 26 : 32)
+                { CustomMinimumSize = new Vector2(0, sideBySide ? 340 : 300), WordsBelow = sideBySide };
             vcard.SetMark(() => Localization.UiLocalization.Text("lesson.vcard.minutes", vcardLesson.Minutes), progress.IsDone(vcardLesson.Id));
             bilder.AddChild(vcard);
             var lessonId = vcardLesson.Id;
@@ -867,6 +869,14 @@ public partial class App : Control
             ShowVCardLessonNow(lessonId);
         });
 
+    /// <summary>The catalogue key of a lesson's words. Written out: an exported edition keeps the texts whose keys its code names.</summary>
+    private static string VCardLessonKey(VCardLesson lesson) => lesson.Number switch
+    {
+        1 => "lesson.vcard",
+        2 => "lesson.vcard2",
+        _ => "lesson.vcard3",
+    };
+
     private void ShowVCardLessonNow(string lessonId)
     {
         CancelEntryAttempt();
@@ -888,7 +898,7 @@ public partial class App : Control
         screen.NextLessonRequested += ShowVCardLesson;
         screen.BotRequested += () => { ShowConnect(allowAutoConnect: false); ShowQuickVCardSetup(casual: true); };
         screen.PicturesRequested += OpenLessonPictures;
-        _status.Text = Localization.UiLocalization.Text("frontend.lessons.status_lesson", Localization.UiLocalization.Text(lesson.Number == 1 ? "lesson.vcard.title" : "lesson.vcard2.title"));
+        _status.Text = Localization.UiLocalization.Text("frontend.lessons.status_lesson", Localization.UiLocalization.Text(VCardLessonKey(lesson) + ".title"));
         _status.AddThemeColorOverride("font_color", MatchStyle.Mint);
     }
 
@@ -3695,6 +3705,10 @@ public partial class App
 
 
 
+                // The deciding combat is shown before the result replaces its table; a press ends it.
+                if (_matchScreen is { VCardShowPlaying: true } table && IsInstanceValid(table))
+                    table.AfterVCardShow(() => { if (IsInstanceValid(this) && ReferenceEquals(_matchScreen, table)) ShowGameOver(m); });
+                else
                 ShowGameOver(m);
 
 

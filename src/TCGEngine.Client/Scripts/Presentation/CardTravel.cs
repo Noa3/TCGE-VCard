@@ -146,7 +146,8 @@ public static class CardTravels
     {
         if (view.TurnNumber > 1 || view.Outcome is not null || view.Stack.Count > 0) return Array.Empty<CardTravel>();
         var places = Places(view);
-        if (places.Values.Any(place => place.Place is TravelPlace.Board or TravelPlace.Stack
+        // A stage's cards are placed before the first turn (a Board Setup): they do not say that the match has been going on.
+        if (places.Values.Any(place => place.Place is TravelPlace.Board && place.Zone.Kind is not (ZoneKind.ActiveSpot or ZoneKind.Backstage) || place.Place is TravelPlace.Stack
             || place.Zone.Kind is ZoneKind.Graveyard or ZoneKind.DropZone)) return Array.Empty<CardTravel>();
         return view.Zones.Where(zone => zone.Zone.Kind == ZoneKind.Hand && zone.Zone.Owner == view.Viewer)
             .SelectMany(zone => zone.Cards).Where(card => places.ContainsKey(card.Id)).Take(Limit)

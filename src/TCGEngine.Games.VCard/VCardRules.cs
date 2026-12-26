@@ -100,6 +100,16 @@ public sealed partial class VCardRules : IGameRules
     /// </remarks>
     public const string StackedLibraryKey = "vcard-stacked-library";
 
+    /// <summary>
+    /// Option for a lesson with stacked libraries: the turn of the first round both players begin with, <c>"6"</c> for the
+    /// last one before combat (7.1.0.1).
+    /// </summary>
+    /// <remarks>
+    /// <b>Not a rule, a lesson's prop</b>, like <see cref="StackedLibraryKey"/>, and read only together with it: the turns
+    /// before count as taken without anything having happened in them. Everything after that is an ordinary match.
+    /// </remarks>
+    public const string OpeningTurnKey = "vcard-opening-turn";
+
     /// <summary>Rule 3.1.3.1: four Backstage Spots.</summary>
     public const int BackstageSlots = 4;
 
@@ -314,6 +324,9 @@ public sealed partial class VCardRules : IGameRules
         foreach (var player in state.Players)
         {
             player.Resources.Set(SupportsPlayedKey, 0);
+            if (_stackedLibraries && config.Options.TryGetValue(OpeningTurnKey, out var opening)
+                && int.TryParse(opening, out var turn) && turn > 1 && turn <= _format.TurnsPerRound)
+                player.Resources.Set(TurnsTakenKey, turn - 1);
 
             // The engine seeds Life from config.StartingLife, whose default is 20 - a life total, not a VCard score.
             // VCard's score starts at zero (2.1.0.1), so setup writes the starting score instead of

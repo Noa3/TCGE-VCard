@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/rays.png" id="rays"]
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/glow.png" id="glow"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-strips.png" id="strips"]
+[ext_resource type="Texture2D" path="res://Assets/VCardEdition/confetti-stars.png" id="stars"]
+
+[sub_resource type="StandardMaterial3D" id="Material_rays"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+disable_receive_shadows = true
+disable_fog = true
+albedo_texture = ExtResource("rays")
+
+[sub_resource type="QuadMesh" id="Mesh_rays"]
+size = Vector2(6.4, 6.4)
+
+[sub_resource type="StandardMaterial3D" id="Material_glow"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+depth_draw_mode = 2
+shading_mode = 0
+disable_receive_shadows = true
+disable_fog = true
+albedo_texture = ExtResource("glow")
+
+[sub_resource type="QuadMesh" id="Mesh_glow"]
+size = Vector2(4.4, 5.4)
+
+[sub_resource type="PlaneMesh" id="Mesh_pool"]
+size = Vector2(4.2, 4.2)
+
+[sub_resource type="Gradient" id="Gradient_colours"]
+interpolation_mode = 1
+offsets = PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8)
+colors = PackedColorArray(0.372549, 0.839216, 1, 1, 0.776471, 0.945098, 1, 1, 1, 0.435294, 0.709804, 1, 0.498039, 0.941176, 0.803922, 1, 1, 0.819608, 0.4, 1)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_colours"]
+gradient = SubResource("Gradient_colours")
+width = 5
+
+[sub_resource type="Gradient" id="Gradient_fade"]
+offsets = PackedFloat32Array(0, 0.7, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_fade"]
+gradient = SubResource("Gradient_fade")
+width = 32
+
+[sub_resource type="ParticleProcessMaterial" id="Process_confetti"]
+emission_shape = 1
+emission_sphere_radius = 0.5
+direction = Vector3(0, 1, 0)
+spread = 58.0
+initial_velocity_min = 3.4
+initial_velocity_max = 7.2
+gravity = Vector3(0, -6.5, 0)
+damping_min = 0.8
+damping_max = 1.8
+angle_min = -180.0
+angle_max = 180.0
+angular_velocity_min = -160.0
+angular_velocity_max = 160.0
+scale_min = 0.7
+scale_max = 1.2
+color_ramp = SubResource("GradientTexture1D_fade")
+color_initial_ramp = SubResource("GradientTexture1D_colours")
+anim_speed_min = 1.0
+anim_speed_max = 2.2
+anim_offset_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="Material_strips"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("strips")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 3
+particles_anim_loop = true
+
+[sub_resource type="QuadMesh" id="Mesh_strip"]
+material = SubResource("Material_strips")
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="StandardMaterial3D" id="Material_stars"]
+transparency = 1
+cull_mode = 2
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("stars")
+billboard_mode = 3
+billboard_keep_scale = true
+particles_anim_h_frames = 8
+particles_anim_v_frames = 3
+particles_anim_loop = true
+
+[sub_resource type="QuadMesh" id="Mesh_star"]
+material = SubResource("Material_stars")
+size = Vector2(0.26, 0.26)
+
+[node name="Entrance3D" type="Node3D"]
+visible = false
+
+[node name="Hero" type="Node3D" parent="."]
+
+[node name="Rays" type="MeshInstance3D" parent="Hero"]
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("Mesh_rays")
+surface_material_override/0 = SubResource("Material_rays")
+
+[node name="Glow" type="MeshInstance3D" parent="Hero"]
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("Mesh_glow")
+surface_material_override/0 = SubResource("Material_glow")
+
+[node name="Pool" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.12, 0)
+transparency = 1.0
+cast_shadow = 0
+mesh = SubResource("Mesh_pool")
+surface_material_override/0 = SubResource("Material_glow")
+
+[node name="Strips" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+emitting = false
+amount = 46
+lifetime = 1.5
+one_shot = true
+explosiveness = 0.96
+fixed_fps = 60
+visibility_aabb = AABB(-7, -2, -7, 14, 9, 14)
+process_material = SubResource("Process_confetti")
+draw_pass_1 = SubResource("Mesh_strip")
+
+[node name="Stars" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+cast_shadow = 0
+emitting = false
+amount = 14
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.9
+fixed_fps = 60
+visibility_aabb = AABB(-7, -2, -7, 14, 9, 14)
+process_material = SubResource("Process_confetti")
+draw_pass_1 = SubResource("Mesh_star")

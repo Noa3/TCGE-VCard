@@ -3,7 +3,7 @@
 
 namespace TCGEngine.Client;
 
-/// <summary>The VCard part of <c>--play-check</c>: the quick match as a new player starts it, played to its result.</summary>
+/// <summary>The VCard part of <c>--play-check</c>: a look at the lessons, then the quick match as a new player starts it, played to its result.</summary>
 public partial class App
 {
     private async Task<bool> PlayCheckVCard()
@@ -16,6 +16,11 @@ public partial class App
             if (!PlayCheckPress("PicturesQuestionNo")) return false;
             await PlayCheckWait(500);
         }
+        if (!PlayCheckPress("OpenLesson")) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("OpenVCardLesson") is { } lesson && lesson.IsVisibleInTree(), 20)) return false;
+        await PlayCheckShot("lessons");
+        if (!PlayCheckPress("TutorialBack")) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("QuickVCardMatch") is { } quick && quick.IsVisibleInTree(), 20)) return false;
         if (!PlayCheckPress("QuickVCardMatch")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 20)) return false;
         await PlayCheckShot("quick-setup");

@@ -4,6 +4,7 @@
 using Godot;
 using TCGEngine.Client.Localization;
 using TCGEngine.Client.Presentation;
+using TCGEngine.Core;
 using TCGEngine.Games.VCard;
 
 namespace TCGEngine.Client;
@@ -48,12 +49,7 @@ public partial class VCardLessonCheck
             "skip: the panel offers to start again or to leave");
         Check(!_progress.IsDone(_lesson.Lesson.Id), "skip: a skipped lesson is not ticked as done");
         await Shot("skipped");
-        var small = Panel.GetGlobalRect();
-        var needed = Table.TableCardsOnScreen().Select(entry => entry["rect"].AsRect2())
-            .Concat(Enumerable.Range(0, 5).SelectMany(slot => new[] { 0, 1 }.Select(seat => Table.TutorialAnchorRect($"Backstage.P{Engine.State.Players[seat].Id.Value}.{slot}"))).OfType<Rect2>())
-            .Concat(new[] { Table.TutorialAnchorRect("EndTurn.P" + learner.Value) }.OfType<Rect2>()).ToArray();
-        Check(needed.Length > 10 && !needed.Any(area => area.Intersects(small)), $"skip: the panel covers no card, no Backstage Spot and not the main button ({small}, {needed.Length} areas)");
-        Check(GetViewport().GetVisibleRect().Encloses(small), "skip: the panel is on screen");
+        PanelLeavesTheTable("skip", learner);
 
         // The match goes on under the player's own hand: a turn ends with the main button and the bot answers with its own.
         await WaitForLearnersMain(learner);
@@ -64,8 +60,9 @@ public partial class VCardLessonCheck
         // The bot thinks in seconds, so this waits by the clock: a fast machine draws thousands of frames in one of its pauses.
         // The learner's own Turn End still runs right after the click, so the hand-over comes first and the way back second.
         var deadline = Time.GetTicksMsec() + 60000;
-        while (Time.GetTicksMsec() < deadline && Engine.State.ActivePlayer == learner) await Frames(2);
-        Check(Engine.State.ActivePlayer != learner, "skip: the turn goes to the bot");
+        while (Time.GetTicksMsec() < deadline && Engine.Outcome is null && Engine.State.ActivePlayer == learner) await Frames(2);
+        // The lesson's turn is the round's last one: in the shortest format its combat ends the match.
+        Check(Engine.Outcome is not null || Engine.State.ActivePlayer != learner, "skip: the turn goes to the bot, or its combat ends the match");
         while (Time.GetTicksMsec() < deadline && Engine.Outcome is null && !_lesson.LearnerAsked && Engine.State.PriorityPlayer != learner) await Frames(2);
         await Frames(20);
         await Shot("free-play");
@@ -95,6 +92,17 @@ public partial class VCardLessonCheck
         await Click(Button("VCardLessonLeave").GetGlobalRect().GetCenter());
         Check(left == 1, $"leave: one click leaves the lesson once ({left})");
         Check(!_progress.IsDone(_lesson.Lesson.Id), "leave: a lesson left half way is not ticked as done");
+    }
+
+    /// <summary>While the match is the player's, the lesson's panel covers nothing that is played with.</summary>
+    private void PanelLeavesTheTable(string when, PlayerId learner)
+    {
+        var panel = Panel.GetGlobalRect();
+        var needed = Table.TableCardsOnScreen().Select(entry => entry["rect"].AsRect2())
+            .Concat(Enumerable.Range(0, 5).SelectMany(slot => new[] { 0, 1 }.Select(seat => Table.TutorialAnchorRect($"Backstage.P{Engine.State.Players[seat].Id.Value}.{slot}"))).OfType<Rect2>())
+            .Concat(new[] { Table.TutorialAnchorRect("EndTurn.P" + learner.Value) }.OfType<Rect2>()).ToArray();
+        Check(needed.Length > 10 && !needed.Any(area => area.Intersects(panel)), $"{when}: the panel covers no card, no Backstage Spot and not the main button ({panel}, {needed.Length} areas)");
+        Check(GetViewport().GetVisibleRect().Encloses(panel), $"{when}: the panel is on screen");
     }
 
     private Label Label(string name) => (Label)Panel.FindChild(name, true, false);

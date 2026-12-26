@@ -56,15 +56,42 @@ internal sealed class VCardLessonRun
         return State.Zone(zone).Count > 0;
     }
 
-    /// <summary>Lets the sparring side and the automatic continues run until the learner has something to do or answer.</summary>
+    /// <summary>How often the learner ended a turn; a lesson asks for it once.</summary>
+    public int TurnsEnded { get; private set; }
+
+    private int _points;
+
+    private void Submit(GameAction action)
+    {
+        var result = Engine.Submit(action);
+        Assert.True(result.Accepted, result.Error);
+    }
+
+    /// <summary>What the lesson screen tells the session after anything happened on the table.</summary>
+    private void Observe()
+    {
+        var points = State.Players.Sum(player => Rules.ScoreSystem.ScoreOf(State, player.Id));
+        if (points > _points)
+            Session.ObserveCombat(Rules.ScoreSystem.ScoreOf(State, Learner) > _learnerPoints);
+        _points = points;
+        _learnerPoints = Rules.ScoreSystem.ScoreOf(State, Learner);
+        Session.ObserveTable(State);
+    }
+
+    private int _learnerPoints;
+
+    /// <summary>
+    /// Lets the sparring side and the automatic continues run until the learner has something to do, to answer or to read.
+    /// </summary>
     public void Settle()
     {
         for (var guard = 0; guard < 600 && Engine.Outcome is null; guard++)
         {
+            Observe();
             if (State.PendingDecisions.Count > 0)
             {
                 var request = State.PendingDecisions[0];
-                if (request.Player == Learner)
+                if (request.Player == Learner || Session.HoldsSparring)
                     return;
                 var answer = _bot.DecideDecision(Engine.ViewFor(Opponent), request.Id)
                              ?? new DecisionAnswer(request.Id, request.Options.Where(option => option.Enabled)
@@ -77,7 +104,12 @@ internal sealed class VCardLessonRun
             var view = Engine.ViewFor(seat);
             if (seat == Opponent)
             {
-                Assert.True(Engine.Submit(_bot.DecideAction(view) ?? view.LegalActions.First(offer => offer.Action is PassPriorityAction).Action).Accepted);
+                if (Session.HoldsSparring)
+                    return;
+                var action = _bot.DecideAction(view) ?? view.LegalActions.First(offer => offer.Action is PassPriorityAction).Action;
+                if (Session.ObserveSparring(State, action))
+                    return;
+                Submit(action);
                 continue;
             }
 
@@ -88,12 +120,14 @@ internal sealed class VCardLessonRun
             // A phase that offers only "continue", and a window the learner has nothing to say to (or no step asks about).
             if (onlyPass && (State.Phase != VCardRules.PhaseMain || window) || window && !waitsForReinforcement)
             {
-                Assert.True(Engine.Submit(own.First(offer => offer.Action is PassPriorityAction).Action).Accepted);
+                Submit(own.First(offer => offer.Action is PassPriorityAction).Action);
                 continue;
             }
 
             return;
         }
+
+        Observe();
     }
 
     /// <summary>Answers the learner's open questions with the current step's narrowed options.</summary>
@@ -136,32 +170,21 @@ internal sealed class VCardLessonRun
         var (kind, level, card) = (VCardCardKind.Vt, (int?)null, (string?)null);
         if (action is PlayCardAction play) { card = DefinitionOf(play.Card); var printed = Catalogue.Require(card); kind = printed.Kind; level = printed.PowerLevel; }
         if (action is ActivateAbilityAction lockAction) { card = DefinitionOf(lockAction.Card); kind = Catalogue.Require(card).Kind; }
-        var result = Engine.Submit(action);
-        Assert.True(result.Accepted, result.Error);
+        Submit(action);
+        if (action is PassPriorityAction) TurnsEnded++;
         Trace.Add($"act: {offers[0].Label}");
         Assert.True(Session.Observe(action, kind, level, card, Occupied), $"Step '{step.Id}' did not complete after '{offers[0].Label}'.");
-        Settle();
+        // What an Event step waits for happens while that step is shown.
+        if (Session.Current is not { Kind: VCardTutorialKind.Event }) Settle();
     }
 
-    /// <summary>Presses the learner's pass until the round's combat has given a point (or the match ends); returns the presses.</summary>
-    public int EndTurnsUntilCombat()
+    /// <summary>Takes any offered action of the learner, as a <see cref="VCardTutorialKind.Solve"/> step allows.</summary>
+    public void Play(LegalAction offer)
     {
-        var points = State.Players.Sum(player => Rules.ScoreSystem.ScoreOf(State, player.Id));
-        var presses = 0;
-        for (var guard = 0; guard < 40 && Engine.Outcome is null; guard++)
-        {
-            AnswerQuestions();
-            if (State.Players.Sum(player => Rules.ScoreSystem.ScoreOf(State, player.Id)) > points)
-                break;
-            var pass = Engine.ViewFor(Learner).LegalActions.FirstOrDefault(offer => offer.Action is PassPriorityAction && State.ActivePlayer == Learner && State.Phase == VCardRules.PhaseMain);
-            if (pass is null) { Settle(); continue; }
-            Assert.True(Engine.Submit(pass.Action).Accepted);
-            presses++;
-            Settle();
-        }
-
-        AnswerQuestions();
-        return presses;
+        Submit(offer.Action);
+        if (offer.Action is PassPriorityAction && State.PendingDecisions.Count == 0) TurnsEnded++;
+        Trace.Add($"play: {offer.Label}");
+        Settle();
     }
 
     public VCardPowerLevel PowerLevel(PlayerId seat) => Rules.PowerLevelOf(State, seat);
@@ -169,12 +192,16 @@ internal sealed class VCardLessonRun
     public IReadOnlyList<string> Log => Engine.ViewFor(Learner).Log;
 
     /// <summary>Plays every step, calling <paramref name="after"/> with the step that just ended.</summary>
-    public void PlayThrough(Action<VCardTutorialStep>? before = null, Action<VCardTutorialStep>? after = null)
+    /// <param name="before">Called with a step before it is played.</param>
+    /// <param name="after">Called with a step once it ended.</param>
+    /// <param name="solve">Plays the turn of a <see cref="VCardTutorialKind.Solve"/> step.</param>
+    public void PlayThrough(Action<VCardTutorialStep>? before = null, Action<VCardTutorialStep>? after = null, Action<VCardLessonRun>? solve = null)
     {
         for (var guard = 0; guard < 80 && !Session.IsComplete; guard++)
         {
             AnswerQuestions();
             var step = Session.Current!;
+            var index = Session.Index;
             before?.Invoke(step);
             switch (step.Kind)
             {
@@ -185,13 +212,18 @@ internal sealed class VCardLessonRun
                     DoAct(step);
                     break;
                 case VCardTutorialKind.Event:
-                    Assert.True(EndTurnsUntilCombat() >= 1, step.Id);
-                    Assert.True(Session.Advance(), step.Id);
+                    Settle();
+                    break;
+                case VCardTutorialKind.Solve:
+                    (solve ?? throw new InvalidOperationException($"'{step.Id}' needs a solution."))(this);
                     break;
             }
 
+            // Before the next step's own events: what the step promised is what the table shows now.
+            Assert.Equal(index + 1, Session.Index);
             AnswerQuestions();
             after?.Invoke(step);
+            Assert.False(Session.IsStuck(Engine.Outcome, Engine.Outcome == MatchOutcome.PlayerAWin), step.Id);
         }
 
         Assert.True(Session.IsComplete);

@@ -239,6 +239,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         ApplyPlayerDamage(view, changes.IsBaseline);
         CueTableLens(previous is null, changes);
         ReadStageLandings(previous, view, changes.IsBaseline);
+        QueueVCardShow(previous, view, baselinePending);
         ApplyCardTravel(previous, view, changes.IsBaseline);
         LandUncarriedCards();
         ApplyOwnDuelEvents(previous, view, changes);

@@ -55,94 +55,79 @@ public static class VCardTutorialText
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["vcard.tutorial.goal.title"] =
-                "How you win",
+                "The last turn before combat",
 
             ["vcard.tutorial.goal.body"] =
-                "Win a combat and you score a point. Three points win a normal match; this short lesson needs only one. Both scores are on the side panels.",
+                "A round has six turns each, then the VTubers on stage fight. The winner scores a point, and this short match needs only one. You join in the very last turn, so everything counts at once.",
 
-            ["vcard.tutorial.hand.title"] =
-                "Your hand",
+            ["vcard.tutorial.rival.title"] =
+                "Your opponent goes first",
 
-            ["vcard.tutorial.hand.body"] =
-                "You start with seven cards and draw one more every turn. Only you can see them. Soon you will click a card here to play it.",
+            ["vcard.tutorial.rival.body"] =
+                "Toma evolves: from Power Level 8 to 9.",
 
-            ["vcard.tutorial.boardSetup.title"] =
-                "Board Setup",
+            ["vcard.tutorial.curtain.title"] =
+                "Now your VTuber",
 
-            ["vcard.tutorial.boardSetup.body"] =
-                "Before turn one, each player put one Power Level 8 VTuber face down on the Active Spot, the lit place in front. Yours was turned face up when your turn began; your opponent's stays hidden until their first turn. Only the Active VTuber fights.",
+            ["vcard.tutorial.curtain.body"] =
+                "Monarch is still waiting face down on your spot in the middle. She enters the stage as your first turn begins.",
+
+            ["vcard.tutorial.curtain.next"] =
+                "Raise the curtain!",
+
+            ["vcard.tutorial.entrance.title"] =
+                "Monarch enters",
+
+            ["vcard.tutorial.entrance.body"] =
+                "Your turn begins: your VTuber turns face up.",
 
             ["vcard.tutorial.powerLevel.title"] =
-                "Power Level",
+                "8 against 9",
 
             ["vcard.tutorial.powerLevel.body"] =
-                "The number in the round disc on a card is its Power Level (PL). In combat the higher PL of the two Active VTubers wins. It starts at the printed value and changes with what is around the card.",
+                "The number in the round disc is the Power Level (PL), and in combat the higher one wins. Monarch has 8, Toma has 9: like this, you would lose. You have this one turn left, and your hand is good enough to turn it around.",
 
             ["vcard.tutorial.playMascot.title"] =
-                "Add a Mascot",
+                "A Mascot: +1",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Play Pestonini: tap it in your hand, then press the round, glowing play symbol above the card. A Mascot goes to the Mascot Spot beside your Active VTuber. It never fights; it supports the VTuber.",
-
-            ["vcard.tutorial.elementBonus.title"] =
-                "Same element: +1",
-
-            ["vcard.tutorial.elementBonus.body"] =
-                "Pestonini and Monarch are both Water. A Mascot of the same element gives the Active VTuber +1 PL. Its disc turns green and shows the +1.",
-
-            ["vcard.tutorial.playBackstage.title"] =
-                "Backstage",
-
-            ["vcard.tutorial.playBackstage.body"] =
-                "Play your second Monarch. It goes to a Backstage Spot behind your Active VTuber; there are four. Backstage VTubers do not fight, but they decide a tied combat and one steps up after combat.",
+                "Tap Pestonini in your hand, then press the round, glowing play symbol above the card. A Mascot of the same element gives your VTuber +1 PL.",
 
             ["vcard.tutorial.evolve.title"] =
-                "Evolve",
+                "9 to 9: now pull ahead",
 
             ["vcard.tutorial.evolve.body"] =
-                "Play the Power Level 9 Monarch onto your Active Monarch. Evolving puts the higher form in place of the lower one, on the same spot. Going from 8 to 9 also draws you a card.",
-
-            ["vcard.tutorial.supports.title"] =
-                "Supports",
-
-            ["vcard.tutorial.supports.body"] =
-                "Supports are the cards that are no VTuber, Mascot or World; you may play two in each Main Phase. A Boost works once and is discarded, an Ally attaches to a VTuber, a Reinforcement answers your opponent's move. Lesson 2 plays all three.",
+                "It is level! Play the Power Level 9 Monarch onto your Monarch: the higher form takes the place of the lower one. Going from 8 to 9 also draws you a card.",
 
             ["vcard.tutorial.worldSpot.title"] =
-                "The shared World",
+                "10 to 9: time for the show",
 
             ["vcard.tutorial.worldSpot.body"] =
-                "Play Shimmering Depths. A World goes to the World Spot, which belongs to both players; a new World replaces the old one. Its text works after combat, but this short lesson ends first.",
+                "You are ahead. Play Shimmering Depths: a World belongs to both players and transforms the whole stage.",
 
             ["vcard.tutorial.endTurn.title"] =
-                "End your turn",
+                "Into combat",
 
             ["vcard.tutorial.endTurn.body"] =
-                "You play cards only in your Main Phase. When you are done, press “End Main Phase”; the other phases pass by themselves. Then your opponent takes a turn.",
+                "Press “End Main Phase”. This was the round's last turn, so the combat follows at once.",
 
             ["vcard.tutorial.combat.title"] =
-                "Combat after six turns each",
+                "Combat!",
 
             ["vcard.tutorial.combat.body"] =
-                "Keep ending your turns. When both of you have taken six, combat happens: the Active VTubers compare Power Level and the higher one wins. Your side panel counts the turns you have left.",
+                "The VTubers on stage compare their Power Level.",
 
             ["vcard.tutorial.point.title"] =
-                "You won the combat",
+                "You won!",
 
             ["vcard.tutorial.point.body"] =
-                "Your Power Level was higher, so you score one point. In this short format, that wins the match.",
-
-            ["vcard.tutorial.done.title"] =
-                "That was a whole game",
-
-            ["vcard.tutorial.done.body"] =
-                "Points, spots, Power Level, evolving and combat: that is the game. In a normal match both Active VTubers are discarded after combat, a Backstage VTuber steps up, and you play on to three points. Lesson 2 shows effects and tricks.",
+                "10 beats 9: you score the point, and it wins this short match. In a normal match a Backstage VTuber moves up after combat, and you play on to three points. Lesson 2 shows effects and tricks.",
 
             ["vcard.tutorial.fx.intro.title"] =
                 "Effects and tricks",
 
             ["vcard.tutorial.fx.intro.body"] =
-                "Most cards carry an effect, and a label names its type: Snap works when you play the card, Lock when you lock it, Passive while its condition holds. Now you use them against a Grass opponent.",
+                "Most cards carry an effect, and a label names its type: Snap works when you play the card, Lock when you lock it, Passive while its condition holds. Again, the combat follows right after this turn.",
 
             ["vcard.tutorial.fx.lock.title"] =
                 "Lock Ikumi",
@@ -205,10 +190,10 @@ public static class VCardTutorialText
                 "Elements beat each other in a ring: Fire beats Grass, Water beats Fire, and so on. Your Fire VTuber faces a Grass one, so it gets +1 PL.",
 
             ["vcard.tutorial.fx.combat.title"] =
-                "Six turns each, then combat",
+                "Everything counts now",
 
             ["vcard.tutorial.fx.combat.body"] =
-                "Keep pressing “End Main Phase”. After six turns each, the Active VTubers compare Power Level, with Boosts, Allies, Burn and elements all counted.",
+                "Your opponent ends their turn, then the Active VTubers compare Power Level. Boosts, Allies, Burn and elements are all counted.",
 
             ["vcard.tutorial.fx.result.title"] =
                 "You won the combat",
@@ -227,100 +212,121 @@ public static class VCardTutorialText
 
             ["vcard.tutorial.fx.roundTwo.body"] =
                 "The winner of the combat begins round two, and the turn count starts again. You lead 1–0: be the first to three points!",
+
+            ["vcard.tutorial.puzzle.brief.title"] =
+                "Final turn",
+
+            ["vcard.tutorial.puzzle.brief.body"] =
+                "It is the round's last turn and you are behind: your opponent plays first, then you have one turn before the combat. Every card is yours to play and nothing is pointed at, so find the win!",
+
+            ["vcard.tutorial.puzzle.brief.next"] =
+                "Let's go!",
+
+            ["vcard.tutorial.puzzle.sparring.title"] =
+                "Your opponent goes first",
+
+            ["vcard.tutorial.puzzle.sparring.body"] =
+                "Monarch evolves, and her Mascot joins her. Watch her Power Level climb.",
+
+            ["vcard.tutorial.puzzle.solve.title"] =
+                "8 against 11: find the win",
+
+            ["vcard.tutorial.puzzle.solve.body"] =
+                "Monarch has 11 PL: Power Level 9, +1 from her Mascot and +1 because Water beats Fire. Your Pirate Trickywi has 8. Play your cards in any order, end your turn when you are ahead, and take a hint if you are stuck.",
+
+            ["vcard.tutorial.puzzle.solve.hint1"] =
+                "Look at the elements: they beat each other in a ring, and Monarch is Water.",
+
+            ["vcard.tutorial.puzzle.solve.hint2"] =
+                "Water beats Fire, but Electric beats Water. Arielle is Electric: how could she fight instead of Pirate Trickywi?",
+
+            ["vcard.tutorial.puzzle.solve.hint3"] =
+                "Play Arielle onto the Backstage, then play Hot Swap and give her the +1. Your Electric Mascot, Electrobytes, does the rest.",
+
+            ["vcard.tutorial.puzzle.solved.title"] =
+                "You found it!",
+
+            ["vcard.tutorial.puzzle.solved.body"] =
+                "The element ring works both ways: Monarch lost her +1, and Arielle got one. Hot Swap brought the right VTuber forward, and the Mascot that did nothing for Pirate Trickywi counted for her.",
         };
 
     private static readonly IReadOnlyDictionary<string, string> German =
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["vcard.tutorial.goal.title"] =
-                "Wie du gewinnst",
+                "Der letzte Zug vor dem Kampf",
 
             ["vcard.tutorial.goal.body"] =
-                "Wer einen Kampf gewinnt, bekommt einen Punkt. In einer normalen Partie gewinnen drei Punkte; diese kurze Lektion braucht nur einen. Beide Punktestände stehen auf den Tafeln an der Seite.",
+                "Eine Runde hat sechs Züge je Spieler, dann kämpfen die VTuber auf der Bühne. Wer gewinnt, bekommt einen Punkt, und diese kurze Partie braucht nur einen. Du steigst im allerletzten Zug ein: Ab jetzt zählt alles.",
 
-            ["vcard.tutorial.hand.title"] =
-                "Deine Hand",
+            ["vcard.tutorial.rival.title"] =
+                "Dein Gegner legt vor",
 
-            ["vcard.tutorial.hand.body"] =
-                "Du startest mit sieben Karten und ziehst in jedem Zug eine weitere. Nur du siehst sie. Gleich klickst du hier eine Karte an, um sie auszuspielen.",
+            ["vcard.tutorial.rival.body"] =
+                "Toma entwickelt sich: von Power Level 8 auf 9.",
 
-            ["vcard.tutorial.boardSetup.title"] =
-                "Aufbau des Spielfelds",
+            ["vcard.tutorial.curtain.title"] =
+                "Jetzt kommt dein VTuber",
 
-            ["vcard.tutorial.boardSetup.body"] =
-                "Vor dem ersten Zug hat jeder einen VTuber mit Power Level 8 verdeckt auf den aktiven Platz gelegt, den beleuchteten Platz vorne. Deiner wurde zu Beginn deines Zuges aufgedeckt; der deines Gegners bleibt bis zu dessen erstem Zug verdeckt. Nur der aktive VTuber kämpft.",
+            ["vcard.tutorial.curtain.body"] =
+                "Monarch wartet noch verdeckt auf deinem Platz in der Mitte. Zu Beginn deines ersten Zuges kommt sie auf die Bühne.",
+
+            ["vcard.tutorial.curtain.next"] =
+                "Bühne frei!",
+
+            ["vcard.tutorial.entrance.title"] =
+                "Monarch tritt auf",
+
+            ["vcard.tutorial.entrance.body"] =
+                "Dein Zug beginnt: Dein VTuber wird aufgedeckt.",
 
             ["vcard.tutorial.powerLevel.title"] =
-                "Power Level",
+                "8 gegen 9",
 
             ["vcard.tutorial.powerLevel.body"] =
-                "Die Zahl in der runden Scheibe auf einer Karte ist ihr Power Level (PL). Im Kampf gewinnt der aktive VTuber mit dem höheren PL. Es beginnt beim gedruckten Wert und ändert sich durch das, was um die Karte herum liegt.",
+                "Die Zahl in der runden Scheibe ist das Power Level (PL), und im Kampf gewinnt das höhere. Monarch hat 8, Toma 9: So würdest du verlieren. Dir bleibt dieser eine Zug, und deine Hand ist gut genug, um das zu drehen.",
 
             ["vcard.tutorial.playMascot.title"] =
-                "Ein Maskottchen dazu",
+                "Ein Maskottchen: +1",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Spiele Pestonini aus: Tippe sie in deiner Hand an und drücke dann das runde, leuchtende Symbol über der Karte. Ein Maskottchen kommt auf den Maskottchen-Platz neben deinem aktiven VTuber. Es kämpft nie, es unterstützt den VTuber.",
-
-            ["vcard.tutorial.elementBonus.title"] =
-                "Gleiches Element: +1",
-
-            ["vcard.tutorial.elementBonus.body"] =
-                "Pestonini und Monarch sind beide Wasser. Ein Maskottchen mit demselben Element gibt dem aktiven VTuber +1 PL. Die Scheibe wird grün und zeigt das +1.",
-
-            ["vcard.tutorial.playBackstage.title"] =
-                "Backstage",
-
-            ["vcard.tutorial.playBackstage.body"] =
-                "Spiele deinen zweiten Monarch aus. Er kommt auf einen Backstage-Platz hinter deinem aktiven VTuber; es gibt vier. Backstage-VTuber kämpfen nicht, entscheiden aber einen Gleichstand, und einer rückt nach dem Kampf nach.",
+                "Tippe Pestonini in deiner Hand an und drücke dann das runde, leuchtende Symbol über der Karte. Ein Maskottchen mit demselben Element gibt deinem VTuber +1 PL.",
 
             ["vcard.tutorial.evolve.title"] =
-                "Entwickeln",
+                "9 zu 9: jetzt vorbeiziehen",
 
             ["vcard.tutorial.evolve.body"] =
-                "Spiele den Monarch mit Power Level 9 auf deinen aktiven Monarch. Beim Entwickeln tritt die höhere Stufe an die Stelle der niedrigeren, auf demselben Platz. Von 8 auf 9 ziehst du außerdem eine Karte.",
-
-            ["vcard.tutorial.supports.title"] =
-                "Supports",
-
-            ["vcard.tutorial.supports.body"] =
-                "Supports sind die Karten, die kein VTuber, Maskottchen oder World sind; du darfst in jeder Hauptphase zwei ausspielen. Ein Boost wirkt einmal und wird abgelegt, ein Ally hängt an einem VTuber, eine Reinforcement antwortet auf einen Zug deines Gegners. Lektion 2 spielt alle drei.",
+                "Gleichstand! Spiele den Monarch mit Power Level 9 auf deinen Monarch: Die höhere Stufe tritt an die Stelle der niedrigeren. Von 8 auf 9 ziehst du außerdem eine Karte.",
 
             ["vcard.tutorial.worldSpot.title"] =
-                "Die geteilte World",
+                "10 zu 9: Zeit für die Show",
 
             ["vcard.tutorial.worldSpot.body"] =
-                "Spiele Shimmering Depths aus. Eine World kommt auf den World-Platz, der beiden Spielern gehört; eine neue World ersetzt die alte. Ihr Text wirkt nach dem Kampf, aber diese kurze Lektion endet vorher.",
+                "Du führst. Spiele Shimmering Depths aus: Eine World gehört beiden Spielern und verwandelt die ganze Bühne.",
 
             ["vcard.tutorial.endTurn.title"] =
-                "Zug beenden",
+                "Auf in den Kampf",
 
             ["vcard.tutorial.endTurn.body"] =
-                "Karten spielst du nur in deiner Hauptphase. Wenn du fertig bist, drücke „Hauptphase beenden“; die anderen Phasen laufen von selbst. Dann ist dein Gegner dran.",
+                "Drücke „Hauptphase beenden“. Das war der letzte Zug der Runde, also folgt der Kampf sofort.",
 
             ["vcard.tutorial.combat.title"] =
-                "Kampf nach je sechs Zügen",
+                "Kampf!",
 
             ["vcard.tutorial.combat.body"] =
-                "Beende weiter deine Züge. Haben beide sechs gemacht, kommt der Kampf: Die aktiven VTuber vergleichen ihr Power Level, und das höhere gewinnt. Deine Tafel zählt deine restlichen Züge.",
+                "Die VTuber auf der Bühne vergleichen ihr Power Level.",
 
             ["vcard.tutorial.point.title"] =
-                "Du hast den Kampf gewonnen",
+                "Gewonnen!",
 
             ["vcard.tutorial.point.body"] =
-                "Dein Power Level war höher, also bekommst du einen Punkt. In diesem kurzen Format gewinnt das die Partie.",
-
-            ["vcard.tutorial.done.title"] =
-                "Das war ein ganzes Spiel",
-
-            ["vcard.tutorial.done.body"] =
-                "Punkte, Plätze, Power Level, Entwickeln und Kampf: Das ist das Spiel. In einer normalen Partie werden nach dem Kampf beide aktiven VTuber abgelegt, ein Backstage-VTuber rückt nach, und ihr spielt bis drei Punkte weiter. Lektion 2 zeigt Effekte und Tricks.",
+                "10 schlägt 9: Du bekommst den Punkt und gewinnst damit diese kurze Partie. In einer normalen Partie rückt nach dem Kampf ein Backstage-VTuber nach, und ihr spielt bis drei Punkte. Lektion 2 zeigt Effekte und Tricks.",
 
             ["vcard.tutorial.fx.intro.title"] =
                 "Effekte und Tricks",
 
             ["vcard.tutorial.fx.intro.body"] =
-                "Die meisten Karten haben einen Effekt, ein Schild nennt seine Art: Snap wirkt beim Ausspielen, Lock beim Sperren der Karte, Passive solange seine Bedingung gilt. Jetzt setzt du sie gegen einen Pflanzen-Gegner ein.",
+                "Die meisten Karten haben einen Effekt, ein Schild nennt seine Art: Snap wirkt beim Ausspielen, Lock beim Sperren der Karte, Passive solange seine Bedingung gilt. Auch hier folgt gleich nach diesem Zug der Kampf.",
 
             ["vcard.tutorial.fx.lock.title"] =
                 "Sperre Ikumi",
@@ -383,10 +389,10 @@ public static class VCardTutorialText
                 "Die Elemente schlagen sich im Kreis: Feuer schlägt Pflanze, Wasser schlägt Feuer und so weiter. Dein Feuer-VTuber steht einem Pflanzen-VTuber gegenüber und bekommt deshalb +1 PL.",
 
             ["vcard.tutorial.fx.combat.title"] =
-                "Sechs Züge je, dann Kampf",
+                "Jetzt zählt alles",
 
             ["vcard.tutorial.fx.combat.body"] =
-                "Drücke weiter „Hauptphase beenden“. Nach je sechs Zügen vergleichen die aktiven VTuber ihr Power Level; Boosts, Allies, Burn und Elemente zählen mit.",
+                "Dein Gegner beendet seinen Zug, dann vergleichen die aktiven VTuber ihr Power Level. Boosts, Allies, Burn und Elemente zählen alle mit.",
 
             ["vcard.tutorial.fx.result.title"] =
                 "Du hast den Kampf gewonnen",
@@ -405,100 +411,121 @@ public static class VCardTutorialText
 
             ["vcard.tutorial.fx.roundTwo.body"] =
                 "Der Gewinner des Kampfes beginnt Runde zwei, und die Zugzählung beginnt von vorn. Du führst 1:0 – sei der Erste mit drei Punkten!",
+
+            ["vcard.tutorial.puzzle.brief.title"] =
+                "Der letzte Zug",
+
+            ["vcard.tutorial.puzzle.brief.body"] =
+                "Es ist der letzte Zug der Runde, und du liegst hinten: Dein Gegner spielt zuerst, dann hast du einen Zug bis zum Kampf. Jede Karte darfst du spielen, nichts wird dir gezeigt – finde den Sieg!",
+
+            ["vcard.tutorial.puzzle.brief.next"] =
+                "Los geht's!",
+
+            ["vcard.tutorial.puzzle.sparring.title"] =
+                "Dein Gegner zieht zuerst",
+
+            ["vcard.tutorial.puzzle.sparring.body"] =
+                "Monarch entwickelt sich, und ihr Maskottchen kommt dazu. Schau zu, wie ihr Power Level steigt.",
+
+            ["vcard.tutorial.puzzle.solve.title"] =
+                "8 gegen 11: Finde den Sieg",
+
+            ["vcard.tutorial.puzzle.solve.body"] =
+                "Monarch hat 11 PL: Power Level 9, +1 von ihrem Maskottchen und +1, weil Wasser Feuer schlägt. Pirate Trickywi hat 8. Spiele deine Karten in beliebiger Reihenfolge, beende deinen Zug, wenn du vorn liegst, und hol dir einen Tipp, wenn du nicht weiterkommst.",
+
+            ["vcard.tutorial.puzzle.solve.hint1"] =
+                "Schau auf die Elemente: Sie schlagen sich im Kreis, und Monarch ist Wasser.",
+
+            ["vcard.tutorial.puzzle.solve.hint2"] =
+                "Wasser schlägt Feuer, aber Elektro schlägt Wasser. Arielle ist Elektro: Wie könnte sie statt Pirate Trickywi kämpfen?",
+
+            ["vcard.tutorial.puzzle.solve.hint3"] =
+                "Spiele Arielle auf den Backstage, dann Hot Swap, und gib ihr das +1. Dein Elektro-Maskottchen Electrobytes erledigt den Rest.",
+
+            ["vcard.tutorial.puzzle.solved.title"] =
+                "Gefunden!",
+
+            ["vcard.tutorial.puzzle.solved.body"] =
+                "Der Elementkreis wirkt in beide Richtungen: Monarch hat ihr +1 verloren, und Arielle hat eins bekommen. Hot Swap hat den richtigen VTuber nach vorn geholt, und das Maskottchen, das Pirate Trickywi nichts brachte, zählte für Arielle.",
         };
 
     private static readonly IReadOnlyDictionary<string, string> Spanish =
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["vcard.tutorial.goal.title"] =
-                "Cómo se gana",
+                "El último turno antes del combate",
 
             ["vcard.tutorial.goal.body"] =
-                "Quien gana un combate consigue un punto. En una partida normal ganan tres puntos; esta lección corta solo necesita uno. Las dos puntuaciones están en los paneles laterales.",
+                "Una ronda tiene seis turnos por jugador; después combaten los VTubers del escenario. Quien gana consigue un punto, y esta partida corta solo necesita uno. Entras en el último turno: desde ahora todo cuenta.",
 
-            ["vcard.tutorial.hand.title"] =
-                "Tu mano",
+            ["vcard.tutorial.rival.title"] =
+                "Tu rival empieza",
 
-            ["vcard.tutorial.hand.body"] =
-                "Empiezas con siete cartas y robas una más en cada turno. Solo tú puedes verlas. Enseguida harás clic aquí en una carta para jugarla.",
+            ["vcard.tutorial.rival.body"] =
+                "Toma evoluciona: de Power Level 8 a 9.",
 
-            ["vcard.tutorial.boardSetup.title"] =
-                "Preparación del tablero",
+            ["vcard.tutorial.curtain.title"] =
+                "Ahora, tu VTuber",
 
-            ["vcard.tutorial.boardSetup.body"] =
-                "Antes del primer turno, cada jugador puso boca abajo un VTuber de Power Level 8 en el puesto activo, el puesto iluminado de delante. El tuyo se giró al empezar tu turno; el de tu rival sigue oculto hasta su primer turno. Solo combate el VTuber activo.",
+            ["vcard.tutorial.curtain.body"] =
+                "Monarch sigue esperando boca abajo en tu puesto del centro. Sale al escenario cuando empieza tu primer turno.",
+
+            ["vcard.tutorial.curtain.next"] =
+                "¡Arriba el telón!",
+
+            ["vcard.tutorial.entrance.title"] =
+                "Monarch sale a escena",
+
+            ["vcard.tutorial.entrance.body"] =
+                "Empieza tu turno: tu VTuber se pone boca arriba.",
 
             ["vcard.tutorial.powerLevel.title"] =
-                "Power Level",
+                "8 contra 9",
 
             ["vcard.tutorial.powerLevel.body"] =
-                "El número del disco redondo de una carta es su Power Level (PL). En el combate gana el VTuber activo con más PL. Empieza en el valor impreso y cambia según lo que rodea a la carta.",
+                "El número del disco redondo es el Power Level (PL), y en el combate gana el más alto. Monarch tiene 8 y Toma 9: así perderías. Te queda este turno, y tu mano es lo bastante buena para darle la vuelta.",
 
             ["vcard.tutorial.playMascot.title"] =
-                "Añade una mascota",
+                "Una mascota: +1",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Juega Pestonini: toca la carta en tu mano y pulsa el símbolo redondo y brillante que aparece encima. Una mascota va al puesto de mascota, junto a tu VTuber activo. Nunca combate; apoya al VTuber.",
-
-            ["vcard.tutorial.elementBonus.title"] =
-                "Mismo elemento: +1",
-
-            ["vcard.tutorial.elementBonus.body"] =
-                "Pestonini y Monarch son ambos de Agua. Una mascota del mismo elemento da +1 PL al VTuber activo. Su disco se vuelve verde y muestra el +1.",
-
-            ["vcard.tutorial.playBackstage.title"] =
-                "Backstage",
-
-            ["vcard.tutorial.playBackstage.body"] =
-                "Juega tu segundo Monarch. Va a un puesto de Backstage detrás de tu VTuber activo; hay cuatro. Los VTubers del Backstage no combaten, pero deciden un empate y uno de ellos avanza tras el combate.",
+                "Toca Pestonini en tu mano y pulsa el símbolo redondo y brillante que aparece encima. Una mascota del mismo elemento da +1 PL a tu VTuber.",
 
             ["vcard.tutorial.evolve.title"] =
-                "Evolucionar",
+                "9 a 9: ahora adelántate",
 
             ["vcard.tutorial.evolve.body"] =
-                "Juega el Monarch de Power Level 9 sobre tu Monarch activo. Al evolucionar, la forma superior ocupa el lugar de la inferior, en el mismo puesto. Al pasar de 8 a 9 robas además una carta.",
-
-            ["vcard.tutorial.supports.title"] =
-                "Apoyos",
-
-            ["vcard.tutorial.supports.body"] =
-                "Los Apoyos son las cartas que no son VTuber, mascota ni Mundo; puedes jugar dos en cada fase principal. Un Boost actúa una vez y se descarta, un Ally se une a un VTuber y una Reinforcement responde a una jugada de tu rival. La lección 2 usa las tres.",
+                "¡Empate! Juega el Monarch de Power Level 9 sobre tu Monarch: la forma superior ocupa el lugar de la inferior. Al pasar de 8 a 9 robas además una carta.",
 
             ["vcard.tutorial.worldSpot.title"] =
-                "El Mundo compartido",
+                "10 a 9: que empiece el show",
 
             ["vcard.tutorial.worldSpot.body"] =
-                "Juega Shimmering Depths. Un Mundo va al puesto de Mundo, que es de ambos jugadores; un Mundo nuevo sustituye al anterior. Su texto actúa tras el combate, pero esta lección corta termina antes.",
+                "Vas por delante. Juega Shimmering Depths: un Mundo es de ambos jugadores y transforma todo el escenario.",
 
             ["vcard.tutorial.endTurn.title"] =
-                "Termina tu turno",
+                "Al combate",
 
             ["vcard.tutorial.endTurn.body"] =
-                "Solo juegas cartas en tu fase principal. Cuando termines, pulsa «Terminar fase principal»; las demás fases pasan solas. Luego juega tu rival.",
+                "Pulsa «Terminar fase principal». Era el último turno de la ronda, así que el combate llega enseguida.",
 
             ["vcard.tutorial.combat.title"] =
-                "Combate tras seis turnos cada uno",
+                "¡Combate!",
 
             ["vcard.tutorial.combat.body"] =
-                "Sigue terminando tus turnos. Cuando ambos hayáis jugado seis, llega el combate: los VTubers activos comparan su Power Level y gana el más alto. Tu panel cuenta los turnos que te quedan.",
+                "Los VTubers del escenario comparan su Power Level.",
 
             ["vcard.tutorial.point.title"] =
-                "Has ganado el combate",
+                "¡Has ganado!",
 
             ["vcard.tutorial.point.body"] =
-                "Tu Power Level era más alto, así que consigues un punto. En este formato corto, eso gana la partida.",
-
-            ["vcard.tutorial.done.title"] =
-                "Esa fue una partida completa",
-
-            ["vcard.tutorial.done.body"] =
-                "Puntos, puestos, Power Level, evolución y combate: eso es el juego. En una partida normal, tras el combate se descartan los dos VTubers activos, uno del Backstage avanza y se sigue hasta tres puntos. La lección 2 enseña efectos y trucos.",
+                "10 supera a 9: consigues el punto y con él esta partida corta. En una partida normal, tras el combate sube un VTuber del Backstage y se juega hasta tres puntos. La lección 2 enseña efectos y trucos.",
 
             ["vcard.tutorial.fx.intro.title"] =
                 "Efectos y trucos",
 
             ["vcard.tutorial.fx.intro.body"] =
-                "La mayoría de las cartas tienen un efecto, y una etiqueta indica su tipo: Snap actúa al jugar la carta, Lock al bloquearla y Passive mientras se cumple su condición. Ahora los usarás contra un rival de Planta.",
+                "La mayoría de las cartas tienen un efecto, y una etiqueta indica su tipo: Snap actúa al jugar la carta, Lock al bloquearla y Passive mientras se cumple su condición. También aquí el combate llega justo después de este turno.",
 
             ["vcard.tutorial.fx.lock.title"] =
                 "Bloquea a Ikumi",
@@ -561,10 +588,10 @@ public static class VCardTutorialText
                 "Los elementos se vencen en círculo: Fuego vence a Planta, Agua vence a Fuego, y así sucesivamente. Tu VTuber de Fuego se enfrenta a uno de Planta, así que recibe +1 PL.",
 
             ["vcard.tutorial.fx.combat.title"] =
-                "Seis turnos cada uno, luego combate",
+                "Ahora todo cuenta",
 
             ["vcard.tutorial.fx.combat.body"] =
-                "Sigue pulsando «Terminar fase principal». Tras seis turnos cada uno, los VTubers activos comparan su Power Level; cuentan Boosts, Allies, Burn y elementos.",
+                "Tu rival termina su turno y los VTubers activos comparan su Power Level. Cuentan Boosts, Allies, Burn y elementos.",
 
             ["vcard.tutorial.fx.result.title"] =
                 "Has ganado el combate",
@@ -583,100 +610,121 @@ public static class VCardTutorialText
 
             ["vcard.tutorial.fx.roundTwo.body"] =
                 "El ganador del combate empieza la segunda ronda y la cuenta de turnos vuelve a empezar. Vas ganando 1–0: ¡sé el primero en llegar a tres puntos!",
+
+            ["vcard.tutorial.puzzle.brief.title"] =
+                "El último turno",
+
+            ["vcard.tutorial.puzzle.brief.body"] =
+                "Es el último turno de la ronda y vas por detrás: tu rival juega primero, y luego tienes un turno antes del combate. Puedes jugar cualquier carta y nadie te señala nada, así que ¡encuentra la victoria!",
+
+            ["vcard.tutorial.puzzle.brief.next"] =
+                "¡Vamos!",
+
+            ["vcard.tutorial.puzzle.sparring.title"] =
+                "Tu rival juega primero",
+
+            ["vcard.tutorial.puzzle.sparring.body"] =
+                "Monarch evoluciona y su mascota se une a ella. Mira cómo sube su Power Level.",
+
+            ["vcard.tutorial.puzzle.solve.title"] =
+                "8 contra 11: encuentra la victoria",
+
+            ["vcard.tutorial.puzzle.solve.body"] =
+                "Monarch tiene 11 PL: Power Level 9, +1 de su mascota y +1 porque Agua vence a Fuego. Tu Pirate Trickywi tiene 8. Juega tus cartas en el orden que quieras, termina tu turno cuando vayas por delante y pide una pista si te atascas.",
+
+            ["vcard.tutorial.puzzle.solve.hint1"] =
+                "Fíjate en los elementos: se vencen en círculo, y Monarch es de Agua.",
+
+            ["vcard.tutorial.puzzle.solve.hint2"] =
+                "Agua vence a Fuego, pero Eléctrico vence a Agua. Arielle es Eléctrica: ¿cómo podría combatir ella en lugar de Pirate Trickywi?",
+
+            ["vcard.tutorial.puzzle.solve.hint3"] =
+                "Juega a Arielle en el Backstage, luego Hot Swap, y dale el +1. Tu mascota eléctrica, Electrobytes, hace el resto.",
+
+            ["vcard.tutorial.puzzle.solved.title"] =
+                "¡Lo encontraste!",
+
+            ["vcard.tutorial.puzzle.solved.body"] =
+                "El círculo de elementos funciona en ambos sentidos: Monarch perdió su +1 y Arielle ganó uno. Hot Swap trajo al VTuber adecuado al frente, y la mascota que no hacía nada por Pirate Trickywi contó para Arielle.",
         };
 
     private static readonly IReadOnlyDictionary<string, string> Japanese =
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["vcard.tutorial.goal.title"] =
-                "勝ち方",
+                "戦闘前の最後のターン",
 
             ["vcard.tutorial.goal.body"] =
-                "戦闘に勝つと1ポイントを得ます。通常の試合は3ポイントで勝ちですが、この短いレッスンは1ポイントで終わります。両者のポイントは横のパネルにあります。",
+                "1ラウンドはお互い6ターンで、その後ステージのVTuberが戦います。勝てば1ポイント、この短い試合はそれで勝利です。あなたは最後のターンから参加するので、すべての一手が大事です。",
 
-            ["vcard.tutorial.hand.title"] =
-                "手札",
+            ["vcard.tutorial.rival.title"] =
+                "相手が先に動く",
 
-            ["vcard.tutorial.hand.body"] =
-                "最初に7枚を持ち、ターンごとに1枚引きます。手札は自分にしか見えません。この後ここでカードをクリックしてプレイします。",
+            ["vcard.tutorial.rival.body"] =
+                "Tomaが進化します。Power Levelが8から9に上がります。",
 
-            ["vcard.tutorial.boardSetup.title"] =
-                "ボードの準備",
+            ["vcard.tutorial.curtain.title"] =
+                "次はあなたのVTuber",
 
-            ["vcard.tutorial.boardSetup.body"] =
-                "最初のターンの前に、各プレイヤーはPower Level 8のVTuberを手前の光るアクティブスポットに裏向きで置きました。あなたのVTuberはターン開始時に表になり、相手のVTuberは相手の最初のターンまで裏向きです。戦うのはアクティブVTuberだけです。",
+            ["vcard.tutorial.curtain.body"] =
+                "Monarchは中央のスポットで裏向きのまま待っています。あなたの最初のターンが始まるとステージに登場します。",
+
+            ["vcard.tutorial.curtain.next"] =
+                "開演！",
+
+            ["vcard.tutorial.entrance.title"] =
+                "Monarch登場",
+
+            ["vcard.tutorial.entrance.body"] =
+                "あなたのターンが始まり、VTuberが表になります。",
 
             ["vcard.tutorial.powerLevel.title"] =
-                "Power Level",
+                "8対9",
 
             ["vcard.tutorial.powerLevel.body"] =
-                "カードの丸い円盤の数字がPower Level（PL）です。戦闘ではアクティブVTuberのPLが高い方が勝ちます。印刷された値から始まり、周りの状況で変わります。",
+                "丸いディスクの数字がPower Level（PL）で、戦闘では高い方が勝ちます。Monarchは8、Tomaは9なので、このままでは負けます。残りはこの1ターンですが、手札で逆転できます。",
 
             ["vcard.tutorial.playMascot.title"] =
-                "マスコットを追加",
+                "マスコットで+1",
 
             ["vcard.tutorial.playMascot.body"] =
-                "Pestoniniをプレイしましょう。手札のカードをタップして、カードの上に出る光る丸いマークを押します。マスコットは横のマスコットスポットに置かれ、戦闘はせずにVTuberを支えます。",
-
-            ["vcard.tutorial.elementBonus.title"] =
-                "同じ属性で+1",
-
-            ["vcard.tutorial.elementBonus.body"] =
-                "PestoniniとMonarchはどちらも水属性です。同じ属性のマスコットはアクティブVTuberに+1 PLを与えます。円盤が緑になり、+1が表示されます。",
-
-            ["vcard.tutorial.playBackstage.title"] =
-                "バックステージ",
-
-            ["vcard.tutorial.playBackstage.body"] =
-                "2枚目のMonarchをプレイしましょう。アクティブVTuberの後ろのバックステージスポット（全部で4つ）に置かれます。バックステージのVTuberは戦闘しませんが、引き分けを決め、戦闘後に1体が前に出ます。",
+                "手札のPestoniniをタップして、カードの上に出る光る丸いマークを押しましょう。同じ属性のマスコットはVTuberに+1 PLを与えます。",
 
             ["vcard.tutorial.evolve.title"] =
-                "進化",
+                "9対9、ここで抜き出す",
 
             ["vcard.tutorial.evolve.body"] =
-                "Power Level 9のMonarchを、アクティブのMonarchの上にプレイしましょう。進化すると同じスポットで下位の形態が上位に置き換わります。8から9への進化ではカードも1枚引きます。",
-
-            ["vcard.tutorial.supports.title"] =
-                "サポート",
-
-            ["vcard.tutorial.supports.body"] =
-                "サポートはVTuber・マスコット・ワールド以外のカードで、メインフェイズに2枚までプレイできます。Boostは1回働いて捨てられ、AllyはVTuberに付き、Reinforcementは相手の行動に応えます。レッスン2で3つとも使います。",
+                "同点です！Power Level 9のMonarchを自分のMonarchの上にプレイしましょう。下位の形態が上位に置き換わり、8から9への進化ではカードも1枚引きます。",
 
             ["vcard.tutorial.worldSpot.title"] =
-                "共有のワールド",
+                "10対9、ショータイム",
 
             ["vcard.tutorial.worldSpot.body"] =
-                "Shimmering Depthsをプレイしましょう。ワールドは両プレイヤー共有のワールドスポットに置かれ、新しいワールドは古いものと入れ替わります。効果は戦闘後に働きますが、この短いレッスンはその前に終わります。",
+                "あなたがリードしています。Shimmering Depthsをプレイしましょう。ワールドは両プレイヤー共有で、ステージ全体の姿を変えます。",
 
             ["vcard.tutorial.endTurn.title"] =
-                "ターンを終える",
+                "いざ戦闘へ",
 
             ["vcard.tutorial.endTurn.body"] =
-                "カードをプレイできるのはメインフェイズだけです。終わったら「メインフェイズを終了」を押してください。他のフェイズは自動で進み、次は相手のターンです。",
+                "「メインフェイズを終了」を押しましょう。これがラウンド最後のターンなので、すぐに戦闘が始まります。",
 
             ["vcard.tutorial.combat.title"] =
-                "お互い6ターン後に戦闘",
+                "戦闘！",
 
             ["vcard.tutorial.combat.body"] =
-                "ターンを終え続けてください。お互い6ターン行うと戦闘です。アクティブVTuberのPower Levelを比べて高い方が勝ち、パネルに残りのターン数が出ます。",
+                "ステージのVTuberがPower Levelを比べます。",
 
             ["vcard.tutorial.point.title"] =
-                "戦闘に勝利",
+                "勝利！",
 
             ["vcard.tutorial.point.body"] =
-                "あなたのPower Levelの方が高かったので1ポイントを得ました。この短い形式ではそれで勝利です。",
-
-            ["vcard.tutorial.done.title"] =
-                "これで1試合",
-
-            ["vcard.tutorial.done.body"] =
-                "ポイント、スポット、Power Level、進化、戦闘がゲームです。通常の試合では戦闘後に両方のアクティブVTuberが捨てられ、バックステージの1体が前に出て、3ポイントまで続けます。レッスン2では効果とテクニックを学びます。",
+                "10対9であなたの勝ち、1ポイントを得てこの短い試合に勝ちました。通常の試合では戦闘後にバックステージのVTuberが前に出て、3ポイントまで続きます。レッスン2では効果とテクニックを学びます。",
 
             ["vcard.tutorial.fx.intro.title"] =
                 "効果とテクニック",
 
             ["vcard.tutorial.fx.intro.body"] =
-                "多くのカードには効果があり、ラベルがその種類を示します。Snapはプレイしたとき、Lockはロックしたとき、Passiveは条件を満たす間働きます。草属性の相手にこれらを使ってみましょう。",
+                "多くのカードには効果があり、ラベルがその種類を示します。Snapはプレイしたとき、Lockはロックしたとき、Passiveは条件を満たす間働きます。今回もこのターンのすぐ後に戦闘があります。",
 
             ["vcard.tutorial.fx.lock.title"] =
                 "Ikumiをロック",
@@ -739,10 +787,10 @@ public static class VCardTutorialText
                 "属性は輪になって互いに勝ちます。炎は草に、水は炎に勝つ、という具合です。あなたの炎VTuberは草VTuberと向かい合っているので+1 PLです。",
 
             ["vcard.tutorial.fx.combat.title"] =
-                "お互い6ターン、そして戦闘",
+                "すべてが数に入る",
 
             ["vcard.tutorial.fx.combat.body"] =
-                "「メインフェイズを終了」を押し続けてください。お互い6ターン後、アクティブVTuberのPower Levelを比べます。Boost、Ally、Burn、属性もすべて含まれます。",
+                "相手がターンを終えると、アクティブVTuberのPower Levelを比べます。Boost、Ally、Burn、属性もすべて含まれます。",
 
             ["vcard.tutorial.fx.result.title"] =
                 "戦闘に勝利",
@@ -761,100 +809,121 @@ public static class VCardTutorialText
 
             ["vcard.tutorial.fx.roundTwo.body"] =
                 "戦闘に勝った人がラウンド2を始め、ターン数は最初から数え直します。あなたが1対0でリード。先に3ポイントを取りましょう！",
+
+            ["vcard.tutorial.puzzle.brief.title"] =
+                "最後のターン",
+
+            ["vcard.tutorial.puzzle.brief.body"] =
+                "ラウンド最後のターンで、あなたは負けています。相手が先にプレイし、そのあと戦闘までにあなたの1ターンがあります。どのカードもプレイでき指示もないので、勝ち筋を見つけましょう！",
+
+            ["vcard.tutorial.puzzle.brief.next"] =
+                "始めよう！",
+
+            ["vcard.tutorial.puzzle.sparring.title"] =
+                "まずは相手の番",
+
+            ["vcard.tutorial.puzzle.sparring.body"] =
+                "Monarchが進化し、マスコットも加わります。Power Levelが上がるのを見ていましょう。",
+
+            ["vcard.tutorial.puzzle.solve.title"] =
+                "8対11：勝ち筋を探そう",
+
+            ["vcard.tutorial.puzzle.solve.body"] =
+                "MonarchはPL11です（Power Level 9、マスコットで+1、水は炎に勝つので+1）。あなたのPirate Trickywiは8です。好きな順番でカードをプレイし、上回ったらターンを終え、迷ったらヒントを見ましょう。",
+
+            ["vcard.tutorial.puzzle.solve.hint1"] =
+                "属性を見てみましょう。属性は輪になって勝ち合い、Monarchは水です。",
+
+            ["vcard.tutorial.puzzle.solve.hint2"] =
+                "水は炎に勝ちますが、電気は水に勝ちます。電気のArielleを、Pirate Trickywiの代わりに戦わせるには？",
+
+            ["vcard.tutorial.puzzle.solve.hint3"] =
+                "Arielleをバックステージにプレイし、Hot Swapで入れ替えて+1を彼女に。電気のマスコットElectrobytesが仕上げです。",
+
+            ["vcard.tutorial.puzzle.solved.title"] =
+                "見つけました！",
+
+            ["vcard.tutorial.puzzle.solved.body"] =
+                "属性の輪はどちら向きにも働きます。Monarchは+1を失い、Arielleは+1を得ました。Hot Swapで正しいVTuberを前に出せば、Pirate Trickywiには無意味だったマスコットも彼女の力になります。",
         };
 
     private static readonly IReadOnlyDictionary<string, string> SimplifiedChinese =
         new Dictionary<string, string>(StringComparer.Ordinal)
         {
             ["vcard.tutorial.goal.title"] =
-                "如何获胜",
+                "战斗前的最后一回合",
 
             ["vcard.tutorial.goal.body"] =
-                "赢得一场战斗就得1分。普通比赛先得3分获胜，这节短课只需要1分。双方分数显示在两侧的面板上。",
+                "每轮双方各有六个回合，然后舞台上的VTuber进行战斗。胜者得1分，这场短比赛只需要1分。你从最后一个回合加入，每一步都很关键。",
 
-            ["vcard.tutorial.hand.title"] =
-                "你的手牌",
+            ["vcard.tutorial.rival.title"] =
+                "对手先行动",
 
-            ["vcard.tutorial.hand.body"] =
-                "你开局有七张牌，每回合再抓一张。只有你能看到它们。稍后你会在这里点击一张牌来打出。",
+            ["vcard.tutorial.rival.body"] =
+                "Toma 进化了：Power Level 从8升到9。",
 
-            ["vcard.tutorial.boardSetup.title"] =
-                "布置场地",
+            ["vcard.tutorial.curtain.title"] =
+                "轮到你的VTuber了",
 
-            ["vcard.tutorial.boardSetup.body"] =
-                "第一回合前，每位玩家都把一张 Power Level 为8的VTuber面朝下放在前方被照亮的主场。你的在回合开始时翻开，对手的要到其第一回合才翻开。只有主场VTuber参加战斗。",
+            ["vcard.tutorial.curtain.body"] =
+                "Monarch 还背面朝上在中间的位置等待。你的第一个回合开始时，她就会登上舞台。",
+
+            ["vcard.tutorial.curtain.next"] =
+                "拉开帷幕！",
+
+            ["vcard.tutorial.entrance.title"] =
+                "Monarch 登场",
+
+            ["vcard.tutorial.entrance.body"] =
+                "你的回合开始：你的VTuber翻到正面。",
 
             ["vcard.tutorial.powerLevel.title"] =
-                "Power Level",
+                "8 对 9",
 
             ["vcard.tutorial.powerLevel.body"] =
-                "卡牌上圆盘里的数字就是它的 Power Level（PL）。战斗时，主场VTuber中PL更高者获胜。它从印刷数值开始，并随周围的情况变化。",
+                "圆盘上的数字是 Power Level（PL），战斗中较高者获胜。Monarch 是8，Toma 是9：这样下去你会输。你只剩这一个回合，但你的手牌足以逆转。",
 
             ["vcard.tutorial.playMascot.title"] =
-                "加入吉祥物",
+                "吉祥物：+1",
 
             ["vcard.tutorial.playMascot.body"] =
-                "打出 Pestonini：在手牌中点击它，再按卡牌上方发光的圆形图标。吉祥物会放到主场VTuber旁边的吉祥物位。它从不战斗，只负责支援VTuber。",
-
-            ["vcard.tutorial.elementBonus.title"] =
-                "同属性：+1",
-
-            ["vcard.tutorial.elementBonus.body"] =
-                "Pestonini 和 Monarch 都是水属性。同属性的吉祥物会给主场VTuber +1 PL。圆盘会变绿并显示 +1。",
-
-            ["vcard.tutorial.playBackstage.title"] =
-                "后台",
-
-            ["vcard.tutorial.playBackstage.body"] =
-                "打出你的第二张 Monarch。它会进入主场VTuber身后的后台位，共有四个。后台的VTuber不参加战斗，但会决定平局，战斗后还会有一名补位上前。",
+                "在手牌中点击 Pestonini，再按卡牌上方发光的圆形图标。同属性的吉祥物给你的VTuber +1 PL。",
 
             ["vcard.tutorial.evolve.title"] =
-                "进化",
+                "9 比 9：现在反超",
 
             ["vcard.tutorial.evolve.body"] =
-                "把 Power Level 9 的 Monarch 打在你主场的 Monarch 上。进化时，较高的形态在同一位置取代较低的形态。从8进化到9还会抓一张牌。",
-
-            ["vcard.tutorial.supports.title"] =
-                "支援牌",
-
-            ["vcard.tutorial.supports.body"] =
-                "支援牌是除VTuber、吉祥物和世界以外的牌，每个主要阶段最多打出两张。Boost 生效一次后弃置，Ally 附在VTuber上，Reinforcement 用来回应对手的行动。第2课会用到这三种。",
+                "打平了！把 Power Level 9 的 Monarch 打在你的 Monarch 上：较高的形态取代较低的形态。从8进化到9还会抓一张牌。",
 
             ["vcard.tutorial.worldSpot.title"] =
-                "共享的世界",
+                "10 比 9：好戏开场",
 
             ["vcard.tutorial.worldSpot.body"] =
-                "打出 Shimmering Depths。世界牌放在双方共享的世界位，新的世界会取代旧的。它的效果在战斗后生效，但这节短课在那之前就结束了。",
+                "你领先了。打出 Shimmering Depths：世界牌由双方共享，会改变整个舞台。",
 
             ["vcard.tutorial.endTurn.title"] =
-                "结束回合",
+                "进入战斗",
 
             ["vcard.tutorial.endTurn.body"] =
-                "只能在主要阶段打牌。完成后按“结束主要阶段”；其他阶段会自动进行，然后轮到对手。",
+                "按“结束主要阶段”。这是本轮的最后一个回合，所以战斗马上开始。",
 
             ["vcard.tutorial.combat.title"] =
-                "各六回合后战斗",
+                "战斗！",
 
             ["vcard.tutorial.combat.body"] =
-                "继续结束你的回合。双方各进行六回合后进入战斗：主场VTuber比较 Power Level，较高者获胜。你的面板会显示剩余回合数。",
+                "舞台上的VTuber比较 Power Level。",
 
             ["vcard.tutorial.point.title"] =
-                "你赢得了战斗",
+                "你赢了！",
 
             ["vcard.tutorial.point.body"] =
-                "你的 Power Level 更高，所以得到1分。在这个短赛制中，这就赢下了比赛。",
-
-            ["vcard.tutorial.done.title"] =
-                "这就是一整局",
-
-            ["vcard.tutorial.done.body"] =
-                "分数、位置、Power Level、进化和战斗：这就是游戏。普通比赛中，战斗后双方主场VTuber都会被弃置，一名后台VTuber补位，然后一直打到3分。第2课将介绍效果和技巧。",
+                "10 胜 9：你得到1分，也赢下了这场短比赛。普通比赛中，战斗后会有一名后台VTuber上前，一直打到3分。第2课将介绍效果与技巧。",
 
             ["vcard.tutorial.fx.intro.title"] =
                 "效果与技巧",
 
             ["vcard.tutorial.fx.intro.body"] =
-                "大多数卡牌都有效果，标签会标明类型：Snap 在打出时生效，Lock 在锁定时生效，Passive 在条件满足期间生效。现在就对草属性对手用用看。",
+                "大多数卡牌都有效果，标签会标明类型：Snap 在打出时生效，Lock 在锁定时生效，Passive 在条件满足期间生效。这次同样在这个回合之后马上战斗。",
 
             ["vcard.tutorial.fx.lock.title"] =
                 "锁定 Ikumi",
@@ -917,10 +986,10 @@ public static class VCardTutorialText
                 "属性按环相互克制：火克草，水克火，依此类推。你的火属性VTuber面对草属性VTuber，因此获得 +1 PL。",
 
             ["vcard.tutorial.fx.combat.title"] =
-                "各六回合，然后战斗",
+                "现在全都算数",
 
             ["vcard.tutorial.fx.combat.body"] =
-                "继续按“结束主要阶段”。各六回合后，主场VTuber比较 Power Level，Boost、Ally、Burn 和属性都会计算在内。",
+                "对手结束回合后，主场VTuber比较 Power Level。Boost、Ally、Burn 和属性都会计算在内。",
 
             ["vcard.tutorial.fx.result.title"] =
                 "你赢得了战斗",
@@ -939,6 +1008,42 @@ public static class VCardTutorialText
 
             ["vcard.tutorial.fx.roundTwo.body"] =
                 "战斗的胜者开始第二轮，回合数重新计算。你以 1–0 领先：率先拿到3分吧！",
+
+            ["vcard.tutorial.puzzle.brief.title"] =
+                "最后一回合",
+
+            ["vcard.tutorial.puzzle.brief.body"] =
+                "这是本轮的最后一个回合，而你落后了：对手先行动，然后你在战斗前还有一个回合。每张牌都可以打出，没有任何指引——找出制胜之道！",
+
+            ["vcard.tutorial.puzzle.brief.next"] =
+                "开始吧！",
+
+            ["vcard.tutorial.puzzle.sparring.title"] =
+                "对手先手",
+
+            ["vcard.tutorial.puzzle.sparring.body"] =
+                "Monarch 进化了，她的吉祥物也登场了。看看她的 Power Level 如何上升。",
+
+            ["vcard.tutorial.puzzle.solve.title"] =
+                "8 对 11：找出制胜之道",
+
+            ["vcard.tutorial.puzzle.solve.body"] =
+                "Monarch 有 11 PL：Power Level 9，吉祥物 +1，水克火再 +1。你的 Pirate Trickywi 只有 8。按任意顺序出牌，领先时结束回合，卡住了就看看提示。",
+
+            ["vcard.tutorial.puzzle.solve.hint1"] =
+                "看看属性：它们按环相互克制，而 Monarch 是水属性。",
+
+            ["vcard.tutorial.puzzle.solve.hint2"] =
+                "水克火，但电克水。Arielle 是电属性——怎样让她代替 Pirate Trickywi 出战？",
+
+            ["vcard.tutorial.puzzle.solve.hint3"] =
+                "把 Arielle 打到后台，然后打出 Hot Swap，把 +1 给她。电属性吉祥物 Electrobytes 会完成最后一步。",
+
+            ["vcard.tutorial.puzzle.solved.title"] =
+                "你找到了！",
+
+            ["vcard.tutorial.puzzle.solved.body"] =
+                "属性环是双向的：Monarch 失去了她的 +1，Arielle 得到了一个。Hot Swap 把对的VTuber送上前台，对 Pirate Trickywi 毫无用处的吉祥物也为她加了分。",
         };
 
     /// <summary>The text for one id, or null when neither the id nor the language is known.</summary>

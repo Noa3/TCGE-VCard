@@ -23,6 +23,18 @@ Projektseite: https://noa3.github.io/TCGE-VCard/de/
 
 ## Bilder
 
+### Vorhang auf
+
+Der Saal wird dunkel, der Scheinwerfer sucht die Bühne, und dein VTuber bekommt einen Auftritt wie ein Star.
+
+<img src="docs/screenshots/de/entrance.webp" width="960" height="540" alt="Eine VCard-VTuber-Karte im Scheinwerferlicht über der dunklen Bühne, mit Name und Power Level.">
+
+### Der entscheidende Moment
+
+Beide VTuber treffen aufeinander, das höhere Power Level gewinnt, und das Publikum tobt.
+
+<img src="docs/screenshots/de/combat.webp" width="960" height="540" alt="Zwei VCard-VTuber-Karten prallen aufeinander; das Power Level der Siegerin leuchtet, die Verliererin weicht zurück.">
+
 ### Bring dein Deck zum Glänzen
 
 Rare, Ultra Rare, Secret Rare, Paradox und World: Nimm besondere Fassungen deiner Karten ins Deck und erlebe ihre animierten Holo-Effekte.
@@ -49,7 +61,7 @@ Suche, filtere und kombiniere in der Deckwerkstatt, oder leg sofort mit einem vo
 
 ### Leicht zu lernen
 
-Spielbare Lektionen begleiten dich direkt am Tisch durch deine erste Runde.
+Du liegst zurück und hast noch einen Zug. Die Lektion zeigt dir direkt am Tisch, wie du die Partie drehst.
 
 <img src="docs/screenshots/de/lesson.webp" width="960" height="540" alt="Die erste VCard-Lektion: Ein Hinweis erklärt am Tisch den nächsten Zug.">
 

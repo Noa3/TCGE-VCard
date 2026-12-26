@@ -122,9 +122,13 @@ public partial class VCardTableCheck
         _screen.Apply(view);
         await Move(new Vector2(6, 6));
         await Frames(30);
+        await ShowOver();
         for (var wait = 0; wait < 240 && _screen.VCardRevealHoldActive; wait++) await Frames(1);
         await Frames(8); // the rail is rebuilt by a timer once the hold is over
     }
+
+    /// <summary>With <c>--motion</c> an entrance or a combat is shown first; a click during it would only end it.</summary>
+    private async Task ShowOver() { for (var wait = 0; wait < 3000 && _screen.VCardShowPlaying; wait++) await Frames(1); }
 
     // ------------------------------------------------------------------ the flow seat's questions
 
@@ -373,6 +377,7 @@ public partial class VCardTableCheck
         var rail = _screen.GetNode<Label>("Rail/Content/Hint").Text;
         await Frames(5);
         await Shot(reveals.Contains("reveal-own") ? "flow-04a-reveal-own" : "flow-03b-reveal-opponent");
+        await ShowOver();
         await Frames(50);
         var order = _screen.LastRevealOrder;
         var turned = down.Keys.Where(id => !_screen.VCardFaceDown.ContainsKey(id)).ToArray();

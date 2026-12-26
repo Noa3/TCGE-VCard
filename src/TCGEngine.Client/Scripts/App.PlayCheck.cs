@@ -10,7 +10,8 @@ namespace TCGEngine.Client;
 /// <c>--play-check=&lt;folder&gt;</c>: the game shows from inside that it starts and plays, where a script cannot be given
 /// (an exported release build ignores <c>--script</c>). It presses the app's own buttons by name, lets the demo
 /// autopilot (<see cref="DemoPlay"/>) play the seat against the bot, writes pictures to the folder (none when headless),
-/// prints <c>PLAY_CHECK:</c> lines and quits with 0 when the match reached a result.
+/// prints <c>PLAY_CHECK:</c> lines and quits with 0 when the match reached a result and no screen on the way showed a text's
+/// key instead of the text (an exported edition carries only the texts its code names).
 /// </summary>
 /// <remarks>
 /// Harmless: without the option nothing of this runs. <c>--play-check-game=&lt;game id&gt;</c> chooses what is played
@@ -21,6 +22,7 @@ public partial class App
     private static bool _playCheckStarted;
     private string? _playCheckOut;
     private int _playCheckShot;
+    private readonly HashSet<string> _playCheckBareKeys = new(StringComparer.Ordinal);
 
     private static string? PlayCheckArg(string name)
     {
@@ -49,7 +51,7 @@ public partial class App
             await PlayCheckShot("menu");
             var game = PlayCheckArg("play-check-game") ?? ClientEdition.DefaultGameId;
             GD.Print("PLAY_CHECK: game ", game);
-            ok = await PlayCheckGame(game);
+            ok = await PlayCheckGame(game) && _playCheckBareKeys.Count == 0;
         }
         catch (Exception ex)
         {
@@ -131,6 +133,7 @@ public partial class App
     private async Task PlayCheckShot(string name)
     {
         for (var i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
+        PlayCheckTexts(GetTree().Root, name);
         if (DisplayServer.GetName() == "headless" || _playCheckOut is null)
         {
             GD.Print("PLAY_CHECK: step ", name);
@@ -140,6 +143,19 @@ public partial class App
         var path = System.IO.Path.Combine(_playCheckOut, $"{++_playCheckShot:00}-{name}.png");
         GetViewport().GetTexture().GetImage().SavePng(path);
         GD.Print("PLAY_CHECK: shot ", path);
+    }
+
+    [System.Text.RegularExpressions.GeneratedRegex(@"^[a-z][a-z0-9_]*(\.[a-z0-9_]+)+$")]
+    private static partial System.Text.RegularExpressions.Regex BareKey();
+
+    /// <summary>Finds texts on the screen that are still catalogue keys: the player would read "lesson.title".</summary>
+    private void PlayCheckTexts(Node node, string step)
+    {
+        if (node is CanvasItem { Visible: false } or Window { Visible: false }) return;
+        var text = node switch { Label label => label.Text, Button button => button.Text, RichTextLabel rich => rich.Text, _ => "" };
+        if (text.Length > 0 && node.Atr(text) is var shown && BareKey().IsMatch(shown) && _playCheckBareKeys.Add(shown))
+            GD.Print("PLAY_CHECK: bare key ", shown, " at ", step, " in ", node.GetPath());
+        foreach (var child in node.GetChildren()) PlayCheckTexts(child, step);
     }
 
     /// <summary>

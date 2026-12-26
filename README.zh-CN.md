@@ -23,6 +23,18 @@
 
 ## 截图
 
+### 大幕拉开
+
+全场暗下，聚光灯照亮舞台，你的VTuber如巨星般登场。
+
+<img src="docs/screenshots/zh-Hans/entrance.webp" width="960" height="540" alt="黑暗舞台上聚光灯下的一张 VCard VTuber 卡牌，显示名字和 Power Level。">
+
+### 决胜时刻
+
+两位VTuber正面交锋，Power Level 更高者获胜，全场沸腾。
+
+<img src="docs/screenshots/zh-Hans/combat.webp" width="960" height="540" alt="两张 VCard VTuber 卡牌相撞；胜者的 Power Level 闪耀，败者后退。">
+
 ### 让你的卡组闪耀
 
 Rare、Ultra Rare、Secret Rare、Paradox 和 World：把特殊版本的卡牌放进卡组，欣赏动态全息效果。
@@ -49,7 +61,7 @@ Snap、Lock、Passive 和 Echo：串联卡牌效果，一步逆转战局。
 
 ### 轻松上手
 
-可玩的教程就在牌桌上，带你打完第一轮。
+你处于劣势，只剩一个回合。教程就在牌桌上，教你如何逆转局势。
 
 <img src="docs/screenshots/zh-Hans/lesson.webp" width="960" height="540" alt="VCard 第一节教程：提示在牌桌上讲解下一步怎么走。">
 

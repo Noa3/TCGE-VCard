@@ -6,7 +6,7 @@ using TCGEngine.Core;
 namespace TCGEngine.Games.VCard;
 
 /// <summary>
-/// Lesson 2, "Effects and tricks": the first round again, now with what the cards print - a Lock with a Crit coin, a Boost
+/// Lesson 2, "Effects and tricks": the last turn before a combat again, now with what the cards print - a Lock with a Crit coin, a Boost
 /// and an Ally, a Burn, a Reinforcement answering the sparring partner, the element ring and the After Combat Phase.
 /// </summary>
 /// <remarks>
@@ -60,7 +60,7 @@ public static class VCardEffectsLesson
         Step("endTurn", VCardTutorialKind.Act, ["EndTurn.Me"], "6.2.2.2i", "PassPriorityAction:Main"),
         Step("reinforce", VCardTutorialKind.Act, ["Hand.Me"], "4.1.3.6", "PlayCardAction:Support", card: Reaper),
         Step("advantage", VCardTutorialKind.Read, ["ActiveSpot.Me", "ActiveSpot.Opponent"], "4.3.1.2"),
-        Step("combat", VCardTutorialKind.Event, ["Score.Me", "ActiveSpot.Me", "ActiveSpot.Opponent", "EndTurn.Me"], "7.1.0.1"),
+        Step("combat", VCardTutorialKind.Event, ["Score.Me", "ActiveSpot.Me", "ActiveSpot.Opponent"], "7.1.0.1"),
         Step("result", VCardTutorialKind.Read, ["Score.Me"], "7.3.0.2"),
         Step("afterCombat", VCardTutorialKind.Read, ["ActiveSpot.Me", "Hand.Me"], "7.4.1.2"),
         Step("roundTwo", VCardTutorialKind.Read, ["Score.Me"], "7.4.3.1"),
@@ -96,5 +96,5 @@ public static class VCardEffectsLesson
 
     /// <summary>The lesson.</summary>
     public static VCardLesson Lesson { get; } =
-        new("effects-and-tricks", 2, VCardFormat.Standard, Steps, LearnerDeckId, SparringDeckId, LearnerDeck, SparringDeck, Seed, Minutes: 12);
+        new("effects-and-tricks", 2, VCardFormat.Standard, Steps, LearnerDeckId, SparringDeckId, LearnerDeck, SparringDeck, Seed, Minutes: 6);
 }

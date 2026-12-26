@@ -47,12 +47,12 @@ public sealed class VCardTutorialOverlayTests
     };
 
     private static VCardTutorialStep Step(string id) =>
-        VCardTutorial.Steps.Single(step => step.Id == id);
+        VCardLessons.All.SelectMany(lesson => lesson.Steps).First(step => step.Id == id);
 
     [Fact]
     public void ASingleAnchorProducesOneHoleAroundItAndNotACircle()
     {
-        var plan = VCardTutorialOverlay.Plan(Step("hand"), Board, Viewport, Panel);
+        var plan = VCardTutorialOverlay.Plan(Step("intro"), Board, Viewport, Panel);
 
         var hole = Assert.Single(plan.Holes);
         var source = Board("Hand.Me")!.Value;
@@ -69,8 +69,8 @@ public sealed class VCardTutorialOverlayTests
     [Fact]
     public void ATwoAnchorStepLightsBothAreasAndOneCircleCouldNotCoverThem()
     {
-        // "read-power-level" points at the Power Level and the Active Spot: disjoint rectangles.
-        var plan = VCardTutorialOverlay.Plan(Step("read-power-level"), Board, Viewport, Panel);
+        // A step that points at the Power Level and the Active Spot: disjoint rectangles.
+        var plan = VCardTutorialOverlay.Plan(Step("read-power-level") with { Anchors = ["PowerLevel.Me", "ActiveSpot.Me"] }, Board, Viewport, Panel);
 
         Assert.Equal(2, plan.Holes.Count);
 
@@ -112,10 +112,10 @@ public sealed class VCardTutorialOverlayTests
         Assert.Equal(plan.Holes, plan.ClickThrough);
         Assert.Equal(2, plan.ClickThrough.Count);
 
-        // The waiting combat step lights the button that ends the turn, so its lit areas pass through too.
-        var combat = VCardTutorialOverlay.Plan(Step("combat"), Board, Viewport, Panel);
-        Assert.Equal(combat.Holes, combat.ClickThrough);
-        Assert.Contains(Board("EndTurn.Me")!.Value.Inflate(VCardTutorialOverlay.HoleMargin), combat.ClickThrough);
+        // The step that ends the turn lights the button that does it, so that passes through too.
+        var end = VCardTutorialOverlay.Plan(Step("end-turn"), Board, Viewport, Panel);
+        Assert.Equal(end.Holes, end.ClickThrough);
+        Assert.Contains(Board("EndTurn.Me")!.Value.Inflate(VCardTutorialOverlay.HoleMargin), end.ClickThrough);
 
         // Nothing outside a lit area passes, whatever the step.
         foreach (var step in VCardTutorial.Steps)
@@ -172,8 +172,8 @@ public sealed class VCardTutorialOverlayTests
         }
 
         // With no place free of both, the lit areas win and the plan is the one without the download.
-        var full = VCardTutorialOverlay.Plan(Step("hand"), Board, Viewport, Panel, Viewport);
-        Assert.Equal(VCardTutorialOverlay.Plan(Step("hand"), Board, Viewport, Panel).Panel, full.Panel);
+        var full = VCardTutorialOverlay.Plan(Step("intro"), Board, Viewport, Panel, Viewport);
+        Assert.Equal(VCardTutorialOverlay.Plan(Step("intro"), Board, Viewport, Panel).Panel, full.Panel);
     }
 
     [Fact]

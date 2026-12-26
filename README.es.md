@@ -23,6 +23,18 @@ Página del proyecto: https://noa3.github.io/TCGE-VCard/es/
 
 ## Imágenes
 
+### Arriba el telón
+
+La sala se oscurece, el foco busca el escenario y tu VTuber hace una entrada digna de una estrella.
+
+<img src="docs/screenshots/es/entrance.webp" width="960" height="540" alt="Una carta de VTuber de VCard bajo el foco sobre el escenario oscuro, con nombre y Power Level.">
+
+### El momento decisivo
+
+Los dos VTubers se encuentran, gana el Power Level más alto y el público enloquece.
+
+<img src="docs/screenshots/es/combat.webp" width="960" height="540" alt="Dos cartas de VTuber de VCard chocan; brilla el Power Level de la ganadora y la perdedora retrocede.">
+
 ### Haz brillar tu mazo
 
 Rare, Ultra Rare, Secret Rare, Paradox y World: añade versiones especiales de tus cartas al mazo y disfruta de sus efectos holográficos animados.
@@ -49,7 +61,7 @@ Busca, filtra y combina en el taller de mazos, o empieza ya con uno de los cuatr
 
 ### Fácil de aprender
 
-Las lecciones jugables te guían por tu primera ronda, directamente en la mesa.
+Vas por detrás y te queda un turno. La lección te muestra, directamente en la mesa, cómo darle la vuelta a la partida.
 
 <img src="docs/screenshots/es/lesson.webp" width="960" height="540" alt="La primera lección de VCard: una indicación explica la siguiente jugada en la mesa.">
 
