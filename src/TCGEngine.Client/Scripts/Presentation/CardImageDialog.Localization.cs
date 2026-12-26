@@ -13,6 +13,8 @@ public partial class CardImageDialog
     private Label? _storageNote;
     // The folder the library fell back to (supplied path); the note around it is worded in the current language.
     private string? _storageFallback;
+    // A phone's application folder is never writable and the player cannot open the other one: nothing to warn about there.
+    private bool ShowStorageNote => _storageFallback is not null && !DeviceUi.IsMobile;
     private CardImagePlan? _displayPlan;
     private bool _localizationReady, _showTerminalDock;
     private bool ShowDockStatus => _showTerminalDock || _checkingStart || _run?.IsCancellationRequested == true;
@@ -75,7 +77,7 @@ public partial class CardImageDialog
         _destinationLabel.TooltipText = _destinationLabel.Text;
         if (_storageNote is not null)
         {
-            _storageNote.Visible = _storageFallback is not null;
+            _storageNote.Visible = ShowStorageNote;
             _storageNote.Text = _storageFallback is null ? string.Empty
                 : UiLocalization.Text("images.storage_note", UiLocalization.Text("images.storage_fallback", _storageFallback));
             _storageNote.TooltipText = _storageNote.Text;

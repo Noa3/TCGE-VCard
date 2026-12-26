@@ -20,6 +20,9 @@ public static class DeviceUi
     /// <summary>How much larger the menus are drawn on this device (<see cref="DeviceUiRule.MenuScale"/>).</summary>
     public static float MenuScale(Window window) => !IsMobile ? 1 : DeviceUiRule.MenuScale(true, Density, window.Size.X, window.Size.Y);
 
+    /// <summary>How much a window over a match table grows to stand as large as in the menus, whose scale rests meanwhile.</summary>
+    public static float OverTable(Window window) => !IsMobile ? 1 : MenuScale(window) / window.ContentScaleFactor;
+
     private static float Density
     {
         get

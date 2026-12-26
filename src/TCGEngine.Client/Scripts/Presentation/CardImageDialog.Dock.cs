@@ -21,6 +21,9 @@ public partial class CardImageDialog
         _dock.MinimumSizeChanged += QueueDockLayout;
     }
 
+    /// <summary>The place of the small progress window on the screen; null while the download has none.</summary>
+    internal Rect2? DockRect => CanInteract && _dock is { } dock && dock.IsVisibleInTree() ? dock.GetGlobalRect() : null;
+
     // The App reserves an authored rail slot; the persistent dialog still owns every control.
     internal void SetBackgroundSlot(Control? slot)
     {
@@ -84,7 +87,10 @@ public partial class CardImageDialog
         var frame = Engine.GetProcessFrames();
         if (frame != _dockLayoutFrame) { _dockLayoutFrame = frame; _dockLayoutRunsThisFrame = 0; }
         _dockLayoutRunsThisFrame++;
-        if (!CanInteract || _backgroundSlot is null || !_backgroundSlot.TryGetTarget(out var slot)
+        if (!CanInteract) return;
+        _dock.PivotOffset = new Vector2(_dock.Size.X, 0);
+        _dock.Scale = Vector2.One * (_backgroundSlot is null ? DeviceUi.OverTable(GetWindow()) : 1);
+        if (_backgroundSlot is null || !_backgroundSlot.TryGetTarget(out var slot)
             || !IsInstanceValid(slot) || !slot.IsInsideTree() || slot.IsQueuedForDeletion()) return;
         slot.Visible = _dock.Visible && !_center.Visible;
         slot.CustomMinimumSize = new Vector2(0, _dock.GetCombinedMinimumSize().Y);

@@ -76,7 +76,7 @@ public partial class App
         { existing.ShowExistingSelection(); return; }
         var prepareRoot = CardImageLoader.CaptureRootPreparation();
         var namedFallback = false;
-        var dialog = new CardImageDialog(() => PreparePictureSource(prepareRoot(), gameId, deckId, namedFallback), wanted) { ZIndex = 200 };
+        var dialog = new CardImageDialog(() => PreparePictureSource(prepareRoot(), gameId, deckId, namedFallback), wanted) { ZIndex = FrontendStyle.DialogLayer };
         OwnPictureDownload(dialog);
     }
 
@@ -155,7 +155,7 @@ public partial class App
             existing.ShowExistingSelection();
             return existing;
         }
-        var dialog = new CardImageDialog(store, provider, wanted, ownedProvider, prepareInBackground) { ZIndex = 200 };
+        var dialog = new CardImageDialog(store, provider, wanted, ownedProvider, prepareInBackground) { ZIndex = FrontendStyle.DialogLayer };
         OwnPictureDownload(dialog);
         return dialog;
     }
@@ -167,6 +167,9 @@ public partial class App
         AddChild(dialog);
         RefreshPictureDownloadSlot();
     }
+
+    /// <summary>Where the running download shows its progress; a lesson's panel keeps clear of it.</summary>
+    private Godot.Rect2? PictureDock() => _pictureDownload is { } dialog && Godot.GodotObject.IsInstanceValid(dialog) ? dialog.DockRect : null;
 
     private void RefreshPictureDownloadSlot()
     {

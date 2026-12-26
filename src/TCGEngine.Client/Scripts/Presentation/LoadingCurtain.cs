@@ -74,7 +74,7 @@ public partial class LoadingCurtain : CanvasLayer
     {
         var center = _root.GetNode<Control>("Center"); var window = GetWindow();
         center.PivotOffset = center.Size / 2;
-        center.Scale = Vector2.One * (DeviceUi.MenuScale(window) / window.ContentScaleFactor);
+        center.Scale = Vector2.One * DeviceUi.OverTable(window);
     }
 
     public void SetProgress(float fraction) { if (UiMotion.Reduced) _bar.Value = Mathf.Clamp(fraction, 0, 1) * 100; }

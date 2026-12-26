@@ -91,6 +91,7 @@ public partial class VCardLessonCheck : Node
     {
         var learner = Engine.State.Players[0].Id;
         var seen = new HashSet<string>(StringComparer.Ordinal);
+        if (!_keyboard) await PictureWindow();
         for (var guard = 0; guard < 400 && !Session.IsComplete; guard++)
         {
             await AnswerQuestions();
@@ -360,6 +361,83 @@ public partial class VCardLessonCheck : Node
         for (var wait = 0; wait < 600 && !(Engine.State.ActivePlayer == learner && Engine.State.Phase == VCardRules.PhaseMain); wait++)
             await Frames(2);
         await Frames(20);
+    }
+
+    private sealed class NoPictures : ICardImageProvider
+    {
+        public string Name => "check";
+        public Task<CardImageFetch?> FetchAsync(CardImageKey key, CancellationToken cancellation = default) => Task.FromResult<CardImageFetch?>(null);
+    }
+
+    /// <summary>
+    /// The card picture window over the lesson: every button of it takes the pointer although the lesson's panel stands
+    /// behind it, both windows can be moved and stay on the screen, and closing it leaves the lesson as it was.
+    /// </summary>
+    private async Task PictureWindow()
+    {
+        await Frames(20);
+        var folder = System.IO.Path.Combine(System.IO.Path.GetTempPath(), $"vcard-lesson-check-{System.Environment.ProcessId}-pictures");
+        var dialog = new CardImageDialog(new CardImageStore(folder, "vcard"), new NoPictures(), [new CardImageKey("Check", "CHK", "1")]) { ZIndex = FrontendStyle.DialogLayer };
+        // Beside the lesson, as the application adds it.
+        AddChild(dialog);
+        await Frames(12);
+        // The lesson's panel right behind the window: the worst place it can stand.
+        var home = Panel.Position;
+        Panel.Position = GetViewport().GetVisibleRect().GetCenter() - Panel.GetGlobalRect().Size / 2;
+        foreach (var name in new[] { "Start", "Background", "Close" })
+        {
+            var button = (Button)dialog.FindChild(name, true, false);
+            Panel.Position = button.GetGlobalRect().GetCenter() - Panel.GetGlobalRect().Size / 2;
+            await Hover(button.GetGlobalRect().GetCenter());
+            Check(GetViewport().GuiGetHoveredControl() == button, $"The picture window's {name} button takes the pointer over the lesson ({GetViewport().GuiGetHoveredControl()?.Name})");
+        }
+        await Shot("picture-window");
+        var window = (Control)dialog.FindChild("Close", true, false).GetParent().GetParent().GetParent();
+        await DragCheck("picture window", window);
+        await Click(((Button)dialog.FindChild("Close", true, false)).GetGlobalRect().GetCenter());
+        await Frames(6);
+        Check(!IsInstanceValid(dialog) || dialog.IsQueuedForDeletion(), "The moved picture window closes with its own button");
+        Panel.Position = home;
+        await Frames(4);
+        var page = Session.Index;
+        await DragCheck("lesson panel", Panel);
+        // What the learner moves stays, over a lit area as well; the pages below look at the lesson's own place.
+        var put = Panel.GetGlobalRect();
+        await Drag(put.Position + new Vector2(put.Size.X * .6f, 12), home - put.Position);
+        Check(Panel.Position.DistanceTo(home) < 2, $"The lesson panel can be put back ({Panel.Position} of {home})");
+        Check(Session.Index == page && Button("VCardLessonNext").IsVisibleInTree(), "Moving the lesson's panel turns no page");
+    }
+
+    private async Task DragCheck(string what, Control window)
+    {
+        var screen = GetViewport().GetVisibleRect(); var from = window.GetGlobalRect();
+        var by = new Vector2(from.GetCenter().X > screen.GetCenter().X ? -90 : 90, from.GetCenter().Y > screen.GetCenter().Y ? -70 : 70);
+        await Drag(from.Position + new Vector2(from.Size.X * .6f, 12), by);
+        var moved = window.GetGlobalRect().Position - from.Position;
+        Check(moved.DistanceTo(by) < 2, $"The {what} follows the pointer ({moved} of {by})");
+        await Frames(10);
+        Check((window.GetGlobalRect().Position - from.Position).DistanceTo(by) < 2, $"The {what} stays where it was put");
+        from = window.GetGlobalRect();
+        await Drag(from.Position + new Vector2(from.Size.X * .6f, 12), new Vector2(-4000, -4000));
+        Check(screen.Grow(1).Encloses(window.GetGlobalRect()), $"The {what} cannot leave the screen ({window.GetGlobalRect()})");
+    }
+
+    private async Task Hover(Vector2 point, bool held = false)
+    {
+        using var motion = new InputEventMouseMotion { Position = point, GlobalPosition = point, ButtonMask = held ? MouseButtonMask.Left : 0 };
+        GetViewport().PushInput(motion, true);
+        await Frames(2);
+    }
+
+    private async Task Drag(Vector2 from, Vector2 by)
+    {
+        await Hover(from);
+        using (var press = new InputEventMouseButton { Position = from, GlobalPosition = from, ButtonIndex = MouseButton.Left, ButtonMask = MouseButtonMask.Left, Pressed = true })
+            GetViewport().PushInput(press, true);
+        for (var part = 1; part <= 6; part++) await Hover(from + by * part / 6, held: true);
+        using (var release = new InputEventMouseButton { Position = from + by, GlobalPosition = from + by, ButtonIndex = MouseButton.Left, Pressed = false })
+            GetViewport().PushInput(release, true);
+        await Frames(4);
     }
 
     /// <summary>The checks every step gets: its areas exist, the panel stays clear of them and on screen.</summary>

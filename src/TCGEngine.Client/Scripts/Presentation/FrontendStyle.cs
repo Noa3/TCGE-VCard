@@ -455,6 +455,12 @@ public static class FrontendStyle
         button.AddThemeColorOverride("font_disabled_color", new Color(UiLook.Now.QuietDisabledText));
     }
 
+    /// <summary>
+    /// A window that waits for the player lies above everything a screen draws itself, a lesson's veil and panel (200, 210)
+    /// and the result (300) included; what such a window leaves behind while its work goes on lies above the lesson only.
+    /// </summary>
+    internal const int DialogLayer = 400, DockLayer = 250;
+
     /// <summary>A quiet control that stands on the menu's picture itself, not on a panel: its words need a ground of their own.</summary>
     internal static void OnPicture(Control control, bool framed = true)
     {

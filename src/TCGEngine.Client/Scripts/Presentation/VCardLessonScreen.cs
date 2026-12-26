@@ -78,6 +78,9 @@ public partial class VCardLessonScreen : Control
     /// <summary>True in a player's start: the first page then offers the card pictures (the same download dialog as a room's).</summary>
     public bool OfferPictures { get; set; }
 
+    /// <summary>A place on the screen the panel must leave free, as the progress of a picture download; null while there is none.</summary>
+    public Func<Rect2?>? KeepClear { get; set; }
+
     /// <summary>Raised when the learner asks for the lesson's card pictures; carries the catalogue ids of both decks.</summary>
     public event Action<IReadOnlyList<string>>? PicturesRequested;
 
@@ -123,6 +126,7 @@ public partial class VCardLessonScreen : Control
         var coach = new LessonCoach("VCardLesson");
         _panel = coach.Panel;
         AddChild(_panel);
+        coach.Moved += () => _movedFor = Placement;
         (_progress, _title, _body, _rule, _hint) = (coach.Progress, coach.Title, coach.Body, coach.Rule, coach.Hint);
         _back = coach.Add("lesson.vcard.back", "Back");
         _next = coach.Add("lesson.vcard.next", "Next", true);
@@ -137,7 +141,7 @@ public partial class VCardLessonScreen : Control
         _back.Pressed += () => { if (_session?.Back() == true) Refresh(); };
         _skip.Pressed += () => { _freePlay = true; _session?.Skip(); Refresh(); };
         _leave.Pressed += () => Finished?.Invoke();
-        _restart.Pressed += () => _ = LoadingCurtain.Current?.RunSync("curtain.lesson", StartLesson) ?? Task.FromResult(false);
+        _restart.Pressed += () => { if (LoadingCurtain.Current is { } curtain) _ = curtain.RunSync("curtain.lesson", StartLesson); else StartLesson(); };
         _nextLesson.Pressed += () => { if (VCardLessons.After(Lesson.Id) is { } following) NextLessonRequested?.Invoke(following.Id); };
         _playBot.Pressed += () => BotRequested?.Invoke();
         _pictures.Pressed += () => PicturesRequested?.Invoke(Lesson.LearnerDeck.Concat(Lesson.SparringDeck).Distinct(StringComparer.Ordinal).ToArray());
@@ -396,6 +400,14 @@ public partial class VCardLessonScreen : Control
         var size = (_panel.GetCombinedMinimumSize() * _panel.Scale).Ceil() + Vector2.One;
         var step = _freePlay ? null : session.Current;
         var stuck = _engine is { } engine && session.IsStuck(engine.Outcome, engine.Outcome == MatchOutcome.PlayerAWin);
+        var clear = KeepClear?.Invoke();
+        // Where the learner put the panel it stays, whole on the screen, until the next page.
+        var moved = _movedFor == Placement;
+        if (moved)
+        {
+            var back = WindowDragRule.Inside((_panel.Position.X, _panel.Position.Y, size.X, size.Y), 0, 0, (0, 0, viewport.Size.X, viewport.Size.Y));
+            _panel.Position += new Vector2(back.X, back.Y);
+        }
         // A question a card effect asks the learner is answered on the table: its cards (hand and stage), its spots
         // and the side list with the main button, which shows the question. No step may cover any of them, so the
         // veil and the panel step aside until it is answered, and come back where the step had them.
@@ -413,8 +425,10 @@ public partial class VCardLessonScreen : Control
         {
             _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: stuck);
             // Free play leaves the hand, the Backstage and the seat panels clear: the corner under the menu buttons shows only the house.
-            _panel.Position = _freePlay && !stuck ? new Vector2(viewport.Size.X - size.X - 24, FreePlayTop)
-                : new Vector2(24, viewport.Size.Y - size.Y - 24);
+            if (!moved)
+                _panel.Position = _freePlay && !stuck
+                    ? new Vector2(viewport.Size.X - size.X - 24, Math.Max(FreePlayTop, clear is { } taken ? taken.End.Y + 12 : 0))
+                    : new Vector2(24, viewport.Size.Y - size.Y - 24);
             _panelPlacement = null;
             return;
         }
@@ -422,17 +436,19 @@ public partial class VCardLessonScreen : Control
         var plan = VCardTutorialOverlay.Plan(step, anchor =>
             _match.TutorialAnchorRect(VCardTutorial.Resolve(anchor, _learner, _opponent)) is { } rect
                 ? new VCardRect(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y)
-                : null, bounds, (size.X, size.Y));
+                : null, bounds, (size.X, size.Y), clear is { } occupied ? FromRect(occupied) : null);
+        static VCardRect FromRect(Rect2 rect) => new(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y);
         static Rect2 ToRect(VCardRect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
         _veil.Show(plan.Holes.Select(ToRect).ToArray(), plan.ClickThrough.Select(ToRect).ToArray(), dim: true, _match.DraggedCardRect, _match.ReadingRect);
         // The panel is placed when a step appears (or the window changes), not every frame: a hovered hand card
         // lifts, the lit hand grows, and a panel that followed it jumped away from the pointer on its way to the
         // Next button (measured in the lesson check: the click landed beside the button it was aimed at).
         // It moves again only when it would now cover a lit area (a card played from the hand re-centres it).
-        var placement = (session.Index, viewport.Size, _freePlay);
+        var placement = Placement;
         var drawn = _panel.Size * _panel.Scale;
         var current = new VCardRect(_panel.Position.X, _panel.Position.Y, drawn.X, drawn.Y);
-        if (_panelPlacement != placement || drawn.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current)))
+        if (!moved && (_panelPlacement != placement || drawn.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current))
+            || clear is { } dock && FromRect(dock) is var progress && progress.Overlaps(current) && !progress.Overlaps(plan.Panel)))
         {
             _panelPlacement = placement;
             _placedHeight = drawn.Y;
@@ -443,7 +459,8 @@ public partial class VCardLessonScreen : Control
         MissingAnchors = plan.MissingAnchors;
     }
 
-    private (int Index, Vector2 Size, bool FreePlay)? _panelPlacement;
+    private (int Index, Vector2 Size, bool FreePlay) Placement => (_session?.Index ?? 0, GetViewportRect().Size, _freePlay);
+    private (int Index, Vector2 Size, bool FreePlay)? _panelPlacement, _movedFor;
     private float _placedHeight;
 
     /// <summary>Anchors the table could not place for the current step; read by checks.</summary>

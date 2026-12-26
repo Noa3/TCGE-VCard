@@ -17,7 +17,7 @@ public partial class App
     private void ShowCardBackDialog()
     {
         if (IsInstanceValid(_cardBackDialog)) return;
-        _cardBackDialog = new CardBackDialog { ZIndex = 400, Publish = rgb => _ = PublishCardBackAsync(rgb) };
+        _cardBackDialog = new CardBackDialog { ZIndex = FrontendStyle.DialogLayer, Publish = rgb => _ = PublishCardBackAsync(rgb) };
         _screen.ProcessMode = ProcessModeEnum.Disabled;
         _cardBackDialog.TreeExiting += () => { if (IsInstanceValid(_screen)) _screen.ProcessMode = ProcessModeEnum.Inherit; };
         AddChild(_cardBackDialog);

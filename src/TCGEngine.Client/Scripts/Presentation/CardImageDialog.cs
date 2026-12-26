@@ -133,6 +133,9 @@ public partial class CardImageDialog : Control
         var panel = _detailsPanel = new PanelContainer { CustomMinimumSize = new Vector2(670, 0) };
         MatchStyle.AddBox(panel, "panel", MatchStyle.Panel, MatchStyle.Gold, 12);
         center.AddChild(panel);
+        // The words may scroll under a finger; everything else of the window moves it.
+        WindowDrag.Attach(panel, by => _center.Position += by, point => _detailsScroll.GetGlobalRect().HasPoint(point)
+            && _detailsScroll.GetVScrollBar() is { } bar && bar.MaxValue > bar.Page);
 
         var content = new VBoxContainer();
         content.AddThemeConstantOverride("separation", 16);
@@ -158,7 +161,7 @@ public partial class CardImageDialog : Control
         // Preserve the fallback folder as supplied data, while translating the sentence and caption around it.
         _storageFallback = CardImageLoader.FallbackFolder;
         _storageNote = MatchStyle.Label("", 15, MatchStyle.Danger);
-        _storageNote.Visible = _storageFallback is not null;
+        _storageNote.Visible = ShowStorageNote;
         _detailsBody.AddChild(_storageNote);
 
         _status = MatchStyle.Label(string.Empty, 17);
@@ -229,7 +232,7 @@ public partial class CardImageDialog : Control
             RefreshLanguage(); RefreshBackgroundButton();
         }
         InitializeKeyboardFocus(schliessen);
-        Resized += QueueDetailsLayout;
+        Resized += QueueDetailsLayout; Resized += CentreDetails;
         _detailsBody.MinimumSizeChanged += QueueDetailsLayout;
         _detailsPanel.MinimumSizeChanged += QueueDetailsLayout;
         QueueDetailsLayout();
@@ -262,7 +265,7 @@ public partial class CardImageDialog : Control
     {
         if (!CanInteract) return;
         var wasBackground = !_center.Visible;
-        _shade.Visible = _center.Visible = true; _dock.Visible = false;
+        _shade.Visible = _center.Visible = true; _dock.Visible = false; ZIndex = FrontendStyle.DialogLayer;
         QueueDockLayout();
         MouseFilter = MouseFilterEnum.Stop;
         if (wasBackground) FocusDetails();
@@ -297,7 +300,7 @@ public partial class CardImageDialog : Control
             Start();
             if (!IsRunning) return;
         }
-        _shade.Visible = _center.Visible = false; _dock.Visible = true;
+        _shade.Visible = _center.Visible = false; _dock.Visible = true; ZIndex = FrontendStyle.DockLayer;
         QueueDockLayout();
         MouseFilter = MouseFilterEnum.Ignore;
         _start.ReleaseFocus(); _background.ReleaseFocus();

@@ -879,6 +879,7 @@ public partial class App : Control
             // Pictures come the way a room's do: a button that opens the download dialog, which shows the plan and
             // waits for the player's consent. A scripted run never offers it.
             OfferPictures = !IsVisualCheck && !VCardPictureFeed.Enabled,
+            KeepClear = PictureDock,
         };
         _screen.AddChild(screen);
         PromoteLessonPictures(lesson.LearnerDeck.Concat(lesson.SparringDeck));

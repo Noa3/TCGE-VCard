@@ -20,6 +20,7 @@ public sealed class LessonCoach
         Panel.MouseFilter = Control.MouseFilterEnum.Stop;
         // Hand faces draw with z indices up to 90 (HandController); the panel sits above them and above the veil.
         Panel.ZIndex = 210;
+        WindowDrag.Attach(Panel, by => { Panel.Position += by; Moved?.Invoke(); });
         var column = FrontendStyle.Column(10); Panel.AddChild(column);
         Progress = MatchStyle.Label("", 14, MatchStyle.Mint); Progress.Name = prefix + "Progress"; column.AddChild(Progress);
         Title = MatchStyle.Label("", 24, MatchStyle.Gold); Title.Name = prefix + "Title"; column.AddChild(Title);
@@ -36,6 +37,9 @@ public sealed class LessonCoach
     }
 
     private readonly string _prefix;
+
+    /// <summary>The learner moved the panel: its lesson leaves it there until the next page.</summary>
+    public event Action? Moved;
 
     /// <summary>Narrows the panel for a small window: the text wraps in <paramref name="width"/> pixels.</summary>
     public void SetWidth(float width)

@@ -95,11 +95,13 @@ public static class VCardTutorialOverlay
     /// <param name="rectOf">The board's lookup: resolved anchor name to its current screen rectangle.</param>
     /// <param name="viewport">The usable area.</param>
     /// <param name="panelSize">How much room the explanation needs.</param>
+    /// <param name="keepClear">Something else on the screen the panel leaves free while there is another place for it.</param>
     public static VCardOverlayPlan Plan(
         VCardTutorialStep step,
         Func<string, VCardRect?> rectOf,
         VCardRect viewport,
-        (float Width, float Height) panelSize)
+        (float Width, float Height) panelSize,
+        VCardRect? keepClear = null)
     {
         ArgumentNullException.ThrowIfNull(step);
         ArgumentNullException.ThrowIfNull(rectOf);
@@ -118,7 +120,7 @@ public static class VCardTutorialOverlay
         }
 
         var holes = lit.Select(entry => entry.Rect).ToList();
-        var panel = PlacePanel(viewport, holes, panelSize);
+        var panel = PlacePanel(viewport, holes, panelSize, keepClear);
 
         // A Read step lets nothing through: it is a page. An Act or Event step lets input through every lit
         // area and nowhere else. A first version passed only the anchor that proves the act happened - the
@@ -146,7 +148,8 @@ public static class VCardTutorialOverlay
     private static VCardRect PlacePanel(
         VCardRect viewport,
         IReadOnlyList<VCardRect> holes,
-        (float Width, float Height) panelSize)
+        (float Width, float Height) panelSize,
+        VCardRect? keepClear)
     {
         var width = Math.Min(panelSize.Width, viewport.Width);
         var height = Math.Min(panelSize.Height, viewport.Height);
@@ -168,17 +171,6 @@ public static class VCardTutorialOverlay
             new(lit.X, lit.Y - PanelGap - height, width, height),
         ];
 
-        foreach (var candidate in candidates)
-        {
-            if (!candidate.IsInside(viewport))
-                continue;
-
-            if (holes.Any(hole => hole.Overlaps(candidate)))
-                continue;
-
-            return candidate;
-        }
-
         // A step that lights things all over the table (the waiting combat step: both Active Spots, the score
         // and the button that ends the turn) leaves no free band beside its bounding box. The panel then takes
         // the first free place along the viewport's edges: the corners, then the middle of each edge.
@@ -196,11 +188,11 @@ public static class VCardTutorialOverlay
             new(left, middleY, width, height), new(right, middleY, width, height),
         ];
 
-        foreach (var candidate in edges)
-        {
-            if (!holes.Any(hole => hole.Overlaps(candidate)))
-                return candidate;
-        }
+        var places = candidates.Where(candidate => candidate.IsInside(viewport)).Concat(edges)
+            .Where(candidate => !holes.Any(hole => hole.Overlaps(candidate))).ToList();
+        // Leaving the other thing free is a wish, leaving the lit areas free is not.
+        var free = places.Where(place => keepClear is not { } clear || !clear.Overlaps(place)).Concat(places).ToList();
+        if (free.Count > 0) return free[0];
 
         // Nothing fit: bottom edge, clamped, and the caller still gets a readable panel.
         return new VCardRect(viewport.X, viewport.Bottom - height, width, height).ClampTo(viewport);

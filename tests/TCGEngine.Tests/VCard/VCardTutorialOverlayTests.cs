@@ -157,6 +157,26 @@ public sealed class VCardTutorialOverlayTests
     }
 
     [Fact]
+    public void ThePanelLeavesARunningDownloadFreeButNeverForALitArea()
+    {
+        // Every step, with something in the way exactly where the panel would stand.
+        foreach (var step in VCardTutorial.Steps)
+        {
+            var alone = VCardTutorialOverlay.Plan(step, Board, Viewport, Panel);
+            var dock = new VCardRect(alone.Panel.X + 40, alone.Panel.Y + 40, 200, 60);
+            var beside = VCardTutorialOverlay.Plan(step, Board, Viewport, Panel, dock);
+
+            Assert.False(beside.Panel.Overlaps(dock), $"'{step.Id}': the panel stands on the download at {beside.Panel}");
+            Assert.True(beside.Panel.IsInside(Viewport));
+            Assert.DoesNotContain(beside.Holes, hole => hole.Overlaps(beside.Panel));
+        }
+
+        // With no place free of both, the lit areas win and the plan is the one without the download.
+        var full = VCardTutorialOverlay.Plan(Step("hand"), Board, Viewport, Panel, Viewport);
+        Assert.Equal(VCardTutorialOverlay.Plan(Step("hand"), Board, Viewport, Panel).Panel, full.Panel);
+    }
+
+    [Fact]
     public void APanelWithNoFreeSideFallsBackInsideTheViewport()
     {
         // A board that covers nearly everything: no side is free, so the panel takes the bottom edge and

@@ -61,18 +61,24 @@ public partial class CardImageDialog
 
     private void RetireDetailsLayout()
     {
-        Resized -= QueueDetailsLayout;
+        Resized -= QueueDetailsLayout; Resized -= CentreDetails;
         if (_detailsBody is not null && IsInstanceValid(_detailsBody)) _detailsBody.MinimumSizeChanged -= QueueDetailsLayout;
         if (_detailsPanel is not null && IsInstanceValid(_detailsPanel)) _detailsPanel.MinimumSizeChanged -= QueueDetailsLayout;
     }
+
+    /// <summary>A window that changed its size, or a phone that was folded, gets the panel back in its middle.</summary>
+    private void CentreDetails() => _center.Position = Vector2.Zero;
 
     private void UpdateDetailsLayout()
     {
         if (!CanInteract || _detailsScroll is null) return;
         DetailsLayoutUpdates++;
+        // Over a table, which is composed for the authored size, the words still stand as large as in the menus.
+        var scale = DeviceUi.OverTable(GetWindow());
+        _center.PivotOffset = _center.Size / 2; _center.Scale = Vector2.One * scale;
         // Only the diagnostic body may shrink/scroll; title and explicit consent actions stay outside it.
         var fixedHeight = _detailsPanel.GetCombinedMinimumSize().Y - _detailsScroll.GetCombinedMinimumSize().Y;
-        var available = Math.Max(0, GetViewport().GetVisibleRect().Size.Y - 32 - fixedHeight);
+        var available = Math.Max(0, GetViewport().GetVisibleRect().Size.Y / scale - 32 - fixedHeight);
         var height = Math.Min(420, Math.Min(available, _detailsBody.GetCombinedMinimumSize().Y));
         if (!Mathf.IsEqualApprox(_detailsScroll.CustomMinimumSize.Y, height))
             _detailsScroll.CustomMinimumSize = new Vector2(0, height);
