@@ -10,19 +10,24 @@ namespace TCGEngine.Client.Presentation;
 /// The narrow picture strips behind the deck's rows, cut from the stored prints of the deck's cards.
 /// </summary>
 /// <remarks>
-/// <b>Local files only, one at a time.</b> A strip is read on a worker and cut on the main thread, at most one a frame, so
+/// <b>Local files only, one at a time.</b> A strip is read and cut on a worker, at most one a frame, so
 /// opening a deck never waits for its pictures; a card without a stored print simply keeps its plain row. The strips are
 /// small copies of their own: a hundred different cards would otherwise push the catalogue's faces out of
 /// <see cref="CardArtworkCache"/>.
 /// </remarks>
 public partial class DeckRowArt : Node
 {
-    public static readonly Vector2I StripSize = new(440, 64);
+    /// <summary>The size a strip is kept in; its shape decides how much of the picture it shows.</summary>
+    public Vector2I StripSize { get; init; } = new(440, 64);
+    /// <summary>For a list that is rolled: the card that came into sight last is read first, and the oldest strip makes room.</summary>
+    public bool NewestFirst { get; init; }
     private const int Most = 160;
     private readonly CardArtworkFiles _files = new();
     private readonly Dictionary<(string Game, CardImageKey Key), ImageTexture?> _strips = new();
-    private readonly Queue<(string Game, CardImageKey Key)> _wanted = new();
-    private ((string Game, CardImageKey Key) Address, Task<byte[]?> Read)? _reading;
+    private readonly LinkedList<(string Game, CardImageKey Key)> _wanted = new();
+    private readonly Dictionary<(string Game, CardImageKey Key), long> _asked = new();
+    private long _asks;
+    private ((string Game, CardImageKey Key) Address, Task<Image?> Read)? _reading;
 
     /// <summary>A strip that was asked for has arrived.</summary>
     public event Action? Arrived;
@@ -34,9 +39,16 @@ public partial class DeckRowArt : Node
     {
         if (game is not "vcard") return null;
         var address = (game, new CardImageKey(card.Name, card.SetCode, card.CollectorNumber));
+        if (NewestFirst) _asked[address] = ++_asks;
         if (_strips.TryGetValue(address, out var strip)) return strip;
-        if (_strips.Count >= Most) return null;
-        _strips.Add(address, null); _wanted.Enqueue(address); SetProcess(true);
+        if (_strips.Count >= Most)
+        {
+            if (!NewestFirst) return null;
+            // The one that was out of sight longest. A tile may still hold the texture for a frame, so it is let go, not disposed.
+            var oldest = _strips.Keys.MinBy(key => _asked.GetValueOrDefault(key));
+            _strips.Remove(oldest); _asked.Remove(oldest); _wanted.Remove(oldest);
+        }
+        _strips.Add(address, null); _wanted.AddLast(address); SetProcess(true);
         return null;
     }
 
@@ -44,7 +56,7 @@ public partial class DeckRowArt : Node
     private void LookAgain(string game)
     {
         foreach (var address in _strips.Where(entry => entry.Value is null && entry.Key.Game == game).Select(entry => entry.Key))
-            if (!_wanted.Contains(address)) _wanted.Enqueue(address);
+            if (!_wanted.Contains(address)) _wanted.AddLast(address);
         if (_wanted.Count > 0 && IsInsideTree()) SetProcess(true);
     }
 
@@ -54,38 +66,43 @@ public partial class DeckRowArt : Node
         {
             if (!reading.Read.IsCompleted) return;
             _reading = null; _ = reading.Read.Exception; // A print that cannot be read leaves the plain row.
-            if (reading.Read.Status == TaskStatus.RanToCompletion && reading.Read.Result is { } bytes && _strips.ContainsKey(reading.Address)
-                && Cut(reading.Address.Game, bytes) is { } strip)
-            { _strips[reading.Address]?.Dispose(); _strips[reading.Address] = strip; Arrived?.Invoke(); }
+            if (reading.Read.Status == TaskStatus.RanToCompletion && reading.Read.Result is { } cut)
+            {
+                if (_strips.TryGetValue(reading.Address, out var before))
+                { if (!NewestFirst) before?.Dispose(); _strips[reading.Address] = ImageTexture.CreateFromImage(cut); Arrived?.Invoke(); }
+                cut.Dispose();
+            }
         }
-        if (!_wanted.TryDequeue(out var next)) { SetProcess(false); return; }
-        var root = CardImageLoader.CaptureRootPreparation(); var files = _files;
+        if ((NewestFirst ? _wanted.Last : _wanted.First) is not { } wanted) { SetProcess(false); return; }
+        var next = wanted.Value; _wanted.Remove(wanted);
+        var root = CardImageLoader.CaptureRootPreparation(); var files = _files; var size = StripSize;
         _reading = (next, Task.Run(() =>
         {
-            try { return files.Read(System.IO.Path.Combine(root(), next.Game), next.Key); }
+            try { return files.Read(System.IO.Path.Combine(root(), next.Game), next.Key) is { } bytes ? Cut(next.Game, bytes, size) : null; }
             catch (Exception error) when (error is System.IO.IOException or UnauthorizedAccessException or ArgumentException) { return null; }
         }));
     }
 
-    private static ImageTexture? Cut(string game, byte[] bytes)
+    // On the worker: decoding a print takes longer than a frame of a list that is being rolled.
+    private static Image? Cut(string game, byte[] bytes, Vector2I size)
     {
         using var image = new Image();
         if (image.LoadPngFromBuffer(bytes) != Error.Ok || image.IsEmpty()) return null;
         // The band of the picture where a face usually is: a little above the middle of the art box.
         var (left, width, middle) = game == "vcard" ? (.07f, .86f, .30f) : (.08f, .84f, .27f);
-        var w = (int)(image.GetWidth() * width); var h = Math.Max(8, w * StripSize.Y / StripSize.X);
+        var w = (int)(image.GetWidth() * width); var h = Math.Max(8, w * size.Y / size.X);
         var region = new Rect2I((int)(image.GetWidth() * left), Math.Clamp((int)(image.GetHeight() * middle) - h / 2, 0, Math.Max(0, image.GetHeight() - h)), w, h)
             .Intersection(new Rect2I(0, 0, image.GetWidth(), image.GetHeight()));
         if (region.Size.X < 16 || region.Size.Y < 4) return null;
-        using var strip = image.GetRegion(region);
-        strip.Resize(StripSize.X, StripSize.Y, Image.Interpolation.Lanczos); strip.Convert(Image.Format.Rgba8);
-        return ImageTexture.CreateFromImage(strip);
+        var strip = image.GetRegion(region);
+        strip.Resize(size.X, size.Y, Image.Interpolation.Lanczos); strip.Convert(Image.Format.Rgba8);
+        return strip;
     }
 
     public override void _ExitTree()
     {
         CardArtworkCache.PrintsChanged -= LookAgain;
         foreach (var strip in _strips.Values) strip?.Dispose();
-        _strips.Clear(); _wanted.Clear();
+        _strips.Clear(); _wanted.Clear(); _asked.Clear();
     }
 }

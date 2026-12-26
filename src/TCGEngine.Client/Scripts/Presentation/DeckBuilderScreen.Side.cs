@@ -73,7 +73,7 @@ public partial class DeckBuilderScreen
         {
             var card = definitions.GetValueOrDefault(id) ?? new CardDefinition { Id = id, Name = id };
             var row = new DeckCardRow(ArtworkGameId, card, _builder.SideCountOf(id), "", steps: true) { Name = "DeckSideRow_" + _deckRows.Count };
-            row.Pressed += () => PressDeckRow(row);
+            row.Pressed += () => PressDeckRow(row); CarryRow(row, CarriedCard.Side);
             row.AddRequested += pressed => { if (RowIsLive(pressed)) AddSideCard(pressed.Definition.Id); };
             row.RemoveRequested += pressed => { if (RowIsLive(pressed)) RemoveSideCard(pressed.Definition.Id); };
             row.Plus.Disabled = full || _source.Rules.MaxCopiesPerCard is { } cap && _builder.AllCopiesOf(id) >= cap;

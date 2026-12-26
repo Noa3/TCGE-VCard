@@ -64,7 +64,9 @@ public partial class DeckBuilderScreen
     private bool _syncingLists;
 
     private string GameKey => ArtworkGameId ?? DefaultGame;
-    private bool ListsOffered => Modern && ListStore is not null && ListSourceFactory is not null;
+    // Where no offered game applies a player's own list there is nothing to choose, so the field is not there either.
+    private bool ListsOffered => Modern && ListStore is not null && ListSourceFactory is not null
+        && (DeckCardList.LevelsFor(GameKey).Count > 0 || AvailableFormats.Any(format => DeckCardList.LevelsFor(format.GameId).Count > 0));
     private IReadOnlyList<int> ListLevels => ListsOffered ? DeckCardList.LevelsFor(GameKey) : Array.Empty<int>();
 
     /// <summary>The list the current draft is built by, as the rules were given it.</summary>

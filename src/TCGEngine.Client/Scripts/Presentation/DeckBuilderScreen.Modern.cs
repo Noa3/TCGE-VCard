@@ -59,8 +59,8 @@ public partial class DeckBuilderScreen
         ArrangeHeader();
         content.AddChild(header);
         var body = FrontendStyle.Row(10); body.SizeFlagsVertical = SizeFlags.ExpandFill; content.AddChild(body);
-        body.AddChild(ModernSection(ArrangeCatalogue(catalogue), 1.85f));
-        body.AddChild(ModernSection(ArrangeDeck(deck), 1f));
+        var cards = ModernSection(ArrangeCatalogue(catalogue), 1.85f); cards.AddChild(CatalogueDropZone()); body.AddChild(cards);
+        var held = ModernSection(ArrangeDeck(deck), 1f); held.AddChild(DeckDropZone()); body.AddChild(held);
         body.AddChild(ModernSection(ArrangeInspector(inspector), 0));
         var bar = FrontendStyle.Surface(8); bar.AddChild(ArrangeFooter(footer)); content.AddChild(bar);
         content.AddChild(BuildRoomUploadFeedback());
@@ -153,6 +153,14 @@ public partial class DeckBuilderScreen
         // Adding and removing happen on the tiles, the rows and the inspected card.
         var classicSteps = _addDeckCard.GetParent();
         column.RemoveChild(classicSteps); classicSteps.Free();
+        // The alphabet stands beside whichever of the three views is shown.
+        var list = FrontendStyle.Row(6); list.Name = "CatalogueList"; list.SizeFlagsVertical = SizeFlags.ExpandFill;
+        var views = FrontendStyle.Column(0); views.SizeFlagsHorizontal = SizeFlags.ExpandFill; list.AddChild(views);
+        foreach (var view in new Control[] { tiles, _treffer, _catalogueGallery }) { column.RemoveChild(view); views.AddChild(view); }
+        _letterRail = new LetterRail { Name = "CatalogueLetters" }; _letterRail.Chosen += ReachLetter; list.AddChild(_letterRail);
+        CarryNames();
+        _treffer.GetVScrollBar().ValueChanged += _ => { if (_treffer.Visible) SyncLetterRail(); };
+        column.AddChild(list);
         return column;
     }
 
@@ -163,8 +171,11 @@ public partial class DeckBuilderScreen
         var heading = column.GetChild<Label>(0);
         var head = FrontendStyle.Row(8);
         column.RemoveChild(heading); head.AddChild(heading);
-        heading.SizeFlagsHorizontal = SizeFlags.ExpandFill;
+        heading.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
         _deckCount = FrontendStyle.Text("", 14, FrontendStyle.Sage); _deckCount.Name = "DeckPiles";
+        // A deck of many elements has a long summary. It is cut rather than pushing the columns off the screen.
+        _deckCount.SizeFlagsHorizontal = SizeFlags.ExpandFill; _deckCount.HorizontalAlignment = HorizontalAlignment.Right;
+        _deckCount.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
         _deckCount.AutoTranslateMode = AutoTranslateModeEnum.Disabled; head.AddChild(_deckCount);
         column.AddChild(head); column.MoveChild(head, 0);
         var rows = BuildDeckRows(); column.AddChild(rows); column.MoveChild(rows, _deck.GetIndex());
@@ -227,12 +238,15 @@ public partial class DeckBuilderScreen
     {
         if (!CanAcceptDeckFileCallback()) return;
         if (_searchDue != 0) SucheZeichnen();
+        var at = FirstCardInSight;
         _tilesChosen = view == 0;
         var mode = view == 1 ? 1 : 0;
         if (_catalogueViewMode.Selected != mode) _catalogueViewMode.Select(mode);
         if (mode == 1 && _treffer.GetSelectedItems() is { Length: > 0 } selected)
             _cataloguePage = selected[0] / CatalogueCardsPerPage;
+        else if (mode == 1) _cataloguePage = at / CatalogueCardsPerPage;
         RefreshCatalogueGallery();
+        if (mode == 0) ReachWhenLaidOut(at);
     }
 
     private void SyncViewButtons(bool cardsMode)

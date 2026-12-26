@@ -97,6 +97,7 @@ public partial class DeckBuilderScreen
                     { Name = "DeckRow_" + _deckRows.Count, Finish = entry.Finish };
                 if (signature) row.TooltipText = UiLocalization.Text("deck_signature.marker") + " · " + row.TooltipText;
                 row.Pressed += () => PressDeckRow(row);
+                if (!entry.IsLeader && !signature) CarryRow(row, CarriedCard.Deck);
                 // A row stands for the copies of one finish: its steps add and take copies of that finish.
                 row.AddRequested += pressed => { if (RowIsLive(pressed)) AddCard(pressed.Definition.Id, pressed.Finish); };
                 row.RemoveRequested += pressed => { if (RowIsLive(pressed)) RemoveCard(pressed.Definition.Id, pressed.Finish); };
@@ -130,7 +131,7 @@ public partial class DeckBuilderScreen
 
     private void PressDeckRow(DeckCardRow row)
     {
-        if (!RowIsLive(row)) return;
+        if (row.PressedOnStep || !RowIsLive(row)) { UpdateDeckRowSelection(); return; }
         var id = row.Definition.Id;
         _deck.DeselectAll();
         for (var index = 0; index < _deck.ItemCount; index++)
@@ -138,6 +139,10 @@ public partial class DeckBuilderScreen
         _previewSelectionOwner = _deck;
         InspectCatalogue(id);
     }
+
+    /// <summary>A copy is taken out of the deck by carrying its row back to the catalogue.</summary>
+    private void CarryRow(DeckCardRow row, string from) => CardCarry.Attach(row,
+        () => RowIsLive(row) && CanEditDeck() ? new CarriedCard(row.Definition.Id, row.Finish, from) : null, () => CarriedPicture(row.Definition));
 
     /// <summary>Marks the row of the inspected card, wherever it was picked.</summary>
     private void UpdateDeckRowSelection()

@@ -555,7 +555,7 @@ public static class FrontendStyle
     /// shorter) and the client freezes, then dies. Every ScrollContainer of the client keeps to this (ScrollBarWidthTests).
     /// </summary>
     public static ScrollContainer Scroll(string name)
-        => new() { Name=name,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,VerticalScrollMode=ScrollContainer.ScrollMode.Reserve,SizeFlagsVertical=Control.SizeFlags.ExpandFill,FollowFocus=true };
+        => TouchLists.Prepare(new ScrollContainer { Name=name,HorizontalScrollMode=ScrollContainer.ScrollMode.Disabled,VerticalScrollMode=ScrollContainer.ScrollMode.Reserve,SizeFlagsVertical=Control.SizeFlags.ExpandFill });
     // The key comes from FormatLabels, which asks the game modules' published format sets instead of
     // a list typed here - the list was how master-duel, tcg and ocg ended up printing raw ids (ROADMAP M5al).
     // An id no module publishes stays literal on purpose: "future.game-v1" has no label to translate.

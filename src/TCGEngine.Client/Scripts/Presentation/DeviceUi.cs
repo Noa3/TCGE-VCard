@@ -11,6 +11,9 @@ public static class DeviceUi
     /// <summary>True on a phone or tablet: no keyboard pages, no window, display or taskbar settings.</summary>
     public static bool IsMobile => DeviceUiRule.IsMobile(OS.HasFeature("mobile"), OS.GetCmdlineUserArgs());
 
+    /// <summary>True where lists are rolled with a finger: a phone, and a computer with a touch screen.</summary>
+    public static bool Touch => IsMobile || DisplayServer.IsTouchscreenAvailable();
+
     /// <summary>The diameter of a card's round symbols on this device (<see cref="DeviceUiRule.SymbolSize"/>).</summary>
     public static float SymbolSize(Viewport viewport, float desktop)
     {

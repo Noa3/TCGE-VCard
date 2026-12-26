@@ -17,8 +17,10 @@ namespace TCGEngine.Client.Presentation;
 /// </remarks>
 public partial class DeckCardRow : Button
 {
-    public const float RowHeight = 36;
-    private const float Step = 26, Edge = 10, CountWidth = 34;
+    private static readonly bool Big = DeviceUi.IsMobile;
+    public static readonly float RowHeight = Big ? 54 : 36;
+    private static readonly float Step = Big ? 46 : 26;
+    private const float Edge = 10, CountWidth = 34;
 
     public CardDefinition Definition { get; }
     public int Copies { get; }
@@ -47,6 +49,9 @@ public partial class DeckCardRow : Button
     public event Action<DeckCardRow>? AddRequested;
     public event Action<DeckCardRow>? RemoveRequested;
 
+    /// <summary>Whether the last press began on a step button, which has already answered it.</summary>
+    internal bool PressedOnStep { get; private set; }
+
     private readonly string[] _cost;
     private readonly Color _stripe;
     private readonly bool _steps;
@@ -69,6 +74,7 @@ public partial class DeckCardRow : Button
         _tag = DeckCardPaint.RowTag(gameId, definition);
         ToggleMode = true;
         ClipContents = true;
+        MouseFilter = MouseFilterEnum.Pass; // a swipe rolls the list below
         CustomMinimumSize = new Vector2(0, RowHeight);
         SizeFlagsHorizontal = SizeFlags.ExpandFill;
         MouseDefaultCursorShape = CursorShape.PointingHand;
@@ -77,7 +83,12 @@ public partial class DeckCardRow : Button
         FrontendStyle.StyleEntry(this);
         Minus = DeckCardTile.StepButton("−", Step); Minus.Name = "Minus";
         Plus = DeckCardTile.StepButton("+", Step); Plus.Name = "Plus";
-        foreach (var step in new[] { Minus, Plus }) { step.Visible = steps; AddChild(step); }
+        foreach (var step in new[] { Minus, Plus }) 
+        {
+            step.Visible = steps; AddChild(step);
+            if (Big) step.AddThemeFontSizeOverride("font_size", 24);
+            if (DeviceUi.Touch) step.MouseFilter = MouseFilterEnum.Pass;
+        }
         Plus.Pressed += () => AddRequested?.Invoke(this);
         Minus.Pressed += () => RemoveRequested?.Invoke(this);
         Resized += PlaceSteps;
@@ -127,8 +138,17 @@ public partial class DeckCardRow : Button
         Part(start, knee, 0, .82f); Part(knee, end, .82f, .5f);
     }
 
+    /// <summary>The gap to the next row belongs to this one.</summary>
+    public override bool _HasPoint(Vector2 point) => new Rect2(Vector2.Zero, Size).GrowIndividual(0, 3, 0, 3).HasPoint(point);
+
     public override void _GuiInput(InputEvent @event)
     {
+        if (@event is InputEventMouseButton { Pressed: true } or InputEventScreenTouch { Pressed: true })
+        {
+            var at = @event is InputEventScreenTouch touch ? touch.Position : ((InputEventMouseButton)@event).Position;
+            PressedOnStep = _steps && (Plus.GetRect().HasPoint(at) || Minus.GetRect().HasPoint(at));
+        }
+        else if (@event is InputEventKey) PressedOnStep = false;
         if (!_steps || Disabled) return;
         switch (@event)
         {

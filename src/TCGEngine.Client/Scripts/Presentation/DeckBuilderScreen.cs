@@ -373,14 +373,19 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
 
     private ulong _searchDue;
 
+    private DeckCatalogueFilter? _answeredFilter;
+    private string _listedLanguage = "";
+
+    private static void SetTilePending(DeckCardTile tile, bool pending)
+    {
+        tile.Disabled = tile.Minus.Disabled = pending;
+        tile.Plus.Disabled = pending || (tile.Limit is { } cap && tile.Copies >= cap);
+    }
+
     private void SetSearchPending(bool pending)
     {
         // A reused tile must not receive a press on one printing and a release on another.
-        foreach (var tile in _tiles)
-        {
-            tile.Disabled = tile.Minus.Disabled = pending;
-            tile.Plus.Disabled = pending || (tile.Limit is { } cap && tile.Copies >= cap);
-        }
+        foreach (var tile in _tiles) SetTilePending(tile, pending);
         if (pending) _resultCount.Text = UiLocalization.Text("deck_filters.searching");
     }
 
@@ -388,16 +393,26 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
     {
         if (_resettingFilters || _treffer is null) return;
         if (_searchDue != 0) { _searchDue = 0; SetSearchPending(false); }
-        if (_suche.HasFocus() && _tileScroll is not null) _tileScroll.ScrollVertical = 0;
         var selected = SelectedCardId(_treffer);
-        _treffer.Clear();
 
+        // Another question is answered from the top; an edit of the deck or a longer page of the same one stays in place.
+        var filter = CurrentCatalogueFilter();
+        if (_tileScroll is not null && _answeredFilter is not null && _answeredFilter != filter) { _tileScroll.ScrollVertical = 0; _cataloguePage = 0; _catalogueTake = CatalogueStep; }
+        _answeredFilter = filter;
+        var take = CatalogueTake;
         // The limits the tiles already asked for answer the legality filter too.
-        var matches = DeckCatalogueQuery.Search(_source, _builder, CurrentCatalogueFilter(), 101, Modern ? LimitOf : null);
-        _catalogueCards = matches.Take(100).ToArray();
+        var matches = DeckCatalogueQuery.Search(_source, _builder, filter, take + 1, Modern ? LimitOf : null);
+        var cards = matches.Take(take).ToArray();
         _catalogueMatchCount = matches.Count;
+        // Every edit of the deck asks again. While the answer stays the same, the hidden list keeps its thousand lines.
+        var language = TranslationServer.GetLocale();
+        var unchanged = Modern && _listedLanguage == language && cards.SequenceEqual(_catalogueCards, ReferenceEqualityComparer.Instance);
+        _listedLanguage = language;
+        if (unchanged) { RefreshCatalogueResultCaption(); RefreshCatalogueGallery(); return; }
+        _treffer.Clear();
+        _catalogueCards = cards;
         RefreshCatalogueResultCaption();
-        foreach (var karte in matches.Take(100))
+        foreach (var karte in _catalogueCards)
         {
             var preis =
                 // One name may stand for several cards; the list says which one each line is.

@@ -37,7 +37,7 @@ public partial class DeckBuilderScreen
         _resultCount.Text = _searchDue != 0 ? UiLocalization.Text("deck_filters.searching")
             : _catalogueMatchCount == 0
             ? UiLocalization.Text("deck_filters.results_empty")
-            : _catalogueMatchCount > 100 ? UiLocalization.Text("deck_filters.results_limited", 100)
+            : _catalogueMatchCount > _catalogueCards.Count ? UiLocalization.Text("deck_filters.results_limited", _catalogueCards.Count)
             : UiLocalization.Text("deck_filters.results", _catalogueMatchCount);
         RefreshCatalogueFilterDisclosure();
         RefreshManaCurveFilterSelection();

@@ -180,6 +180,8 @@ public partial class DeckBuilderScreen
                         || !tile.IsVisibleInTree() || tile.GetParent() != _catalogueCardGrid) return;
                     SelectCatalogueCard(definition.Id);
                 };
+                if (Modern) CardCarry.Attach(tile, () => CanCarryFromCatalogue && tile.GetParent() == _catalogueCardGrid
+                    ? new CarriedCard(definition.Id, "", CarriedCard.Catalogue) : null, () => CarriedPicture(definition));
             }
             _catalogueCardScroll.ScrollVertical = 0;
         }

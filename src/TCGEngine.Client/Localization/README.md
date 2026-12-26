@@ -5,7 +5,7 @@ The texts of TCGE VCard in five languages: English (`en`), German (`de`), Japane
 
 | file | what it holds |
 |---|---|
-| `ui.<locale>.json` | the client's own texts, one flat object of stable keys (1680 keys); every language has the same keys |
+| `ui.<locale>.json` | the client's own texts, one flat object of stable keys (1682 keys); every language has the same keys |
 | `server-texts.templates.json` | every text the server and the rules module send, as a .NET composite template (`{0} draws a card.`), with the file it comes from (576 templates) |
 | `server-texts.<locale>.json` | the translation of each template (576 translated) |
 | `server-texts.deferred.json` | templates that stay English on purpose for now |

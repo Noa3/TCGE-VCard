@@ -41,13 +41,15 @@ public partial class DeckBuilderScreen
         _formatChoice = FrontendStyle.Choice("DeckFormat");
         _gameChoice.CustomMinimumSize = new Vector2(190, 42);
         _formatChoice.CustomMinimumSize = new Vector2(290, 42);
-        row.AddChild(FrontendStyle.Field("deck_workshop.game", _gameChoice));
+        var game = FrontendStyle.Field("deck_workshop.game", _gameChoice); row.AddChild(game);
+        // A choice of one is no choice: an edition of a single game does not ask for it.
+        game.Visible = AvailableFormats.DistinctBy(f => f.GameId).Count() > 1;
         row.AddChild(FrontendStyle.Field("deck_workshop.format", _formatChoice));
-        foreach (var game in AvailableFormats.DistinctBy(f => f.GameId))
+        foreach (var offered in AvailableFormats.DistinctBy(f => f.GameId))
         {
-            _gameChoice.AddItem(game.GameName);
-            _gameChoice.SetItemMetadata(_gameChoice.ItemCount - 1, game.GameId);
-            if (game.GameId == ArtworkGameId) _gameChoice.Select(_gameChoice.ItemCount - 1);
+            _gameChoice.AddItem(offered.GameName);
+            _gameChoice.SetItemMetadata(_gameChoice.ItemCount - 1, offered.GameId);
+            if (offered.GameId == ArtworkGameId) _gameChoice.Select(_gameChoice.ItemCount - 1);
         }
         row.Visible = SourceFactory is not null && AvailableFormats.Count > 0;
         PopulateFormats(ArtworkGameId ?? DefaultGame, _source.FormatName);
@@ -55,11 +57,11 @@ public partial class DeckBuilderScreen
         _gameChoice.ItemSelected += _ =>
         {
             if (_changingContext) return;
-            var game = _gameChoice.GetSelectedMetadata().AsString();
-            var first = AvailableFormats.First(f => f.GameId == game);
-            var format = _lastFormats.TryGetValue(game, out var last) && AvailableFormats.Any(f => f.GameId == game && f.FormatName == last)
+            var chosen = _gameChoice.GetSelectedMetadata().AsString();
+            var first = AvailableFormats.First(f => f.GameId == chosen);
+            var format = _lastFormats.TryGetValue(chosen, out var last) && AvailableFormats.Any(f => f.GameId == chosen && f.FormatName == last)
                 ? last : first.FormatName;
-            SwitchDraft(game, format);
+            SwitchDraft(chosen, format);
         };
         _formatChoice.ItemSelected += _ =>
         {

@@ -367,6 +367,7 @@ public partial class App : Control
 
         ClientPreferences.Load().ApplyDevice(includeWindow: !IsVisualCheck);
         DeviceUi.ScaleMenus(GetTree().Root);
+        TouchLists.Attach(GetTree());
         Localization.UiLocalization.Initialize(ClientEdition.CommandLineLanguage ?? ClientPreferences.Load().Language);
 
 
