@@ -68,7 +68,8 @@ public partial class LessonVeil : Control
         _material.SetShaderParameter("holes", packed);
         _material.SetShaderParameter("hole_count", Math.Min(8, open.Length));
         _material.SetShaderParameter("veil_size", Size);
-        _rims.Holes = holes;
+        // A rim is drawn above the table; one that ran across the card being read would cross out its text.
+        _rims.Holes = holes.Where(hole => !bright.OfType<Rect2>().Any(read => read.Intersects(hole) && !read.Encloses(hole) && read.Size.X > 300)).ToArray();
         _rims.QueueRedraw();
         QueueRedraw();
     }

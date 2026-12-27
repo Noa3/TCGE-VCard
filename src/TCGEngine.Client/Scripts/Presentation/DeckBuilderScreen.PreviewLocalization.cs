@@ -47,6 +47,6 @@ public partial class DeckBuilderScreen
         var unknown = UiLocalization.Text("deck_catalogue.printing_unknown");
         lines.Add(UiLocalization.Text("deck_catalogue.printing", string.IsNullOrEmpty(definition.SetCode) ? unknown : definition.SetCode,
             string.IsNullOrEmpty(definition.CollectorNumber) ? unknown : definition.CollectorNumber));
-        _catalogueDetails.Text = string.Join('\n', lines) + "\n\n" + definition.OracleText;
+        _catalogueDetails.Text = string.Join('\n', lines) + "\n\n" + (DeckSections.IsVCard(ArtworkGameId) ? VCardCardText.Words(definition.OracleText, UiCatalogue.NormalizeLocale(TranslationServer.GetLocale()), UiLocalization.Text) : definition.OracleText);
     }
 }

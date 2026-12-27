@@ -967,6 +967,8 @@ public partial class MatchScreen : Control, ICardArtworkContext
 
     private void UpdatePreviewDescription(CardView card)
     {
+        if (TouchReading && _artworkGameId == "vcard") { DescribeForTouch(card); return; }
+        if (_effectHelp is not null) { ShowEffectHelp([]); ShowEffectType(""); }
         _previewText.Text = DescribePreview(card);
     }
 
@@ -974,7 +976,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         (card.IsToken ? UiLocalization.Text("match.inspection.token") + " · " : "")
             + ((_artworkGameId == "vcard" ? VCardEffectPresentation.TypeLine(card, UiLocalization.Text) : null) ?? CardTypeWords.Line(_artworkGameId, card.Types))
             // Table mode leaves the line out for a card without any cost: "printed mana cost: none" on every land is noise.
-            + "\n\n" + card.OracleText +
+            + "\n\n" + (_artworkGameId == "vcard" ? VCardCardText.Words(card.OracleText, CardTextLocale, UiLocalization.Text) : card.OracleText) +
             (card.Keywords.Count > 0 ? "\n\n" + CardKeywordLabels.Describe(card, TCGEngine.Client.Localization.UiLocalization.Text) : "") +
             // A game's tokens by their printed names with their meaning; a counter key this client has no words for is left out.
             (card.Counters.Count > 0 ? "\n\n" + UiLocalization.Text("match.inspection.counters") + "\n" + string.Join("\n", card.Counters

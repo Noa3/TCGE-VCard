@@ -58,24 +58,36 @@ public partial class MatchScreen
         var floors = kept.Select(other => other.Position.Y).Where(y => y < floor && y > floor * .4f).OrderDescending().Prepend(floor);
         foreach (var end in floors)
         {
-            var (font, height) = FitTouchReading(end - top); var size = new Vector2(width, height);
-            if (FreePlace(new Vector2(_previewHome.X, Math.Max(top, Math.Min(_previewHome.Y, end - height))), size, kept) is not { } place) continue;
-            Stand(font, size, place);
+            var fit = FitTouchReading(end - top); var size = new Vector2(width, fit.Height);
+            if (FreePlace(new Vector2(_previewHome.X, Math.Max(top, Math.Min(_previewHome.Y, end - fit.Height))), size, kept) is not { } place) continue;
+            Stand(fit, size, place);
             return;
         }
-        var (least, tall) = FitTouchReading(floor - top);
-        Stand(least, new Vector2(width, tall), new Vector2(_previewHome.X, Math.Max(top, Math.Min(_previewHome.Y, floor - tall))));
+        var least = FitTouchReading(floor - top);
+        Stand(least, new Vector2(width, least.Height), new Vector2(_previewHome.X, Math.Max(top, Math.Min(_previewHome.Y, floor - least.Height))));
 
-        void Stand(int font, Vector2 size, Vector2 place)
+        void Stand(TouchFit fit, Vector2 size, Vector2 place)
         {
-            if (_previewText.GetThemeFontSize("font_size") != font) _previewText.AddThemeFontSizeOverride("font_size", font);
+            UseTouchFit(fit);
             _previewPanel.Size = size; _previewPanel.Position = place;
         }
     }
 
-    private readonly Dictionary<(string Text, float Available, float Others), (int Font, float Height)> _touchFits = [];
-    private const float TouchDetails = 390;
-    private const int TouchHeading = 28, TouchText = 23, TouchSmallestText = 17;
+    /// <summary>How the panel under a finger is set: the text's size, the explanations' size and how many of their lines stand.</summary>
+    private readonly record struct TouchFit(int Font, int HelpFont, int HelpLines, float Height);
+
+    private void UseTouchFit(TouchFit fit)
+    {
+        if (_previewText.GetThemeFontSize("font_size") != fit.Font) _previewText.AddThemeFontSizeOverride("font_size", fit.Font);
+        SetEffectHelp(fit.HelpFont, fit.HelpLines);
+    }
+
+    private readonly Dictionary<(string Text, string Help, float Available, float Others), TouchFit> _touchFits = [];
+    // A VCard effect is a sentence or two and has to be read at a glance: a wider column and larger type than a rules text.
+    private bool ReadsVCard => _artworkGameId == "vcard";
+    private float TouchDetails => ReadsVCard ? 470 : 390;
+    private int TouchText => ReadsVCard ? 28 : 23;
+    private const int TouchHeading = 28, TouchSmallestText = 17, TouchSmallestHelp = 15;
 
     /// <summary>
     /// The panel under a finger only shows: nobody can reach a switch or scroll in it, because it goes when the finger leaves
@@ -93,26 +105,39 @@ public partial class MatchScreen
     }
 
     /// <summary>The largest text size at which the whole description stands in the height there is, and the panel's height with it.</summary>
-    private (int Font, float Height) FitTouchReading(float available)
+    private TouchFit FitTouchReading(float available)
     {
         var details = _previewPanel.GetNode<VBoxContainer>("Content/Details");
         var scroll = details.GetNode<ScrollContainer>("Scroll");
         var frame = _previewPanel.GetThemeStylebox("panel").GetMinimumSize().Y;
-        var others = details.GetChildren().OfType<Control>().Where(child => child.Visible && child != scroll)
+        var others = details.GetChildren().OfType<Control>().Where(child => child.Visible && child != scroll && child.Name != "EffectHelp")
             .Sum(child => child.GetCombinedMinimumSize().Y + details.GetThemeConstant("separation"));
         // Asked every frame while a card is held: measured again only when something on the panel changed.
-        var asked = (_previewText.Text, available, others + frame);
+        var help = _effectHelpLines;
+        var asked = (_previewText.Text, string.Join('\n', help), available, others + frame);
         if (_touchFits.TryGetValue(asked, out var known)) return known;
         if (_touchFits.Count > 16) _touchFits.Clear();
         // A scroll bar that shows for a moment narrows the text, which then needs the line that keeps the bar: count its width in.
         var width = TouchDetails - 4 - scroll.GetVScrollBar().GetCombinedMinimumSize().X;
         var font = _previewText.GetThemeFont("font"); var spacing = _previewText.GetThemeConstant("line_spacing");
+        float Tall(string text, float across, int size)
+        {
+            var tall = font.GetMultilineStringSize(text, HorizontalAlignment.Left, across, size).Y;
+            return tall + Mathf.Ceil(tall / font.GetHeight(size)) * spacing + 4;
+        }
+        var lines = help.Length;
         for (var size = TouchText; ; size--)
         {
-            var line = font.GetHeight(size); var text = font.GetMultilineStringSize(_previewText.Text, HorizontalAlignment.Left, width, size).Y;
-            var height = text + Mathf.Ceil(text / line) * spacing + 4;
-            if (height > available - frame - others && size > TouchSmallestText) continue;
-            return _touchFits[asked] = (size, Math.Min(available, Math.Max(_preview.GetCombinedMinimumSize().Y + frame, height + others + frame)));
+            // What explains the text is smaller than the text; when even the smallest type is too much, the last explanations go.
+            var helpFont = Math.Clamp(size - 6, TouchSmallestHelp, 20);
+            var height = Tall(_previewText.Text, width, size)
+                + (lines == 0 ? 0 : Tall(string.Join('\n', help.Take(lines)), TouchDetails - 4, helpFont) + details.GetThemeConstant("separation"));
+            if (height > available - frame - others)
+            {
+                if (size > TouchSmallestText) continue;
+                if (lines > 0) { lines--; size++; continue; }
+            }
+            return _touchFits[asked] = new TouchFit(size, helpFont, lines, Math.Min(available, Math.Max(_preview.GetCombinedMinimumSize().Y + frame, height + others + frame)));
         }
     }
 
@@ -122,9 +147,9 @@ public partial class MatchScreen
         {
             var style = _previewPanel.GetThemeStylebox("panel").GetMinimumSize().X;
             var gap = _previewPanel.GetNode<HBoxContainer>("Content").GetThemeConstant("separation");
-            var (font, height) = FitTouchReading(Math.Max(_previewHomeSize.Y, _hand.Position.Y - 128));
-            if (!_handPreview && _previewText.GetThemeFontSize("font_size") != font) _previewText.AddThemeFontSizeOverride("font_size", font);
-            return new Vector2(_preview.GetCombinedMinimumSize().X + gap + TouchDetails + style, height);
+            var fit = FitTouchReading(Math.Max(_previewHomeSize.Y, _hand.Position.Y - 128));
+            if (!_handPreview) UseTouchFit(fit);
+            return new Vector2(_preview.GetCombinedMinimumSize().X + gap + TouchDetails + style, fit.Height);
         }
         if (!_compactReading) return _previewHomeSize;
         var content = _previewPanel.GetNode<HBoxContainer>("Content");

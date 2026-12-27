@@ -7,7 +7,7 @@ namespace TCGEngine.Client.Net;
 
 /// <summary>
 /// Sets up a local VCard match against the VCard bot on the client's own loopback server: a private room in the
-/// chosen VCard format, a bot on the second seat, each seat dealt one of the module's starter decks, ready, start.
+/// chosen VCard format, a bot on the second seat, each seat dealt a starter deck or one of the player's own, ready, start.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -23,6 +23,10 @@ namespace TCGEngine.Client.Net;
 /// </remarks>
 public sealed class VCardQuickMatch(Func<ClientMessage, CancellationToken, Task> send)
 {
+    /// <summary>What a seat plays: a deck the room offers by <paramref name="Id"/>, or the player's own as text.</summary>
+    /// <param name="Text">An own deck, its format line set to the room's format; null for a deck the room offers.</param>
+    public sealed record Deck(string Id, string Name = "", string? Text = null);
+
     private sealed class Pending(string requestId, Type[] expected)
     {
         public string RequestId { get; } = requestId;
@@ -57,9 +61,16 @@ public sealed class VCardQuickMatch(Func<ClientMessage, CancellationToken, Task>
         }
     }
 
-    public async Task<ViewMessage> StartAsync(string sessionId, string roomName, string gameFormat, string playerDeck,
-        string botDeck, bool openingHandAssist = false, CancellationToken cancellationToken = default)
+    public Task<ViewMessage> StartAsync(string sessionId, string roomName, string gameFormat, string playerDeck,
+        string botDeck, bool openingHandAssist = false, CancellationToken cancellationToken = default) =>
+        StartAsync(sessionId, roomName, gameFormat, new Deck(playerDeck), new Deck(botDeck), openingHandAssist, cancellationToken);
+
+    /// <summary>The same with a deck of the player's own on either seat.</summary>
+    public async Task<ViewMessage> StartAsync(string sessionId, string roomName, string gameFormat, Deck playerDeck,
+        Deck botDeck, bool openingHandAssist = false, CancellationToken cancellationToken = default)
     {
+        ArgumentNullException.ThrowIfNull(playerDeck);
+        ArgumentNullException.ThrowIfNull(botDeck);
         ArgumentException.ThrowIfNullOrWhiteSpace(sessionId);
         ArgumentException.ThrowIfNullOrWhiteSpace(gameFormat);
         cancellationToken.ThrowIfCancellationRequested();
@@ -86,17 +97,22 @@ public sealed class VCardQuickMatch(Func<ClientMessage, CancellationToken, Task>
         if (!room.Seats[1].Occupied || !room.Seats[1].IsBot)
             throw new InvalidDataException("The VCard bot seat was not confirmed.");
 
-        var own = await ExchangeAsync(new ChooseDeckMessage { LobbyId = lobbyId, DeckId = playerDeck },
-            cancellationToken, typeof(LobbyStateMessage));
-        room = ((LobbyStateMessage)own[typeof(LobbyStateMessage)]).Lobby;
-        Validate(room, lobbyId, sessionId, gameFormat, openingHandAssist);
-        if (room.Seats[0].DeckId != playerDeck) throw new InvalidDataException("The own deck was not confirmed.");
-
-        var theirs = await ExchangeAsync(new ChooseDeckMessage { LobbyId = lobbyId, DeckId = botDeck, Seat = 1 },
-            cancellationToken, typeof(LobbyStateMessage));
-        room = ((LobbyStateMessage)theirs[typeof(LobbyStateMessage)]).Lobby;
-        Validate(room, lobbyId, sessionId, gameFormat, openingHandAssist);
-        if (room.Seats[1].DeckId != botDeck) throw new InvalidDataException("The bot's deck was not confirmed.");
+        foreach (var (deck, seat) in new[] { (playerDeck, 0), (botDeck, 1) })
+        {
+            // An own deck goes in as text and is dealt to the seat by the import; an offered one is chosen by its id.
+            // The own seat is never numbered: a seat number is the host assigning a bot's deck.
+            int? target = seat == 0 ? null : seat;
+            var dealt = deck.Text is { } text
+                ? await ExchangeAsync(new ImportDeckMessage { LobbyId = lobbyId, Name = deck.Name, Text = text, TargetSeat = target },
+                    cancellationToken, typeof(DeckImportedMessage), typeof(LobbyStateMessage))
+                : await ExchangeAsync(new ChooseDeckMessage { LobbyId = lobbyId, DeckId = deck.Id, Seat = target },
+                    cancellationToken, typeof(LobbyStateMessage));
+            room = ((LobbyStateMessage)dealt[typeof(LobbyStateMessage)]).Lobby;
+            Validate(room, lobbyId, sessionId, gameFormat, openingHandAssist);
+            var expected = deck.Text is null ? deck.Id : ((DeckImportedMessage)dealt[typeof(DeckImportedMessage)]).DeckId;
+            if (expected.Length == 0 || room.Seats[seat].DeckId != expected)
+                throw new InvalidDataException(seat == 0 ? "The own deck was not confirmed." : "The bot's deck was not confirmed.");
+        }
 
         var ready = await ExchangeAsync(new SetReadyMessage { LobbyId = lobbyId, Ready = true },
             cancellationToken, typeof(LobbyStateMessage));

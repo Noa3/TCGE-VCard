@@ -215,6 +215,7 @@ public partial class LoginScreen : Control
         FrontendStyle.StyleField(language);
         language.CustomMinimumSize = new Vector2(220, 42); language.TooltipText = "settings.language";
         settings.AddChild(language);
+        settings.AddChild(DonateButton());
         settings.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
         var quit = FrontendStyle.Action("frontend.menu.quit"); quit.Name = "QuitClient";
         FrontendStyle.StyleQuiet(quit); UiActionGlyphs.Apply(quit, UiActionGlyph.Quit);

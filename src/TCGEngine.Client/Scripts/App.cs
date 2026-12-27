@@ -518,6 +518,7 @@ public partial class App : Control
         _curtain = GD.Load<PackedScene>("res://Scenes/Frontend/LoadingCurtain.tscn").Instantiate<LoadingCurtain>(); AddChild(_curtain);
         // Quietly, some seconds after the menu is up: the first lesson then finds catalogue and table scene loaded. Never in a scripted run.
         if (UiLook.VCardOnly && !IsVisualCheck) GetTree().CreateTimer(6).Timeout += () => VCardLessonScreen.Warm(this);
+        if (UiLook.VCardOnly && !IsVisualCheck) AddChild(new VCardMenuMusic { Name = "MenuMusic" });
         _curtain.Failed += reason => { _status.Text = Localization.UiLocalization.Text("curtain.failed", reason); _status.AddThemeColorOverride("font_color", MatchStyle.Danger); };
 
 

@@ -41,6 +41,20 @@ public partial class DuelPlayerHud
     /// <summary>The score the seat's badge shows, whichever badge it is.</summary>
     private string DisplayedSeatScore => _badge?.DisplayedScore ?? _crest?.DisplayedScore ?? "";
 
+    /// <summary>A lesson speaks about this seat's points: the badge says so until it is told to stop.</summary>
+    public void PointAtScore(bool on) { if (_badge is not null) _badge.Pointed = on; }
+
+    /// <summary>The points and the goal they count towards, in global coordinates: the part of the panel a lesson lights.</summary>
+    public Rect2 ScoreRect
+    {
+        get
+        {
+            if (_badge is null) return GetGlobalRect(); // Another game's lesson lights the whole panel, as it was laid out for.
+            var badge = _badge.GetGlobalRect();
+            return _caption.IsVisibleInTree() ? badge.Merge(_caption.GetGlobalRect()) : badge;
+        }
+    }
+
     private void CreateSeatBadge(bool vcard)
     {
         Control slot = vcard ? _badge = new VCardSeatBadge { Name = "Crest" } : _crest = new LifeCrest { Name = "Crest" };

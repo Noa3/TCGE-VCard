@@ -138,8 +138,12 @@ public sealed record ClientPreferences
         return config.Save(Path);
     }
 
+    /// <summary>The device options were set or changed; for what plays or shows outside a match.</summary>
+    public static event Action<ClientPreferences>? Applied;
+
     public void ApplyDevice(bool includeWindow = false)
     {
+        Applied?.Invoke(this);
         VCardHoloSettings.Apply(VCardHolo, Quality);
         CardFoilSettings.Apply(FoilEffects, ReducedMotion); UiMotion.Reduced = ReducedMotion;
         AudioServer.SetBusVolumeDb(0, Mathf.LinearToDb(Math.Max(.0001f, Volume)));

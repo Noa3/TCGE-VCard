@@ -15,7 +15,10 @@ public partial class MatchAudio : Node
         public MatchSoundCue Cue;
     }
     private readonly List<Voice> _voices = new();
-    private readonly Dictionary<MatchSoundKind, AudioStream> _streams = new();
+    /// <summary>One sound, or several of a kind that take turns, so that ten cards in a row do not make the same noise ten times.</summary>
+    private readonly Dictionary<MatchSoundKind, AudioStream[]> _streams = new();
+    private readonly Dictionary<MatchSoundKind, int> _turn = new();
+    private const int LargestVariant = 4;
     private readonly Dictionary<MatchSoundKind, ulong> _next = new();
     private readonly HashSet<MatchSoundKind> _missing = new();
     private string _bank = "neutral";
@@ -43,7 +46,7 @@ public partial class MatchAudio : Node
     public override void _Process(double delta)
     {
         // Warm only this table's local cues, one per frame. A cue can still play on demand.
-        if (!_muted && !_suppressed && _warmIndex < WarmOrder.Length) Stream(WarmOrder[_warmIndex++]);
+        if (!_muted && !_suppressed && _warmIndex < WarmOrder.Length) Streams(WarmOrder[_warmIndex++]);
         ScheduleWarmup();
     }
     public void SetProfile(MatchPresentationProfile profile)
@@ -105,7 +108,15 @@ public partial class MatchAudio : Node
 
     private AudioStream? Stream(MatchSoundKind kind)
     {
-        if (_streams.TryGetValue(kind, out var stream)) return stream;
+        if (Streams(kind) is not { } streams) return null;
+        var turn = _turn.GetValueOrDefault(kind); _turn[kind] = (turn + 1) % streams.Length;
+        return streams[turn];
+    }
+
+    /// <summary>The bank's file for a kind and its further ones, <c>arrival.wav</c>, <c>arrival-2.wav</c> and so on.</summary>
+    private AudioStream[]? Streams(MatchSoundKind kind)
+    {
+        if (_streams.TryGetValue(kind, out var streams)) return streams;
         if (_missing.Contains(kind)) return null;
         var path = $"res://Assets/Audio/{_bank}/{kind.ToString().ToLowerInvariant()}.wav";
         if (!ResourceLoader.Exists(path))
@@ -113,16 +124,23 @@ public partial class MatchAudio : Node
             _missing.Add(kind); GD.PushWarning("Missing presentation audio: " + path); return null;
         }
         // A different match may overlap this one: never dispose its cached stream wrapper.
-        stream = ResourceLoader.Load<AudioStream>(path, cacheMode:ResourceLoader.CacheMode.Ignore);
-        if (stream is null) { _missing.Add(kind); return null; }
-        _streams.Add(kind, stream); return stream;
+        var first = ResourceLoader.Load<AudioStream>(path, cacheMode:ResourceLoader.CacheMode.Ignore);
+        if (first is null) { _missing.Add(kind); return null; }
+        var found = new List<AudioStream> { first };
+        for (var variant = 2; variant <= LargestVariant; variant++)
+        {
+            var other = path[..^4] + "-" + variant + ".wav";
+            if (!ResourceLoader.Exists(other) || ResourceLoader.Load<AudioStream>(other, cacheMode:ResourceLoader.CacheMode.Ignore) is not { } more) break;
+            found.Add(more);
+        }
+        streams = found.ToArray(); _streams.Add(kind, streams); return streams;
     }
     private void ReleaseStreams()
     {
         Stop();
         foreach (var voice in _voices) voice.Player.Stream = null;
-        foreach (var stream in _streams.Values) stream.Dispose();
-        _streams.Clear();
+        foreach (var streams in _streams.Values) foreach (var stream in streams) stream.Dispose();
+        _streams.Clear(); _turn.Clear();
     }
     public override void _ExitTree() => ReleaseStreams();
 }

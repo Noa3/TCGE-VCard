@@ -175,7 +175,7 @@ public partial class MatchHistoryPanel : Control
         // Shape the hidden heading at its authored column width, not its initial one-pixel width.
         heading.Size = new Vector2(Math.Max(preview.GetNode<Control>("Content/Details").CustomMinimumSize.X, heading.Size.X), heading.Size.Y);
         heading.Text = UiLocalization.Text("match.history.preview.heading", card.Name);
-        preview.GetNode<Label>("Content/Details/Scroll/Text").Text = string.Join(" · ", card.Types) + "\n\n" + card.OracleText;
+        preview.GetNode<Label>("Content/Details/Scroll/Text").Text = CardWords(card, withType: true);
         preview.Show(); preview.Position = new Vector2(16, 70);
         GetNode<Button>("CardPreview/Content/Details/CloseHistoryPreview").GrabFocus();
     }
@@ -215,7 +215,15 @@ public partial class MatchHistoryPanel : Control
         if (entry is null) { _selected = null; _details.Text = UiLocalization.Text("match.history.details.choose"); return; }
         _details.Text = entry.Title.Format(UiLocalization.Text) + "\n\n" + entry.Explanation.Format(UiLocalization.Text);
         if (entry.SeenCard is { } card)
-            _details.Text += "\n\n" + UiLocalization.Text("match.history.details.historical") + "\n" + card.OracleText;
+            _details.Text += "\n\n" + UiLocalization.Text("match.history.details.historical") + "\n" + CardWords(card, withType: false);
+    }
+
+    /// <summary>The seen card's text, in the player's language where its game carries translations of it.</summary>
+    private static string CardWords(CardView card, bool withType)
+    {
+        if (VCardEffectPresentation.TypeLine(card, UiLocalization.Text) is { } line)
+            return (withType ? line + "\n\n" : "") + VCardCardText.Words(card.OracleText, UiCatalogue.NormalizeLocale(TranslationServer.GetLocale()), UiLocalization.Text);
+        return (withType ? string.Join(" · ", card.Types) + "\n\n" : "") + card.OracleText;
     }
     private static string PhaseLabel(string phase) => phase == "Beginning"
         ? UiLocalization.Text("match.history.phase.beginning")

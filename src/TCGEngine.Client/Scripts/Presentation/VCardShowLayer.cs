@@ -342,7 +342,13 @@ public partial class VCardShowLayer : Control
         _nearFace!.SetCard(who.Near); _farFace!.SetCard(who.Far);
         Fill(_duel.GetNode<Control>("Near"), who.NearOwner, who.Near.Name, who.NearLevel);
         Fill(_duel.GetNode<Control>("Far"), who.FarOwner, who.Far.Name, who.FarLevel);
-        var words = who.Winner == 0 ? "match.vcard.duel.tie" : (who.Winner > 0 ? "match.vcard.duel.won" : "match.vcard.duel.lost") + (who.ByBackstage ? "_backstage" : "");
+        // Every key is written out: an edition's export keeps only the texts whose whole key stands in the code.
+        var words = (Math.Sign(who.Winner), who.ByBackstage) switch
+        {
+            (> 0, false) => "match.vcard.duel.won", (> 0, true) => "match.vcard.duel.won_backstage",
+            (< 0, false) => "match.vcard.duel.lost", (< 0, true) => "match.vcard.duel.lost_backstage",
+            _ => "match.vcard.duel.tie"
+        };
         _duel.GetNode<Label>("Result/Words").Text = who.Winner < 0 ? UiLocalization.Text(words, who.FarOwner) : UiLocalization.Text(words);
     }
 

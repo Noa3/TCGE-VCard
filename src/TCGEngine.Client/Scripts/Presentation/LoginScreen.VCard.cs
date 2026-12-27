@@ -58,6 +58,9 @@ public partial class LoginScreen
         var options = Quiet("OpenOptions", "frontend.menu.options", UiActionGlyph.Menu); settings.AddChild(options);
         options.TooltipText = "frontend.menu.options_help";
         options.Pressed += () => { if (IsInsideTree() && !IsQueuedForDeletion() && options.IsVisibleInTree()) OptionsRequested?.Invoke(); };
+        // Two short rows: one row of all of them is wider than the menu and would pull the pictures above along with it.
+        settings = FrontendStyle.Row(12); _menu.AddChild(settings);
+        var donate = DonateButton(); FrontendStyle.OnPicture(donate); settings.AddChild(donate);
         settings.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
         // Which release this is: a report about a fault needs it. The full client names no version and shows none.
         var release = ProjectSettings.GetSetting("application/config/version", "").AsString();

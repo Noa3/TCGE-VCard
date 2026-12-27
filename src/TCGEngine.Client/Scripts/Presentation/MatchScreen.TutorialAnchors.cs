@@ -65,8 +65,16 @@ public partial class MatchScreen
         foreach (var parent in new[] { GetNode<VBoxContainer>("Player"), GetNode<VBoxContainer>("Opponent") })
             foreach (var hud in parent.GetChildren().OfType<DuelPlayerHud>())
                 if (hud.Name == $"PlayerHud_{owner.Value}" && hud.IsVisibleInTree())
-                    return GetGlobalTransform().AffineInverse() * hud.GetGlobalRect();
+                    return GetGlobalTransform().AffineInverse() * hud.ScoreRect;
         return null;
+    }
+
+    /// <summary>Marks the points of the named seats while a lesson speaks about them; every other seat's mark goes.</summary>
+    public void PointAtScores(params PlayerId[] seats)
+    {
+        foreach (var parent in new[] { GetNode<VBoxContainer>("Player"), GetNode<VBoxContainer>("Opponent") })
+            foreach (var hud in parent.GetChildren().OfType<DuelPlayerHud>())
+                hud.PointAtScore(seats.Any(seat => hud.Name == $"PlayerHud_{seat.Value}"));
     }
 
     /// <summary>

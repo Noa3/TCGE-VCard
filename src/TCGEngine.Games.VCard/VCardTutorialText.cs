@@ -58,7 +58,7 @@ public static class VCardTutorialText
                 "The last turn before combat",
 
             ["vcard.tutorial.goal.body"] =
-                "A round has six turns each, then the VTubers on stage fight. The winner scores a point, and this short match needs only one. You join in the very last turn, so everything counts at once.",
+                "A round has six turns each, then the VTubers on stage fight. The winner scores a point: that is the number in the glowing gold ring, and this short match needs only one. You join in the very last turn, so everything counts at once.",
 
             ["vcard.tutorial.rival.title"] =
                 "Your opponent goes first",
@@ -257,7 +257,7 @@ public static class VCardTutorialText
                 "Der letzte Zug vor dem Kampf",
 
             ["vcard.tutorial.goal.body"] =
-                "Eine Runde hat sechs Züge je Spieler, dann kämpfen die VTuber auf der Bühne. Wer gewinnt, bekommt einen Punkt, und diese kurze Partie braucht nur einen. Du steigst im allerletzten Zug ein: Ab jetzt zählt alles.",
+                "Eine Runde hat sechs Züge je Spieler, dann kämpfen die VTuber auf der Bühne. Wer gewinnt, bekommt einen Punkt: Das ist die Zahl im golden leuchtenden Ring, und diese kurze Partie braucht nur einen. Du steigst im allerletzten Zug ein, ab jetzt zählt alles.",
 
             ["vcard.tutorial.rival.title"] =
                 "Dein Gegner legt vor",
@@ -456,7 +456,7 @@ public static class VCardTutorialText
                 "El último turno antes del combate",
 
             ["vcard.tutorial.goal.body"] =
-                "Una ronda tiene seis turnos por jugador; después combaten los VTubers del escenario. Quien gana consigue un punto, y esta partida corta solo necesita uno. Entras en el último turno: desde ahora todo cuenta.",
+                "Una ronda tiene seis turnos por jugador; después combaten los VTubers del escenario. Quien gana consigue un punto: es el número del anillo dorado que brilla, y esta partida corta solo necesita uno. Entras en el último turno, así que todo cuenta.",
 
             ["vcard.tutorial.rival.title"] =
                 "Tu rival empieza",
@@ -655,7 +655,7 @@ public static class VCardTutorialText
                 "戦闘前の最後のターン",
 
             ["vcard.tutorial.goal.body"] =
-                "1ラウンドはお互い6ターンで、その後ステージのVTuberが戦います。勝てば1ポイント、この短い試合はそれで勝利です。あなたは最後のターンから参加するので、すべての一手が大事です。",
+                "1ラウンドはお互い6ターンで、その後ステージのVTuberが戦います。勝てば1ポイント、それが金色に光るリングの数字で、この短い試合は1ポイントで勝利です。あなたは最後のターンから参加するので、すべての一手が大事です。",
 
             ["vcard.tutorial.rival.title"] =
                 "相手が先に動く",
@@ -854,7 +854,7 @@ public static class VCardTutorialText
                 "战斗前的最后一回合",
 
             ["vcard.tutorial.goal.body"] =
-                "每轮双方各有六个回合，然后舞台上的VTuber进行战斗。胜者得1分，这场短比赛只需要1分。你从最后一个回合加入，每一步都很关键。",
+                "每轮双方各有六个回合，然后舞台上的VTuber进行战斗。胜者得1分，也就是金色发光圆环里的数字，这场短比赛只需要1分。你从最后一个回合加入，每一步都很关键。",
 
             ["vcard.tutorial.rival.title"] =
                 "对手先行动",

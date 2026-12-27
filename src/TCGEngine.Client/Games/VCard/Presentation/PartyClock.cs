@@ -16,8 +16,8 @@ public sealed class PartyClock
     /// <summary>A gap this large (seconds) is not smoothed: the machine stood still, and the music did not.</summary>
     public const double Jump = .25;
     private const double Pull = 8;
-    /// <summary>How far from its starting place (seconds) a voice's first position may lie.</summary>
-    private const double Early = .02, Late = 1;
+    /// <summary>How far before its starting place a voice's first position may lie, and what still counts as the beginning of the file (seconds).</summary>
+    private const double Early = .02;
     private readonly double _loop;
     private double _lap, _stream, _latency;
     private bool _waiting;
@@ -57,9 +57,9 @@ public sealed class PartyClock
         if (_waiting)
         {
             // A voice begins with the mixer's next block. Before that it reports the beginning of the file, wherever it was
-            // told to start, and that must not be taken for a seam.
-            var ahead = PartyScore.Wrap(stream - _stream + Early, _loop);
-            if (ahead > Early + Late) { Heard += Math.Clamp(seconds, 0, Jump); return; }
+            // told to start, and that must not be taken for a seam. Any other place is the music itself, however far on: a
+            // device that builds the table meanwhile may look at it seconds later for the first time.
+            if (stream < Early && stream < _stream - Early) { Heard += Math.Clamp(seconds, 0, Jump); return; }
             _waiting = false;
         }
         if (stream < _stream - _loop / 2) _lap++;

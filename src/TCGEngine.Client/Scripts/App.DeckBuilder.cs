@@ -85,7 +85,10 @@ public partial class App
         ProjectSettings.GlobalizePath("user://" + name + (OS.GetCmdlineUserArgs().Contains("--visual-check") ? "-check" : ""));
 
     /// <summary>Opens the deck editor, or brings the open one to the front.</summary>
-    public void ShowDeckBuilder()
+    public void ShowDeckBuilder() => ShowDeckBuilder(VisibleRoom.GameId, VisibleRoom.GameFormat);
+
+    /// <summary>The same for one game's format, wherever the player is.</summary>
+    private void ShowDeckBuilder(string? gameId, string? gameFormat)
     {
         if (_deckBuilder is not null && GodotObject.IsInstanceValid(_deckBuilder)
             && _deckBuilder.IsInsideTree() && !_deckBuilder.IsQueuedForDeletion())
@@ -95,19 +98,19 @@ public partial class App
             return;
         }
 
-        var source = DeckSourceFor(VisibleRoom.GameId, VisibleRoom.GameFormat);
+        var source = DeckSourceFor(gameId, gameFormat);
         if (source is null)
         {
             Zeile(UiLocalization.Text("deck_workshop.unavailable_for_format"), MatchStyle.Danger);
             return;
         }
 
-        var shown = UiLook.Of(VisibleRoom.GameId, VisibleRoom.GameFormat);
+        var shown = UiLook.Of(gameId, gameFormat);
         using var look = UiLook.Within(shown);
         _deckBuilder = new DeckBuilderScreen(source)
         {
             ZIndex = 100,
-            ArtworkGameId = string.IsNullOrWhiteSpace(VisibleRoom.GameId) ? ClientEdition.DefaultGameId : VisibleRoom.GameId,
+            ArtworkGameId = string.IsNullOrWhiteSpace(gameId) ? ClientEdition.DefaultGameId : gameId,
             AvailableFormats = WorkshopFormats(),
             SourceFactory = DeckSourceFor,
             UseUnavailableReason = DeckWorkshopUseUnavailableReason,

@@ -60,6 +60,7 @@ public partial class CardFace
         // The printed disc sits in the middle of the upper rim; the live level covers exactly it.
         DrawVCardLevel(font, new Vector2(119, 18), 14.5f);
         DrawVCardState(font, new Rect2(14, 206, 212, 23), new Rect2(14, 178, 212, 23), printed: true);
+        DrawVCardHints(font);
     }
 
     /// <summary>
@@ -105,11 +106,12 @@ public partial class CardFace
         DrawRect(new Rect2(0, 185, 240, 2), tone);
         DrawRect(whole.Grow(-1.5f), tone, false, 3);
         VCardName(font, new Vector2(14, 176), 212, 20);
-        var lines = Wrap(card.OracleText, font, 14, 212, 6);
+        var lines = Wrap(VCardCardText.Read(card.OracleText, UiCatalogue.NormalizeLocale(TranslationServer.GetLocale())), font, 14, 212, 6);
         for (var i = 0; i < lines.Count; i++)
             DrawString(font, new Vector2(14, 236 + i * 17), lines[i], HorizontalAlignment.Left, 212, 14, new Color("e9f1fa"));
         DrawVCardLevel(font, new Vector2(120, 22), 18);
         DrawVCardState(font, new Rect2(12, 194, 216, 23), new Rect2(12, 126, 216, 23), printed: false);
+        DrawVCardHints(font);
         RenderedTypeLine = VCardEffectPresentation.TypeLine(card, UiLocalization.Text) ?? "";
     }
 

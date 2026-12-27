@@ -9,6 +9,7 @@
   <ItemGroup>
     <Compile Include="Games/VCard/**/*.cs" />
     <EmbeddedResource Include="Assets/Audio/Soundscape/vcard/party.json" LogicalName="TCGEngine.Client.VCardParty.json" />
+    <EmbeddedResource Include="Localization/vcard-effects.json" LogicalName="TCGEngine.Client.VCardEffects.json" />
     <Compile Include="Scripts/**/*VCard*.cs" Exclude="Scripts/*Check*.cs;Scripts/*Probe*.cs;Scripts/*Repro*.cs;Scripts/*Smoke*.cs" Condition="'$(TcgeEdition)' != 'all'" />
     <Compile Include="Scripts/VCardTableCheck*.cs;Scripts/VCardLessonCheck*.cs" Condition="'$(TcgeEdition)' != 'all'" />
     <ProjectReference Include="$(MSBuildThisFileDirectory)../../../TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />

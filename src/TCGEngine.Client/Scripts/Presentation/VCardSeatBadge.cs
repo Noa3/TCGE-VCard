@@ -177,6 +177,23 @@ public partial class VCardSeatBadge : Control
         QueueRedraw();
     }
 
+    /// <summary>A lesson speaks about the points: the number and its ring turn gold and pulse until it moves on.</summary>
+    public bool Pointed
+    {
+        get => _pointed;
+        set
+        {
+            if (_pointed == value) return;
+            _pointed = value; _pointedAge = 0;
+            _score.AddThemeColorOverride("font_color", value ? PointedGold : Colors.White);
+            if (!value) _score.Scale = Vector2.One;
+            UpdateProcessing(); QueueRedraw();
+        }
+    }
+    private bool _pointed;
+    private float _pointedAge;
+    private static readonly Color PointedGold = new("ffd75e");
+
     public void SetReducedMotion(bool reduced)
     {
         _reduced = reduced;
@@ -190,11 +207,17 @@ public partial class VCardSeatBadge : Control
         _score.Scale = Vector2.One; UpdateProcessing(); QueueRedraw();
     }
 
-    private void UpdateProcessing() => SetProcess(_age < CelebrationSeconds || _read is not null);
+    private void UpdateProcessing() => SetProcess(_age < CelebrationSeconds || _read is not null || _pointed && !_reduced);
 
     public override void _Process(double delta)
     {
         PollPicture();
+        if (_pointed && !_reduced)
+        {
+            _pointedAge += (float)delta;
+            var swell = 1.12f + .1f * Mathf.Sin(_pointedAge * Mathf.Tau / 1.2f);
+            _score.Scale = new Vector2(swell, swell); QueueRedraw();
+        }
         if (_age >= CelebrationSeconds) { UpdateProcessing(); return; }
         _age += (float)delta;
         if (_age >= CelebrationSeconds) { ClearCelebration(); return; }
@@ -286,6 +309,17 @@ public partial class VCardSeatBadge : Control
                     var direction = Vector2.FromAngle(middle + (i - 3.5f) * .38f);
                     Sparkle(origin + direction * (6 + 30 * t), 4 * (1 - t) + 1, spark with { A = 1 - t });
                 }
+            }
+        }
+        if (_pointed)
+        {
+            // One gold ring that stays and one that runs outwards; without motion the staying ring alone.
+            DrawArc(RingCenter, RingRadius + 2, 0, Mathf.Tau, 72, PointedGold with { A = .3f }, 14, true);
+            DrawArc(RingCenter, RingRadius + 7, 0, Mathf.Tau, 72, PointedGold, 3.5f, true);
+            if (!_reduced)
+            {
+                var run = Mathf.PosMod(_pointedAge / 1.2f, 1);
+                DrawArc(RingCenter, RingRadius + 7 + 13 * run, 0, Mathf.Tau, 72, PointedGold with { A = .8f * (1 - run) }, 3, true);
             }
         }
         // The inner rim between picture and ring.

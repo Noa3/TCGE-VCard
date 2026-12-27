@@ -5,11 +5,15 @@ namespace TCGEngine.Client.Presentation;
 
 public partial class MatchScreen
 {
-    public override void _EnterTree() => DeviceUi.TableShown(true);
+    private static int _shown;
+    /// <summary>True while a table is on the screen: a match, a lesson, a replay or a result.</summary>
+    public static bool AnyShown => _shown > 0;
+
+    public override void _EnterTree() { _shown++; DeviceUi.TableShown(true); }
 
     public override void _ExitTree()
     {
-        DeviceUi.TableShown(false);
+        _shown--; DeviceUi.TableShown(false);
         ReleaseAttentionAudio();
         ReleaseManaActionAssets();
         if (_menu is not null) _menu.SpiritModelsChanged -= OnSpiritModelsChanged;

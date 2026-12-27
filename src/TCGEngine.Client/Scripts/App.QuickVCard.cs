@@ -16,8 +16,8 @@ namespace TCGEngine.Client;
 /// <remarks>
 /// <b>The shared quick game's path, for VCard.</b> It hosts the same loopback-only server (no network, nothing saved
 /// for a later rejoin), then <see cref="VCardQuickMatch"/> takes the ordinary room steps. The player chooses the
-/// format - the points that win - and the four starter decks; the match that starts is an ordinary room match the
-/// rest of the client shows as usual.
+/// format - the points that win - and a deck for each side, a starter or one of the player's own; the match that starts is
+/// an ordinary room match the rest of the client shows as usual.
 /// </remarks>
 public partial class App
 {
@@ -86,25 +86,43 @@ public partial class App
         var memory = QuickStartMemory.Load();
         // Standard by default, the published goal; the quick duel and the marathon sit either side of it.
         format.Select(QuickStartMemory.Pick(memory.VCardFormat, VCardQuickFormats.Length, 1));
-        var player = VCardDeckChoice("QuickVCardPlayerDeck", QuickStartMemory.Pick(memory.VCardPlayerDeck, VCardStarterChoices.Length, 0));
-        var opponent = VCardDeckChoice("QuickVCardOpponentDeck", QuickStartMemory.Pick(memory.VCardBotDeck, VCardStarterChoices.Length, 1));
+        var decks = QuickVCardDecks();
+        var player = VCardDeckChoice("QuickVCardPlayerDeck", decks, memory.VCardPlayerOwnDeck, QuickStartMemory.Pick(memory.VCardPlayerDeck, VCardStarterChoices.Length, 0));
+        var opponent = VCardDeckChoice("QuickVCardOpponentDeck", decks, memory.VCardBotOwnDeck, QuickStartMemory.Pick(memory.VCardBotDeck, VCardStarterChoices.Length, 1));
+        QuickVCardDeck Chosen(OptionButton choice) => decks[Math.Clamp(choice.Selected, 0, decks.Count - 1)];
         var strength = BotStrengthChoice("QuickVCardBotStrength", VCardBotStrengths, casual ? BotDifficulty.Casual : memory.BotStrength);
-        // Each starter deck has its own picture, rendered from the concert stage.
-        static string Picture(int deck) => VCardDeckLabels.Picture(VCardStarterChoices[Math.Clamp(deck, 0, VCardStarterChoices.Length - 1)].Deck);
+        // Each starter deck has its own picture, rendered from the concert stage; an own deck takes its main Element's.
+        string Picture(int deck) => decks[Math.Clamp(deck, 0, decks.Count - 1)].Picture;
         body.AddChild(DeckMatchup.Build("quick_vcard.your_deck", player, Picture, "quick_vcard.bot_deck", opponent, Picture).View);
-        // One line under each side about how the chosen deck plays.
+        // One line under each side about how the chosen deck plays, or why an own one cannot be played.
         var plays = FrontendStyle.Row(14);
         Label Plays(OptionButton choice, string name)
         {
             var line = FrontendStyle.Text("", 14, FrontendStyle.Sage, true); line.Name = name; line.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
             line.VerticalAlignment = VerticalAlignment.Top; line.SizeFlagsVertical = Control.SizeFlags.Fill;
-            void Refresh() => line.Text = VCardDeckLabels.PlaysKey(VCardStarterChoices[Math.Clamp(choice.Selected, 0, VCardStarterChoices.Length - 1)].Deck) ?? "";
+            void Refresh()
+            {
+                var deck = Chosen(choice);
+                line.Text = deck.Own is { } own ? VCardDeckShelf.Line(own, UiLocalization.Text) : VCardDeckLabels.PlaysKey(VCardStarterChoices[Math.Max(0, deck.Starter)].Deck) ?? "";
+                line.AutoTranslateMode = deck.Own is null ? Node.AutoTranslateModeEnum.Inherit : Node.AutoTranslateModeEnum.Disabled;
+                line.AddThemeColorOverride("font_color", deck.Own is { Playable: false } ? MatchStyle.Danger : FrontendStyle.Sage);
+            }
             choice.ItemSelected += _ => Refresh(); Refresh();
             return line;
         }
         plays.AddChild(Plays(player, "QuickVCardPlayerPlays")); plays.AddChild(new Control { CustomMinimumSize = new Vector2(52, 0) });
         plays.AddChild(Plays(opponent, "QuickVCardOpponentPlays"));
         body.AddChild(plays);
+        // The way to a deck of one's own, from where the wish comes up.
+        var build = FrontendStyle.Action(decks.Any(deck => deck.Own is not null) ? "quick_vcard.edit_decks" : "quick_vcard.build_deck"); build.Name = "OpenWorkshopFromQuickVCard";
+        FrontendStyle.StyleQuiet(build); UiActionGlyphs.Apply(build, UiActionGlyph.Decks); build.SizeFlagsHorizontal = Control.SizeFlags.ShrinkCenter;
+        body.AddChild(build);
+        build.Pressed += () =>
+        {
+            if (!ReferenceEquals(_quickVCardWindow, window) || !window.IsInsideTree() || window.IsQueuedForDeletion()) return;
+            _quickVCardWindow = null; window.Hide(); window.QueueFree();
+            _ = _curtain.RunSync("curtain.workshop", () => ShowDeckBuilder(VCardOffer.GameId, VCardFormat.Standard.Name));
+        };
         body.AddChild(FrontendStyle.Field("quick_vcard.format", format));
         body.AddChild(FrontendStyle.Field("bot_strength.label", strength));
         var openingHandAssist = FrontendStyle.Toggle("QuickVCardOpeningHandAssist", "quick_vcard.opening_hand_assist");
@@ -117,6 +135,8 @@ public partial class App
         start.AddThemeFontSizeOverride("font_size", 19);
         UiActionGlyphs.Apply(start, UiActionGlyph.Start);
         actions.AddChild(start);
+        void Judge() => start.Disabled = !(Chosen(player).Own?.Playable ?? true) || !(Chosen(opponent).Own?.Playable ?? true);
+        player.ItemSelected += _ => Judge(); opponent.ItemSelected += _ => Judge(); Judge();
         var cancel = FrontendStyle.Action("common.cancel"); cancel.Name = "CancelQuickVCard";
         cancel.CustomMinimumSize = new Vector2(150, 50); actions.AddChild(cancel);
         void Close()
@@ -132,16 +152,20 @@ public partial class App
                 || !window.Visible || start.Disabled || !ReferenceEquals(login, _loginScreen)
                 || !IsInstanceValid(login) || !login.IsInsideTree() || login.IsQueuedForDeletion()) return;
             if (format.Selected < 0 || format.Selected >= VCardQuickFormats.Length
-                || player.Selected < 0 || player.Selected >= VCardStarterChoices.Length
-                || opponent.Selected < 0 || opponent.Selected >= VCardStarterChoices.Length
+                || player.Selected < 0 || player.Selected >= decks.Count || !decks[player.Selected].Chosen
+                || opponent.Selected < 0 || opponent.Selected >= decks.Count || !decks[opponent.Selected].Chosen
                 || strength.Selected < 0 || strength.Selected >= VCardBotStrengths.Length) return;
-            var chosenFormat = VCardQuickFormats[format.Selected].Name;
-            var ownDeck = VCardStarterChoices[player.Selected].Deck;
-            var botDeck = VCardStarterChoices[opponent.Selected].Deck;
+            var played = VCardQuickFormats[format.Selected]; var chosenFormat = played.Name;
+            var (mine, bots) = (decks[player.Selected], decks[opponent.Selected]);
+            var (ownDeck, botDeck) = (mine.For(played), bots.For(played));
             var assist = openingHandAssist.ButtonPressed;
-            var remembered = QuickStartMemory.Load() with
+            // A side that plays an own deck keeps its last starter, for the day that file is gone.
+            var last = QuickStartMemory.Load();
+            var remembered = last with
             {
-                VCardFormat = format.Selected, VCardPlayerDeck = player.Selected, VCardBotDeck = opponent.Selected,
+                VCardFormat = format.Selected,
+                VCardPlayerDeck = mine.Own is null ? mine.Starter : last.VCardPlayerDeck, VCardPlayerOwnDeck = mine.Own?.File ?? "",
+                VCardBotDeck = bots.Own is null ? bots.Starter : last.VCardBotDeck, VCardBotOwnDeck = bots.Own?.File ?? "",
                 VCardOpeningHandAssist = assist, BotStrength = VCardBotStrengths[strength.Selected],
             };
             var botStrength = VCardBotStrengths[strength.Selected];
@@ -151,6 +175,7 @@ public partial class App
                 PrepareHostRuntime();
                 // Loopback only, like every quick game: no network hosting, no saved login, no remote assets.
                 var options = HostOptions(allowNetwork: false) with { BotDifficulty = botStrength };
+                if (ownDeck.Text is not null || botDeck.Text is not null) options = options with { DeckDirectory = QuickMatchDeckFolder() };
                 remembered.Save();
                 _hostStarting = true; Close();
                 using (UiLook.Within(UiPalette.VCard)) ShowHostProgress();
@@ -168,15 +193,7 @@ public partial class App
         format.GrabFocus();
     }
 
-    private static OptionButton VCardDeckChoice(string name, int selected)
-    {
-        var choice = FrontendStyle.Choice(name);
-        foreach (var (_, key) in VCardStarterChoices) choice.AddItem(key);
-        choice.Select(selected);
-        return choice;
-    }
-
-    private async Task StartQuickVCardMatchAsync(string format, string playerDeck, string botDeck, bool openingHandAssist)
+    private async Task StartQuickVCardMatchAsync(string format, VCardQuickMatch.Deck playerDeck, VCardQuickMatch.Deck botDeck, bool openingHandAssist)
     {
         var connection = _connection ?? throw new InvalidOperationException("No hosted connection.");
         var generation = _connectionGeneration;

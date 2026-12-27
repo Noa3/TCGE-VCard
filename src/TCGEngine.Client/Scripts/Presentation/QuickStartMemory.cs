@@ -30,6 +30,9 @@ public sealed partial record QuickStartMemory
     public int VCardFormat { get; init; } = 1;
     public int VCardPlayerDeck { get; init; }
     public int VCardBotDeck { get; init; } = 1;
+    /// <summary>The file of the player's own deck chosen last for a side; empty while that side plays a starter deck.</summary>
+    public string VCardPlayerOwnDeck { get; init; } = "";
+    public string VCardBotOwnDeck { get; init; } = "";
     public bool VCardOpeningHandAssist { get; init; }
 
     /// <summary>The bot strength picked last; Normal, the server's own default, until one is picked.</summary>
@@ -53,6 +56,8 @@ public sealed partial record QuickStartMemory
             VCardFormat = Int(config, "vcard_format", defaults.VCardFormat),
             VCardPlayerDeck = Int(config, "vcard_player_deck", defaults.VCardPlayerDeck),
             VCardBotDeck = Int(config, "vcard_bot_deck", defaults.VCardBotDeck),
+            VCardPlayerOwnDeck = Text(config, "vcard_player_own_deck", ""),
+            VCardBotOwnDeck = Text(config, "vcard_bot_own_deck", ""),
             VCardOpeningHandAssist = Bool(config, "vcard_opening_hand_assist", defaults.VCardOpeningHandAssist),
             BotStrength = Strength(config, "bot_strength", defaults.BotStrength),
         };
@@ -106,6 +111,8 @@ public sealed partial record QuickStartMemory
         config.SetValue(Section, "vcard_format", VCardFormat);
         config.SetValue(Section, "vcard_player_deck", VCardPlayerDeck);
         config.SetValue(Section, "vcard_bot_deck", VCardBotDeck);
+        config.SetValue(Section, "vcard_player_own_deck", VCardPlayerOwnDeck);
+        config.SetValue(Section, "vcard_bot_own_deck", VCardBotOwnDeck);
         config.SetValue(Section, "vcard_opening_hand_assist", VCardOpeningHandAssist);
         config.SetValue(Section, "bot_strength", BotStrength.ToString());
         var saved = config.Save(ClientPreferences.Path);

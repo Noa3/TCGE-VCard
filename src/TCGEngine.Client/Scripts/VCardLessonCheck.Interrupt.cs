@@ -24,6 +24,8 @@ public partial class VCardLessonCheck
             await Click(Button("VCardLessonNext").GetGlobalRect().GetCenter());
             if (Session.Index != page + 1) throw new InvalidOperationException($"Next did not turn page {page}");
         }
+        // A page that only watches goes on by itself; the language changes on one that waits for the learner.
+        for (var limit = Time.GetTicksMsec() + 60000; Session.Current is { Kind: VCardTutorialKind.Event } && Time.GetTicksMsec() < limit;) await Frames(2);
         var step = Session.Current!;
         var index = Session.Index;
         var chosen = TranslationServer.GetLocale();
@@ -74,6 +76,20 @@ public partial class VCardLessonCheck
             Check(main is { } rect && !Panel.GetGlobalRect().HasPoint(rect.GetCenter()), $"skip: the button that passes the window is in reach ({state})");
             if (main is { } pass) await Click(pass.GetCenter());
             Check((Engine.State.ActivePlayer, Engine.State.PriorityPlayer) != (Engine.State.Players[1].Id, learner) || Engine.State.PendingDecisions.Count > 0, "skip: the main button passes the window");
+        }
+
+        if (Engine.Outcome is not null)
+        {
+            // The match a skipped lesson leaves behind ends like any other: the panel says who won, shows the points and leads on.
+            await Frames(30);
+            var won = Engine.Outcome == MatchOutcome.PlayerAWin;
+            Check(_lesson.FreePlayOver && LessonText("VCardLessonTitle") == UiLocalization.Text(won ? "lesson.vcard.over_won_title" : Engine.Outcome == MatchOutcome.PlayerBWin
+                ? "lesson.vcard.over_lost_title" : "lesson.vcard.over_draw_title"), $"skip: the end of the match is said ({Engine.Outcome}: {LessonText("VCardLessonTitle")})");
+            Check(Panel.IsVisibleInTree() && LessonText("VCardLessonBody").Length > 0 && Label("VCardLessonBody").IsVisibleInTree() && Veil.Visible && Veil.Holes.Count == 2, "skip: the result stands in the middle, both seats' points stay lit");
+            Check(Button("VCardLessonPlayBot").IsVisibleInTree() && Button("VCardLessonNextLesson").IsVisibleInTree() && Button("VCardLessonRestart").IsVisibleInTree() && Button("VCardLessonLeave").IsVisibleInTree(),
+                "skip: the next lesson, a match against the bot, another try and the way out are offered");
+            Check(!_progress.IsDone(_lesson.Lesson.Id), "skip: a match played after skipping does not tick the lesson");
+            await Shot("free-play-over");
         }
 
         var skipped = Engine;

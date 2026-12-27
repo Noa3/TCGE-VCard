@@ -1,219 +1,637 @@
 {
-  "provenance": "Original composition and synthesis computed by the generator. No samples, no recordings, no generated takes, no third-party material.",
-  "generator": "build.py (not part of this edition)",
-  "authoring_numpy": "2.5.5",
-  "encoder": "ffmpeg libvorbis, quality 5",
-  "subjective_listening_approved": false,
-  "tempo": 124.01574803149606,
-  "key": "A minor",
-  "bars": 32,
-  "rate": 44100,
-  "channels": 2,
-  "levels": {
-    "Warmup": {
-      "lufs": -29.0,
-      "true_peak_dbtp": -16.2
+  "provenance": "Generated on the author's computer. No recording, melody, name or voice of a real artist was given to a model.",
+  "songs_model": {
+    "name": "ACE Music v1 Flash",
+    "by": "TimeDomain, Inc.",
+    "link": "https://acemusic.ai",
+    "licence": "ACE Music v1 Flash Community License Agreement; its section 6.2 claims no rights in outputs, section 5.3 forbids training other models on them"
+  },
+  "sounds_model": {
+    "name": "MOSS-SoundEffect v2.0",
+    "by": "OpenMOSS",
+    "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
+    "licence": "Apache-2.0"
+  },
+  "tools": "VCardParty (not part of this edition)",
+  "stems": "htdemucs_ft (MIT); what the separation missed is kept in the music stem, so all stems together are the song",
+  "listened_by": "The author chose the first four songs (as takes of 96 seconds), the menu's song and the card sound from samples; the long versions, the six newer songs, the stings, the build-up and the other sounds have only been measured",
+  "songs": {
+    "french-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "French filter house, early 2000s Paris club sound: a chopped and looped funky disco guitar and string sample pumping through a slowly opening low-pass filter, punchy sidechained kick, fat round electric bass groove, crisp shuffled hi-hats and claps, phaser sweeps. Euphoric, hypnotic, sparkling, professional club mix with deep low end and wide stereo. Instrumental, no vocals. 123 BPM, 4/4, F# minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2613,
+      "chosen_by": "the author, by ear",
+      "kept_seconds": 78.68,
+      "continued_with": 21,
+      "tempo": 122.0,
+      "start_beat": 32,
+      "master_sha256": "f2207b7ce3337779b72d0f02312708c12ad0a5b0f5952918b3d3e4276a9478dc"
     },
-    "Groove": {
-      "lufs": -23.6,
-      "true_peak_dbtp": -12.2
+    "night-piano-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Piano house anthem for a big disco club: driving rhythmic acoustic grand piano chords, deep warm sub bass, solid four-on-the-floor drum machine kick, open hats, snappy claps, soaring string pads. Hands-in-the-air club euphoria, clean modern mastering, deep low end. Instrumental, no vocals. 124 BPM, 4/4, E minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2713,
+      "chosen_by": "measurement",
+      "kept_seconds": 82.52,
+      "continued_with": 32,
+      "tempo": 128.0,
+      "start_beat": 32,
+      "master_sha256": "6cf41786276e3ab3f3c7651e705c951dc44572fde3c8de61520fa8f39fd9c3c6"
     },
-    "Show": {
-      "lufs": -21.8,
-      "true_peak_dbtp": -10.4
+    "funky-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Funky house for a packed discotheque: slapped live bass guitar riff, tight four-on-the-floor kick, layered claps, shuffled hats and bongos, soulful grand piano chord stabs, short brass section hits, rhythm guitar licks, big filtered build-ups and drops. Energetic, playful, feel-good party mood, modern punchy club production. Instrumental, no vocals. 125 BPM, 4/4, G minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2612,
+      "chosen_by": "the author, by ear",
+      "kept_seconds": 78.88,
+      "continued_with": 23,
+      "tempo": 125.0,
+      "start_beat": 34,
+      "master_sha256": "649c95cbd6700893223adde39e28709bd76df395c86ff749e31489cf550842e1"
     },
-    "Combat": {
-      "lufs": -25.7,
-      "true_peak_dbtp": -11.9
+    "deep-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Smooth modern deep house: mellow Rhodes electric piano chords, deep rolling sub bass line, soft punchy kick, crisp shuffled hi-hats, finger snaps, muted jazz guitar licks, airy pads, subtle vinyl warmth and light crowd ambience. Stylish late-night lounge club, groovy and relaxed but danceable, spacious high-end production. Instrumental, no vocals. 121 BPM, 4/4, D minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2611,
+      "chosen_by": "the author, by ear",
+      "kept_seconds": 80.0,
+      "continued_with": 22,
+      "tempo": 120.0,
+      "start_beat": 32,
+      "master_sha256": "3cbd487d0f70f000c9fbeea1916a7a2448c0fd2cc8f87fd9cbe3483c593e762e"
     },
-    "MatchPoint": {
-      "lufs": -19.9,
-      "true_peak_dbtp": -8.6
+    "brass-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Funky house for a packed discotheque: tight live brass section riffs, slapped bass guitar, clavinet and rhythm guitar licks, four-on-the-floor kick, layered claps, shuffled hats and congas, filtered build-ups and joyful drops. Playful, energetic, feel-good party mood, modern punchy club production. Instrumental, no vocals. 125 BPM, 4/4, E minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2704,
+      "chosen_by": "measurement",
+      "kept_seconds": 85.24,
+      "continued_with": 33,
+      "tempo": 123.98,
+      "start_beat": 32,
+      "master_sha256": "44d84ebe01c246ca7fc7caf6b538c3bdd44e082280afc2f8c7f2bdbd9673e9f2"
     },
-    "Finale": {
-      "lufs": -30.8,
-      "true_peak_dbtp": -18.6
+    "garden-deep-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Melodic deep house: mellow marimba and kalimba-like plucks, warm Rhodes chords, deep rolling sub bass, crisp shuffled hats, finger snaps, soft punchy kick, airy pads, gentle guitar. Stylish open-air summer night party, relaxed but danceable, spacious and clean. Instrumental, no vocals. 121 BPM, 4/4, B minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2703,
+      "chosen_by": "measurement",
+      "kept_seconds": 64.04,
+      "continued_with": 52,
+      "tempo": 120.0,
+      "start_beat": 32,
+      "master_sha256": "0a798741c16cce242079ffa8706a9fd248a5eb99dd95ed30bf8743c82f45a096"
+    },
+    "filter-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "French filter house for a glittering disco club: a chopped, looped disco string and wah guitar sample sweeping through a slowly opening filter, punchy sidechained kick, round live electric bass, crisp hats and claps, phaser sweeps, warm analog shine. Euphoric, hypnotic, professional club mix with deep low end and wide stereo. Instrumental, no vocals. 124 BPM, 4/4, A minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2703,
+      "chosen_by": "measurement",
+      "kept_seconds": 85.2,
+      "continued_with": 33,
+      "tempo": 124.0,
+      "start_beat": 32,
+      "master_sha256": "48e7d009104b379fd481c1c638391ee546dfdef571fa98e18bacf373ae7b1452"
+    },
+    "piano-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Uplifting 1990s piano house anthem: driving rhythmic acoustic grand piano chords, deep warm sub bass, solid four-on-the-floor drum machine kick, open hats, snappy claps, soaring string pads and a wordless soulful female vocal ad-lib sample in the background. Hands-in-the-air club euphoria, clean modern mastering, deep low end. 124 BPM, 4/4, C minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2613,
+      "chosen_by": "the author, by ear",
+      "kept_seconds": 76.72,
+      "continued_with": 22,
+      "tempo": 125.36,
+      "start_beat": 32,
+      "master_sha256": "601fcaad72735da5da90c521a0cabdf690b8321499627aa27a2154dbff25193f"
+    },
+    "soulful-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Soulful deep house: warm Hammond organ stabs and Rhodes electric piano chords, rolling live bass guitar, soft punchy kick, shuffled hi-hats, shakers and congas, muted guitar licks, airy strings. Elegant, groovy, late-night dance floor, spacious high-end club production. Instrumental, no vocals. 122 BPM, 4/4, C minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2705,
+      "chosen_by": "measurement",
+      "kept_seconds": 79.56,
+      "continued_with": 33,
+      "tempo": 124.0,
+      "start_beat": 33,
+      "master_sha256": "4cf0ceb49e02b6c856671994fecd5c358ce42d369e3dddf50ecd9971116edd9c"
+    },
+    "disco-house": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Glamorous modern disco house: soaring real string section, funky bass guitar groove, chicken-scratch rhythm guitar, brass stabs, four-on-the-floor kick, claps and open hats on the offbeat, filtered breakdown and an explosive drop. Confident, radiant stage show energy, polished mix with deep bass and sparkling highs. Instrumental, no vocals. 124 BPM, 4/4, G minor.",
+      "lyrics": "[Intro]\n\n[Instrumental - main groove]\n\n[Build-Up]\n\n[Drop - full energy]\n\n[Instrumental - breakdown]\n\n[Drop - full energy]",
+      "seed": 2705,
+      "chosen_by": "measurement",
+      "kept_seconds": 81.36,
+      "continued_with": 33,
+      "tempo": 124.0,
+      "start_beat": 34,
+      "master_sha256": "a408bfd58b630c39356cb87c73a64723aebf6f443be3a3af3161c494b7bb2d07"
+    },
+    "menu": {
+      "model": "ACE Music v1 Flash (int8)",
+      "caption": "Modern disco house with a soulful female diva vocal hook, funky bass guitar groove, rhythm guitar, disco strings, brass stabs, four-on-the-floor kick, claps and open hats, filtered breakdown and an explosive chorus drop. Glamorous party stage show, confident, radiant, radio-ready mix with deep bass and sparkling highs. 124 BPM, 4/4, B minor.",
+      "lyrics": "[Intro]\n\n[Chorus]\nTurn the lights up, everybody shine\nOne more round and the night is mine\nTurn the lights up, dance across the line\nOne more round, we shine, we shine\n\n[Instrumental - main groove]\n\n[Build-Up]\nShine, shine, shine\n\n[Chorus]\nTurn the lights up, everybody shine\nOne more round and the night is mine",
+      "seed": 2612,
+      "master_sha256": "194402a2c14bee1ac55726c6788ccb559a0bb1b434635b6c91835028d3008871"
     }
   },
-  "envelope_sha256": "718f86b8e3d8ef4cbdf0a20bdc75d5dbe15fc419e1b077ba7f7f7b9e23f8073e",
-  "bytes_together": 6979303,
-  "music": {
-    "pads": {
-      "sha256": "c337fcc48e6df3689a576e12ab11f4d89c7c093f14cc3f54313507e76be8b8f9",
-      "samples_sha256": "d0a1961aa37675cc2128bb73de52852f207216e7e12a49fb8f389c876a537e25",
-      "bytes": 1132220,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -29.5,
-      "true_peak_dbtp": -17.3,
-      "seam_step": 0.0022889599204063416,
-      "largest_step_inside": 0.016815779730677605,
-      "median_step_inside": 0.00218387134373188
+  "levels": {
+    "french-house": {
+      "Warmup": {
+        "lufs": -27.0,
+        "peak_dbfs": -8.2
+      },
+      "Groove": {
+        "lufs": -20.8,
+        "peak_dbfs": -6.5
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -4.4
+      },
+      "Combat": {
+        "lufs": -21.6,
+        "peak_dbfs": -6.2
+      },
+      "MatchPoint": {
+        "lufs": -18.7,
+        "peak_dbfs": -3.8
+      },
+      "Finale": {
+        "lufs": -27.5,
+        "peak_dbfs": -9.8
+      }
     },
-    "hats": {
-      "sha256": "80e4354cd13ba4968781ef086b6c15d721bbeef407c2ef37ae40728381a91cb1",
-      "samples_sha256": "489be4af9cac8b83cd8294dd1a588cc0f7142056ffea51982d931117b42fca5b",
-      "bytes": 1094276,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -34.7,
-      "true_peak_dbtp": -14.2,
-      "seam_step": 0.0023458637297153473,
-      "largest_step_inside": 0.0937903942540288,
-      "median_step_inside": 0.0025730691850185394
+    "night-piano-house": {
+      "Warmup": {
+        "lufs": -26.9,
+        "peak_dbfs": -9.4
+      },
+      "Groove": {
+        "lufs": -20.8,
+        "peak_dbfs": -7.7
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -5.3
+      },
+      "Combat": {
+        "lufs": -21.6,
+        "peak_dbfs": -7.7
+      },
+      "MatchPoint": {
+        "lufs": -18.7,
+        "peak_dbfs": -5.0
+      },
+      "Finale": {
+        "lufs": -27.4,
+        "peak_dbfs": -11.1
+      }
     },
-    "kick": {
-      "sha256": "fe52014363c96578b6df17545190879452f5107291fc854d8fb32286f963415c",
-      "samples_sha256": "fda511e54d4b0d1364b09befb5868b9a40bb3688f6653422d07558c6984f8e8a",
-      "bytes": 211290,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -23.4,
-      "true_peak_dbtp": -13.8,
-      "seam_step": 0.0003283275291323662,
-      "largest_step_inside": 0.03181145340204239,
-      "median_step_inside": 0.0001885928213596344
+    "funky-house": {
+      "Warmup": {
+        "lufs": -28.3,
+        "peak_dbfs": -7.0
+      },
+      "Groove": {
+        "lufs": -20.6,
+        "peak_dbfs": -5.2
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -2.9
+      },
+      "Combat": {
+        "lufs": -22.1,
+        "peak_dbfs": -5.2
+      },
+      "MatchPoint": {
+        "lufs": -18.7,
+        "peak_dbfs": -2.2
+      },
+      "Finale": {
+        "lufs": -28.5,
+        "peak_dbfs": -8.3
+      }
     },
-    "bass": {
-      "sha256": "ad4c8f7043afbcea80c19fc4520426ec48ea586792bc9301ecdf78fbbdb02970",
-      "samples_sha256": "5212faa58c32c11a6c7d4b5d941a38f7ba9c3b29e7a653b8ff4db2415b859fdb",
-      "bytes": 224487,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -26.0,
-      "true_peak_dbtp": -18.6,
-      "seam_step": 7.063150405883789e-06,
-      "largest_step_inside": 0.009863811545073986,
-      "median_step_inside": 0.00011071562767028809
+    "deep-house": {
+      "Warmup": {
+        "lufs": -28.5,
+        "peak_dbfs": -6.3
+      },
+      "Groove": {
+        "lufs": -20.7,
+        "peak_dbfs": -4.7
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -2.4
+      },
+      "Combat": {
+        "lufs": -22.3,
+        "peak_dbfs": -4.0
+      },
+      "MatchPoint": {
+        "lufs": -18.9,
+        "peak_dbfs": -1.8
+      },
+      "Finale": {
+        "lufs": -28.7,
+        "peak_dbfs": -7.3
+      }
     },
-    "chords": {
-      "sha256": "219f0349d35d455ea4bc7316555c4f3c7b3aee0127b0f2bdbaddc9b3fdbbcd9b",
-      "samples_sha256": "91a79abb04deba369c4c852aefb9ab695009440c51e2ae8f77b16cbde6d19b6e",
-      "bytes": 1080274,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -29.5,
-      "true_peak_dbtp": -14.4,
-      "seam_step": 0.0022678400855511427,
-      "largest_step_inside": 0.030012480914592743,
-      "median_step_inside": 0.0023378804326057434
+    "brass-house": {
+      "Warmup": {
+        "lufs": -26.5,
+        "peak_dbfs": -10.3
+      },
+      "Groove": {
+        "lufs": -21.0,
+        "peak_dbfs": -8.1
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -6.0
+      },
+      "Combat": {
+        "lufs": -21.5,
+        "peak_dbfs": -6.6
+      },
+      "MatchPoint": {
+        "lufs": -18.7,
+        "peak_dbfs": -5.4
+      },
+      "Finale": {
+        "lufs": -27.1,
+        "peak_dbfs": -11.4
+      }
     },
-    "lead": {
-      "sha256": "46707798fbf2dc1c36d877abc870522cd37b5b59412dcf0ac660b0e4e0905482",
-      "samples_sha256": "2d5dfa301c8bcf37747811ba5ba2ec41a386857285582ff0ee0202607211ecdf",
-      "bytes": 655680,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -30.4,
-      "true_peak_dbtp": -18.9,
-      "seam_step": 0.0002568678464740515,
-      "largest_step_inside": 0.02540995366871357,
-      "median_step_inside": 0.00261566779226996
+    "garden-deep-house": {
+      "Warmup": {
+        "lufs": -29.4,
+        "peak_dbfs": -10.1
+      },
+      "Groove": {
+        "lufs": -20.4,
+        "peak_dbfs": -5.9
+      },
+      "Show": {
+        "lufs": -19.4,
+        "peak_dbfs": -4.5
+      },
+      "Combat": {
+        "lufs": -22.5,
+        "peak_dbfs": -6.3
+      },
+      "MatchPoint": {
+        "lufs": -19.1,
+        "peak_dbfs": -3.5
+      },
+      "Finale": {
+        "lufs": -29.3,
+        "peak_dbfs": -11.0
+      }
     },
-    "crowd": {
-      "sha256": "b9a857a25a5fa309c834536ce530d5ff50c4680e6b6a43b15a2de8e6b01f6ffd",
-      "samples_sha256": "d5f230cdf9f124581ed6d64a7ba339d993b36a608ffdba314c46cf14fa7f51f3",
-      "bytes": 1058785,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -34.1,
-      "true_peak_dbtp": -16.2,
-      "seam_step": 0.0004459107294678688,
-      "largest_step_inside": 0.051466792821884155,
-      "median_step_inside": 0.0018790424801409245
+    "filter-house": {
+      "Warmup": {
+        "lufs": -28.9,
+        "peak_dbfs": -10.7
+      },
+      "Groove": {
+        "lufs": -20.6,
+        "peak_dbfs": -8.1
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -5.9
+      },
+      "Combat": {
+        "lufs": -22.4,
+        "peak_dbfs": -7.2
+      },
+      "MatchPoint": {
+        "lufs": -18.7,
+        "peak_dbfs": -5.6
+      },
+      "Finale": {
+        "lufs": -28.9,
+        "peak_dbfs": -11.4
+      }
     },
-    "riser": {
-      "sha256": "bb10f795b67b99e3277ca1d474bf09619c747e97483528b81b6e5a24e8fd09d5",
-      "samples_sha256": "a8abbc4c9f8dda56856a3c46d6c2004faa3f200860d525319246498b7791c558",
-      "bytes": 1072428,
-      "frames": 2731008,
-      "seconds": 61.92761904761905,
-      "lufs": -28.1,
-      "true_peak_dbtp": -15.6,
-      "seam_step": 0.01010654866695404,
-      "largest_step_inside": 0.035291312262415886,
-      "median_step_inside": 0.00510769709944725
+    "piano-house": {
+      "Warmup": {
+        "lufs": -27.8,
+        "peak_dbfs": -8.0
+      },
+      "Groove": {
+        "lufs": -20.7,
+        "peak_dbfs": -5.4
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -3.1
+      },
+      "Combat": {
+        "lufs": -22.0,
+        "peak_dbfs": -5.5
+      },
+      "MatchPoint": {
+        "lufs": -18.8,
+        "peak_dbfs": -2.7
+      },
+      "Finale": {
+        "lufs": -28.1,
+        "peak_dbfs": -9.7
+      }
     },
-    "point-won": {
-      "sha256": "8fa2494c64d6277428c5d32ffdb0b0851b8c0313a8b67f88cadec2a2040f7f46",
-      "samples_sha256": "f403cdcc12906729f8467a72e65b391eeadb48987dd1c84e379efabbd50bdfa4",
-      "bytes": 70253,
-      "frames": 192024,
-      "seconds": 4.354285714285714,
-      "lufs": -19.3,
-      "true_peak_dbtp": -4.8
+    "soulful-house": {
+      "Warmup": {
+        "lufs": -28.6,
+        "peak_dbfs": -10.0
+      },
+      "Groove": {
+        "lufs": -20.6,
+        "peak_dbfs": -8.3
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -6.2
+      },
+      "Combat": {
+        "lufs": -22.3,
+        "peak_dbfs": -7.4
+      },
+      "MatchPoint": {
+        "lufs": -19.1,
+        "peak_dbfs": -5.6
+      },
+      "Finale": {
+        "lufs": -29.0,
+        "peak_dbfs": -11.7
+      }
     },
-    "point-lost": {
-      "sha256": "7bd558a037efd546bc435dcdf5a2808a1b2907172407dfb1a1b938e4d77447d3",
-      "samples_sha256": "261ff9cc02d0fefa8844504c96f6b7de41005b0f8fc5b55231dc66e1530fd6dd",
-      "bytes": 52091,
-      "frames": 170688,
-      "seconds": 3.8704761904761904,
-      "lufs": -21.6,
-      "true_peak_dbtp": -9.5
-    },
-    "victory": {
-      "sha256": "61c23ac16b6ea3b25ee5b2c262bd22435dd2e33bf2d24abf6b816e872da74b3a",
-      "samples_sha256": "c5ddbbd8a9e60c87fdd7d849b3f15dad40121b339238953a8888b03050f28d3d",
-      "bytes": 181925,
-      "frames": 448056,
-      "seconds": 10.16,
-      "lufs": -19.3,
-      "true_peak_dbtp": -6.0
-    },
-    "defeat": {
-      "sha256": "285c94a7c580efbe3546b6ed0c523c28b7fb451bcefe0b2a21eaabe47e730e49",
-      "samples_sha256": "d3c901d9d7f28387a7fe9bd5530d26691afd05e121df985419d17bf2c44b7f46",
-      "bytes": 145594,
-      "frames": 405384,
-      "seconds": 9.192380952380953,
-      "lufs": -22.0,
-      "true_peak_dbtp": -9.7
+    "disco-house": {
+      "Warmup": {
+        "lufs": -26.0,
+        "peak_dbfs": -9.3
+      },
+      "Groove": {
+        "lufs": -21.0,
+        "peak_dbfs": -7.0
+      },
+      "Show": {
+        "lufs": -19.5,
+        "peak_dbfs": -5.3
+      },
+      "Combat": {
+        "lufs": -21.2,
+        "peak_dbfs": -7.7
+      },
+      "MatchPoint": {
+        "lufs": -18.8,
+        "peak_dbfs": -4.8
+      },
+      "Finale": {
+        "lufs": -26.8,
+        "peak_dbfs": -10.7
+      }
     }
   },
   "files": {
-    "vcard/arrival.wav": {
-      "sha256": "f7a98638f5f7ecfde20f898becf716d2c1985707455e2f5af679a63af4e9a518",
-      "frames": 24365,
-      "seconds": 0.5524943310657596,
-      "peak": 0.55,
-      "rms": 0.16145655153845545
-    },
-    "vcard/reveal.wav": {
-      "sha256": "eae5f6be2ab9526071d2f97d9329dbcecd19db50de055c67e03bdfab815e84aa",
-      "frames": 16625,
-      "seconds": 0.376984126984127,
-      "peak": 0.55,
-      "rms": 0.16289680326596132
-    },
-    "vcard/stack.wav": {
-      "sha256": "2680fb6274bf1abdfef81e0eaffcdb11bc4fdc32cbbad76fd72612abcec81944",
-      "frames": 13759,
-      "seconds": 0.3119954648526077,
-      "peak": 0.55,
-      "rms": 0.1256827373618625
-    },
-    "vcard/attack.wav": {
-      "sha256": "e531cc2f7bf7beade6b2cf4b564ef62999c56e275d6009373cdb685830b9d2e0",
-      "frames": 13472,
-      "seconds": 0.3054875283446712,
-      "peak": 0.55,
-      "rms": 0.14615502410330028
-    },
-    "vcard/block.wav": {
-      "sha256": "a87af9db4fc32c2eed6891a883c36d042418010cad82e89ba98cf250ddf8bd51",
-      "frames": 10892,
-      "seconds": 0.24698412698412697,
-      "peak": 0.55,
-      "rms": 0.1124407615968543
+    "Menu/vcard/menu.ogg": {
+      "sha256": "82d0c39ef65913f3de5b3323c754ebf985af36437b12f34ee5e19542521bf923",
+      "bytes": 2114606,
+      "seconds": 92.204
     },
     "Soundscape/vcard/ambience.wav": {
-      "sha256": "71d5d80a13b25a846f6d734e85a5d105dd2a24ea4e1ca62ac1dd30725a81bc6f",
-      "frames": 176400,
-      "seconds": 8.0,
-      "peak": 0.4934865717583592,
-      "rms": 0.09550000000000002,
-      "boundary_step": 4.034779151895762e-05
+      "sha256": "bb600b2be9f58ba204f7abaf6f30f3c18b2165effa15ebd672e0c4491d4fcd94",
+      "bytes": 2822444,
+      "seconds": 16.0
+    },
+    "Soundscape/vcard/brass-house/bass.ogg": {
+      "sha256": "4cd73e096c47170bac1dc57401b99c288763d6620555aa9a86ab64ffb0b3d56a",
+      "bytes": 2276522,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/brass-house/kick.ogg": {
+      "sha256": "9bf1656a19a739ed7540db0315559dc7bab71c4df5393cf75fb9f7a2dbe5cfe5",
+      "bytes": 545458,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/brass-house/music.ogg": {
+      "sha256": "86e5d8b86fc9bb59f798b9b288788f2b56ad12dfc438df010dfad0bbda5aaace",
+      "bytes": 5631971,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/crowd.ogg": {
+      "sha256": "94a718e7b1264d0569a8b6a1af3baa8f3ebedab6b744f26d864e647e10c5ebaf",
+      "bytes": 2802041,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/deep-house/bass.ogg": {
+      "sha256": "6987a52413e92736a368838f11ef58067ee407c0b21daf71fb2b913c94eea540",
+      "bytes": 2146929,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/deep-house/kick.ogg": {
+      "sha256": "cb92d888847ac15afe716cf00e3bb192fb50fc48fd5047c406b707cf2af7af15",
+      "bytes": 521488,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/deep-house/music.ogg": {
+      "sha256": "ab0c49eaca649ecdd5a87c6d0616b7ad6dc820e534f391fc065ea90f921cd667",
+      "bytes": 5410528,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/defeat.ogg": {
+      "sha256": "0de90d245b5552fed18528ccae131282d1c5243eb6e6de9db91d0dbf80b6f10d",
+      "bytes": 134814,
+      "seconds": 9.192
+    },
+    "Soundscape/vcard/disco-house/bass.ogg": {
+      "sha256": "1da3e165977de2a4548389596e730bdf29c75f673c6728c2c609ff0a6957d0d8",
+      "bytes": 2153141,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/disco-house/kick.ogg": {
+      "sha256": "94307791a4b7ead9c1d0ff2849eab4329ec82cb9d5422895d97e69b00440a190",
+      "bytes": 529118,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/disco-house/music.ogg": {
+      "sha256": "4637e1c36a43c43a96c021db5a7e1ab9633767ebf0bd2b8a136b0b8dd2e82e2e",
+      "bytes": 6039496,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/filter-house/bass.ogg": {
+      "sha256": "764c9d3aa292c672b5cbbdff3d15757ea43ee871948e1e7d85059cc69521cd94",
+      "bytes": 2196254,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/filter-house/kick.ogg": {
+      "sha256": "53e45597b3a53ba1d5cb4bb4917a917439e415ea10cff31cd1496e2aa92eac2f",
+      "bytes": 531679,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/filter-house/music.ogg": {
+      "sha256": "918f5dd9c3cf794cf87a859f2c5308fcea1101d30fe58452c96d6f43c7ecf058",
+      "bytes": 6170201,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/french-house/bass.ogg": {
+      "sha256": "e26a8df0a6bfd766a59f5be0784bc6882c3c64b28efb153fa5cae5f838186eb6",
+      "bytes": 2358256,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/french-house/kick.ogg": {
+      "sha256": "fb4206d102102a599d5c1d590951f84ae73482182fc747a97863e6305ad737b8",
+      "bytes": 531364,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/french-house/music.ogg": {
+      "sha256": "a49b786f8f43f1ba382d3662188ea4ec61d7fa0dccb438c83c842c9d61cf5051",
+      "bytes": 5900732,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/funky-house/bass.ogg": {
+      "sha256": "bf19c4d45ffe553ae4629a286f1d987a573f2511931bd8abf4d075fa6e29c446",
+      "bytes": 2296471,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/funky-house/kick.ogg": {
+      "sha256": "ac78bacf440ccb458691cc966d2d6e16e917bd2d0d3c6d480b0dfacd90a72f02",
+      "bytes": 548098,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/funky-house/music.ogg": {
+      "sha256": "b7b7cba8c8261ab8570e7be6b6d730135fec46e059a6934ac2a32696080cc597",
+      "bytes": 5427240,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/garden-deep-house/bass.ogg": {
+      "sha256": "32038899ae7d3ebd0e031ab4bf020f9c9601c15301cb51b0d07b54299b4fcebf",
+      "bytes": 2063543,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/garden-deep-house/kick.ogg": {
+      "sha256": "ae1c654e1b322ef29b2e91694413460456923a1dd8ead42d33c600bf5de50f5f",
+      "bytes": 517412,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/garden-deep-house/music.ogg": {
+      "sha256": "18f43ed65c5169270c28b882d0ba577df7d63fbe669d81e6905e4ec997d77f67",
+      "bytes": 5753282,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/night-piano-house/bass.ogg": {
+      "sha256": "067280527ea765b6f467caeeaabd7f230b20d9d6adb66a42af45410732b5a9be",
+      "bytes": 2275200,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/night-piano-house/kick.ogg": {
+      "sha256": "9b65f2fb7fe729521d90eb4e769c4da65ce28ece23a7f57673e9ab39c6113ac3",
+      "bytes": 538438,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/night-piano-house/music.ogg": {
+      "sha256": "5f47cffe50fe13f7cf4ecc089735220596dd332a65ef3aad97a2ce442bdcfeac",
+      "bytes": 5357763,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/piano-house/bass.ogg": {
+      "sha256": "fed71af65eb37779c391a319d20dd68513499fc05b1e2c500102068b79b0279b",
+      "bytes": 2276982,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/piano-house/kick.ogg": {
+      "sha256": "bcf8884b17a1940b6d987b27122dd6cb0ae0062cc7443c9dd28e12adcc789350",
+      "bytes": 537074,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/piano-house/music.ogg": {
+      "sha256": "c44506619a682441a7dc09cadc7d45d914961e3c7f62af1e4eb8d5073d587656",
+      "bytes": 5893008,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/point-lost.ogg": {
+      "sha256": "66d23c8e434d1ce45d42469bcf02b5f0a74588c442767dfb2e046062a06cd125",
+      "bytes": 54450,
+      "seconds": 3.87
+    },
+    "Soundscape/vcard/point-won.ogg": {
+      "sha256": "f89ba83ba5f4d712971dadd854cee28d67a301508d3008f302862a3b7ed57f75",
+      "bytes": 58740,
+      "seconds": 4.354
+    },
+    "Soundscape/vcard/riser.ogg": {
+      "sha256": "a6ad503586a11c26d0ae7244be603dcb2c2f633ca1790bc31462fd61583dba16",
+      "bytes": 2115422,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/soulful-house/bass.ogg": {
+      "sha256": "24a7aad22081e0ac5c8a2ec90a4ea1447f3217e2adfbccdb992ceba495f4b26b",
+      "bytes": 2176617,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/soulful-house/kick.ogg": {
+      "sha256": "e7b9427c6e1ce367517a9e82c130315a0a4d251237f939c2096c3d3324286b05",
+      "bytes": 539894,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/soulful-house/music.ogg": {
+      "sha256": "a3b321b7cc08b61fa3d8568ecc21ba95855b84b14d6261297337bf66da3828ee",
+      "bytes": 5556967,
+      "seconds": 371.566
+    },
+    "Soundscape/vcard/victory.ogg": {
+      "sha256": "24b870aefdad72222749bf5ec92b06da5e0ed8617b80e98dd5455153e0001b6f",
+      "bytes": 153812,
+      "seconds": 10.16
+    },
+    "vcard/arrival-2.wav": {
+      "sha256": "b3b52745a9542fb3a2083c6b4069477b92df0ee9f966868a077a85e0932ebb36",
+      "bytes": 175508,
+      "seconds": 0.995
+    },
+    "vcard/arrival-3.wav": {
+      "sha256": "e8f8250a78f7c06213e3781cb84380db4bc3f5070747a8e75c8f43c27e758fe5",
+      "bytes": 166384,
+      "seconds": 0.943
+    },
+    "vcard/arrival.wav": {
+      "sha256": "4f9da83294bf956d1fdc2bde0c5311ab711c110a7f33a99146a8f49a9456d675",
+      "bytes": 170168,
+      "seconds": 0.964
+    },
+    "vcard/attack.wav": {
+      "sha256": "0671754ad03c611de6eff9dc17a2b246b6f3b675fa977455428fc85729acc5e9",
+      "bytes": 91772,
+      "seconds": 0.52
+    },
+    "vcard/block.wav": {
+      "sha256": "3645bdd4381de4a2a611c3e2989a4aa5dfccd30c41d68214d972732c83d0a930",
+      "bytes": 74132,
+      "seconds": 0.42
+    },
+    "vcard/reveal.wav": {
+      "sha256": "54e33262f76da7ec2eeb6695b6b28f7771356db5b991af150a18ace130cf9923",
+      "bytes": 109412,
+      "seconds": 0.62
+    },
+    "vcard/stack.wav": {
+      "sha256": "b976b8716317fb1e30632d8a5db4281fd9da785dd6534a43440bc64b8bd4fc9c",
+      "bytes": 52964,
+      "seconds": 0.3
     }
-  }
+  },
+  "long_versions": "The beginning of a take of 96 seconds is kept, token by token, up to kept_seconds; the model goes on from there to seven minutes, with the song's own seed plus the number in continued_with."
 }

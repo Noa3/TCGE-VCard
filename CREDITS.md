@@ -15,8 +15,9 @@ illustration is part of this tree or of a release.
 
 ## Sounds and music
 
-The VCard music, its stings and all effect sounds are computed by this project's own scripts, without samples or recordings
-by others. The one neutral background piece (`Assets/Audio/Soundscape/neutral/music.wav`) was made on the author's computer
+The songs of the VCard table and menu were generated on the author's computer with [ACE Music](https://acemusic.ai) v1 Flash. The
+stings, the crowd and the card sounds are layered from takes made with MOSS-SoundEffect v2.0 (Apache 2.0). No recording, melody,
+name or voice of a real artist was used; `Assets/Audio/Soundscape/vcard/provenance.json` lists what the models were asked for. The one neutral background piece (`Assets/Audio/Soundscape/neutral/music.wav`) was made on the author's computer
 with the music model ACE-Step 1.5; `music-provenance.json` beside it has the details.
 
 ## Fonts

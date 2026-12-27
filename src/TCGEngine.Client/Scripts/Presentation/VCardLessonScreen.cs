@@ -330,6 +330,7 @@ public partial class VCardLessonScreen : Control
     {
         if (_engine is not { } engine || _match is null || _session is not { } session) return;
         _match.Apply(Guided(engine.ViewFor(_learner), session));
+        _pointed = null; // The seat panels may be new ones.
         RefreshText();
         PlaceVeil();
     }
@@ -372,6 +373,8 @@ public partial class VCardLessonScreen : Control
         if (_session is not { } session || _engine is not { } engine) return;
         var learnerWon = engine.Outcome == MatchOutcome.PlayerAWin;
         var stuck = !_freePlay && session.IsStuck(engine.Outcome, learnerWon);
+        // A skipped lesson's match ends like any other, and the player is told so.
+        var over = FreePlayOver;
         var step = session.Current;
         _skip.Visible = !_freePlay && !session.IsComplete && !stuck;
         _back.Visible = !_freePlay && step is { Kind: VCardTutorialKind.Read } && session.Index > 0
@@ -388,15 +391,15 @@ public partial class VCardLessonScreen : Control
         // The lesson's last page leads out (or round again); a skipped lesson leaves the match to play freely.
         var last = VCardLessons.After(Lesson.Id) is null;
         var complete = !stuck && !_freePlay && session.IsComplete;
-        _restart.Visible = stuck || session.IsComplete || puzzle;
+        _restart.Visible = stuck || session.IsComplete || puzzle || over;
         _restart.Text = puzzle ? "lesson.vcard.retry" : "lesson.vcard.restart";
         // The next step is offered, not forced: the next lesson, and after the last one a match against the bot.
-        _nextLesson.Visible = complete && !last;
-        _playBot.Visible = complete && last;
+        _nextLesson.Visible = (complete || over) && !last;
+        _playBot.Visible = complete && last || over;
         _pictures.Visible = OfferPictures && !stuck && !_freePlay && session.Index == 0;
         _rule.Visible = false;
         // In free play the whole table is the player's: only the title and the two buttons stay, out of the way (PlaceVeil).
-        var small = _freePlay && !stuck;
+        var small = _freePlay && !stuck && !over;
         _body.Visible = !small;
         // The puzzle's panel stands beside the table it leaves to the player, so it is narrower than a page.
         var width = puzzle && !stuck ? 330 : 440;
@@ -408,6 +411,13 @@ public partial class VCardLessonScreen : Control
             _progress.Text = "";
             _title.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed_title" : "lesson.vcard.stuck_title");
             _body.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed" : "lesson.vcard.stuck");
+        }
+        else if (over)
+        {
+            _progress.Text = "";
+            _title.Text = UiLocalization.Text(learnerWon ? "lesson.vcard.over_won_title"
+                : engine.Outcome == MatchOutcome.PlayerBWin ? "lesson.vcard.over_lost_title" : "lesson.vcard.over_draw_title");
+            _body.Text = UiLocalization.Text("lesson.vcard.over", Points(_learner), Points(_opponent), Lesson.Format.PointsToWin);
         }
         else if (_freePlay || step is null)
         {
@@ -432,8 +442,13 @@ public partial class VCardLessonScreen : Control
         _panel.ResetSize();
         // Enter and Space work on the page's one main button, so the lesson can be read with the keyboard alone.
         if (_next.Visible && !_next.HasFocus() && IsInsideTree()) _next.GrabFocus(true);
-        else if (complete && IsInsideTree() && !(_nextLesson.HasFocus() || _playBot.HasFocus())) (last ? _playBot : _nextLesson).GrabFocus(true);
+        else if ((complete || over) && IsInsideTree() && !(_nextLesson.HasFocus() || _playBot.HasFocus())) (last ? _playBot : _nextLesson).GrabFocus(true);
     }
+
+    /// <summary>The match a skipped lesson left to the player has ended.</summary>
+    public bool FreePlayOver => _freePlay && _engine is { Outcome: not null };
+
+    private int Points(PlayerId seat) => _engine is { } engine ? engine.Rules.ScoreSystem.ScoreOf(engine.State, seat) : 0;
 
     private void Next()
     {
@@ -464,7 +479,7 @@ public partial class VCardLessonScreen : Control
         // While something is shown on the stage nothing lies over it.
         if (_match.VCardShowPlaying)
         {
-            _panel.Visible = false; _match.ReadingKeepOut = null;
+            _panel.Visible = false; _match.ReadingKeepOut = null; PointAt(false, false);
             _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: false);
             _panelPlacement = null; MissingAnchors = Array.Empty<string>();
             return;
@@ -477,27 +492,33 @@ public partial class VCardLessonScreen : Control
         _match.ReadingKeepOut = null;
         if (asked)
         {
+            PointAt(false, false);
             _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: false);
             _panelPlacement = null;
             MissingAnchors = Array.Empty<string>();
             return;
         }
-        var free = _freePlay || step is { Kind: VCardTutorialKind.Solve };
+        var over = FreePlayOver;
+        var free = !over && (_freePlay || step is { Kind: VCardTutorialKind.Solve });
         if (step is null || stuck || free)
         {
-            _veil.Show(Array.Empty<Rect2>(), Array.Empty<Rect2>(), dim: stuck);
+            // The result is the one thing to look at: the points that made it stay lit, the table behind it is dark.
+            var points = over ? new[] { _learner, _opponent }.Select(seat => _match.TutorialAnchorRect("Score.P" + seat.Value)).OfType<Rect2>().ToArray() : [];
+            _veil.Show(points, Array.Empty<Rect2>(), dim: stuck || over);
+            PointAt(over, over);
             MissingAnchors = Array.Empty<string>();
             // The table is the player's: the card being read keeps clear of the panel, not the other way round.
             if (free && !stuck) _match.ReadingKeepOut = _panel.GetGlobalRect();
             // Free play leaves the hand, the Backstage and the seat panels clear: the corner under the menu buttons shows only the house.
             if (!moved)
-                _panel.Position = free && !stuck
+                _panel.Position = over ? ((viewport.Size - size) / 2).Round() : free && !stuck
                     ? new Vector2(viewport.Size.X - size.X - 24, Math.Max(FreePlayTop, clear is { } taken ? taken.End.Y + 12 : 0))
                     : new Vector2(24, viewport.Size.Y - size.Y - 24);
             _panelPlacement = null;
             return;
         }
 
+        PointAt(step.Anchors.Contains("Score.Me"), step.Anchors.Contains("Score.Opponent"));
         var plan = VCardTutorialOverlay.Plan(step, anchor =>
             _match.TutorialAnchorRect(VCardTutorial.Resolve(anchor, _learner, _opponent)) is { } rect
                 ? new VCardRect(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y)
@@ -524,8 +545,17 @@ public partial class VCardLessonScreen : Control
         MissingAnchors = plan.MissingAnchors;
     }
 
-    private (int Index, Vector2 Size, bool FreePlay) Placement => (_session?.Index ?? 0, GetViewportRect().Size, _freePlay);
-    private (int Index, Vector2 Size, bool FreePlay)? _panelPlacement, _movedFor;
+    /// <summary>Points at the points themselves while a page speaks about them. Asked every frame, told only on a change.</summary>
+    private void PointAt(bool mine, bool theirs)
+    {
+        if (_pointed == (mine, theirs) || _match is null) return;
+        _pointed = (mine, theirs);
+        _match.PointAtScores((mine ? new[] { _learner } : []).Concat(theirs ? new[] { _opponent } : []).ToArray());
+    }
+    private (bool Mine, bool Theirs)? _pointed;
+
+    private (int Index, Vector2 Size, bool FreePlay, bool Over) Placement => (_session?.Index ?? 0, GetViewportRect().Size, _freePlay, FreePlayOver);
+    private (int Index, Vector2 Size, bool FreePlay, bool Over)? _panelPlacement, _movedFor;
     private float _placedHeight;
 
     /// <summary>Anchors the table could not place for the current step; read by checks.</summary>

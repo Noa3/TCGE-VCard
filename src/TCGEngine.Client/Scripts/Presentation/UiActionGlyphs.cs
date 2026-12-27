@@ -9,7 +9,7 @@ public enum UiActionGlyph
 {
     Decks, Refresh, Save, Import, Upload, Close, Menu, Enter, Locked, Artwork,
     Attack, Block, Play, Ability, Stop, Set, Summon, Move, More, History, Chat, Target,
-    Learn, Online, Host, Quit, Start, Back, Cast,
+    Learn, Online, Host, Quit, Start, Back, Cast, Donate,
 }
 
 /// <summary>Bounded shared, project-original symbols. Captions remain the action's accessible meaning.</summary>
@@ -36,7 +36,7 @@ public static class UiActionGlyphs
             UiActionGlyph.History => "history", UiActionGlyph.Chat => "chat", UiActionGlyph.Target => "target",
             UiActionGlyph.Learn => "learn", UiActionGlyph.Online => "online", UiActionGlyph.Host => "host",
             UiActionGlyph.Quit => "quit", UiActionGlyph.Start => "start",
-            UiActionGlyph.Back => "back", UiActionGlyph.Cast => "cast",
+            UiActionGlyph.Back => "back", UiActionGlyph.Cast => "cast", UiActionGlyph.Donate => "donate",
             _ => throw new ArgumentOutOfRangeException(nameof(glyph)),
         };
         texture = GD.Load<Texture2D>($"res://Assets/UI/Actions/{name}.svg");

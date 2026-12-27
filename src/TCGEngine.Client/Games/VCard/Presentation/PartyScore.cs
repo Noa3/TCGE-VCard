@@ -16,7 +16,10 @@ public readonly record struct PartyMoment(PartyLevel Level, PartyCue Cue = Party
 /// the music build): the beat grid, how loud each stem plays at each level, and how strong the bass
 /// and the whole sound are at every moment of the files, so the light follows what is really in them.
 /// </summary>
-/// <remarks>Pure (no Godot types). Beats are counted from the beginning of the music and may be any number; the piece repeats.</remarks>
+/// <remarks>
+/// Pure (no Godot types). Beats are counted from the beginning of the music and may be any number; a song that is held on repeats.
+/// All songs have the same grid, the same length and the same stems, so one can take over from another on any beat.
+/// </remarks>
 public sealed class PartyScore
 {
     /// <summary>One sting: silent for <paramref name="LeadBeats"/>, then the event exactly on the beat.</summary>
@@ -26,9 +29,14 @@ public sealed class PartyScore
     public required int Beats { get; init; }
     public required int BeatsPerBar { get; init; }
     public required int ValuesPerBeat { get; init; }
+    /// <summary>The names of every stem: first the ones each song brings itself, then the ones all songs share.</summary>
     public required IReadOnlyList<string> Stems { get; init; }
+    /// <summary>How many of <see cref="Stems"/> belong to the song; the others are the same files under every song.</summary>
+    public required int SongStems { get; init; }
+    /// <summary>The songs, by the name of their folder.</summary>
+    public required IReadOnlyList<string> Songs { get; init; }
     public required IReadOnlyList<Sting> Stings { get; init; }
-    private float[][] _levels = [];
+    private float[][][] _levels = [];
     private Dictionary<PartyLevel, float[]> _gains = [];
     private float _fullBass = 1, _fullEnergy = 1;
     private int _kick, _bass;
@@ -52,23 +60,27 @@ public sealed class PartyScore
     {
         using var document = JsonDocument.Parse(json);
         var root = document.RootElement;
-        var stems = root.GetProperty("stems").EnumerateArray().ToArray();
-        var names = stems.Select(stem => stem.GetProperty("name").GetString()!).ToArray();
+        var own = root.GetProperty("song_stems").EnumerateArray().Select(name => name.GetString()!).ToArray();
+        var shared = root.GetProperty("shared_stems").EnumerateArray().ToArray();
+        var songs = root.GetProperty("songs").EnumerateArray().ToArray();
+        string[] names = [.. own, .. shared.Select(stem => stem.GetProperty("name").GetString()!)];
         var gains = Enum.GetValues<PartyLevel>().ToDictionary(level => level,
             level => root.GetProperty("levels").GetProperty(level.ToString()).EnumerateArray().Select(gain => gain.GetSingle()).ToArray());
         var values = root.GetProperty("beats").GetInt32() * root.GetProperty("values_per_beat").GetInt32();
         var score = new PartyScore
         {
             Tempo = root.GetProperty("tempo").GetDouble(), Beats = root.GetProperty("beats").GetInt32(),
-            BeatsPerBar = root.GetProperty("beats_per_bar").GetInt32(), ValuesPerBeat = root.GetProperty("values_per_beat").GetInt32(), Stems = names,
+            BeatsPerBar = root.GetProperty("beats_per_bar").GetInt32(), ValuesPerBeat = root.GetProperty("values_per_beat").GetInt32(),
+            Stems = names, SongStems = own.Length, Songs = songs.Select(song => song.GetProperty("name").GetString()!).ToArray(),
             Stings = root.GetProperty("stings").EnumerateArray().Select(sting => new Sting(sting.GetProperty("name").GetString()!,
                 sting.GetProperty("lead_beats").GetInt32(), sting.GetProperty("event_beats").GetInt32(), sting.GetProperty("beats").GetInt32(),
                 Unpack(sting, "top", "levels"), Unpack(sting, "bass_top", "bass_levels"))).ToArray(),
-            _levels = stems.Select(stem => Unpack(stem, "top", "levels")).ToArray(), _gains = gains,
+            _levels = songs.Select(song => song.GetProperty("stems").EnumerateArray().Concat(shared).Select(stem => Unpack(stem, "top", "levels")).ToArray()).ToArray(), _gains = gains,
             _fullBass = root.GetProperty("full_bass").GetSingle(), _fullEnergy = root.GetProperty("full_energy").GetSingle(),
             _kick = Array.IndexOf(names, "kick"), _bass = Array.IndexOf(names, "bass"),
         };
-        if (score._levels.Any(row => row.Length != values) || gains.Values.Any(row => row.Length != names.Length))
+        if (score._levels.Length == 0 || score._levels.Any(song => song.Length != names.Length || song.Any(row => row.Length != values))
+            || gains.Values.Any(row => row.Length != names.Length))
             throw new InvalidDataException("The party score's envelopes or level rows do not fit its stems.");
         return score;
     }
@@ -76,21 +88,22 @@ public sealed class PartyScore
     private static float[] Unpack(JsonElement owner, string top, string values)
     {
         var scale = owner.GetProperty(top).GetSingle() / 255f;
-        return owner.GetProperty(values).GetBytesFromBase64().Select(value => value * scale).ToArray();
+        return Convert.FromHexString(owner.GetProperty(values).GetString()!).Select(value => value * scale).ToArray();
     }
 
     /// <summary>
-    /// The strength of the bass (drum and bass line) and of everything together at a beat, 0 to 1, for the stems at the given
-    /// gains and a sting that began at <paramref name="stingBeat"/>.
+    /// The strength of the bass (drum and bass line) and of everything together at a beat, 0 to 1, for a song's stems at the
+    /// given gains and a sting that began at <paramref name="stingBeat"/>.
     /// </summary>
-    public (float Bass, float Energy) Strength(double beat, IReadOnlyList<float> gains, Sting? sting = null, double stingBeat = 0)
+    public (float Bass, float Energy) Strength(double beat, IReadOnlyList<float> gains, Sting? sting = null, double stingBeat = 0, int song = 0)
     {
+        var levels = _levels[song];
         var place = Wrap(beat, Beats) * ValuesPerBeat;
         float low = 0, all = 0;
-        for (var index = 0; index < _levels.Length; index++)
+        for (var index = 0; index < levels.Length; index++)
         {
             if (gains[index] <= 0) continue;
-            var level = gains[index] * At(_levels[index], place, true);
+            var level = gains[index] * At(levels[index], place, true);
             all += level * level;
             if (index == _kick || index == _bass) low += level * level;
         }

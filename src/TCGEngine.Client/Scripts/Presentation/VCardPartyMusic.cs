@@ -6,13 +6,23 @@ using Godot;
 namespace TCGEngine.Client.Presentation;
 
 /// <summary>
-/// Plays the VCard music: all stems of the piece in one voice, so they cannot drift apart, the stings in a second one, and
-/// the beat for whoever wants to follow it (<see cref="Beat"/>). It is told a level and an event, never a card.
+/// Plays the VCard music: all stems of a song in one voice, so they cannot drift apart, the next song in a second one while
+/// the two change over, the stings in a third, and the beat for whoever wants to follow it (<see cref="Beat"/>). It is told
+/// a level and an event, never a card.
 /// </summary>
 /// <remarks>
 /// <para>
 /// <b>One voice.</b> The stems are the streams of one <see cref="AudioStreamSynchronized"/>: the mixer starts, reads and
 /// loops them together, block by block, so a level only changes their gains.
+/// </para>
+/// <para>
+/// <b>Two decks.</b> All songs are cut to the same tempo and length (<see cref="PartyProgramme"/>). The next one starts at
+/// the very place the old one has reached and takes over at the seam. The clock goes on through it; the match, the stage and
+/// the stings never notice that the song has changed.
+/// </para>
+/// <para>
+/// <b>Read beside the match.</b> A song has some ten megabytes. It is read on another thread, the first one too: the clock
+/// starts with the table, and the music joins it a moment later at the right place.
 /// </para>
 /// <para>
 /// <b>The stings sit on the beat to the sample.</b> A new voice starts with the mixer's next block, not on a beat. Every
@@ -46,13 +56,27 @@ public partial class VCardPartyMusic : Node
     public static PartyScore Score => Shared.Value;
     private static readonly bool Logs = ClientPreferences.IsVisualCheck || OS.GetCmdlineUserArgs().Contains("--party-log");
 
-    private readonly AudioStreamPlayer _loop = new() { Name = "Stems", Bus = "Master", MaxPolyphony = 1 };
+    /// <summary>One song in one voice.</summary>
+    private sealed class Deck(string name)
+    {
+        public readonly AudioStreamPlayer Player = new() { Name = name, Bus = "Master", MaxPolyphony = 1 };
+        public readonly float[] Applied = new float[Score.Stems.Count];
+        public AudioStreamSynchronized? Stems;
+        public Task<AudioStreamOggVorbis?[]>? Reading;
+        public int Song = -1;
+        public bool Ready => Stems is not null;
+    }
+
+    private readonly Deck[] _decks = [new("Stems"), new("NextStems")];
+    /// <summary>The deck of the song that plays, and the one the clock listens to; they differ for a beat after a change.</summary>
+    private Deck _deck, _heard;
+    private Deck Spare => _deck == _decks[0] ? _decks[1] : _decks[0];
+    private readonly PartyProgramme _programme;
+    private double _changed;
     private readonly AudioStreamPlayer _sting = new() { Name = "Sting", Bus = "Master", MaxPolyphony = 1 };
     private readonly PartyClock _clock = new(Score.LoopSeconds);
     private readonly PartyConductor _conductor = new(Score);
-    private readonly float[] _applied = new float[Score.Stems.Count];
     private readonly Dictionary<PartyCue, AudioStreamOggVorbis> _stings = new();
-    private AudioStreamSynchronized? _stems;
     private bool _begun, _missing, _moving;
     private float _volume;
     private double _latency;
@@ -64,13 +88,18 @@ public partial class VCardPartyMusic : Node
     /// <summary>The level that sounds now.</summary>
     public PartyLevel Level => _conductor.Level;
     /// <summary>Voices that play now: the stems count as one.</summary>
-    public int ActiveCount => (_loop.Playing ? 1 : 0) + (_sting.Playing ? 1 : 0);
+    public int ActiveCount => _decks.Count(deck => deck.Player.Playing) + (_sting.Playing ? 1 : 0);
+    /// <summary>The song that plays, by its name in the score.</summary>
+    public string Song => Score.Songs[_programme.Song];
+    /// <summary>The song a match begins with; null leaves it to chance. For checks and recordings.</summary>
+    internal static int? FirstSong { get; set; }
+    internal PartyProgramme Programme => _programme;
     public int TotalStarted { get; private set; }
     /// <summary>How many stings have been started, for checks.</summary>
     public int StingsStarted { get; private set; }
     /// <summary>The gains given to the stems, in the order of the score, for checks.</summary>
-    public IReadOnlyList<float> Gains => _applied;
-    internal AudioStreamPlayer StemsPlayer => _loop;
+    public IReadOnlyList<float> Gains => _deck.Applied;
+    internal AudioStreamPlayer StemsPlayer => _deck.Player;
     internal AudioStreamPlayer StingPlayer => _sting;
 
     /// <summary>The beat as it is heard now, at the tempo of the files.</summary>
@@ -80,17 +109,24 @@ public partial class VCardPartyMusic : Node
         {
             if (!_begun) return default;
             var beat = _clock.Heard / Score.SecondsPerBeat;
-            var (bass, energy) = Score.Strength(beat, _applied, Score.Of(_playing), _playingBeat);
+            var (bass, energy) = Score.Strength(beat, _deck.Applied, Score.Of(_playing), _playingBeat, _programme.Song);
             return new StageBeat(beat, (float)Score.Tempo, bass, energy, _conductor.Level);
         }
     }
 
     /// <summary>The place in the piece the mixer continues at with its next block; a little below zero just after the seam.</summary>
-    internal double Position => _loop.GetPlaybackPosition() - DecodedAhead;
+    internal double Position => _heard.Player.GetPlaybackPosition() - DecodedAhead;
+
+    public VCardPartyMusic()
+    {
+        _deck = _heard = _decks[0];
+        _programme = new PartyProgramme(Score, FirstSong ?? System.Random.Shared.Next(Score.Songs.Count));
+    }
 
     public override void _Ready()
     {
-        AddChild(_loop); AddChild(_sting);
+        foreach (var deck in _decks) AddChild(deck.Player);
+        AddChild(_sting);
         _last = Time.GetTicksUsec();
     }
 
@@ -105,8 +141,8 @@ public partial class VCardPartyMusic : Node
         {
             var first = !_begun; _begun = true;
             _conductor.Begin(moment.Level); _playing = PartyCue.None; _sting.Stop();
-            if (first) { _clock.Reset(); _last = Time.GetTicksUsec(); _conductor.Gains.ToArray().CopyTo(_applied, 0); }
-            Log(beat, $"starts at {moment.Level}"); _logged = moment.Level;
+            if (first) { _clock.Reset(); _last = Time.GetTicksUsec(); _conductor.Gains.ToArray().CopyTo(_deck.Applied, 0); }
+            Log(beat, $"starts at {moment.Level} with {Song}"); _logged = moment.Level;
             if (first) Reconcile();
             return;
         }
@@ -115,6 +151,9 @@ public partial class VCardPartyMusic : Node
         if (wanted != moment.Level || moment.Cue != PartyCue.None)
             Log(beat, $"asked for {moment.Level}" + (moment.Cue == PartyCue.None ? "" : $" with {moment.Cue} on beat {_conductor.CueBeat:0}"));
     }
+
+    /// <summary>Moves the clock on while nothing plays; for checks that do not want to wait two minutes for the next song.</summary>
+    internal void SkipSilently(double beats) { if (ActiveCount == 0) _clock.Tick(beats * Score.SecondsPerBeat); }
 
     /// <summary>The music's volume after every setting (0 to 1); at 0 the voices stop at once and the clock runs on.</summary>
     public void SetVolume(float volume)
@@ -126,37 +165,69 @@ public partial class VCardPartyMusic : Node
     private void Reconcile()
     {
         if (!_begun || !IsInsideTree()) return;
-        if (_volume <= 0) { if (_loop.Playing || _sting.Playing) { _loop.Stop(); _sting.Stop(); } return; }
-        _loop.VolumeDb = _sting.VolumeDb = Mathf.LinearToDb(Math.Max(.00001f, _volume));
-        if (_loop.Playing || !Load()) return;
-        ApplyGains(1);
+        if (_volume <= 0) { if (ActiveCount > 0) { foreach (var deck in _decks) deck.Player.Stop(); _sting.Stop(); } return; }
+        var level = Mathf.LinearToDb(Math.Max(.00001f, _volume));
+        foreach (var deck in _decks) deck.Player.VolumeDb = level;
+        _sting.VolumeDb = level;
+        if (_deck.Player.Playing) return;
+        // In silence the programme went on; the music comes back with the song that would be playing now.
+        if (Spare.Song == _programme.Song) _deck = Spare;
+        _heard = _deck; Spare.Player.Stop();
+        if (!Prepared(_deck, _programme.Song)) return; // asked again with every frame
+        ApplyGains(_clock.Mixed / Score.SecondsPerBeat, 1);
         AskLatency(true);
-        _loop.Play((float)_clock.Resume(_latency)); TotalStarted++;
+        _deck.Player.Play((float)_clock.Resume(_latency)); TotalStarted++;
     }
 
-    private bool Load()
+    /// <summary>True when the deck holds the song; otherwise its files are being read. False for good when one is missing: then there is no music at all.</summary>
+    private bool Prepared(Deck deck, int song)
     {
-        if (_stems is not null) return true;
         if (_missing) return false;
-        var began = Time.GetTicksUsec();
+        if (deck.Song != song)
+        {
+            Empty(deck); deck.Song = song;
+            var paths = Score.Stems.Select((name, index) => Folder + (index < Score.SongStems ? Score.Songs[song] + "/" : "") + name + ".ogg").ToArray();
+            deck.Reading = Task.Run(() => paths.Select(Read).ToArray());
+        }
+        if (_stings.Count == 0)
+            foreach (var cue in new[] { PartyCue.PointWon, PartyCue.PointLost, PartyCue.Victory, PartyCue.Defeat })
+                if (Read(Folder + Score.Of(cue)!.Name + ".ogg") is { } sting) { sting.Loop = false; _stings[cue] = sting; }
+        if (deck.Ready) return true;
+        if (deck.Reading is not { IsCompleted: true } reading) return false;
+        deck.Reading = null;
+        if (reading.IsFaulted || reading.Result.Any(stream => stream is null)) { _missing = true; Discard(reading); return false; }
         var stems = new AudioStreamSynchronized { StreamCount = Score.Stems.Count };
         for (var index = 0; index < Score.Stems.Count; index++)
         {
-            if (Read(Score.Stems[index]) is not { } stream) { _missing = true; stems.Dispose(); return false; }
-            stream.Loop = true; stream.LoopOffset = 0;
+            var stream = reading.Result[index]!; stream.Loop = true; stream.LoopOffset = 0;
             stems.SetSyncStream(index, stream);
         }
-        foreach (var cue in new[] { PartyCue.PointWon, PartyCue.PointLost, PartyCue.Victory, PartyCue.Defeat })
-            if (Read(Score.Of(cue)!.Name) is { } stream) { stream.Loop = false; _stings[cue] = stream; }
-        _stems = stems; _loop.Stream = stems;
-        Array.Fill(_applied, -1f); // every gain is written once to the new streams
-        Log(_clock.Mixed / Score.SecondsPerBeat, $"loaded in {(Time.GetTicksUsec() - began) / 1000.0:0.0} ms");
+        Array.Fill(deck.Applied, -1f); // every gain is written once to the new streams
+        deck.Stems = stems; deck.Player.Stream = stems;
+        Log(_clock.Mixed / Score.SecondsPerBeat, $"{Score.Songs[song]} is read");
         return true;
     }
 
-    private static AudioStreamOggVorbis? Read(string name)
+    private static void Empty(Deck deck)
     {
-        var path = Folder + name + ".ogg";
+        deck.Player.Stop(); deck.Player.Stream = null;
+        if (deck.Reading is { } reading) _ = reading.ContinueWith(Discard, TaskScheduler.Default); // nobody waits for these files any more
+        if (deck.Stems is { } stems)
+        {
+            var streams = Enumerable.Range(0, stems.StreamCount).Select(stems.GetSyncStream).ToArray();
+            stems.StreamCount = 0; stems.Dispose();
+            foreach (var stream in streams) stream?.Dispose();
+        }
+        deck.Stems = null; deck.Reading = null; deck.Song = -1;
+    }
+
+    private static void Discard(Task<AudioStreamOggVorbis?[]> reading)
+    {
+        if (reading.IsCompletedSuccessfully) foreach (var stream in reading.Result) stream?.Dispose();
+    }
+
+    private static AudioStreamOggVorbis? Read(string path)
+    {
         // The compressed files are shared between two matches; this match changes only its own copy of the loop flag.
         var stream = ResourceLoader.Exists(path) ? ResourceLoader.Load<AudioStreamOggVorbis>(path, cacheMode: ResourceLoader.CacheMode.Ignore) : null;
         if (stream is null) GD.PushWarning("Missing party music: " + path + " - the match goes on with the beat alone.");
@@ -167,7 +238,7 @@ public partial class VCardPartyMusic : Node
     {
         var now = Time.GetTicksUsec(); var seconds = (now - _last) / 1e6; _last = now;
         if (!_begun) return;
-        if (_loop.Playing)
+        if (_heard.Player.Playing)
         {
             AskLatency(false);
             _clock.Tick(seconds, Position, AudioServer.GetTimeSinceLastMix(), _latency);
@@ -175,28 +246,62 @@ public partial class VCardPartyMusic : Node
         else _clock.Tick(seconds);
         var beat = _clock.Mixed / Score.SecondsPerBeat;
         _conductor.Advance(beat);
-        ApplyGains(LargestStep);
+        FollowProgramme(beat);
+        if (_volume > 0 && !_deck.Player.Playing) Reconcile();
+        ApplyGains(beat, LargestStep);
         StartSting(beat);
         if (_conductor.Level != _logged) { Log(beat, $"{_logged} -> {_conductor.Level}"); _logged = _conductor.Level; }
     }
 
-    private void ApplyGains(float step)
+    /// <summary>Reads the next song in good time, starts it beside the old one and lets it take over at the seam.</summary>
+    private void FollowProgramme(double beat)
     {
-        for (var index = 0; index < _applied.Length; index++)
+        var audible = _deck.Player.Playing && _clock.Joined;
+        var next = audible && _heard == _deck && _programme.Prepare(beat) && Prepared(Spare, _programme.Next);
+        var before = _programme.Song;
+        _programme.Advance(beat, _conductor.Level, _conductor.Wanted, !_deck.Player.Playing || next); // in silence nothing has to be read
+        if (_programme.Song != before)
         {
-            var gain = _applied[index] < 0 ? _conductor.Gains[index] : Mathf.MoveToward(_applied[index], _conductor.Gains[index], step);
-            if (gain == _applied[index]) continue;
-            _applied[index] = gain;
-            _stems?.SetSyncStreamVolume(index, gain <= .0001f ? Silence : Mathf.LinearToDb(gain));
+            Log(beat, $"song {Score.Songs[before]} -> {Song}"); _changed = beat;
+            if (Spare.Player.Playing) _deck = Spare;
+            else if (audible) { _deck.Player.Stop(); Reconcile(); } // the music was switched on in the middle of the change
         }
+        else if (audible && _programme.Mixing(beat) && !Spare.Player.Playing && Spare.Ready)
+        {
+            AudioServer.Lock();
+            try { Spare.Player.Play((float)Math.Max(0, Position)); }
+            finally { AudioServer.Unlock(); }
+            TotalStarted++;
+        }
+        // The old voice is past the seam before the clock turns to the new one: both are then in the same round.
+        if (_heard == _deck || beat < _changed + 1 || !_deck.Player.Playing) return;
+        var old = _heard; _heard = _deck; Empty(old);
+    }
+
+    private void ApplyGains(double beat, float step)
+    {
+        for (var index = 0; index < Score.Stems.Count; index++)
+        {
+            var level = _conductor.Gains[index];
+            Set(_deck, index, Math.Max(level * _programme.Playing(index, beat), _programme.Added(index, beat)), step);
+            if (Spare.Ready) Set(Spare, index, level * _programme.Coming(index, beat), step);
+        }
+    }
+
+    private static void Set(Deck deck, int index, float wanted, float step)
+    {
+        var gain = deck.Applied[index] < 0 ? wanted : Mathf.MoveToward(deck.Applied[index], wanted, step);
+        if (gain == deck.Applied[index]) return;
+        deck.Applied[index] = gain;
+        deck.Stems?.SetSyncStreamVolume(index, gain <= .0001f ? Silence : Mathf.LinearToDb(gain));
     }
 
     private void StartSting(double beat)
     {
         if (_conductor.Cue == PartyCue.None || _playing == _conductor.Cue && _playingBeat == _conductor.CueBeat) return;
         var due = _conductor.CueBeat;
-        if (_loop.Playing && !_clock.Joined) return;
-        if (_loop.Playing && _stings.TryGetValue(_conductor.Cue, out var stream))
+        if (_heard.Player.Playing && !_clock.Joined) return;
+        if (_heard.Player.Playing && _stings.TryGetValue(_conductor.Cue, out var stream))
         {
             var lead = Score.Of(_conductor.Cue)!.LeadBeats * Score.SecondsPerBeat;
             _sting.Stream = stream;
@@ -246,13 +351,8 @@ public partial class VCardPartyMusic : Node
     {
         if (_moving) return;
         _begun = false;
-        foreach (var player in new[] { _loop, _sting }) { player.Stop(); player.Stream = null; }
-        if (_stems is { } stems)
-        {
-            var streams = Enumerable.Range(0, stems.StreamCount).Select(stems.GetSyncStream).ToArray();
-            stems.StreamCount = 0; stems.Dispose(); _stems = null;
-            foreach (var stream in streams) stream?.Dispose();
-        }
+        foreach (var deck in _decks) Empty(deck);
+        _sting.Stop(); _sting.Stream = null;
         foreach (var stream in _stings.Values) stream.Dispose();
         _stings.Clear();
     }

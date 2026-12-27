@@ -82,6 +82,24 @@ public partial class CardFace
         return true;
     }
 
+    /// <summary>The labels a held card shows about its effect, drawn by the last draw, for checks.</summary>
+    internal IReadOnlyList<string> RenderedVCardHints { get; private set; } = Array.Empty<string>();
+
+    /// <summary>
+    /// What the card does in one or two words, on the lowest strip of a phone's hand: the printed text lies below the
+    /// screen's edge there, so without them every card has to be held to know it. A card without an effect shows none.
+    /// </summary>
+    private void DrawVCardHints(Font font)
+    {
+        if (!InHand || !DeviceUi.IsMobile) { RenderedVCardHints = Array.Empty<string>(); return; }
+        var hints = VCardCardText.Hints(Card!.OracleText, UiLocalization.Text);
+        RenderedVCardHints = hints.Select(hint => hint.Text).ToArray();
+        if (hints.Count == 0) return;
+        const float top = 116, height = 27;
+        DrawChipRow(font, new Rect2(9, top, ReadableWidth(9, top, 222), height), 19, hints.Select(hint => (hint.Text,
+            hint.Tone switch { VCardCardText.HintTone.Gain => VCardGainFill, VCardCardText.HintTone.Attack => VCardLossFill, _ => MatchStyle.Ink }, Colors.White)).ToList());
+    }
+
     /// <summary>One or two rows of rounded chips inside the area; what does not fit ends in an explicit "…".</summary>
     private void DrawChipRow(Font font, Rect2 area, int fontSize, IReadOnlyList<(string Text, Color Fill, Color Ink)> chips)
     {
