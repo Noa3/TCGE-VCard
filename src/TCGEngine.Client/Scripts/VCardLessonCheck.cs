@@ -305,6 +305,10 @@ public partial class VCardLessonCheck : Node
                 && Engine.State.Cards.TryGet(named) is not null && Engine.State.Cards.GetDefinition(named).Id == _preferred).Take(count).ToArray();
             var bodies = Table.TableCardsOnScreen().ToDictionary(entry => entry["id"].AsInt64(), entry => entry);
             var spots = VCardEffectPresentation.SpotOptions(view, decision);
+            var first = _askedShots.Add(decision.Prompt.Split(':')[0] + decision.Options.Count);
+            var guided = Session.Current is { Kind: not VCardTutorialKind.Solve } shown && Session.Current!.AskFor(decision.Kind) is not null ? shown : null;
+            if (guided is not null) await LookAtQuestion(decision, allowed.Count, first);
+            else Check(Session.Current is not { Kind: not VCardTutorialKind.Solve }, $"question '{decision.Prompt}': the lesson says what it is for");
             foreach (var pick in picks)
             {
                 CardInstanceId? card = pick.Card;
@@ -319,13 +323,37 @@ public partial class VCardLessonCheck : Node
                 }
                 else Check(false, $"question '{decision.Prompt}': the chosen option has a body to click");
             }
-            if (_askedShots.Add(decision.Prompt.Split(':')[0] + decision.Options.Count)) await Shot("question");
+            if (first) await Shot("question-chosen");
             var confirm = Table.GetNode<Button>("Rail/Content/Buttons/Confirm");
+            if (guided is not null)
+            {
+                var body = LessonText("VCardLessonBody");
+                Check(body.Contains(Table.MainButtonCaption, StringComparison.Ordinal), $"question '{decision.Prompt}': once chosen the panel names the button to press ({body})");
+                Check(Veil.Holes.Any(hole => hole.Encloses(confirm.GetGlobalRect())), $"question '{decision.Prompt}': once chosen the main button is lit");
+                Check(!Panel.GetGlobalRect().Intersects(Table.TutorialAnchorRect("Question.Me")!.Value), $"question '{decision.Prompt}': the panel leaves the question free");
+            }
             Check(!confirm.Disabled, $"question '{decision.Prompt}': the main button can confirm the answer chosen on the table");
             await Click(confirm.GetGlobalRect().GetCenter());
             await Frames(20);
             Check(Engine.State.PendingDecisions.Count == 0 || Engine.State.PendingDecisions[0].Id != decision.Id, $"question '{decision.Prompt}': answered by pointer");
         }
+    }
+
+    /// <summary>The lesson explains the question while it is open and lights what answers it, nothing else.</summary>
+    private async Task LookAtQuestion(DecisionView decision, int answers, bool shoot)
+    {
+        var words = Session.Current!.AskFor(decision.Kind)!; var locale = VCardTutorialText.Locales.First(known => VCardTutorialText.Text(words.TitleId, known) == LessonText("VCardLessonTitle"));
+        Check(Panel.IsVisibleInTree() && LessonText("VCardLessonBody") == VCardTutorialText.Text(words.BodyId, locale), $"question '{decision.Prompt}': the lesson says what it is for ({words.TitleId})");
+        Check(answers == 1 && Veil.Visible && Veil.Holes.Count == answers, $"question '{decision.Prompt}': the one answer the lesson needs is lit ({Veil.Holes.Count} of {answers})");
+        Check(_lesson.MissingAnchors.Count == 0 && !Veil.Holes.Any(hole => hole.Intersects(Panel.GetGlobalRect())), $"question '{decision.Prompt}': the panel covers no answer");
+        Check(GetViewport().GetVisibleRect().Encloses(Panel.GetGlobalRect()), $"question '{decision.Prompt}': the panel is on screen");
+        // Lit where the answer is seen: a frame around something else beside it says "here" about the wrong thing.
+        var seen = Table.AnswerRects().Select(place => place.Seen.Grow(VCardTutorialOverlay.HoleMargin).Intersection(GetViewport().GetVisibleRect())).ToArray();
+        // The table keeps moving a little and the light follows one frame later, so a few pixels between the two are no fault.
+        var off = Veil.Holes.Zip(seen).Select(pair => Math.Max((pair.First.Position - pair.Second.Position).Length(), (pair.First.End - pair.Second.End).Length())).DefaultIfEmpty().Max();
+        Check(off <= 6, $"question '{decision.Prompt}': the light lies on the answer itself ({off:0.0} px off; {string.Join("; ", Veil.Holes)})");
+        Check(!Button("VCardLessonNext").Visible, $"question '{decision.Prompt}': no Next button beside an open question");
+        if (shoot) await Shot("question");
     }
 
     private bool _carried, _ringShot;

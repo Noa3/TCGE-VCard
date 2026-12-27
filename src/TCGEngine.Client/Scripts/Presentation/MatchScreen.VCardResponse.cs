@@ -65,8 +65,24 @@ public partial class MatchScreen
     /// chosen: it finishes the setup, and says so. Null for every other question.
     /// </summary>
     private string? VCardDecisionPrimaryKey(DecisionView decision) =>
-        VCardStageTable && _view is { Phase: "Setup" } && decision.MinSelections == 0 && _selectedOptions.Count == 0
-            ? "match.vcard.setup_done" : null;
+        !VCardStageTable ? null
+        : _view is { Phase: "Setup" } && decision.MinSelections == 0 && _selectedOptions.Count == 0 ? "match.vcard.setup_done"
+        // What the button does to the chosen cards, not only that something is confirmed. Choosing none is no discard.
+        : VCardEffectPresentation.AsksForDiscard(decision.Prompt) && (decision.MinSelections > 0 || _selectedOptions.Count > 0)
+            ? decision.MaxSelections == 1 ? "match.vcard.discard_one" : "match.vcard.discard_many"
+        : null;
+
+    /// <summary>
+    /// Why a card has to be discarded: the effect that asks for it, in the player's language. The rules' question names only the
+    /// card. Null for every other question, and when the name does not say which effect it is.
+    /// </summary>
+    private string? DiscardReason(DecisionView decision)
+    {
+        if (VCardEffectPresentation.DiscardAskedBy(decision.Prompt) is not { } name) return null;
+        var printed = _known.Values.Where(card => card.Name == name && VCardCardText.IsEffect(card.OracleText))
+            .Select(card => card.OracleText!).Distinct(StringComparer.Ordinal).Take(2).ToArray();
+        return printed.Length == 1 ? UiLocalization.Text("match.vcard.question_effect", VCardCardText.Read(printed[0], CardTextLocale)) : null;
+    }
 
     private static string ResponseHint(VCardResponseWindow window) =>
         UiLocalization.Text(window.CardNames.Count == 1 ? "match.vcard.response.hint_one" : "match.vcard.response.hint_many",

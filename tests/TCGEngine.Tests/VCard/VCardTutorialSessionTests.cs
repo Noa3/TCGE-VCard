@@ -299,7 +299,7 @@ public sealed class VCardTutorialSessionTests
     public void EveryIdTheScriptNamesResolvesInEveryShippedLanguage()
     {
         var ids = VCardLessons.All.SelectMany(lesson => lesson.TextIds()).ToList();
-        Assert.Equal(VCardLessons.All.Sum(lesson => lesson.Steps.Sum(step => 2 + (step.NextId is null ? 0 : 1) + (step.HintIds?.Count ?? 0))), ids.Count);
+        Assert.Equal(VCardLessons.All.Sum(lesson => lesson.Steps.Sum(step => 2 + (step.NextId is null ? 0 : 1) + (step.HintIds?.Count ?? 0) + 2 * step.Asks.Count)), ids.Count);
         Assert.Equal(["en", "de", "es", "ja", "zh_CN"], VCardTutorialText.Locales);
 
         foreach (var locale in VCardTutorialText.Locales)
@@ -339,16 +339,16 @@ public sealed class VCardTutorialSessionTests
     {
         // At most three sentences and about 45 words (a few more where a card name is long); the CJK languages by characters.
         foreach (var locale in VCardTutorialText.Locales)
-        foreach (var step in VCardLessons.All.SelectMany(lesson => lesson.Steps))
+        foreach (var id in VCardLessons.All.SelectMany(lesson => lesson.Steps).SelectMany(step => step.Asks.Select(ask => ask.BodyId).Prepend(step.BodyId)))
         {
-            var body = VCardTutorialText.Text(step.BodyId, locale)!;
+            var body = VCardTutorialText.Text(id, locale)!;
             var sentences = System.Text.RegularExpressions.Regex.Split(body.Trim(), @"(?<=[.!?。！？])\s*")
                 .Count(part => part.Trim().Length > 0);
-            Assert.True(sentences <= 3, $"{locale} {step.Id}: {sentences} sentences");
+            Assert.True(sentences <= 3, $"{locale} {id}: {sentences} sentences");
             if (locale is "ja" or "zh_CN")
-                Assert.True(body.Length <= 150, $"{locale} {step.Id}: {body.Length} characters");
+                Assert.True(body.Length <= 150, $"{locale} {id}: {body.Length} characters");
             else
-                Assert.True(body.Split(' ').Length <= 60, $"{locale} {step.Id}: {body.Split(' ').Length} words");
+                Assert.True(body.Split(' ').Length <= 60, $"{locale} {id}: {body.Split(' ').Length} words");
         }
     }
 

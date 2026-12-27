@@ -1,5 +1,5 @@
 {
-  "provenance": "Generated on the author's computer. No recording, melody, name or voice of a real artist was given to a model.",
+  "provenance": "The songs, the card being laid down and the build-up before a combat were generated on the author's computer. No recording, melody, name or voice of a real artist was given to a model. The other sounds are made of the recordings listed under recordings, which their authors have dedicated to the public domain.",
   "songs_model": {
     "name": "ACE Music v1 Flash",
     "by": "TimeDomain, Inc.",
@@ -12,9 +12,147 @@
     "revision": "517659da401f2702565ddafda9379efc7ccfc6ab",
     "licence": "Apache-2.0"
   },
+  "recordings": [
+    {
+      "file": "draw.wav",
+      "title": "Card draw (Cardsounds.zip: draw.wav)",
+      "author": "HaelDB",
+      "source": "https://opengameart.org/content/card-game-sounds",
+      "licence": "CC0-1.0",
+      "sha256": "55e3d04cdaacde727ccc9bf177ff2ab3ab68eca1408c4d74479db75f72bc306c"
+    },
+    {
+      "file": "place-1.ogg",
+      "title": "card-place-1 (Casino Audio)",
+      "author": "Kenney",
+      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "licence": "CC0-1.0",
+      "sha256": "d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810"
+    },
+    {
+      "file": "place-2.ogg",
+      "title": "card-place-2 (Casino Audio)",
+      "author": "Kenney",
+      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "licence": "CC0-1.0",
+      "sha256": "903d5050718595e87864dd755643b476ab1a5533080dcc2dddc72570d33ba9f8"
+    },
+    {
+      "file": "place-3.ogg",
+      "title": "card-place-3 (Casino Audio)",
+      "author": "Kenney",
+      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "licence": "CC0-1.0",
+      "sha256": "1d988631a6e5201ed1bb0d728f2e43a3ec79401258426858793598044ac95841"
+    },
+    {
+      "file": "slide-4.ogg",
+      "title": "card-slide-4 (Casino Audio)",
+      "author": "Kenney",
+      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "licence": "CC0-1.0",
+      "sha256": "b9c82bcdbe6b7d00a06e2546bd2683a9ab082ca5fd090a42882f33eddd925b7f"
+    },
+    {
+      "file": "slide-5.ogg",
+      "title": "card-slide-5 (Casino Audio)",
+      "author": "Kenney",
+      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+      "licence": "CC0-1.0",
+      "sha256": "8638ab0c17f029aded0e27a4f9b9bb9f8c621b19a6e9975e855cb40ea63e2201"
+    },
+    {
+      "file": "punch-3.wav",
+      "title": "qubodupPunch03",
+      "author": "qubodup",
+      "source": "https://opengameart.org/content/punch",
+      "licence": "CC0-1.0",
+      "sha256": "57a10e0daf549c61f4ff7799bba089f6ade9c8c0de718f63749a6406f27de48d"
+    },
+    {
+      "file": "slam-2.ogg",
+      "title": "slam_02 (100 CC0 SFX)",
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "licence": "CC0-1.0",
+      "sha256": "a81f7be947b01821b9170df068f0dd4af63fb8ee695b4043cfaf1a31fcf5c929"
+    },
+    {
+      "file": "slam-5.ogg",
+      "title": "slam_05 (100 CC0 SFX)",
+      "author": "rubberduck",
+      "source": "https://opengameart.org/content/100-cc0-sfx",
+      "licence": "CC0-1.0",
+      "sha256": "3b796f84c86ee1c2607841831345804f27f1af2537cd1fbefa37d568208e1a1d"
+    },
+    {
+      "file": "earth-2.wav",
+      "title": "Earth Spell Impact 2 (Druid Spell Impacts)",
+      "author": "lentikula",
+      "source": "https://lentikula.itch.io/druid-spell-impacts",
+      "licence": "CC0-1.0",
+      "sha256": "c8e3704eaed4f76b0418336a7da6f867299a6a00b3d74d0d98defe58a84882cb"
+    },
+    {
+      "file": "ice-4.wav",
+      "title": "Ice Spell Impact 4 (Basic Spell Impacts)",
+      "author": "lentikula",
+      "source": "https://lentikula.itch.io/freecc0-basic-spell-impacts-sfx",
+      "licence": "CC0-1.0",
+      "sha256": "9bf4c80097f7ee077adf58afb42f9dc873b6dbf50cc65eb23b5467ddb25f7a5b"
+    },
+    {
+      "file": "confetti.ogg",
+      "title": "Balloon Pop / Christmas cracker / Confetti Cannon",
+      "author": "Breviceps",
+      "source": "https://freesound.org/s/458398/",
+      "licence": "CC0-1.0",
+      "sha256": "2f94dbc5ae7ea50afab5181b678c2568a2bf683c5e85e8e83acb26fcccf416f2"
+    },
+    {
+      "file": "cheer-1.ogg",
+      "title": "cheering and clapping crowd 1",
+      "author": "AlaskaRobotics",
+      "source": "https://freesound.org/s/221568/",
+      "licence": "CC0-1.0",
+      "sha256": "b57cc41dac59fb4f426391010d404257e69dcb49b2a84b56bee8822b8ff4de51"
+    },
+    {
+      "file": "cheer-2.ogg",
+      "title": "cheering and clapping crowd 2",
+      "author": "AlaskaRobotics",
+      "source": "https://freesound.org/s/221567/",
+      "licence": "CC0-1.0",
+      "sha256": "08e5219e99085ab20293c2183f843b093cbc87aac13463d73b4a214f4f3da94f"
+    },
+    {
+      "file": "groan.ogg",
+      "title": "Group Groan 2",
+      "author": "CHallSmith",
+      "source": "https://freesound.org/s/870631/",
+      "licence": "CC0-1.0",
+      "sha256": "234c0247235f90142352c724abed525212742ef8b309775fc9775452be85552b"
+    },
+    {
+      "file": "aww.ogg",
+      "title": "aww.wav",
+      "author": "phmiller42",
+      "source": "https://freesound.org/s/124996/",
+      "licence": "CC0-1.0",
+      "sha256": "6f3b7ffe6cfffe4859c8573a220d70239bb31f311de44c23b030f12451b6226d"
+    },
+    {
+      "file": "claps.ogg",
+      "title": "Applause Concert Bar #1",
+      "author": "Joseph Sardin (BigSoundBank)",
+      "source": "https://bigsoundbank.com/applause-concert-bar-1-s2479.html",
+      "licence": "CC0-1.0",
+      "sha256": "88e0baf60427cd40b635be2cb0482344447996a506dce86cb4c24fd703101782"
+    }
+  ],
   "tools": "VCardParty (not part of this edition)",
   "stems": "htdemucs_ft (MIT); what the separation missed is kept in the music stem, so all stems together are the song",
-  "listened_by": "The author chose the first four songs (as takes of 96 seconds), the menu's song and the card sound from samples; the long versions, the six newer songs, the stings, the build-up and the other sounds have only been measured",
+  "listened_by": "The author chose the first four songs (as takes of 96 seconds), the menu's song, all card sounds and the four stings from samples; the long versions, the six newer songs and the build-up have only been measured",
   "songs": {
     "french-house": {
       "model": "ACE Music v1 Flash (int8)",
@@ -163,11 +301,11 @@
         "peak_dbfs": -6.2
       },
       "MatchPoint": {
-        "lufs": -18.7,
-        "peak_dbfs": -3.8
+        "lufs": -19.0,
+        "peak_dbfs": -4.0
       },
       "Finale": {
-        "lufs": -27.5,
+        "lufs": -28.5,
         "peak_dbfs": -9.8
       }
     },
@@ -189,12 +327,12 @@
         "peak_dbfs": -7.7
       },
       "MatchPoint": {
-        "lufs": -18.7,
-        "peak_dbfs": -5.0
+        "lufs": -19.0,
+        "peak_dbfs": -4.9
       },
       "Finale": {
-        "lufs": -27.4,
-        "peak_dbfs": -11.1
+        "lufs": -28.5,
+        "peak_dbfs": -11.0
       }
     },
     "funky-house": {
@@ -215,12 +353,12 @@
         "peak_dbfs": -5.2
       },
       "MatchPoint": {
-        "lufs": -18.7,
-        "peak_dbfs": -2.2
+        "lufs": -19.1,
+        "peak_dbfs": -2.4
       },
       "Finale": {
-        "lufs": -28.5,
-        "peak_dbfs": -8.3
+        "lufs": -29.9,
+        "peak_dbfs": -8.6
       }
     },
     "deep-house": {
@@ -241,12 +379,12 @@
         "peak_dbfs": -4.0
       },
       "MatchPoint": {
-        "lufs": -18.9,
-        "peak_dbfs": -1.8
+        "lufs": -19.0,
+        "peak_dbfs": -1.9
       },
       "Finale": {
-        "lufs": -28.7,
-        "peak_dbfs": -7.3
+        "lufs": -30.1,
+        "peak_dbfs": -7.9
       }
     },
     "brass-house": {
@@ -267,12 +405,12 @@
         "peak_dbfs": -6.6
       },
       "MatchPoint": {
-        "lufs": -18.7,
-        "peak_dbfs": -5.4
+        "lufs": -19.1,
+        "peak_dbfs": -5.6
       },
       "Finale": {
-        "lufs": -27.1,
-        "peak_dbfs": -11.4
+        "lufs": -28.1,
+        "peak_dbfs": -11.8
       }
     },
     "garden-deep-house": {
@@ -293,12 +431,12 @@
         "peak_dbfs": -6.3
       },
       "MatchPoint": {
-        "lufs": -19.1,
-        "peak_dbfs": -3.5
+        "lufs": -19.0,
+        "peak_dbfs": -4.1
       },
       "Finale": {
-        "lufs": -29.3,
-        "peak_dbfs": -11.0
+        "lufs": -31.0,
+        "peak_dbfs": -11.7
       }
     },
     "filter-house": {
@@ -319,12 +457,12 @@
         "peak_dbfs": -7.2
       },
       "MatchPoint": {
-        "lufs": -18.7,
-        "peak_dbfs": -5.6
+        "lufs": -19.0,
+        "peak_dbfs": -5.5
       },
       "Finale": {
-        "lufs": -28.9,
-        "peak_dbfs": -11.4
+        "lufs": -30.5,
+        "peak_dbfs": -12.3
       }
     },
     "piano-house": {
@@ -345,12 +483,12 @@
         "peak_dbfs": -5.5
       },
       "MatchPoint": {
-        "lufs": -18.8,
+        "lufs": -19.0,
         "peak_dbfs": -2.7
       },
       "Finale": {
-        "lufs": -28.1,
-        "peak_dbfs": -9.7
+        "lufs": -29.3,
+        "peak_dbfs": -9.6
       }
     },
     "soulful-house": {
@@ -371,12 +509,12 @@
         "peak_dbfs": -7.4
       },
       "MatchPoint": {
-        "lufs": -19.1,
-        "peak_dbfs": -5.6
+        "lufs": -19.0,
+        "peak_dbfs": -5.7
       },
       "Finale": {
-        "lufs": -29.0,
-        "peak_dbfs": -11.7
+        "lufs": -30.2,
+        "peak_dbfs": -11.6
       }
     },
     "disco-house": {
@@ -397,12 +535,12 @@
         "peak_dbfs": -7.7
       },
       "MatchPoint": {
-        "lufs": -18.8,
-        "peak_dbfs": -4.8
+        "lufs": -19.0,
+        "peak_dbfs": -4.9
       },
       "Finale": {
-        "lufs": -26.8,
-        "peak_dbfs": -10.7
+        "lufs": -27.6,
+        "peak_dbfs": -10.9
       }
     }
   },
@@ -411,11 +549,6 @@
       "sha256": "82d0c39ef65913f3de5b3323c754ebf985af36437b12f34ee5e19542521bf923",
       "bytes": 2114606,
       "seconds": 92.204
-    },
-    "Soundscape/vcard/ambience.wav": {
-      "sha256": "bb600b2be9f58ba204f7abaf6f30f3c18b2165effa15ebd672e0c4491d4fcd94",
-      "bytes": 2822444,
-      "seconds": 16.0
     },
     "Soundscape/vcard/brass-house/bass.ogg": {
       "sha256": "4cd73e096c47170bac1dc57401b99c288763d6620555aa9a86ab64ffb0b3d56a",
@@ -430,11 +563,6 @@
     "Soundscape/vcard/brass-house/music.ogg": {
       "sha256": "86e5d8b86fc9bb59f798b9b288788f2b56ad12dfc438df010dfad0bbda5aaace",
       "bytes": 5631971,
-      "seconds": 371.566
-    },
-    "Soundscape/vcard/crowd.ogg": {
-      "sha256": "94a718e7b1264d0569a8b6a1af3baa8f3ebedab6b744f26d864e647e10c5ebaf",
-      "bytes": 2802041,
       "seconds": 371.566
     },
     "Soundscape/vcard/deep-house/bass.ogg": {
@@ -453,8 +581,8 @@
       "seconds": 371.566
     },
     "Soundscape/vcard/defeat.ogg": {
-      "sha256": "0de90d245b5552fed18528ccae131282d1c5243eb6e6de9db91d0dbf80b6f10d",
-      "bytes": 134814,
+      "sha256": "1e5d13002d9c53e582229fc6e4cd63a13266fe256a8e6f7f58ace10e962e3dcd",
+      "bytes": 128434,
       "seconds": 9.192
     },
     "Soundscape/vcard/disco-house/bass.ogg": {
@@ -563,13 +691,13 @@
       "seconds": 371.566
     },
     "Soundscape/vcard/point-lost.ogg": {
-      "sha256": "66d23c8e434d1ce45d42469bcf02b5f0a74588c442767dfb2e046062a06cd125",
-      "bytes": 54450,
+      "sha256": "aac9284cc1519fa42a1b61db1b84b0455f4464b42ede4ce9c10aa8fbd7afec6b",
+      "bytes": 34632,
       "seconds": 3.87
     },
     "Soundscape/vcard/point-won.ogg": {
-      "sha256": "f89ba83ba5f4d712971dadd854cee28d67a301508d3008f302862a3b7ed57f75",
-      "bytes": 58740,
+      "sha256": "2ffc9a4471dea56859d45cabd9491f10921a07a9cda1f7618a6fa8b4b5e2e6f5",
+      "bytes": 70878,
       "seconds": 4.354
     },
     "Soundscape/vcard/riser.ogg": {
@@ -593,8 +721,8 @@
       "seconds": 371.566
     },
     "Soundscape/vcard/victory.ogg": {
-      "sha256": "24b870aefdad72222749bf5ec92b06da5e0ed8617b80e98dd5455153e0001b6f",
-      "bytes": 153812,
+      "sha256": "61fa40bbe154f018afc914b389ed1cbd18c37fb4e1978167468e9464758b43ab",
+      "bytes": 185874,
       "seconds": 10.16
     },
     "vcard/arrival-2.wav": {
@@ -613,24 +741,34 @@
       "seconds": 0.964
     },
     "vcard/attack.wav": {
-      "sha256": "0671754ad03c611de6eff9dc17a2b246b6f3b675fa977455428fc85729acc5e9",
-      "bytes": 91772,
-      "seconds": 0.52
+      "sha256": "3a40d0d9634a6fe6c61d4f229c848ee34808af50684329f021170422ebacb60f",
+      "bytes": 83796,
+      "seconds": 0.475
     },
     "vcard/block.wav": {
-      "sha256": "3645bdd4381de4a2a611c3e2989a4aa5dfccd30c41d68214d972732c83d0a930",
-      "bytes": 74132,
-      "seconds": 0.42
+      "sha256": "0ec642b0c39f714e3b627c62da3bb5d1ba99fe18b27ebb89f40b7a4f34d26322",
+      "bytes": 157972,
+      "seconds": 0.895
+    },
+    "vcard/reveal-2.wav": {
+      "sha256": "58dd43df5d4d02d7f0fb8c2f0e3ee78d4e0e95e6aaec37b2422f524171db8966",
+      "bytes": 157340,
+      "seconds": 0.892
     },
     "vcard/reveal.wav": {
-      "sha256": "54e33262f76da7ec2eeb6695b6b28f7771356db5b991af150a18ace130cf9923",
-      "bytes": 109412,
-      "seconds": 0.62
+      "sha256": "f8cb59361db73ee8481d63a94b5d13791cf801eb91128b26d996973d8ecfa27b",
+      "bytes": 146164,
+      "seconds": 0.828
+    },
+    "vcard/stack-2.wav": {
+      "sha256": "0b0e4196380f86e214a747cbac9b3ce8d371e0a9106e7058e1bb8f865c95ddf6",
+      "bytes": 194084,
+      "seconds": 1.1
     },
     "vcard/stack.wav": {
-      "sha256": "b976b8716317fb1e30632d8a5db4281fd9da785dd6534a43440bc64b8bd4fc9c",
-      "bytes": 52964,
-      "seconds": 0.3
+      "sha256": "b76c8b4296236f8d773f684f3e2a84dc7f2cee0f0352ea15ab597b59f8516e90",
+      "bytes": 187900,
+      "seconds": 1.065
     }
   },
   "long_versions": "The beginning of a take of 96 seconds is kept, token by token, up to kept_seconds; the model goes on from there to seven minutes, with the song's own seed plus the number in continued_with."

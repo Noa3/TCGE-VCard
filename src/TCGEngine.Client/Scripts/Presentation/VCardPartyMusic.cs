@@ -36,7 +36,7 @@ namespace TCGEngine.Client.Presentation;
 /// </remarks>
 public partial class VCardPartyMusic : Node
 {
-    /// <summary>The soundscape bank this music belongs to; the folder holds the stems, the stings and the hall's ambience.</summary>
+    /// <summary>The soundscape bank this music belongs to; the folder holds the stems and the stings.</summary>
     public const string Bank = "vcard";
     public const string Folder = "res://Assets/Audio/Soundscape/vcard/";
     private const string ScoreResource = "TCGEngine.Client.VCardParty.json";

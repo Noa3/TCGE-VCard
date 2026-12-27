@@ -209,4 +209,23 @@ public sealed class VCardLessonPlayTests
         // The coin's target, the discard and the Burn's target.
         Assert.Equal(3, run.Questions);
     }
+
+    [Fact]
+    public void LessonTwoExplainsEveryQuestionWhenItIsAskedAndLeavesOneAnswer()
+    {
+        var run = new VCardLessonRun(VCardLessons.Effects);
+        run.PlayThrough();
+        Assert.Empty(run.Unexplained);
+        // Each question has words of its own, and what they name is the only thing to choose: also the spot, which is no card.
+        Assert.Equal([("vcard.tutorial.fx.critAsk.title", 1), ("vcard.tutorial.fx.discardAsk.title", 1), ("vcard.tutorial.fx.burnAsk.title", 1)], run.Explained);
+    }
+
+    [Fact]
+    public void AStepLeavesTheOneOptionItsQuestionNamesWhenNoCardDoes()
+    {
+        var step = VCardLessons.Effects.Steps.Single(s => s.Id == "burnResult");
+        var options = new List<DecisionOption> { new("spot:active", "Opponent's Active Spot (Buffpup)"), new("spot:backstage:0", "Opponent's Backstage Spot 1 (empty)") };
+        Assert.Equal(["spot:active"], VCardTutorial.AllowedOptions(step, options, _ => null).Select(option => option.Id));
+        Assert.Equal(2, VCardTutorial.AllowedOptions(VCardLessons.Effects.Steps[0], options, _ => null).Count);
+    }
 }

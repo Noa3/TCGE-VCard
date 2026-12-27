@@ -241,6 +241,16 @@ public partial class VCardLessonScreen : Control
     /// <summary>True while a card effect waits for the learner's answer.</summary>
     public bool LearnerAsked => _engine is { } engine && VCardLessonTurns.Next(engine, _learner, _opponent) == VCardLessonMove.LearnerAnswers;
 
+    /// <summary>
+    /// What the lesson says about the question the learner is asked now, and whether the answer is already chosen. Null while nothing
+    /// is asked and for a question the script has no words for (free play, the puzzle): the table then asks alone.
+    /// </summary>
+    public (VCardTutorialAsk Words, bool Chosen)? Asking =>
+        !_freePlay && _session?.Current is { } step && LearnerAsked && _match is not null
+        && step.AskFor(_engine!.State.PendingDecisions[0].Kind) is { } words ? (words, _match.AnswerChosen) : null;
+
+    private (VCardTutorialAsk Words, bool Chosen)? _asking;
+
     /// <summary>A Reinforcement window nobody asks about passes by itself; only a step that waits for a Support keeps it open.</summary>
     private bool AutoWindows(VCardTutorialSession session) =>
         !_freePlay && !session.IsComplete && session.Current is not { Kind: VCardTutorialKind.Act, ExpectsAction: "PlayCardAction:Support" };
@@ -379,7 +389,10 @@ public partial class VCardLessonScreen : Control
         _skip.Visible = !_freePlay && !session.IsComplete && !stuck;
         _back.Visible = !_freePlay && step is { Kind: VCardTutorialKind.Read } && session.Index > 0
             && Lesson.Steps[session.Index - 1].Kind == VCardTutorialKind.Read;
-        _next.Visible = !stuck && !_freePlay && step is { Kind: VCardTutorialKind.Read };
+        // A question comes before the page it belongs to: it is answered on the table, not with the page's button.
+        _asking = stuck ? null : Asking;
+        _next.Visible = !stuck && !_freePlay && _asking is null && step is { Kind: VCardTutorialKind.Read };
+        _back.Visible &= _asking is null;
         // A page that begins something says so on its button.
         var own = step?.NextId is { } caption ? VCardTutorialText.Text(caption, Locale) ?? VCardTutorialText.Text(caption) : null;
         _next.AutoTranslateMode = own is null ? AutoTranslateModeEnum.Inherit : AutoTranslateModeEnum.Disabled;
@@ -428,11 +441,14 @@ public partial class VCardLessonScreen : Control
         else
         {
             _progress.Text = UiLocalization.Text("lesson.vcard.progress", session.Index + 1, Lesson.Steps.Count);
-            _title.Text = VCardTutorialText.Text(step.TitleId, Locale) ?? VCardTutorialText.Text(step.TitleId) ?? step.Id;
-            var said = puzzle && _hintsShown > 0 ? hints[_hintsShown - 1] : step.BodyId;
-            _body.Text = VCardTutorialText.Text(said, Locale) ?? VCardTutorialText.Text(said) ?? "";
+            var heading = _asking?.Words.TitleId ?? step.TitleId;
+            _title.Text = VCardTutorialText.Text(heading, Locale) ?? VCardTutorialText.Text(heading) ?? step.Id;
+            var said = _asking?.Words.BodyId ?? (puzzle && _hintsShown > 0 ? hints[_hintsShown - 1] : step.BodyId);
+            // The second half of an answer is a button somewhere else: the panel names it once the choice is made.
+            _body.Text = _asking is { Chosen: true } ? UiLocalization.Text("lesson.vcard.ask_confirm", _match!.MainButtonCaption)
+                : VCardTutorialText.Text(said, Locale) ?? VCardTutorialText.Text(said) ?? "";
             _rule.Text = UiLocalization.Text("lesson.vcard.rule", step.Rule);
-            _rule.Visible = true;
+            _rule.Visible = _asking is null;
             if (step.Kind == VCardTutorialKind.Event && engine.State.PriorityPlayer == _opponent)
                 _hint.Text = UiLocalization.Text("lesson.vcard.waiting");
             else if (_hint.Text == UiLocalization.Text("lesson.vcard.waiting"))
@@ -485,11 +501,29 @@ public partial class VCardLessonScreen : Control
             return;
         }
         // A question a card effect asks the learner is answered on the table: its cards (hand and stage), its spots
-        // and the side list with the main button, which shows the question. No step may cover any of them, so the
-        // veil and the panel step aside until it is answered, and come back where the step had them.
+        // and the side list with the main button, which shows the question. The lesson explains it there and then and
+        // lights what answers it; a question it has no words for gets the whole table until it is answered.
         var asked = LearnerAsked;
-        _panel.Visible = !asked;
+        if (Asking != _asking) { RefreshText(); size = (_panel.GetCombinedMinimumSize() * _panel.Scale).Ceil() + Vector2.One; }
+        _panel.Visible = !asked || _asking is not null;
         _match.ReadingKeepOut = null;
+        if (asked && _asking is { } asking)
+        {
+            PointAt(false, false);
+            // First the card or the spot, then the button that sends it; what was chosen stays lit and can be taken back.
+            const string answer = "Answer.", question = "Question.Me";
+            var answers = _match.AnswerRects(); var rail = _match.TutorialAnchorRect(question);
+            var guide = step! with
+            {
+                Kind = VCardTutorialKind.Act,
+                Anchors = [.. Enumerable.Range(0, answers.Count).Select(index => answer + index), .. asking.Chosen || answers.Count == 0 ? new[] { question } : []],
+            };
+            ShowPlan(VCardTutorialOverlay.Plan(guide, anchor => anchor == question ? rail is { } side ? FromRect(side) : null : FromRect(answers[int.Parse(anchor[answer.Length..], System.Globalization.CultureInfo.InvariantCulture)].Seen),
+                bounds, (size.X, size.Y), (rail ?? clear) is { } beside ? FromRect(beside) : null,
+                    above: answers.Any(place => place.Reach != place.Seen)),
+                [.. answers.Select(place => place.Reach), .. new[] { rail }.OfType<Rect2>()]);
+            return;
+        }
         if (asked)
         {
             PointAt(false, false);
@@ -523,26 +557,34 @@ public partial class VCardLessonScreen : Control
             _match.TutorialAnchorRect(VCardTutorial.Resolve(anchor, _learner, _opponent)) is { } rect
                 ? new VCardRect(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y)
                 : null, bounds, (size.X, size.Y), clear is { } occupied ? FromRect(occupied) : null);
+        ShowPlan(plan);
+
         static VCardRect FromRect(Rect2 rect) => new(rect.Position.X, rect.Position.Y, rect.Size.X, rect.Size.Y);
         static Rect2 ToRect(VCardRect rect) => new(rect.X, rect.Y, rect.Width, rect.Height);
-        _veil.Show(plan.Holes.Select(ToRect).ToArray(), plan.ClickThrough.Select(ToRect).ToArray(), dim: true, _match.DraggedCardRect, _match.ReadingRect);
-        // The panel is placed when a step appears (or the window changes), not every frame: a hovered hand card
-        // lifts, the lit hand grows, and a panel that followed it jumped away from the pointer on its way to the
-        // Next button (measured in the lesson check: the click landed beside the button it was aimed at).
-        // It moves again only when it would now cover a lit area (a card played from the hand re-centres it).
-        var placement = Placement;
-        var drawn = _panel.Size * _panel.Scale;
-        var current = new VCardRect(_panel.Position.X, _panel.Position.Y, drawn.X, drawn.Y);
-        if (!moved && (_panelPlacement != placement || drawn.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current))
-            || clear is { } dock && FromRect(dock) is var progress && progress.Overlaps(current) && !progress.Overlaps(plan.Panel)))
+
+        // usable: areas that take clicks although they are not lit, as the side list with the open question.
+        void ShowPlan(VCardOverlayPlan plan, params Rect2[] usable)
         {
-            _panelPlacement = placement;
-            _placedHeight = drawn.Y;
-            _panel.Position = new Vector2(plan.Panel.X, plan.Panel.Y);
+            _veil.Show(plan.Holes.Select(ToRect).ToArray(), plan.ClickThrough.Select(ToRect).Concat(usable).ToArray(),
+                dim: true, _match!.DraggedCardRect, _match.ReadingRect);
+            // The panel is placed when a step appears (or the window changes), not every frame: a hovered hand card
+            // lifts, the lit hand grows, and a panel that followed it jumped away from the pointer on its way to the
+            // Next button (measured in the lesson check: the click landed beside the button it was aimed at).
+            // It moves again only when it would now cover a lit area (a card played from the hand re-centres it).
+            var placement = Placement;
+            var drawn = _panel.Size * _panel.Scale;
+            var current = new VCardRect(_panel.Position.X, _panel.Position.Y, drawn.X, drawn.Y);
+            if (!moved && (_panelPlacement != placement || drawn.Y > _placedHeight + 1 || plan.Holes.Any(hole => hole.Overlaps(current))
+                || clear is { } dock && FromRect(dock) is var progress && progress.Overlaps(current) && !progress.Overlaps(plan.Panel)))
+            {
+                _panelPlacement = placement;
+                _placedHeight = drawn.Y;
+                _panel.Position = new Vector2(plan.Panel.X, plan.Panel.Y);
+            }
+            // The card being read stands beside this panel, not under it.
+            _match.ReadingKeepOut = _panel.GetGlobalRect();
+            MissingAnchors = plan.MissingAnchors;
         }
-        // The card being read stands beside this panel, not under it.
-        _match.ReadingKeepOut = _panel.GetGlobalRect();
-        MissingAnchors = plan.MissingAnchors;
     }
 
     /// <summary>Points at the points themselves while a page speaks about them. Asked every frame, told only on a change.</summary>
@@ -554,8 +596,8 @@ public partial class VCardLessonScreen : Control
     }
     private (bool Mine, bool Theirs)? _pointed;
 
-    private (int Index, Vector2 Size, bool FreePlay, bool Over) Placement => (_session?.Index ?? 0, GetViewportRect().Size, _freePlay, FreePlayOver);
-    private (int Index, Vector2 Size, bool FreePlay, bool Over)? _panelPlacement, _movedFor;
+    private (int Index, Vector2 Size, bool FreePlay, bool Over, string? Ask) Placement => (_session?.Index ?? 0, GetViewportRect().Size, _freePlay, FreePlayOver, _asking?.Words.TitleId);
+    private (int Index, Vector2 Size, bool FreePlay, bool Over, string? Ask)? _panelPlacement, _movedFor;
     private float _placedHeight;
 
     /// <summary>Anchors the table could not place for the current step; read by checks.</summary>

@@ -313,7 +313,8 @@ public partial class MatchMenu : Control
         VolumeRow("MasterVolume", "match.menu.volume", _preferences.Volume, (p, v) => p with { Volume = v });
         VolumeRow("EffectsVolume", "match.menu.effects", _preferences.EffectsVolume, (p, v) => p with { EffectsVolume = v });
         VolumeRow("MusicVolume", "match.menu.music", _preferences.MusicVolume, (p, v) => p with { MusicVolume = v });
-        VolumeRow("AmbienceVolume", "match.menu.ambience", _preferences.AmbienceVolume, (p, v) => p with { AmbienceVolume = v });
+        // An edition whose game brings its own table has no background noise under its music, so there is nothing to set.
+        if (UiLook.Edition?.DefaultTable is null) VolumeRow("AmbienceVolume", "match.menu.ambience", _preferences.AmbienceVolume, (p, v) => p with { AmbienceVolume = v });
         var mute = Toggle("Mute", _preferences.Muted); Row(settings, "match.menu.mute", mute);
         mute.Toggled += value => Update(mute, p => p with { Muted = value });
         Button(settings, "TestSound", "match.menu.test_sound", PlayTestSound);

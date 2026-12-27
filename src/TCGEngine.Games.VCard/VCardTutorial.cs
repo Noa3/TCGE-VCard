@@ -87,7 +87,24 @@ public sealed record VCardTutorialStep(
     IReadOnlyList<string>? AnswerCards = null,
     VCardTutorialUntil Until = VCardTutorialUntil.Combat,
     string? NextId = null,
-    IReadOnlyList<string>? HintIds = null);
+    IReadOnlyList<string>? HintIds = null)
+{
+    /// <summary>What the lesson says while a card effect asks the learner something and this step is shown; empty when nothing is asked.</summary>
+    public IReadOnlyList<VCardTutorialAsk> Asks { get; init; } = [];
+
+    /// <summary>The words for a question of this kind, or null.</summary>
+    public VCardTutorialAsk? AskFor(DecisionKind kind) => Asks.FirstOrDefault(ask => ask.Kind == kind);
+}
+
+/// <summary>
+/// One question of a card effect inside a lesson: what it is for and what to choose. A question comes when the learner has already
+/// acted, so its words belong beside the question and not into the page before it.
+/// </summary>
+/// <param name="Kind">The kind of question; the questions of one step are told apart by it.</param>
+/// <param name="TitleId">Localization id for the heading.</param>
+/// <param name="BodyId">Localization id for what to choose, and why.</param>
+/// <param name="OptionId">For an answer that is no card: the one option the lesson leaves, as <c>spot:active</c>.</param>
+public sealed record VCardTutorialAsk(DecisionKind Kind, string TitleId, string BodyId, string? OptionId = null);
 
 /// <summary>
 /// The in-game tutorial's content, as data rather than as a scene.
@@ -385,7 +402,8 @@ public static class VCardTutorial
 
     /// <summary>
     /// The options of a question the learner may be offered while <paramref name="step"/> is shown: those that name one of the
-    /// step's <see cref="VCardTutorialStep.AnswerCards"/>, or all of them when the step names none or no option matches.
+    /// step's <see cref="VCardTutorialStep.AnswerCards"/> or are the <see cref="VCardTutorialAsk.OptionId"/> of one of its questions,
+    /// or all of them when no option matches.
     /// </summary>
     /// <param name="step">The step being shown, or null (free play).</param>
     /// <param name="options">The question's own options.</param>
@@ -393,12 +411,14 @@ public static class VCardTutorial
     public static IReadOnlyList<DecisionOption> AllowedOptions(
         VCardTutorialStep? step, IReadOnlyList<DecisionOption> options, Func<CardInstanceId, string?> definitionOf)
     {
-        if (step?.AnswerCards is not { Count: > 0 } wanted)
+        if (step is null)
             return options;
 
         var kept = options
-            .Where(option => option.Card is { } card && definitionOf(card) is { } id && wanted.Contains(id, StringComparer.Ordinal))
+            .Where(option => option.Card is { } card && step.AnswerCards is { } wanted && definitionOf(card) is { } id && wanted.Contains(id, StringComparer.Ordinal))
             .ToList();
+        if (kept.Count == 0)
+            kept = options.Where(option => step.Asks.Any(ask => ask.OptionId is { } id && string.Equals(id, option.Id, StringComparison.Ordinal))).ToList();
         return kept.Count == 0 ? options : kept;
     }
 
@@ -417,6 +437,7 @@ public static class VCardTutorial
 
     /// <summary>The ids of any script: headings, texts, captions of its own and hints.</summary>
     public static IReadOnlyList<string> TextIds(IReadOnlyList<VCardTutorialStep> steps) =>
-        steps.SelectMany(step => new[] { step.TitleId, step.BodyId, step.NextId }.Concat(step.HintIds ?? []))
+        steps.SelectMany(step => new[] { step.TitleId, step.BodyId, step.NextId }.Concat(step.HintIds ?? [])
+                .Concat(step.Asks.SelectMany(ask => new[] { ask.TitleId, ask.BodyId })))
             .OfType<string>().Distinct(StringComparer.Ordinal).ToList();
 }

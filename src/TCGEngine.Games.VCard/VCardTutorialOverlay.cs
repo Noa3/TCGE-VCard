@@ -32,6 +32,17 @@ public readonly record struct VCardRect(float X, float Y, float Width, float Hei
         return new VCardRect(x, y, width, height);
     }
 
+    /// <summary>
+    /// The part of the rectangle inside <paramref name="bounds"/>. Unlike <see cref="ClampTo"/> it stays where the thing is: a hand
+    /// card that hangs over the edge is lit and clicked where it is seen, not a hidden part's height above it.
+    /// </summary>
+    public VCardRect CropTo(VCardRect bounds)
+    {
+        if (!Overlaps(bounds)) return ClampTo(bounds);
+        var x = Math.Max(X, bounds.X); var y = Math.Max(Y, bounds.Y);
+        return new VCardRect(x, y, Math.Min(Right, bounds.Right) - x, Math.Min(Bottom, bounds.Bottom) - y);
+    }
+
     /// <summary>True when the rectangle lies inside <paramref name="bounds"/>.</summary>
     public bool IsInside(VCardRect bounds) =>
         X >= bounds.X && Y >= bounds.Y && Right <= bounds.Right && Bottom <= bounds.Bottom;
@@ -96,12 +107,14 @@ public static class VCardTutorialOverlay
     /// <param name="viewport">The usable area.</param>
     /// <param name="panelSize">How much room the explanation needs.</param>
     /// <param name="keepClear">Something else on the screen the panel leaves free while there is another place for it.</param>
+    /// <param name="above">Try the place above the lit areas first: a hand card is read beside it, and what is read needs a side.</param>
     public static VCardOverlayPlan Plan(
         VCardTutorialStep step,
         Func<string, VCardRect?> rectOf,
         VCardRect viewport,
         (float Width, float Height) panelSize,
-        VCardRect? keepClear = null)
+        VCardRect? keepClear = null,
+        bool above = false)
     {
         ArgumentNullException.ThrowIfNull(step);
         ArgumentNullException.ThrowIfNull(rectOf);
@@ -114,13 +127,13 @@ public static class VCardTutorialOverlay
         foreach (var anchor in step.Anchors)
         {
             if (rectOf(anchor) is { } rect)
-                lit.Add((anchor, rect.Inflate(HoleMargin).ClampTo(viewport)));
+                lit.Add((anchor, rect.Inflate(HoleMargin).CropTo(viewport)));
             else
                 missing.Add(anchor);
         }
 
         var holes = lit.Select(entry => entry.Rect).ToList();
-        var panel = PlacePanel(viewport, holes, panelSize, keepClear);
+        var panel = PlacePanel(viewport, holes, panelSize, keepClear, above);
 
         // A Read step lets nothing through: it is a page. An Act or Event step lets input through every lit
         // area and nowhere else. A first version passed only the anchor that proves the act happened - the
@@ -149,7 +162,8 @@ public static class VCardTutorialOverlay
         VCardRect viewport,
         IReadOnlyList<VCardRect> holes,
         (float Width, float Height) panelSize,
-        VCardRect? keepClear)
+        VCardRect? keepClear,
+        bool above)
     {
         var width = Math.Min(panelSize.Width, viewport.Width);
         var height = Math.Min(panelSize.Height, viewport.Height);
@@ -170,6 +184,7 @@ public static class VCardTutorialOverlay
             new(lit.X, lit.Bottom + PanelGap, width, height),
             new(lit.X, lit.Y - PanelGap - height, width, height),
         ];
+        if (above) candidates = [candidates[3], .. candidates[..3]];
 
         // A step that lights things all over the table (the waiting combat step: both Active Spots, the score
         // and the button that ends the turn) leaves no free band beside its bounding box. The panel then takes

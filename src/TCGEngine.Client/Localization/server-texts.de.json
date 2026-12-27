@@ -411,7 +411,7 @@
   "{0} discards the attached {1} and {2}.": "{0} wirft die angelegten Karten {1} und {2} ab.",
   "{0} discards the attached {1}, {2} and {3}.": "{0} wirft die angelegten Karten {1}, {2} und {3} ab.",
   "{0} discards the attached {1}.": "{0} wirft die angelegte Karte {1} ab.",
-  "{0} discards the revealed {1} from {2}'s deck.": "{0} legt die aufgedeckte Karte {1} aus dem Deck von {2} ab.",
+  "{0} discards the revealed {1} from {2}'s deck.": "{0} wirft die aufgedeckte Karte {1} aus dem Deck von {2} ab.",
   "{0} discards three cards to draw two.": "{0} wirft drei Karten ab, um zwei zu ziehen.",
   "{0} discards {1} card(s) and draws as many.": "{0} wirft {1} Karte(n) ab und zieht ebenso viele.",
   "{0} discards {1} from their hand to play {2}.": "{0} wirft {1} aus der eigenen Hand ab, um {2} auszuspielen.",

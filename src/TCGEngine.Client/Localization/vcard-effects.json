@@ -72,7 +72,7 @@
   "zh_CN": "所有至少有一个Ally的VT各+1 PL。"
  },
  "+1 PL to an adjacent VT of a different Element. Erupt: Reveal the top 3 cards of your Opp's deck. Discard 1 of them, put 1 on the bottom of their deck, add the last 1 to their hand.": {
-  "de": "+1 PL für einen benachbarten VT mit anderem Element. Erupt: Decke die obersten 3 Karten des gegnerischen Decks auf. Dein Gegner legt 1 davon ab, legt 1 unter sein Deck und nimmt die letzte 1 auf die Hand.",
+  "de": "+1 PL für einen benachbarten VT mit anderem Element. Erupt: Decke die obersten 3 Karten des gegnerischen Decks auf. Dein Gegner wirft 1 davon ab, legt 1 unter sein Deck und nimmt die letzte 1 auf die Hand.",
   "es": "+1 PL a un VT adyacente de otro elemento. Erupt: revela las 3 cartas superiores del mazo de tu oponente. Descarta 1 de ellas, pon 1 abajo de su mazo y añade la última (1) a su mano.",
   "ja": "属性が異なる隣接するVT1体に+1 PL。Erupt: 相手のデッキの上から3枚を公開する。そのうち1枚を捨て、1枚をそのデッキの一番下に置き、残りの1枚をその手札に加える。",
   "zh_CN": "相邻的1个不同属性的VT +1 PL。Erupt: 翻开对手套牌顶的3张牌。弃置其中1张，将1张放到其套牌底，最后一张加入其手牌。"
@@ -90,7 +90,7 @@
   "zh_CN": "你的后台每有一个有Tide的水VT，此VT +1 PL。"
  },
  "+1 PL to this VT if it matches the element of the Active World. You may discard 1 card from your hand. If you do, a Backstage VT you control Corrupts your Mascot.": {
-  "de": "+1 PL für diesen VT, wenn er das Element der aktiven World hat. Du darfst 1 Karte aus deiner Hand ablegen. Tust du das, wendet einer deiner Backstage-VTs Corrupt auf dein Maskottchen an.",
+  "de": "+1 PL für diesen VT, wenn er das Element der aktiven World hat. Du darfst 1 Karte aus deiner Hand abwerfen. Tust du das, wendet einer deiner Backstage-VTs Corrupt auf dein Maskottchen an.",
   "es": "+1 PL a este VT si coincide con el elemento del Mundo activo. Puedes descartar 1 carta de tu mano. Si lo haces, un VT de Backstage que controlas aplica Corrupt a tu Mascota.",
   "ja": "このVTがアクティブなワールドと同じ属性なら、このVTに+1 PL。手札を1枚捨ててもよい。そうしたら、自分のバックステージのVT1体が自分のマスコットをCorruptする。",
   "zh_CN": "如果此VT与当前世界的属性相同，此VT +1 PL。你可以弃置1张手牌。若你这样做，你控制的一个后台VT Corrupt 你的吉祥物。"
@@ -132,7 +132,7 @@
   "zh_CN": "+1 PL。Lock: 如果Cyanide-Chan附着在此VT上，抽1张牌。"
  },
  "+1 PL. Lock: If Happiness-Chan is attached to this VT, discard the top card of your Opp's deck.": {
-  "de": "+1 PL. Lock: Ist Happiness-Chan an diesem VT angelegt, lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "+1 PL. Lock: Ist Happiness-Chan an diesem VT angelegt, wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "+1 PL. Lock: si Happiness-Chan está unida a este VT, descarta la carta superior del mazo de tu oponente.",
   "ja": "+1 PL。Lock: Happiness-ChanがこのVTに付いているなら、相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "+1 PL。Lock: 如果Happiness-Chan附着在此VT上，弃置对手套牌顶的一张牌。"
@@ -144,13 +144,13 @@
   "zh_CN": "+1 PL。Lock: 如果你的分数比对手少，一个后台VT +1 PL。"
  },
  "+1 PL. While attached to your Active VT, it cannot move or swap. Lock: You may discard another Ally attached to this VT, +1 PL to this VT.": {
-  "de": "+1 PL. Solange er an deinem aktiven VT angelegt ist, kann dieser VT sich nicht bewegen oder tauschen. Lock: Du darfst einen anderen an diesem VT angelegten Ally ablegen, dann +1 PL für diesen VT.",
+  "de": "+1 PL. Solange er an deinem aktiven VT angelegt ist, kann dieser VT sich nicht bewegen oder tauschen. Lock: Du darfst einen anderen an diesem VT angelegten Ally abwerfen, dann +1 PL für diesen VT.",
   "es": "+1 PL. Mientras esté unida a tu VT activo, este no puede moverse ni intercambiarse. Lock: puedes descartar otro Ally unido a este VT para dar +1 PL a este VT.",
   "ja": "+1 PL。自分のアクティブVTに付いている間、そのVTは移動も入れ替えもできない。Lock: このVTに付いている別のAllyを捨ててもよい。このVTに+1 PL。",
   "zh_CN": "+1 PL。附着在你的主场VT上时，它不能移动或交换。Lock: 你可以弃置附着在此VT上的另一个Ally，此VT +1 PL。"
  },
  "-1 PL to 2 Opp's VT's. Discard a card from your hand and the top of your deck.": {
-  "de": "-1 PL für 2 gegnerische VTs. Lege eine Karte aus deiner Hand und die oberste Karte deines Decks ab.",
+  "de": "-1 PL für 2 gegnerische VTs. Wirf eine Karte aus deiner Hand und die oberste Karte deines Decks ab.",
   "es": "-1 PL a 2 VT de tu oponente. Descarta una carta de tu mano y la carta superior de tu mazo.",
   "ja": "相手のVT2体に-1 PL。手札から1枚、自分のデッキの一番上から1枚を捨てる。",
   "zh_CN": "对手的2个VT各-1 PL。从你的手牌弃置一张牌，并弃置你套牌顶的一张牌。"
@@ -180,7 +180,7 @@
   "zh_CN": "与同属性VT相邻的VT各-1 PL。Generate(1)。"
  },
  "-1 PL to VT’s that are affected by a status effect. You may Invoke(1): Discard the top card of your Opp’s deck. If the discarded card is a Support, draw 2 cards.": {
-  "de": "-1 PL für VTs, auf die ein Statuseffekt wirkt. Du darfst Invoke(1): Lege die oberste Karte des gegnerischen Decks ab. Ist die abgelegte Karte ein Support, ziehe 2 Karten.",
+  "de": "-1 PL für VTs, auf die ein Statuseffekt wirkt. Du darfst Invoke(1): Wirf die oberste Karte des gegnerischen Decks ab. Ist die abgeworfene Karte ein Support, ziehe 2 Karten.",
   "es": "-1 PL a los VT afectados por un efecto de estado. Puedes pagar Invoke(1): descarta la carta superior del mazo de tu oponente. Si la carta descartada es un Apoyo, roba 2 cartas.",
   "ja": "状態効果を受けているVTすべてに-1 PL。Invoke(1)してもよい: 相手のデッキの一番上のカードを捨てる。捨てたカードがサポートなら、カードを2枚引く。",
   "zh_CN": "受状态效果影响的VT各-1 PL。你可以Invoke(1): 弃置对手套牌顶的一张牌。如果被弃置的牌是支援，抽2张牌。"
@@ -198,7 +198,7 @@
   "zh_CN": "一个后台VT -1 PL。Crit: 从你的套牌中搜寻一张PL9的VT。"
  },
  "-1 PL to a VT you control with no attached Allies, Generate(1). You may discard the top card of your deck. If you do, Submerge an Opp's VT.": {
-  "de": "-1 PL für einen deiner VTs ohne angelegte Allies, Generate(1). Du darfst die oberste Karte deines Decks ablegen. Tust du das, wende Submerge auf einen gegnerischen VT an.",
+  "de": "-1 PL für einen deiner VTs ohne angelegte Allies, Generate(1). Du darfst die oberste Karte deines Decks abwerfen. Tust du das, wende Submerge auf einen gegnerischen VT an.",
   "es": "-1 PL a un VT que controlas sin Allies unidos. Generate(1). Puedes descartar la carta superior de tu mazo. Si lo haces, aplica Submerge a un VT de tu oponente.",
   "ja": "Allyが付いていない自分のVT1体に-1 PL、Generate(1)。自分のデッキの一番上のカードを捨ててもよい。そうしたら、相手のVT1体をSubmergeする。",
   "zh_CN": "你控制的一个没有附着Ally的VT -1 PL，Generate(1)。你可以弃置你套牌顶的一张牌。若你这样做，Submerge 对手的一个VT。"
@@ -228,13 +228,13 @@
   "zh_CN": "一个VT -1 PL。如果该VT的PL少于9，Bless 你控制的一个VT。"
  },
  "-1 PL to a VT. If you discarded the Active World this turn, -1 PL to a VT. If you discarded a card from your Opp's deck this turn, -1 PL to a VT.": {
-  "de": "-1 PL für einen VT. Hast du in diesem Zug die aktive World abgelegt, -1 PL für einen VT. Hast du in diesem Zug eine Karte aus dem Deck deines Gegners abgelegt, -1 PL für einen VT.",
+  "de": "-1 PL für einen VT. Hast du in diesem Zug die aktive World abgeworfen, -1 PL für einen VT. Hast du in diesem Zug eine Karte aus dem Deck deines Gegners abgeworfen, -1 PL für einen VT.",
   "es": "-1 PL a un VT. Si este turno descartaste el Mundo activo, -1 PL a un VT. Si este turno descartaste una carta del mazo de tu oponente, -1 PL a un VT.",
   "ja": "VT1体に-1 PL。今ターンにアクティブなワールドを捨てていたなら、VT1体に-1 PL。今ターンに相手のデッキからカードを捨てていたなら、VT1体に-1 PL。",
   "zh_CN": "一个VT -1 PL。如果你本回合弃置过当前世界，一个VT -1 PL。如果你本回合弃置过对手套牌中的牌，一个VT -1 PL。"
  },
  "-1 PL to a different Backstage VT you control, discard a VT adjacent to that VT. Generate(1).": {
-  "de": "-1 PL für einen anderen deiner Backstage-VTs, lege einen VT neben diesem VT ab. Generate(1).",
+  "de": "-1 PL für einen anderen deiner Backstage-VTs, wirf einen VT neben diesem VT ab. Generate(1).",
   "es": "-1 PL a otro VT de Backstage que controlas y descarta un VT adyacente a ese VT. Generate(1).",
   "ja": "自分の別のバックステージのVT1体に-1 PL、そのVTに隣接するVT1体を捨てる。Generate(1)。",
   "zh_CN": "你控制的另一个后台VT -1 PL，弃置与该VT相邻的一个VT。Generate(1)。"
@@ -342,13 +342,13 @@
   "zh_CN": "玩家锁定卡牌后，其对手可以将其控制的一个VT移到空位置。"
  },
  "After a player evolves a VT, their Opp. discards 1 card from the top of their deck.": {
-  "de": "Nachdem ein Spieler einen VT entwickelt hat, legt sein Gegner 1 Karte von oben von seinem Deck ab.",
+  "de": "Nachdem ein Spieler einen VT entwickelt hat, wirft sein Gegner 1 Karte von oben von seinem Deck ab.",
   "es": "Después de que un jugador evolucione un VT, su oponente descarta 1 carta de la parte superior de su mazo.",
   "ja": "プレイヤーがVTを進化させた後、その相手は自分のデッキの一番上から1枚を捨てる。",
   "zh_CN": "玩家使VT进化后，其对手弃置自己套牌顶的1张牌。"
  },
  "After a player plays a Mascot, their Opp. may search their deck for a PL8 VT. If they do, that player discards 1 card from their hand.": {
-  "de": "Nachdem ein Spieler ein Maskottchen gespielt hat, darf sein Gegner sein Deck nach einem VT mit PL 8 durchsuchen. Tut er das, legt dieser Spieler 1 Karte aus seiner Hand ab.",
+  "de": "Nachdem ein Spieler ein Maskottchen gespielt hat, darf sein Gegner sein Deck nach einem VT mit PL 8 durchsuchen. Tut er das, wirft dieser Spieler 1 Karte aus seiner Hand ab.",
   "es": "Después de que un jugador juegue una Mascota, su oponente puede buscar un VT de PL8 en su mazo. Si lo hace, ese jugador descarta 1 carta de su mano.",
   "ja": "プレイヤーがマスコットをプレイした後、その相手は自分のデッキからPL8のVTを探してもよい。そうしたなら、そのプレイヤーは手札を1枚捨てる。",
   "zh_CN": "玩家打出吉祥物后，其对手可以从自己的套牌中搜寻1张PL8的VT。若这样做，该玩家弃置一张手牌。"
@@ -366,7 +366,7 @@
   "zh_CN": "战斗后，对手的一个后台VT -2 PL。"
  },
  "After combat, each player may choose one Ally to discard from an Opp's VT.": {
-  "de": "Nach dem Kampf darf jeder Spieler einen Ally wählen, der von einem VT seines Gegners abgelegt wird.",
+  "de": "Nach dem Kampf darf jeder Spieler einen Ally wählen, der von einem VT seines Gegners abgeworfen wird.",
   "es": "Después del combate, cada jugador puede elegir un Ally para descartar de un VT de su oponente.",
   "ja": "戦闘の後、各プレイヤーは相手のVTに付いているAllyを1枚選んで捨ててもよい。",
   "zh_CN": "战斗后，每位玩家可以选择弃置对手的VT上的一个Ally。"
@@ -402,7 +402,7 @@
   "zh_CN": "你Decay 对手的VT后，Crit: 成功时，你控制的一个后台VT +1 PL。失败时，你控制的一个VT -1 PL。"
  },
  "After you Lock a card you control, Crit: On success, +1 PL to this VT. On fail, discard 1 card from the top of your deck. (Max: 3 Crits per turn)": {
-  "de": "Nachdem du eine deiner Karten gesperrt hast, Crit: Bei Erfolg +1 PL für diesen VT. Bei Misserfolg lege 1 Karte von oben von deinem Deck ab. (Max. 3 Crits pro Zug)",
+  "de": "Nachdem du eine deiner Karten gesperrt hast, Crit: Bei Erfolg +1 PL für diesen VT. Bei Misserfolg wirf 1 Karte von oben von deinem Deck ab. (Max. 3 Crits pro Zug)",
   "es": "Después de que bloquees una carta que controlas, Crit: con éxito, +1 PL a este VT. Si falla, descarta 1 carta de la parte superior de tu mazo. (Máx.: 3 Crits por turno)",
   "ja": "自分のカードをロックした後、Crit: 成功時、このVTに+1 PL。失敗時、自分のデッキの一番上から1枚を捨てる。（1ターンにCrit最大3回）",
   "zh_CN": "你锁定你控制的卡牌后，Crit: 成功时，此VT +1 PL。失败时，弃置你套牌顶的1张牌。（每回合最多3次Crit）"
@@ -414,7 +414,7 @@
   "zh_CN": "你对对手的VT Undertow后，抽1张牌。"
  },
  "After you discard Food, Crit: +1 PL to a Backstage VT.": {
-  "de": "Nachdem du Food abgelegt hast, Crit: +1 PL für einen Backstage-VT.",
+  "de": "Nachdem du Food abgeworfen hast, Crit: +1 PL für einen Backstage-VT.",
   "es": "Después de que descartes Food, Crit: +1 PL a un VT de Backstage.",
   "ja": "Foodを捨てた後、Crit: バックステージのVT1体に+1 PL。",
   "zh_CN": "你弃置Food后，Crit: 一个后台VT +1 PL。"
@@ -426,7 +426,7 @@
   "zh_CN": "你使VT进化为PL10的VT后，对手的1个VT Decay 1。"
  },
  "After you play a Boost, you may Crit: On success, +1 PL to this VT. On fail, discard the top card of your Opp's deck.": {
-  "de": "Nachdem du einen Boost gespielt hast, darfst du Crit: Bei Erfolg +1 PL für diesen VT. Bei Misserfolg lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Nachdem du einen Boost gespielt hast, darfst du Crit: Bei Erfolg +1 PL für diesen VT. Bei Misserfolg wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Después de que juegues un Boost, puedes hacer Crit: con éxito, +1 PL a este VT. Si falla, descarta la carta superior del mazo de tu oponente.",
   "ja": "Boostをプレイした後、Critしてもよい: 成功時、このVTに+1 PL。失敗時、相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "你打出Boost后，你可以Crit: 成功时，此VT +1 PL。失败时，弃置对手套牌顶的一张牌。"
@@ -468,7 +468,7 @@
   "zh_CN": "对手将带Lock的Ally附着到其控制的VT后，Crit: 对该附着的Ally Undertow。"
  },
  "After your Opp. discards one or more status effects from a VT or board spot they control, -1 PL to that VT or the VT on that board spot, and your Opp. discards the top card of their deck.": {
-  "de": "Nachdem dein Gegner einen oder mehrere Statuseffekte von einem seiner VTs oder Plätze abgelegt hat, -1 PL für diesen VT oder den VT auf diesem Platz, und dein Gegner legt die oberste Karte seines Decks ab.",
+  "de": "Nachdem dein Gegner einen oder mehrere Statuseffekte von einem seiner VTs oder Plätze abgeworfen hat, -1 PL für diesen VT oder den VT auf diesem Platz, und dein Gegner wirft die oberste Karte seines Decks ab.",
   "es": "Después de que tu oponente descarte uno o más efectos de estado de un VT o de un espacio del tablero que controla, -1 PL a ese VT o al VT de ese espacio, y tu oponente descarta la carta superior de su mazo.",
   "ja": "相手が自分のVTまたは盤面のスポットから状態効果を1つ以上捨てた後、そのVT、またはそのスポット上のVTに-1 PL、相手は自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "对手从其控制的VT或场上位置弃置一个或更多状态效果后，该VT或该位置上的VT -1 PL，且对手弃置其套牌顶的一张牌。"
@@ -480,13 +480,13 @@
   "zh_CN": "对手打出带Passive的牌后，在你下个回合开始时Generate(1)，或将你控制的一个Ally放回手牌。"
  },
  "After your Opp. reveals 1 or more cards from their deck, discard 1 of the revealed cards.": {
-  "de": "Nachdem dein Gegner 1 oder mehr Karten aus seinem Deck aufgedeckt hat, lege 1 der aufgedeckten Karten ab.",
+  "de": "Nachdem dein Gegner 1 oder mehr Karten aus seinem Deck aufgedeckt hat, wirf 1 der aufgedeckten Karten ab.",
   "es": "Después de que tu oponente revele 1 o más cartas de su mazo, descarta 1 de las cartas reveladas.",
   "ja": "相手が自分のデッキからカードを1枚以上公開した後、公開されたカード1枚を捨てる。",
   "zh_CN": "对手从其套牌中翻开1张或更多牌后，弃置其中1张翻开的牌。"
  },
  "After your Opp. swaps the position of VT’s they control, discard your Opp's Mascot.": {
-  "de": "Nachdem dein Gegner die Positionen seiner VTs getauscht hat, lege das Maskottchen deines Gegners ab.",
+  "de": "Nachdem dein Gegner die Positionen seiner VTs getauscht hat, wirf das Maskottchen deines Gegners ab.",
   "es": "Después de que tu oponente intercambie la posición de VT que controla, descarta la Mascota de tu oponente.",
   "ja": "相手が自分のVTの位置を入れ替えた後、相手のマスコットを捨てる。",
   "zh_CN": "对手交换其控制的VT的位置后，弃置对手的吉祥物。"
@@ -516,7 +516,7 @@
   "zh_CN": "Aftershock: 从你的套牌中搜寻一张世界。"
  },
  "Ash Opp. 12. Your Opp. looks at the top two cards of their deck, discards one and puts the other on the bottom of their deck.": {
-  "de": "Ash Gegner 12. Dein Gegner sieht sich die obersten zwei Karten seines Decks an, legt eine ab und legt die andere unter sein Deck.",
+  "de": "Ash Gegner 12. Dein Gegner sieht sich die obersten zwei Karten seines Decks an, wirft eine ab und legt die andere unter sein Deck.",
   "es": "Ash Opp. 12. Tu oponente mira las dos cartas superiores de su mazo, descarta una y pone la otra abajo de su mazo.",
   "ja": "Ash 相手 12。相手は自分のデッキの上から2枚を見て、1枚を捨て、もう1枚をデッキの一番下に置く。",
   "zh_CN": "Ash 对手 12。对手查看其套牌顶的两张牌，弃置其中一张，将另一张放到其套牌底。"
@@ -534,7 +534,7 @@
   "zh_CN": "Ash 自己 12。Burn 任意一个VT位置，或抽1张牌。"
  },
  "Ash Self 12. Discard the Active World. If the discarded World was played by your Opp., +1 PL to a Backstage VT you control and draw 1 card.": {
-  "de": "Ash Selbst 12. Lege die aktive World ab. Wurde die abgelegte World von deinem Gegner gespielt, +1 PL für einen deiner Backstage-VTs und ziehe 1 Karte.",
+  "de": "Ash Selbst 12. Wirf die aktive World ab. Wurde die abgeworfene World von deinem Gegner gespielt, +1 PL für einen deiner Backstage-VTs und ziehe 1 Karte.",
   "es": "Ash Self 12. Descarta el Mundo activo. Si tu oponente jugó el Mundo descartado, +1 PL a un VT de Backstage que controlas y roba 1 carta.",
   "ja": "Ash 自分 12。アクティブなワールドを捨てる。捨てたワールドが相手にプレイされたものなら、自分のバックステージのVT1体に+1 PLし、カードを1枚引く。",
   "zh_CN": "Ash 自己 12。弃置当前世界。如果被弃置的世界是对手打出的，你控制的一个后台VT +1 PL并抽1张牌。"
@@ -546,7 +546,7 @@
   "zh_CN": "Ash 自己 14。将对手控制的一个PL9或PL10的VT放回其套牌。"
  },
  "Ash Self 16. Crit(3): If 2 or more succeed, draw the top 2 cards of your discard pile. Otherwise, discard the top 2 cards of your deck.": {
-  "de": "Ash Selbst 16. Crit(3): Gelingen 2 oder mehr, ziehe die obersten 2 Karten deines Ablagestapels. Sonst lege die obersten 2 Karten deines Decks ab.",
+  "de": "Ash Selbst 16. Crit(3): Gelingen 2 oder mehr, ziehe die obersten 2 Karten deines Ablagestapels. Sonst wirf die obersten 2 Karten deines Decks ab.",
   "es": "Ash Self 16. Crit(3): si 2 o más tienen éxito, roba las 2 cartas superiores de tu pila de descarte. Si no, descarta las 2 cartas superiores de tu mazo.",
   "ja": "Ash 自分 16。Crit(3): 2回以上成功したなら、自分の捨て札置き場の上から2枚を引く。そうでなければ、自分のデッキの上から2枚を捨てる。",
   "zh_CN": "Ash 自己 16。Crit(3): 如果2次或更多成功，抽你弃牌堆顶的2张牌。否则，弃置你套牌顶的2张牌。"
@@ -558,7 +558,7 @@
   "zh_CN": "Ash 自己 20。此VT +1 PL并抽1张牌。"
  },
  "At the end of a player's turn, if that player has more than 8 cards in their hand, they discards down to 8 cards.": {
-  "de": "Am Ende des Zuges eines Spielers: Hat dieser Spieler mehr als 8 Karten auf der Hand, legt er bis auf 8 Karten ab.",
+  "de": "Am Ende des Zuges eines Spielers: Hat dieser Spieler mehr als 8 Karten auf der Hand, wirft er bis auf 8 Karten ab.",
   "es": "Al final del turno de un jugador, si ese jugador tiene más de 8 cartas en la mano, descarta hasta quedarse con 8.",
   "ja": "プレイヤーのターンの終わりに、そのプレイヤーの手札が8枚を超えているなら、8枚になるまで捨てる。",
   "zh_CN": "在玩家回合结束时，如果该玩家手牌多于8张，其弃牌至8张。"
@@ -588,7 +588,7 @@
   "zh_CN": "在你的回合结束时，如果你本回合Generate过，你的主场VT +1 PL。"
  },
  "At the end of your turn, if this is your Active VT and you discarded 2 or more attached Allies this turn, +2 PL to this VT and Crit: Return an Ally from your discard pile to your deck.": {
-  "de": "Am Ende deines Zuges: Ist dies dein aktiver VT und hast du in diesem Zug 2 oder mehr angelegte Allies abgelegt, +2 PL für diesen VT und Crit: Bringe einen Ally aus deinem Ablagestapel zurück in dein Deck.",
+  "de": "Am Ende deines Zuges: Ist dies dein aktiver VT und hast du in diesem Zug 2 oder mehr angelegte Allies abgeworfen, +2 PL für diesen VT und Crit: Bringe einen Ally aus deinem Ablagestapel zurück in dein Deck.",
   "es": "Al final de tu turno, si este es tu VT activo y este turno descartaste 2 o más Allies unidos, +2 PL a este VT y Crit: devuelve a tu mazo un Ally de tu pila de descarte.",
   "ja": "自分のターンの終わりに、これが自分のアクティブVTで、今ターンに付いていたAllyを2枚以上捨てていたなら、このVTに+2 PLし、Crit: 自分の捨て札置き場のAlly1枚をデッキに戻す。",
   "zh_CN": "在你的回合结束时，如果此VT是你的主场VT，且你本回合弃置了2个或更多附着的Ally，此VT +2 PL，并Crit: 将你弃牌堆中的一个Ally放回套牌。"
@@ -612,13 +612,13 @@
   "zh_CN": "在你的回合结束时，你可以Invoke(1): Havoc: 本回合对手尝试搜寻其套牌时，必须Crit: 失败时，不进行搜寻。"
  },
  "At the end of your turn, you may discard this Mascot from your board to cause your Opp. to fail their next Crit.": {
-  "de": "Am Ende deines Zuges darfst du dieses Maskottchen von deinem Spielfeld ablegen, damit dein Gegner seinen nächsten Crit nicht schafft.",
+  "de": "Am Ende deines Zuges darfst du dieses Maskottchen von deinem Spielfeld abwerfen, damit dein Gegner seinen nächsten Crit nicht schafft.",
   "es": "Al final de tu turno, puedes descartar esta Mascota de tu tablero para que tu oponente falle su próximo Crit.",
   "ja": "自分のターンの終わりに、盤面のこのマスコットを捨てて、相手に次のCritを失敗させてもよい。",
   "zh_CN": "在你的回合结束时，你可以从场上弃置此吉祥物，使对手下一次Crit失败。"
  },
  "At the end of your turn, you may discard your Mascot and 1 card from your hand. If you do, your Opp. discards their Mascot.": {
-  "de": "Am Ende deines Zuges darfst du dein Maskottchen und 1 Karte aus deiner Hand ablegen. Tust du das, legt dein Gegner sein Maskottchen ab.",
+  "de": "Am Ende deines Zuges darfst du dein Maskottchen und 1 Karte aus deiner Hand abwerfen. Tust du das, wirft dein Gegner sein Maskottchen ab.",
   "es": "Al final de tu turno, puedes descartar tu Mascota y 1 carta de tu mano. Si lo haces, tu oponente descarta su Mascota.",
   "ja": "自分のターンの終わりに、自分のマスコットと手札1枚を捨ててもよい。そうしたなら、相手は自分のマスコットを捨てる。",
   "zh_CN": "在你的回合结束时，你可以弃置你的吉祥物和1张手牌。若这样做，对手弃置其吉祥物。"
@@ -636,7 +636,7 @@
   "zh_CN": "在玩家回合开始时，如果该玩家手牌多于7张，该玩家选择一个后台VT并Crit。成功时，Feed 该VT。失败时，Decay 该VT。"
  },
  "At the start of a player's turn, that player discards 1 card from their hand and draws 1 card.": {
-  "de": "Zu Beginn des Zuges eines Spielers legt dieser Spieler 1 Karte aus seiner Hand ab und zieht 1 Karte.",
+  "de": "Zu Beginn des Zuges eines Spielers wirft dieser Spieler 1 Karte aus seiner Hand ab und zieht 1 Karte.",
   "es": "Al inicio del turno de un jugador, ese jugador descarta 1 carta de su mano y roba 1 carta.",
   "ja": "プレイヤーのターンの始めに、そのプレイヤーは手札を1枚捨て、カードを1枚引く。",
   "zh_CN": "在玩家回合开始时，该玩家弃置1张手牌并抽1张牌。"
@@ -660,13 +660,13 @@
   "zh_CN": "在玩家回合开始时，其对手可以Crit: 双方玩家各抽1张牌。"
  },
  "At the start of each turn, Ash Self 12. Players may discard a Reinforcement from their hand. If they do, +1 PL to their Active VT.": {
-  "de": "Zu Beginn jedes Zuges: Ash Selbst 12. Spieler dürfen ein Reinforcement aus ihrer Hand ablegen. Tun sie das, +1 PL für ihren aktiven VT.",
+  "de": "Zu Beginn jedes Zuges: Ash Selbst 12. Spieler dürfen ein Reinforcement aus ihrer Hand abwerfen. Tun sie das, +1 PL für ihren aktiven VT.",
   "es": "Al inicio de cada turno, Ash Self 12. Los jugadores pueden descartar un Reinforcement de su mano. Si lo hacen, +1 PL a su VT activo.",
   "ja": "各ターンの始めに、Ash 自分 12。プレイヤーは手札のReinforcementを1枚捨ててもよい。そうしたなら、自分のアクティブVTに+1 PL。",
   "zh_CN": "在每个回合开始时，Ash 自己 12。玩家可以从手牌弃置一张Reinforcement。若这样做，其主场VT +1 PL。"
  },
  "At the start of your turn, if the Active World is Fire, Crit: Discard the top card of your Opp’s deck.": {
-  "de": "Zu Beginn deines Zuges: Ist die aktive World Feuer, Crit: Lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Zu Beginn deines Zuges: Ist die aktive World Feuer, Crit: Wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Al inicio de tu turno, si el Mundo activo es de Fuego, Crit: descarta la carta superior del mazo de tu oponente.",
   "ja": "自分のターンの始めに、アクティブなワールドが火なら、Crit: 相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "在你的回合开始时，如果当前世界是火，Crit: 弃置对手套牌顶的一张牌。"
@@ -690,7 +690,7 @@
   "zh_CN": "在你的回合开始时，你可以Revive 你控制的1个VT。若这样做，本回合你只能打出一张支援。"
  },
  "Attach one of your discarded Ally's to a Backstage VT you control.": {
-  "de": "Lege einen deiner abgelegten Allies an einen deiner Backstage-VTs an.",
+  "de": "Lege einen deiner abgeworfenen Allies an einen deiner Backstage-VTs an.",
   "es": "Une uno de tus Allies descartados a un VT de Backstage que controlas.",
   "ja": "捨てた自分のAlly1枚を、自分のバックステージのVT1体に付ける。",
   "zh_CN": "将你弃置的一个Ally附着到你控制的一个后台VT上。"
@@ -732,7 +732,7 @@
   "zh_CN": "Bloom: 将相邻的一个PL10的VT放回你的套牌。该相邻VT在对手打出吉祥物或战斗后之前不能进化。"
  },
  "Bloom: Reveal the top card of your Opp’s deck. Crit: On success, discard the revealed card. On fail, return the revealed card to the bottom of your Opp's deck.": {
-  "de": "Bloom: Decke die oberste Karte des gegnerischen Decks auf. Crit: Bei Erfolg lege die aufgedeckte Karte ab. Bei Misserfolg lege sie unter das Deck deines Gegners zurück.",
+  "de": "Bloom: Decke die oberste Karte des gegnerischen Decks auf. Crit: Bei Erfolg wirf die aufgedeckte Karte ab. Bei Misserfolg lege sie unter das Deck deines Gegners zurück.",
   "es": "Bloom: revela la carta superior del mazo de tu oponente. Crit: con éxito, descarta la carta revelada. Si falla, devuelve la carta revelada abajo del mazo de tu oponente.",
   "ja": "Bloom: 相手のデッキの一番上のカードを公開する。Crit: 成功時、公開したカードを捨てる。失敗時、公開したカードを相手のデッキの一番下に戻す。",
   "zh_CN": "Bloom: 翻开对手套牌顶的一张牌。Crit: 成功时，弃置该翻开的牌。失败时，将该翻开的牌放回对手的套牌底。"
@@ -780,7 +780,7 @@
   "zh_CN": "带Snap的卡牌现在多一个效果：Jolt: 对手的一个VT -1 PL。"
  },
  "Chain. Reveal the top 2 cards of you and your Opp's deck. You may discard 1 of your Opp's cards or draw 1 of yours. Shuffle the rest back in their owner's decks.": {
-  "de": "Chain. Decke die obersten 2 Karten deines Decks und des gegnerischen Decks auf. Du darfst 1 Karte deines Gegners ablegen oder 1 von deinen ziehen. Mische den Rest zurück in die Decks ihrer Besitzer.",
+  "de": "Chain. Decke die obersten 2 Karten deines Decks und des gegnerischen Decks auf. Du darfst 1 Karte deines Gegners abwerfen oder 1 von deinen ziehen. Mische den Rest zurück in die Decks ihrer Besitzer.",
   "es": "Chain. Revela las 2 cartas superiores de tu mazo y del de tu oponente. Puedes descartar 1 carta de tu oponente o robar 1 de las tuyas. Baraja el resto de vuelta en el mazo de su dueño.",
   "ja": "Chain: 自分と相手のデッキの上から2枚ずつ公開する。相手のカード1枚を捨てるか、自分のカード1枚を引いてもよい。残りはそれぞれ持ち主のデッキに戻してシャッフルする。",
   "zh_CN": "Chain。翻开你和对手套牌顶的各2张牌。你可以弃置对手的1张牌，或抽你的1张牌。其余的洗回各自所有者的套牌。"
@@ -840,7 +840,7 @@
   "zh_CN": "Chain: 将你控制的一个Ally移到你控制的另一个VT上。"
  },
  "Choose one: Remove up to 2 status effects attached to a VT, -1 PL to your Active VT and Generate(1), or discard 1 card from your hand and draw 2 cards.": {
-  "de": "Wähle eins: Entferne bis zu 2 Statuseffekte von einem VT, -1 PL für deinen aktiven VT und Generate(1), oder lege 1 Karte aus deiner Hand ab und ziehe 2 Karten.",
+  "de": "Wähle eins: Entferne bis zu 2 Statuseffekte von einem VT, -1 PL für deinen aktiven VT und Generate(1), oder wirf 1 Karte aus deiner Hand ab und ziehe 2 Karten.",
   "es": "Elige uno: quita hasta 2 efectos de estado de un VT, -1 PL a tu VT activo y Generate(1); o descarta 1 carta de tu mano y roba 2 cartas.",
   "ja": "以下から1つ選ぶ: VT1体に付いている状態効果を最大2つ取り除く／自分のアクティブVTに-1 PLしてGenerate(1)／手札を1枚捨ててカードを2枚引く。",
   "zh_CN": "选择一项: 移除附着在一个VT上的最多2个状态效果；或你的主场VT -1 PL并Generate(1)；或弃置1张手牌并抽2张牌。"
@@ -894,13 +894,13 @@
   "zh_CN": "Circuit: 你的主场VT和一个后台VT各+1 PL。"
  },
  "Circuit: Discard the top card of your Opp's deck. You may discard 1 card from your hand of the same card type as the discarded card. If you do, +2 PL to your Active VT.": {
-  "de": "Circuit: Lege die oberste Karte des gegnerischen Decks ab. Du darfst 1 Karte aus deiner Hand ablegen, die denselben Kartentyp hat wie die abgelegte Karte. Tust du das, +2 PL für deinen aktiven VT.",
+  "de": "Circuit: Wirf die oberste Karte des gegnerischen Decks ab. Du darfst 1 Karte aus deiner Hand abwerfen, die denselben Kartentyp hat wie die abgeworfene Karte. Tust du das, +2 PL für deinen aktiven VT.",
   "es": "Circuit: descarta la carta superior del mazo de tu oponente. Puedes descartar 1 carta de tu mano del mismo tipo que la carta descartada. Si lo haces, +2 PL a tu VT activo.",
   "ja": "Circuit: 相手のデッキの一番上のカードを捨てる。捨てたカードと同じカード種類の手札を1枚捨ててもよい。そうしたなら、自分のアクティブVTに+2 PL。",
   "zh_CN": "Circuit: 弃置对手套牌顶的1张牌。你可以弃置一张与被弃置的牌卡牌类型相同的手牌。若你这样做，你的主场VT +2 PL。"
  },
  "Circuit: If the Active World is Electric, you may discard it to draw 2 cards.": {
-  "de": "Circuit: Ist die aktive World Elektro, darfst du sie ablegen, um 2 Karten zu ziehen.",
+  "de": "Circuit: Ist die aktive World Elektro, darfst du sie abwerfen, um 2 Karten zu ziehen.",
   "es": "Circuit: si el Mundo activo es Eléctrico, puedes descartarlo para robar 2 cartas.",
   "ja": "Circuit: アクティブなワールドが電気なら、それを捨ててカードを2枚引いてもよい。",
   "zh_CN": "Circuit: 如果当前世界是电，你可以弃置它来抽2张牌。"
@@ -984,7 +984,7 @@
   "zh_CN": "Coin Pile。你可以花费1 Coin。若你这样做，一个后台VT +1 PL。"
  },
  "Crit(2): Draw 1 card for each success. If both fail, discard the top card of your deck.": {
-  "de": "Crit(2): Ziehe 1 Karte für jeden Erfolg. Misslingen beide, lege die oberste Karte deines Decks ab.",
+  "de": "Crit(2): Ziehe 1 Karte für jeden Erfolg. Misslingen beide, wirf die oberste Karte deines Decks ab.",
   "es": "Crit(2): roba 1 carta por cada éxito. Si ambos fallan, descarta la carta superior de tu mazo.",
   "ja": "Crit(2): 成功1回につき、カードを1枚引く。2回とも失敗なら、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "Crit(2): 每成功一次，抽1张牌。如果两次都失败，弃置你套牌顶的一张牌。"
@@ -996,7 +996,7 @@
   "zh_CN": "Crit(2): 每成功一次，抽1张牌。每失败一次，你控制的一个VT +1 PL。"
  },
  "Crit(3): For each success, +1 PL to a VT. Erupt: Discard 1 card from your hand.": {
-  "de": "Crit(3): Für jeden Erfolg +1 PL für einen VT. Erupt: Lege 1 Karte aus deiner Hand ab.",
+  "de": "Crit(3): Für jeden Erfolg +1 PL für einen VT. Erupt: Wirf 1 Karte aus deiner Hand ab.",
   "es": "Crit(3): por cada éxito, +1 PL a un VT. Erupt: descarta 1 carta de tu mano.",
   "ja": "Crit(3): 成功1回につき、VT1体に+1 PL。Erupt: 手札を1枚捨てる。",
   "zh_CN": "Crit(3): 每成功一次，一个VT +1 PL。Erupt: 弃置1张手牌。"
@@ -1038,181 +1038,181 @@
   "zh_CN": "对手的1个VT Decay 1。如果该VT已被Decay，抽1张牌。"
  },
  "Discard 1 Support from your hand, Unlock a VT you control. That VT cannot be Locked this turn.": {
-  "de": "Lege 1 Support aus deiner Hand ab, entsperre einen deiner VTs. Dieser VT kann in diesem Zug nicht gesperrt werden.",
+  "de": "Wirf 1 Support aus deiner Hand ab, entsperre einen deiner VTs. Dieser VT kann in diesem Zug nicht gesperrt werden.",
   "es": "Descarta 1 Apoyo de tu mano y desbloquea un VT que controlas. Ese VT no puede bloquearse este turno.",
   "ja": "手札のサポートを1枚捨てる。自分のVT1体をアンロックする。そのVTは今ターン、ロックできない。",
   "zh_CN": "从手牌弃置一张支援，解除你控制的1个VT的锁定。本回合该VT不能被锁定。"
  },
  "Discard 1 card from your hand and draw 1 card. Havoc: After your Opp. swaps the position of 2 VT’s this turn or Locks a card, Fracture any VT spot.": {
-  "de": "Lege 1 Karte aus deiner Hand ab und ziehe 1 Karte. Havoc: Nachdem dein Gegner in diesem Zug die Positionen von 2 VTs getauscht oder eine Karte gesperrt hat, setze Fracture auf einen beliebigen VT-Platz.",
+  "de": "Wirf 1 Karte aus deiner Hand ab und ziehe 1 Karte. Havoc: Nachdem dein Gegner in diesem Zug die Positionen von 2 VTs getauscht oder eine Karte gesperrt hat, setze Fracture auf einen beliebigen VT-Platz.",
   "es": "Descarta 1 carta de tu mano y roba 1 carta. Havoc: después de que tu oponente intercambie la posición de 2 VT este turno o bloquee una carta, aplica Fracture a un espacio de VT cualquiera.",
   "ja": "手札を1枚捨て、カードを1枚引く。Havoc: 今ターン、相手がVT2体の位置を入れ替えた後、またはカードをロックした後、VTのスポット1つをFractureする。",
   "zh_CN": "弃置1张手牌并抽1张牌。Havoc: 本回合对手交换2个VT的位置或锁定卡牌后，Fracture 任意一个VT位置。"
  },
  "Discard 1 card from your hand, Bless a VT you control, +1 PL to that VT.": {
-  "de": "Lege 1 Karte aus deiner Hand ab, wende Bless auf einen deiner VTs an, +1 PL für diesen VT.",
+  "de": "Wirf 1 Karte aus deiner Hand ab, wende Bless auf einen deiner VTs an, +1 PL für diesen VT.",
   "es": "Descarta 1 carta de tu mano, aplica Bless a un VT que controlas y +1 PL a ese VT.",
   "ja": "手札を1枚捨て、自分のVT1体にBlessし、そのVTに+1 PL。",
   "zh_CN": "弃置1张手牌，Bless 你控制的一个VT，该VT +1 PL。"
  },
  "Discard 1 card from your hand, Burn any VT spot. Fuel: For each VT you control with at least 1 attached Ally, Crit: +1 PL to VT’s adjacent to this VT.": {
-  "de": "Lege 1 Karte aus deiner Hand ab, setze Burn auf einen beliebigen VT-Platz. Fuel: Für jeden deiner VTs mit mindestens 1 angelegten Ally Crit: +1 PL für VTs neben diesem VT.",
+  "de": "Wirf 1 Karte aus deiner Hand ab, setze Burn auf einen beliebigen VT-Platz. Fuel: Für jeden deiner VTs mit mindestens 1 angelegten Ally Crit: +1 PL für VTs neben diesem VT.",
   "es": "Descarta 1 carta de tu mano y aplica Burn a un espacio de VT cualquiera. Fuel: por cada VT que controlas con al menos 1 Ally unido, Crit: +1 PL a los VT adyacentes a este VT.",
   "ja": "手札を1枚捨て、VTのスポット1つをBurnする。Fuel: Allyが1枚以上付いている自分のVT1体につき、Crit: このVTに隣接するVTに+1 PL。",
   "zh_CN": "弃置1张手牌，Burn 任意1个VT位置。Fuel: 你控制的每个至少附着一个Ally的VT，Crit: 与此VT相邻的VT各+1 PL。"
  },
  "Discard a PL9 VT you control. If the discarded VT was Fire, draw 1 card. Erupt: -1 PL to an Opp’s Backstage VT. If this card was drawn during your Opp’s turn, -1 PL to your Opp’s Active VT.": {
-  "de": "Lege einen deiner VTs mit PL 9 ab. War der abgelegte VT Feuer, ziehe 1 Karte. Erupt: -1 PL für einen Backstage-VT deines Gegners. Wurde diese Karte im Zug deines Gegners gezogen, -1 PL für den aktiven VT deines Gegners.",
+  "de": "Wirf einen deiner VTs mit PL 9 ab. War der abgeworfene VT Feuer, ziehe 1 Karte. Erupt: -1 PL für einen Backstage-VT deines Gegners. Wurde diese Karte im Zug deines Gegners gezogen, -1 PL für den aktiven VT deines Gegners.",
   "es": "Descarta un VT de PL9 que controlas. Si el VT descartado era de Fuego, roba 1 carta. Erupt: -1 PL a un VT de Backstage de tu oponente. Si robaste esta carta durante el turno de tu oponente, -1 PL al VT activo de tu oponente.",
   "ja": "自分のPL9のVT1体を捨てる。捨てたVTが火なら、カードを1枚引く。Erupt: 相手のバックステージのVT1体に-1 PL。このカードを相手のターン中に引いたなら、相手のアクティブVTに-1 PL。",
   "zh_CN": "弃置你控制的一个PL9的VT。如果被弃置的VT是火，抽1张牌。Erupt: 对手的一个后台VT -1 PL。如果此牌是在对手的回合被抽到的，对手的主场VT -1 PL。"
  },
  "Discard a Support in your hand to search your discard pile for a Support of the same subtype.": {
-  "de": "Lege einen Support aus deiner Hand ab, um deinen Ablagestapel nach einem Support desselben Subtyps zu durchsuchen.",
+  "de": "Wirf einen Support aus deiner Hand ab, um deinen Ablagestapel nach einem Support desselben Subtyps zu durchsuchen.",
   "es": "Descarta un Apoyo de tu mano para buscar en tu pila de descarte un Apoyo del mismo subtipo.",
   "ja": "手札のサポートを1枚捨てて、同じサブタイプのサポートを自分の捨て札置き場から探す。",
   "zh_CN": "弃置手牌中的一张支援，从你的弃牌堆中搜寻一张同一子类型的支援。"
  },
  "Discard a VT on your Backstage and all Allies attached to it. You cannot play a VT in that spot this turn.": {
-  "de": "Lege einen VT auf deinem Backstage und alle an ihm angelegten Allies ab. Du kannst in diesem Zug keinen VT auf diesen Platz spielen.",
+  "de": "Wirf einen VT auf deinem Backstage und alle an ihm angelegten Allies ab. Du kannst in diesem Zug keinen VT auf diesen Platz spielen.",
   "es": "Descarta un VT de tu Backstage y todos los Allies unidos a él. No puedes jugar un VT en ese espacio este turno.",
   "ja": "自分のバックステージのVT1体と、それに付いているAllyをすべて捨てる。今ターン、そのスポットにVTをプレイできない。",
   "zh_CN": "弃置你后台的一个VT及附着在它上面的所有Ally。本回合你不能在该位置打出VT。"
  },
  "Discard a card from your hand. Coin Pile.": {
-  "de": "Lege eine Karte aus deiner Hand ab. Coin Pile.",
+  "de": "Wirf eine Karte aus deiner Hand ab. Coin Pile.",
   "es": "Descarta una carta de tu mano. Coin Pile.",
   "ja": "手札を1枚捨てる。Coin Pile。",
   "zh_CN": "弃置一张手牌。Coin Pile。"
  },
  "Discard a card from your hand. Undertow 1.": {
-  "de": "Lege eine Karte aus deiner Hand ab. Undertow 1.",
+  "de": "Wirf eine Karte aus deiner Hand ab. Undertow 1.",
   "es": "Descarta una carta de tu mano. Undertow 1.",
   "ja": "手札を1枚捨てる。Undertow 1。",
   "zh_CN": "弃置一张手牌。Undertow 1。"
  },
  "Discard an Ally attached to a VT you control. Your Opp. discards an Ally they have attached to one of their VT's.": {
-  "de": "Lege einen Ally ab, der an einem deiner VTs angelegt ist. Dein Gegner legt einen Ally ab, der an einem seiner VTs angelegt ist.",
+  "de": "Wirf einen Ally ab, der an einem deiner VTs angelegt ist. Dein Gegner wirft einen Ally ab, der an einem seiner VTs angelegt ist.",
   "es": "Descarta un Ally unido a un VT que controlas. Tu oponente descarta un Ally unido a uno de sus VT.",
   "ja": "自分のVT1体に付いているAlly1枚を捨てる。相手は自分のVT1体に付いているAlly1枚を捨てる。",
   "zh_CN": "弃置附着在你控制的一个VT上的一个Ally。对手弃置附着在其一个VT上的一个Ally。"
  },
  "Discard an Ally attached to one of your Opp's VT.": {
-  "de": "Lege einen Ally ab, der an einem VT deines Gegners angelegt ist.",
+  "de": "Wirf einen Ally ab, der an einem VT deines Gegners angelegt ist.",
   "es": "Descarta un Ally unido a uno de los VT de tu oponente.",
   "ja": "相手のVT1体に付いているAlly1枚を捨てる。",
   "zh_CN": "弃置附着在对手的一个VT上的一个Ally。"
  },
  "Discard any number of Mascots from your hand. +1 PL to a Backstage VT for every Mascot discarded this way.": {
-  "de": "Lege beliebig viele Maskottchen aus deiner Hand ab. +1 PL für einen Backstage-VT für jedes so abgelegte Maskottchen.",
+  "de": "Wirf beliebig viele Maskottchen aus deiner Hand ab. +1 PL für einen Backstage-VT für jedes so abgeworfene Maskottchen.",
   "es": "Descarta cualquier número de Mascotas de tu mano. +1 PL a un VT de Backstage por cada Mascota descartada así.",
   "ja": "手札のマスコットを好きな枚数捨てる。こうして捨てたマスコット1枚につき、バックステージのVT1体に+1 PL。",
   "zh_CN": "从手牌弃置任意数量的吉祥物。你这样弃置的每张吉祥物，使一个后台VT +1 PL。"
  },
  "Discard one card from your hand to clear a status effect.": {
-  "de": "Lege eine Karte aus deiner Hand ab, um einen Statuseffekt zu entfernen.",
+  "de": "Wirf eine Karte aus deiner Hand ab, um einen Statuseffekt zu entfernen.",
   "es": "Descarta una carta de tu mano para quitar un efecto de estado.",
   "ja": "手札を1枚捨てて、状態効果を1つ消す。",
   "zh_CN": "弃置一张手牌，清除一个状态效果。"
  },
  "Discard the Active World. If the discarded World was not Water, Low Tide: +1 PL to 2 Backstage VT’s. High Tide: Reveal the top 2 cards of your deck, draw any Allies, shuffle the rest into your deck.": {
-  "de": "Lege die aktive World ab. War die abgelegte World nicht Wasser, Low Tide: +1 PL für 2 Backstage-VTs. High Tide: Decke die obersten 2 Karten deines Decks auf, ziehe alle aufgedeckten Allies, mische den Rest in dein Deck.",
+  "de": "Wirf die aktive World ab. War die abgeworfene World nicht Wasser, Low Tide: +1 PL für 2 Backstage-VTs. High Tide: Decke die obersten 2 Karten deines Decks auf, ziehe alle aufgedeckten Allies, mische den Rest in dein Deck.",
   "es": "Descarta el Mundo activo. Si el Mundo descartado no era de Agua, Low Tide: +1 PL a 2 VT de Backstage. High Tide: revela las 2 cartas superiores de tu mazo, roba los Allies revelados y baraja el resto en tu mazo.",
   "ja": "アクティブなワールドを捨てる。捨てたワールドが水でなければ、Low Tide: バックステージのVT2体に+1 PL。High Tide: 自分のデッキの上から2枚を公開し、Allyをすべて引き、残りをデッキに入れてシャッフルする。",
   "zh_CN": "弃置当前世界。如果被弃置的世界不是水，Low Tide: 2个后台VT各+1 PL。High Tide: 翻开你套牌顶的2张牌，抽取其中的Ally，其余洗入你的套牌。"
  },
  "Discard the highest PL VT you control. Invoke(2): Your Opp. reveals cards they draw until after combat.": {
-  "de": "Lege deinen VT mit dem höchsten PL ab. Invoke(2): Dein Gegner deckt Karten, die er zieht, auf, bis nach dem Kampf.",
+  "de": "Wirf deinen VT mit dem höchsten PL ab. Invoke(2): Dein Gegner deckt Karten, die er zieht, auf, bis nach dem Kampf.",
   "es": "Descarta el VT de mayor PL que controlas. Invoke(2): tu oponente revela las cartas que robe hasta después del combate.",
   "ja": "自分のPLが最も高いVTを捨てる。Invoke(2): 相手は戦闘の後まで、引いたカードを公開する。",
   "zh_CN": "弃置你控制的PL最高的VT。Invoke(2): 对手抽到的牌须翻开，直到战斗后。"
  },
  "Discard the top 2 cards of your Opp's deck.": {
-  "de": "Lege die obersten 2 Karten des gegnerischen Decks ab.",
+  "de": "Wirf die obersten 2 Karten des gegnerischen Decks ab.",
   "es": "Descarta las 2 cartas superiores del mazo de tu oponente.",
   "ja": "相手のデッキの上から2枚を捨てる。",
   "zh_CN": "弃置对手套牌顶的2张牌。"
  },
  "Discard the top 2 cards of your Opp’s deck. Your Opp. may search their discard pile for 1 card and return it to their deck.": {
-  "de": "Lege die obersten 2 Karten des gegnerischen Decks ab. Dein Gegner darf seinen Ablagestapel nach 1 Karte durchsuchen und sie zurück in sein Deck legen.",
+  "de": "Wirf die obersten 2 Karten des gegnerischen Decks ab. Dein Gegner darf seinen Ablagestapel nach 1 Karte durchsuchen und sie zurück in sein Deck legen.",
   "es": "Descarta las 2 cartas superiores del mazo de tu oponente. Tu oponente puede buscar 1 carta en su pila de descarte y devolverla a su mazo.",
   "ja": "相手のデッキの上から2枚を捨てる。相手は自分の捨て札置き場からカードを1枚探して、デッキに戻してもよい。",
   "zh_CN": "弃置对手套牌顶的2张牌。对手可以从其弃牌堆中搜寻1张牌并放回其套牌。"
  },
  "Discard the top 2 cards of your deck, return your last discarded Ally to your hand. The returned Ally cannot be played this turn.": {
-  "de": "Lege die obersten 2 Karten deines Decks ab, nimm den zuletzt abgelegten Ally auf deine Hand. Dieser Ally kann in diesem Zug nicht gespielt werden.",
+  "de": "Wirf die obersten 2 Karten deines Decks ab, nimm den zuletzt abgeworfenen Ally auf deine Hand. Dieser Ally kann in diesem Zug nicht gespielt werden.",
   "es": "Descarta las 2 cartas superiores de tu mazo y devuelve a tu mano el último Ally que descartaste. El Ally devuelto no puede jugarse este turno.",
   "ja": "自分のデッキの上から2枚を捨て、最後に捨てたAllyを手札に戻す。戻したAllyは今ターンプレイできない。",
   "zh_CN": "弃置你套牌顶的2张牌，将你最后弃置的Ally放回手牌。放回的Ally本回合不能打出。"
  },
  "Discard the top 2 cards of your deck. Invoke(2): +1 PL to this VT when a World is played until after combat.": {
-  "de": "Lege die obersten 2 Karten deines Decks ab. Invoke(2): +1 PL für diesen VT, wenn eine World gespielt wird, bis nach dem Kampf.",
+  "de": "Wirf die obersten 2 Karten deines Decks ab. Invoke(2): +1 PL für diesen VT, wenn eine World gespielt wird, bis nach dem Kampf.",
   "es": "Descarta las 2 cartas superiores de tu mazo. Invoke(2): +1 PL a este VT cuando se juegue un Mundo, hasta después del combate.",
   "ja": "自分のデッキの上から2枚を捨てる。Invoke(2): 戦闘の後まで、ワールドがプレイされたとき、このVTに+1 PL。",
   "zh_CN": "弃置你套牌顶的2张牌。Invoke(2): 直到战斗后，打出世界时此VT +1 PL。"
  },
  "Discard the top card of Opp's deck.": {
-  "de": "Lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Descarta la carta superior del mazo de tu oponente.",
   "ja": "相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "弃置对手套牌顶的一张牌。"
  },
  "Discard the top card of your Opp’s deck. The next time your Opp. discards a card from your deck, draw that card instead of discarding it.": {
-  "de": "Lege die oberste Karte des gegnerischen Decks ab. Wenn dein Gegner das nächste Mal eine Karte aus deinem Deck ablegt, ziehe diese Karte, statt sie abzulegen.",
+  "de": "Wirf die oberste Karte des gegnerischen Decks ab. Wenn dein Gegner das nächste Mal eine Karte aus deinem Deck abwirft, ziehe diese Karte, statt sie abzuwerfen.",
   "es": "Descarta la carta superior del mazo de tu oponente. La próxima vez que tu oponente descarte una carta de tu mazo, róbala en lugar de descartarla.",
   "ja": "相手のデッキの一番上のカードを捨てる。次に相手があなたのデッキからカードを捨てるとき、捨てる代わりにそのカードを引く。",
   "zh_CN": "弃置对手套牌顶的一张牌。对手下次弃置你套牌中的牌时，你改为抽取该牌，而不弃置。"
  },
  "Discard the top card of your deck, Bolster 1 VT you control.": {
-  "de": "Lege die oberste Karte deines Decks ab, wende Bolster auf 1 deiner VTs an.",
+  "de": "Wirf die oberste Karte deines Decks ab, wende Bolster auf 1 deiner VTs an.",
   "es": "Descarta la carta superior de tu mazo y aplica Bolster a 1 VT que controlas.",
   "ja": "自分のデッキの一番上のカードを捨て、自分のVT1体をBolsterする。",
   "zh_CN": "弃置你套牌顶的一张牌，Bolster 你控制的1个VT。"
  },
  "Discard the top card of your deck. Swap the position of 2 of your VT's. If your Mascot is Paired, +1 PL to both VT's that moved this way.": {
-  "de": "Lege die oberste Karte deines Decks ab. Tausche die Positionen von 2 deiner VTs. Ist dein Maskottchen gepaart, +1 PL für beide so bewegten VTs.",
+  "de": "Wirf die oberste Karte deines Decks ab. Tausche die Positionen von 2 deiner VTs. Ist dein Maskottchen gepaart, +1 PL für beide so bewegten VTs.",
   "es": "Descarta la carta superior de tu mazo. Intercambia la posición de 2 de tus VT. Si tu Mascota está emparejada, +1 PL a ambos VT que se movieron así.",
   "ja": "自分のデッキの一番上のカードを捨てる。自分のVT2体の位置を入れ替える。自分のマスコットがペアなら、こうして移動した両方のVTに+1 PL。",
   "zh_CN": "弃置你套牌顶的一张牌。交换你的2个VT的位置。如果你的吉祥物已配对，这样移动的两个VT各+1 PL。"
  },
  "Discard the top card of your deck. Target a VT or Mascot your Opp. controls, that card's Passives do not trigger their effects until the end of your Opp's next turn.": {
-  "de": "Lege die oberste Karte deines Decks ab. Wähle einen VT oder ein Maskottchen deines Gegners: Die Passives dieser Karte lösen ihre Effekte nicht aus, bis zum Ende des nächsten Zuges deines Gegners.",
+  "de": "Wirf die oberste Karte deines Decks ab. Wähle einen VT oder ein Maskottchen deines Gegners: Die Passives dieser Karte lösen ihre Effekte nicht aus, bis zum Ende des nächsten Zuges deines Gegners.",
   "es": "Descarta la carta superior de tu mazo. Elige un VT o una Mascota que controla tu oponente: los Passives de esa carta no activan sus efectos hasta el final del próximo turno de tu oponente.",
   "ja": "自分のデッキの一番上のカードを捨てる。相手のVTまたはマスコット1枚を対象にする。そのカードのPassiveは、相手の次のターンの終わりまで効果を誘発しない。",
   "zh_CN": "弃置你套牌顶的一张牌。以对手控制的一个VT或吉祥物为目标，该卡牌的Passive在对手下个回合结束前不触发其效果。"
  },
  "Discard this Mascot and 1 Mascot from your hand. +2 PL to a Backstage VT you control.": {
-  "de": "Lege dieses Maskottchen und 1 Maskottchen aus deiner Hand ab. +2 PL für einen deiner Backstage-VTs.",
+  "de": "Wirf dieses Maskottchen und 1 Maskottchen aus deiner Hand ab. +2 PL für einen deiner Backstage-VTs.",
   "es": "Descarta esta Mascota y 1 Mascota de tu mano. +2 PL a un VT de Backstage que controlas.",
   "ja": "このマスコットと手札のマスコット1枚を捨てる。自分のバックステージのVT1体に+2 PL。",
   "zh_CN": "弃置此吉祥物和手牌中的一张吉祥物。你控制的1个后台VT +2 PL。"
  },
  "Discard this Mascot to trigger the Positive effect of a Negative VT.": {
-  "de": "Lege dieses Maskottchen ab, um den Positive-Effekt eines Negative-VTs auszulösen.",
+  "de": "Wirf dieses Maskottchen ab, um den Positive-Effekt eines Negative-VTs auszulösen.",
   "es": "Descarta esta Mascota para activar el efecto Positive de un VT con Negative.",
   "ja": "このマスコットを捨てて、NegativeのVTのPositive効果を誘発する。",
   "zh_CN": "弃置此吉祥物，触发一个Negative VT的Positive效果。"
  },
  "Discard up to 2 other PL8 VT’s you control, +1 PL to this VT for each VT you discarded this way.": {
-  "de": "Lege bis zu 2 andere deiner VTs mit PL 8 ab, +1 PL für diesen VT für jeden so abgelegten VT.",
+  "de": "Wirf bis zu 2 andere deiner VTs mit PL 8 ab, +1 PL für diesen VT für jeden so abgeworfenen VT.",
   "es": "Descarta hasta 2 otros VT de PL8 que controlas. +1 PL a este VT por cada VT descartado así.",
   "ja": "自分の他のPL8のVTを最大2体捨てる。こうして捨てたVT1体につき、このVTに+1 PL。",
   "zh_CN": "弃置你控制的最多2个其他PL8的VT，你这样弃置的每个VT使此VT +1 PL。"
  },
  "Discard up to 3 attached Allies you control. Invoke(2): +2 PL to each VT you discarded an Ally from.": {
-  "de": "Lege bis zu 3 deiner angelegten Allies ab. Invoke(2): +2 PL für jeden VT, von dem du einen Ally abgelegt hast.",
+  "de": "Wirf bis zu 3 deiner angelegten Allies ab. Invoke(2): +2 PL für jeden VT, von dem du einen Ally abgeworfen hast.",
   "es": "Descarta hasta 3 Allies unidos que controlas. Invoke(2): +2 PL a cada VT del que descartaste un Ally.",
   "ja": "自分のVTに付いているAllyを最大3枚捨てる。Invoke(2): Allyを捨てた各VTに+2 PL。",
   "zh_CN": "弃置你控制的最多3个附着的Ally。Invoke(2): 你从中弃置了Ally的每个VT各+2 PL。"
  },
  "Discard your Mascot. Feed VT’s you control with at least 13 PL. If this affected at least 3 VT’s, draw 1 card.": {
-  "de": "Lege dein Maskottchen ab. Wende Feed auf deine VTs mit mindestens 13 PL an. Betrifft das mindestens 3 VTs, ziehe 1 Karte.",
+  "de": "Wirf dein Maskottchen ab. Wende Feed auf deine VTs mit mindestens 13 PL an. Betrifft das mindestens 3 VTs, ziehe 1 Karte.",
   "es": "Descarta tu Mascota. Aplica Feed a los VT que controlas con al menos 13 PL. Si esto afectó al menos a 3 VT, roba 1 carta.",
   "ja": "自分のマスコットを捨てる。PL13以上の自分のVTすべてにFeedする。3体以上のVTに影響したなら、カードを1枚引く。",
   "zh_CN": "弃置你的吉祥物。Feed 你控制的至少有13 PL的VT。如果这影响了至少3个VT，抽1张牌。"
  },
  "Discard your Opp’s Mascot. You may not play a Mascot next turn.": {
-  "de": "Lege das Maskottchen deines Gegners ab. Du darfst im nächsten Zug kein Maskottchen spielen.",
+  "de": "Wirf das Maskottchen deines Gegners ab. Du darfst im nächsten Zug kein Maskottchen spielen.",
   "es": "Descarta la Mascota de tu oponente. No puedes jugar una Mascota el próximo turno.",
   "ja": "相手のマスコットを捨てる。次のターン、自分はマスコットをプレイできない。",
   "zh_CN": "弃置对手的吉祥物。你下个回合不能打出吉祥物。"
@@ -1302,7 +1302,7 @@
   "zh_CN": "Erupt: 查看你套牌顶的3张牌，你可以抽其中1张，其余放到你的套牌底。"
  },
  "Feed 1 VT. If this VT participates in combat, return an attached Ally to your hand instead of discarding it after combat.": {
-  "de": "Wende Feed auf 1 VT an. Nimmt dieser VT am Kampf teil, nimm einen angelegten Ally nach dem Kampf auf die Hand, statt ihn abzulegen.",
+  "de": "Wende Feed auf 1 VT an. Nimmt dieser VT am Kampf teil, nimm einen angelegten Ally nach dem Kampf auf die Hand, statt ihn abzuwerfen.",
   "es": "Aplica Feed a 1 VT. Si este VT participa en el combate, devuelve a tu mano un Ally unido en lugar de descartarlo después del combate.",
   "ja": "VT1体にFeedする。このVTが戦闘に参加したなら、戦闘の後に付いているAllyを捨てる代わりに手札に戻す。",
   "zh_CN": "Feed 1个VT。如果此VT参与战斗，战斗后将一个附着的Ally放回你的手牌，而不是弃置。"
@@ -1314,7 +1314,7 @@
   "zh_CN": "Feed 一个VT 两次。"
  },
  "Feed a VT. When this Food is discarded, +1 PL to a VT or draw 1 card.": {
-  "de": "Wende Feed auf einen VT an. Wird dieses Food abgelegt, +1 PL für einen VT oder ziehe 1 Karte.",
+  "de": "Wende Feed auf einen VT an. Wird dieses Food abgeworfen, +1 PL für einen VT oder ziehe 1 Karte.",
   "es": "Aplica Feed a un VT. Cuando se descarte este Food, +1 PL a un VT o roba 1 carta.",
   "ja": "VT1体にFeedする。このFoodが捨てられたとき、VT1体に+1 PLするか、カードを1枚引く。",
   "zh_CN": "Feed 一个VT。该Food被弃置时，一个VT +1 PL或抽1张牌。"
@@ -1374,7 +1374,7 @@
   "zh_CN": "你控制的每个未锁定的VT各进行一次Crit。每成功一次，对手控制的一个带Lock或Passive的VT -1 PL。"
  },
  "For each Unlocked VT you control, Crit. For each success, reveal the top card of your Opp's deck. You may discard one, return the rest to the top of their deck.": {
-  "de": "Für jeden deiner entsperrten VTs Crit. Für jeden Erfolg decke die oberste Karte des gegnerischen Decks auf. Du darfst eine davon ablegen, den Rest legst du oben auf sein Deck zurück.",
+  "de": "Für jeden deiner entsperrten VTs Crit. Für jeden Erfolg decke die oberste Karte des gegnerischen Decks auf. Du darfst eine davon abwerfen, den Rest legst du oben auf sein Deck zurück.",
   "es": "Por cada VT desbloqueado que controlas, haz Crit. Por cada éxito, revela la carta superior del mazo de tu oponente. Puedes descartar una y devolver el resto arriba de su mazo.",
   "ja": "アンロック状態の自分のVT1体につき、Critする。成功1回につき、相手のデッキの一番上のカードを公開する。1枚を捨ててもよい。残りは相手のデッキの一番上に戻す。",
   "zh_CN": "你控制的每个未锁定的VT各进行一次Crit。每成功一次，翻开对手套牌顶的一张牌。你可以弃置其中一张，其余放回其套牌顶。"
@@ -1404,7 +1404,7 @@
   "zh_CN": "对手场上每有一个Burn指示物，Generate(1)（上限: Generate(3)）。如果这Generate了至少两次，抽1张牌。"
  },
  "Fuel: +1 PL to your Active VT. You may discard an additional Ally from another VT you control. If you do, +1 PL to your Active VT.": {
-  "de": "Fuel: +1 PL für deinen aktiven VT. Du darfst einen zusätzlichen Ally von einem anderen deiner VTs ablegen. Tust du das, +1 PL für deinen aktiven VT.",
+  "de": "Fuel: +1 PL für deinen aktiven VT. Du darfst einen zusätzlichen Ally von einem anderen deiner VTs abwerfen. Tust du das, +1 PL für deinen aktiven VT.",
   "es": "Fuel: +1 PL a tu VT activo. Puedes descartar un Ally adicional de otro VT que controlas. Si lo haces, +1 PL a tu VT activo.",
   "ja": "Fuel: 自分のアクティブVTに+1 PL。自分の別のVTに付いているAllyをさらに1枚捨ててもよい。そうしたなら、自分のアクティブVTに+1 PL。",
   "zh_CN": "Fuel: 你的主场VT +1 PL。你可以再弃置你控制的另一个VT上的一个Ally。若你这样做，你的主场VT +1 PL。"
@@ -1422,7 +1422,7 @@
   "zh_CN": "Fuel: 抽2张牌。"
  },
  "Fuel: If this is your Active VT, +1 PL to 2 Backstage VT’s. Crit: On fail, discard the top card of you and your Opp’s deck.": {
-  "de": "Fuel: Ist dies dein aktiver VT, +1 PL für 2 Backstage-VTs. Crit: Bei Misserfolg lege die oberste Karte deines Decks und des gegnerischen Decks ab.",
+  "de": "Fuel: Ist dies dein aktiver VT, +1 PL für 2 Backstage-VTs. Crit: Bei Misserfolg wirf die oberste Karte deines Decks und des gegnerischen Decks ab.",
   "es": "Fuel: si este es tu VT activo, +1 PL a 2 VT de Backstage. Crit: si falla, descarta la carta superior de tu mazo y del mazo de tu oponente.",
   "ja": "Fuel: これが自分のアクティブVTなら、バックステージのVT2体に+1 PL。Crit: 失敗時、自分と相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "Fuel: 如果此VT是你的主场VT，2个后台VT各+1 PL。Crit: 失败时，弃置你和对手套牌顶的各一张牌。"
@@ -1446,7 +1446,7 @@
   "zh_CN": "Greed 1。Crit: 此VT +1 PL。"
  },
  "Greed 1. Discard the top card of you and your Opp's deck.": {
-  "de": "Greed 1. Lege die oberste Karte deines Decks und des gegnerischen Decks ab.",
+  "de": "Greed 1. Wirf die oberste Karte deines Decks und des gegnerischen Decks ab.",
   "es": "Greed 1. Descarta la carta superior de tu mazo y del mazo de tu oponente.",
   "ja": "Greed 1。自分と相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "Greed 1。弃置你和对手套牌顶的各一张牌。"
@@ -1482,7 +1482,7 @@
   "zh_CN": "Grow: 交换你的2个VT的位置，其中1个 +1 PL。"
  },
  "Grow: Your Opp. discards 1 card from their hand.": {
-  "de": "Grow: Dein Gegner legt 1 Karte aus seiner Hand ab.",
+  "de": "Grow: Dein Gegner wirft 1 Karte aus seiner Hand ab.",
   "es": "Grow: tu oponente descarta 1 carta de su mano.",
   "ja": "Grow: 相手は手札を1枚捨てる。",
   "zh_CN": "Grow: 对手弃置1张手牌。"
@@ -1536,7 +1536,7 @@
   "zh_CN": "如果当前世界是混沌，至少附着1个Ally的一个VT -1 PL。你可以Invoke(1): 你控制的一个VT Corrupt 你的吉祥物，该VT +1 PL。"
  },
  "If the Active World is Fire, discard either 1 card from your Opp's hand or the top of their deck.": {
-  "de": "Ist die aktive World Feuer, lege entweder 1 Karte aus der Hand deines Gegners oder die oberste Karte seines Decks ab.",
+  "de": "Ist die aktive World Feuer, wirf entweder 1 Karte aus der Hand deines Gegners oder die oberste Karte seines Decks ab.",
   "es": "Si el Mundo activo es de Fuego, descarta 1 carta de la mano de tu oponente o la carta superior de su mazo.",
   "ja": "アクティブなワールドが火なら、相手の手札1枚か相手のデッキの一番上のカードのどちらかを捨てる。",
   "zh_CN": "如果当前世界是火，弃置对手的1张手牌或其套牌顶的一张牌。"
@@ -1656,13 +1656,13 @@
   "zh_CN": "如果此牌在战斗后位于你的后台，你的2个VT各+1 PL。"
  },
  "If this is on your Backstage when you win combat, your Opp. discards a Support from their hand.": {
-  "de": "Ist dieser VT auf deinem Backstage, wenn du den Kampf gewinnst, legt dein Gegner einen Support aus seiner Hand ab.",
+  "de": "Ist dieser VT auf deinem Backstage, wenn du den Kampf gewinnst, wirft dein Gegner einen Support aus seiner Hand ab.",
   "es": "Si esto está en tu Backstage cuando ganas el combate, tu oponente descarta un Apoyo de su mano.",
   "ja": "自分が戦闘に勝ったときにこれが自分のバックステージにいるなら、相手は手札のサポートを1枚捨てる。",
   "zh_CN": "如果此牌在你赢得战斗时位于你的后台，对手弃置一张手牌中的支援。"
  },
  "If this is the first Support you played this turn, Crit(2): For each success, discard the top card of your Opp's deck. If this is the second Support you played this turn, draw 2 cards at the end of this turn.": {
-  "de": "Ist dies der erste Support, den du in diesem Zug gespielt hast, Crit(2): Für jeden Erfolg lege die oberste Karte des gegnerischen Decks ab. Ist dies der zweite Support, den du in diesem Zug gespielt hast, ziehe am Ende dieses Zuges 2 Karten.",
+  "de": "Ist dies der erste Support, den du in diesem Zug gespielt hast, Crit(2): Für jeden Erfolg wirf die oberste Karte des gegnerischen Decks ab. Ist dies der zweite Support, den du in diesem Zug gespielt hast, ziehe am Ende dieses Zuges 2 Karten.",
   "es": "Si es el primer Apoyo que jugaste este turno, Crit(2): por cada éxito, descarta la carta superior del mazo de tu oponente. Si es el segundo Apoyo que jugaste este turno, roba 2 cartas al final de este turno.",
   "ja": "今ターンに最初にプレイしたサポートがこれなら、Crit(2): 成功1回につき、相手のデッキの一番上のカードを捨てる。今ターンに2枚目にプレイしたサポートがこれなら、このターンの終わりにカードを2枚引く。",
   "zh_CN": "如果这是你本回合打出的第一张支援，Crit(2): 每成功一次，弃置对手套牌顶的一张牌。如果这是你本回合打出的第2张支援，在本回合结束时抽两张牌。"
@@ -1698,7 +1698,7 @@
   "zh_CN": "如果你本回合施加过状态效果，Havoc: 本回合对手的Passive不触发其效果。"
  },
  "If you control 4 Backstage VT's of the same Element, +1 PL to a VT, draw 1 card, discard the top card of your Opp's deck, and discard 1 card from your hand.": {
-  "de": "Kontrollierst du 4 Backstage-VTs mit demselben Element, +1 PL für einen VT, ziehe 1 Karte, lege die oberste Karte des gegnerischen Decks ab und lege 1 Karte aus deiner Hand ab.",
+  "de": "Kontrollierst du 4 Backstage-VTs mit demselben Element, +1 PL für einen VT, ziehe 1 Karte, wirf die oberste Karte des gegnerischen Decks ab und wirf 1 Karte aus deiner Hand ab.",
   "es": "Si controlas 4 VT de Backstage del mismo elemento, +1 PL a un VT, roba 1 carta, descarta la carta superior del mazo de tu oponente y descarta 1 carta de tu mano.",
   "ja": "同じ属性の自分のバックステージのVTが4体いるなら、VT1体に+1 PL、カードを1枚引き、相手のデッキの一番上のカードを捨て、手札を1枚捨てる。",
   "zh_CN": "如果你控制4个同属性的后台VT，一个VT +1 PL，抽1张牌，弃置对手套牌顶的1张牌，并弃置一张手牌。"
@@ -1758,13 +1758,13 @@
   "zh_CN": "如果你控制的附着Ally比对手多，你的主场VT +1 PL并抽1张牌。"
  },
  "If you discarded more than 6 cards with Greed this turn, Bolster a Backstage VT you control. If that VT is a PL10 VT, +1 PL to that VT.": {
-  "de": "Hast du in diesem Zug mit Greed mehr als 6 Karten abgelegt, wende Bolster auf einen deiner Backstage-VTs an. Ist dieser VT ein VT mit PL 10, +1 PL für diesen VT.",
+  "de": "Hast du in diesem Zug mit Greed mehr als 6 Karten abgeworfen, wende Bolster auf einen deiner Backstage-VTs an. Ist dieser VT ein VT mit PL 10, +1 PL für diesen VT.",
   "es": "Si este turno descartaste más de 6 cartas con Greed, aplica Bolster a un VT de Backstage que controlas. Si ese VT es de PL10, +1 PL a ese VT.",
   "ja": "今ターンにGreedで6枚を超えて捨てていたなら、自分のバックステージのVT1体をBolsterする。そのVTがPL10のVTなら、そのVTに+1 PL。",
   "zh_CN": "如果你本回合通过Greed弃置了超过6张牌，Bolster 你控制的一个后台VT。如果该VT是PL10的VT，该VT +1 PL。"
  },
  "If you discarded the Active World this turn, draw 1 card. You may Invoke(1): Your Opp. cannot play a World next turn.": {
-  "de": "Hast du in diesem Zug die aktive World abgelegt, ziehe 1 Karte. Du darfst Invoke(1): Dein Gegner kann im nächsten Zug keine World spielen.",
+  "de": "Hast du in diesem Zug die aktive World abgeworfen, ziehe 1 Karte. Du darfst Invoke(1): Dein Gegner kann im nächsten Zug keine World spielen.",
   "es": "Si este turno descartaste el Mundo activo, roba 1 carta. Puedes pagar Invoke(1): tu oponente no puede jugar un Mundo el próximo turno.",
   "ja": "今ターンにアクティブなワールドを捨てていたなら、カードを1枚引く。Invoke(1)してもよい: 次のターン、相手はワールドをプレイできない。",
   "zh_CN": "如果你本回合弃置过当前世界，抽1张牌。你可以Invoke(1): 对手下个回合不能打出世界。"
@@ -1944,7 +1944,7 @@
   "zh_CN": "如果你的吉祥物已配对，对对手的一个后台VT Undertow 1，该VT -1 PL。"
  },
  "If your Mascot is Paired, discard 1 card from your Opp’s hand. Havoc: When your Opp. plays a VT this turn, -1 PL to your Opp’s Active VT.": {
-  "de": "Ist dein Maskottchen gepaart, lege 1 Karte aus der Hand deines Gegners ab. Havoc: Spielt dein Gegner in diesem Zug einen VT, -1 PL für den aktiven VT deines Gegners.",
+  "de": "Ist dein Maskottchen gepaart, wirf 1 Karte aus der Hand deines Gegners ab. Havoc: Spielt dein Gegner in diesem Zug einen VT, -1 PL für den aktiven VT deines Gegners.",
   "es": "Si tu Mascota está emparejada, descarta 1 carta de la mano de tu oponente. Havoc: cuando tu oponente juegue un VT este turno, -1 PL a su VT activo.",
   "ja": "自分のマスコットがペアなら、相手の手札を1枚捨てる。Havoc: 今ターン相手がVTをプレイしたとき、相手のアクティブVTに-1 PL。",
   "zh_CN": "如果你的吉祥物已配对，弃置对手的1张手牌。Havoc: 本回合对手打出VT时，对手的主场VT -1 PL。"
@@ -1962,7 +1962,7 @@
   "zh_CN": "如果你的吉祥物已配对，从你的套牌中搜寻一张世界。"
  },
  "If your Opp's Active VT is Decayed, +1 PL to this VT and Grow: Discard the top card of your Opp's deck.": {
-  "de": "Hat der aktive VT deines Gegners Decay, +1 PL für diesen VT und Grow: Lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Hat der aktive VT deines Gegners Decay, +1 PL für diesen VT und Grow: Wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Si el VT activo de tu oponente tiene Decay, +1 PL a este VT y Grow: descarta la carta superior del mazo de tu oponente.",
   "ja": "相手のアクティブVTがDecayを受けているなら、このVTに+1 PL、Grow: 相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "如果对手的主场VT已被Decay，此VT +1 PL，且Grow: 弃置对手套牌顶的一张牌。"
@@ -2022,7 +2022,7 @@
   "zh_CN": "如果对手有4个后台VT，对手的一个后台VT -1 PL，并将附着在对手一个VT上的一个Ally移到其控制的另一个VT上。"
  },
  "If your Opp. has 6 or less cards in their hand, reveal the top 2 cards of your Opp’s deck, discard 1 of the revealed cards and return the other to their deck. +1 PL to 2 Backstage VT’s you control.": {
-  "de": "Hat dein Gegner 6 oder weniger Karten auf der Hand, decke die obersten 2 Karten des gegnerischen Decks auf, lege 1 davon ab und lege die andere zurück in sein Deck. +1 PL für 2 deiner Backstage-VTs.",
+  "de": "Hat dein Gegner 6 oder weniger Karten auf der Hand, decke die obersten 2 Karten des gegnerischen Decks auf, wirf 1 davon ab und lege die andere zurück in sein Deck. +1 PL für 2 deiner Backstage-VTs.",
   "es": "Si tu oponente tiene 6 o menos cartas en la mano, revela las 2 cartas superiores de su mazo, descarta 1 de las reveladas y devuelve la otra a su mazo. +1 PL a 2 VT de Backstage que controlas.",
   "ja": "相手の手札が6枚以下なら、相手のデッキの上から2枚を公開し、1枚を捨て、もう1枚をデッキに戻す。自分のバックステージのVT2体に+1 PL。",
   "zh_CN": "如果对手的手牌为6张或更少，翻开对手套牌顶的2张牌，弃置其中1张，将另一张放回其套牌。你控制的2个后台VT各+1 PL。"
@@ -2034,19 +2034,19 @@
   "zh_CN": "如果对手的手牌有6张或更多，随机选择其中1张放回其套牌。抽一张牌。"
  },
  "If your Opp. has 7 or more cards in their hand, they choose one to discard.": {
-  "de": "Hat dein Gegner 7 oder mehr Karten auf der Hand, wählt er eine davon, die er ablegt.",
+  "de": "Hat dein Gegner 7 oder mehr Karten auf der Hand, wählt er eine davon, die er abwirft.",
   "es": "Si tu oponente tiene 7 o más cartas en la mano, elige una para descartar.",
   "ja": "相手の手札が7枚以上なら、相手は1枚選んで捨てる。",
   "zh_CN": "如果对手的手牌有7张或更多，由其选择一张弃置。"
  },
  "If your Opp. has a Submerged VT, you may discard 1 Support from your hand and remove Submerge from that VT. -2 PL to that VT.": {
-  "de": "Hat dein Gegner einen VT mit Submerge, darfst du 1 Support aus deiner Hand ablegen und Submerge von diesem VT entfernen. -2 PL für diesen VT.",
+  "de": "Hat dein Gegner einen VT mit Submerge, darfst du 1 Support aus deiner Hand abwerfen und Submerge von diesem VT entfernen. -2 PL für diesen VT.",
   "es": "Si tu oponente tiene un VT con Submerge, puedes descartar 1 Apoyo de tu mano y quitar Submerge de ese VT. -2 PL a ese VT.",
   "ja": "相手がSubmergeされたVTを持っているなら、手札のサポートを1枚捨てて、そのVTのSubmergeを取り除いてもよい。そのVTに-2 PL。",
   "zh_CN": "如果对手有被Submerge的VT，你可以弃置1张手牌中的支援，并移除该VT的Submerge。该VT -2 PL。"
  },
  "If your Opp. has more than 7 cards in their hand, they discard back down to 7.": {
-  "de": "Hat dein Gegner mehr als 7 Karten auf der Hand, legt er bis auf 7 Karten ab.",
+  "de": "Hat dein Gegner mehr als 7 Karten auf der Hand, wirft er bis auf 7 Karten ab.",
   "es": "Si tu oponente tiene más de 7 cartas en la mano, descarta hasta quedarse con 7.",
   "ja": "相手の手札が7枚を超えているなら、相手は7枚になるまで捨てる。",
   "zh_CN": "如果对手的手牌多于7张，其弃牌至7张。"
@@ -2076,13 +2076,13 @@
   "zh_CN": "Invoke(1): 此VT -1 PL。你控制的3个后台VT各+1 PL。"
  },
  "Invoke(1): Discard 1 card from the top of your Opp’s deck and 1 card from your Opp’s hand. Ash Opp. 22. +2 PL to your Active VT.": {
-  "de": "Invoke(1): Lege 1 Karte von oben vom gegnerischen Deck und 1 Karte aus der Hand deines Gegners ab. Ash Gegner 22. +2 PL für deinen aktiven VT.",
+  "de": "Invoke(1): Wirf 1 Karte von oben vom gegnerischen Deck und 1 Karte aus der Hand deines Gegners ab. Ash Gegner 22. +2 PL für deinen aktiven VT.",
   "es": "Invoke(1): descarta 1 carta de la parte superior del mazo de tu oponente y 1 carta de su mano. Ash Opp. 22. +2 PL a tu VT activo.",
   "ja": "Invoke(1): 相手のデッキの一番上から1枚と相手の手札から1枚を捨てる。Ash 相手 22。自分のアクティブVTに+2 PL。",
   "zh_CN": "Invoke(1): 弃置对手套牌顶的1张牌和对手的1张手牌。Ash 对手 22。你的主场VT +2 PL。"
  },
  "Invoke(1): Discard the top 3 cards of your Opp's deck. Erupt: +1 PL to your Active VT for each Ally your Opp. played last turn.": {
-  "de": "Invoke(1): Lege die obersten 3 Karten des gegnerischen Decks ab. Erupt: +1 PL für deinen aktiven VT für jeden Ally, den dein Gegner im letzten Zug gespielt hat.",
+  "de": "Invoke(1): Wirf die obersten 3 Karten des gegnerischen Decks ab. Erupt: +1 PL für deinen aktiven VT für jeden Ally, den dein Gegner im letzten Zug gespielt hat.",
   "es": "Invoke(1): descarta las 3 cartas superiores del mazo de tu oponente. Erupt: +1 PL a tu VT activo por cada Ally que jugó tu oponente en el último turno.",
   "ja": "Invoke(1): 相手のデッキの上から3枚を捨てる。Erupt: 相手が前のターンにプレイしたAlly1枚につき、自分のアクティブVTに+1 PL。",
   "zh_CN": "Invoke(1): 弃置对手套牌顶的3张牌。Erupt: 对手上个回合每打出过一个Ally，你的主场VT +1 PL。"
@@ -2118,7 +2118,7 @@
   "zh_CN": "Jolt: Circuit: 抽1张牌，一个后台VT +1 PL。"
  },
  "Jolt: Draw 2 cards, discard 1 card from your hand.": {
-  "de": "Jolt: Ziehe 2 Karten, lege 1 Karte aus deiner Hand ab.",
+  "de": "Jolt: Ziehe 2 Karten, wirf 1 Karte aus deiner Hand ab.",
   "es": "Jolt: roba 2 cartas y descarta 1 carta de tu mano.",
   "ja": "Jolt: カードを2枚引き、手札を1枚捨てる。",
   "zh_CN": "Jolt: 抽2张牌，弃置1张手牌。"
@@ -2130,13 +2130,13 @@
   "zh_CN": "Jolt: 如果你本回合锁定了2个或更多VT，你控制的一个VT +2 PL。"
  },
  "Jolt: If you have less Points than your Opp., discard 1 card from your hand, draw 2 cards.": {
-  "de": "Jolt: Hast du weniger Punkte als dein Gegner, lege 1 Karte aus deiner Hand ab, ziehe 2 Karten.",
+  "de": "Jolt: Hast du weniger Punkte als dein Gegner, wirf 1 Karte aus deiner Hand ab, ziehe 2 Karten.",
   "es": "Jolt: si tienes menos puntos que tu oponente, descarta 1 carta de tu mano y roba 2 cartas.",
   "ja": "Jolt: 自分のポイントが相手より少ないなら、手札を1枚捨て、カードを2枚引く。",
   "zh_CN": "Jolt: 如果你的分数比对手少，弃置1张手牌，抽2张牌。"
  },
  "Jolt: If your Opp's Active VT's PL is higher than your Active VT's PL, reveal the top 3 cards of your deck. Your Opp. chooses two of the cards to add to your hand, discard the last card.": {
-  "de": "Jolt: Hat der aktive VT deines Gegners mehr PL als dein aktiver VT, decke die obersten 3 Karten deines Decks auf. Dein Gegner wählt zwei der Karten, die auf deine Hand kommen, die letzte Karte legst du ab.",
+  "de": "Jolt: Hat der aktive VT deines Gegners mehr PL als dein aktiver VT, decke die obersten 3 Karten deines Decks auf. Dein Gegner wählt zwei der Karten, die auf deine Hand kommen, die letzte Karte wirfst du ab.",
   "es": "Jolt: si el PL del VT activo de tu oponente es mayor que el PL de tu VT activo, revela las 3 cartas superiores de tu mazo. Tu oponente elige dos de las cartas para añadirlas a tu mano y descarta la última carta.",
   "ja": "Jolt: 相手のアクティブVTのPLが自分のアクティブVTのPLより高いなら、自分のデッキの上から3枚を公開する。相手がそのうち2枚を選んで自分の手札に加え、残る1枚は捨てる。",
   "zh_CN": "Jolt: 如果对手的主场VT的PL高于你的主场VT的PL，翻开你套牌顶的3张牌。由对手选择其中两张加入你的手牌，弃置最后一张。"
@@ -2172,7 +2172,7 @@
   "zh_CN": "Jolt: 你可以从你的弃牌堆中搜寻一张吉祥物，翻开它并放回你的套牌顶。"
  },
  "Lock: +1 PL to an evolved VT you control, remove a status effect affecting that VT. Crit: On fail, discard the top card of your deck.": {
-  "de": "Lock: +1 PL für einen deiner entwickelten VTs, entferne einen Statuseffekt von diesem VT. Crit: Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Lock: +1 PL für einen deiner entwickelten VTs, entferne einen Statuseffekt von diesem VT. Crit: Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Lock: +1 PL a un VT evolucionado que controlas y quita un efecto de estado que afecte a ese VT. Crit: si falla, descarta la carta superior de tu mazo.",
   "ja": "Lock: 進化した自分のVT1体に+1 PLし、そのVTに影響している状態効果を1つ取り除く。Crit: 失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "Lock: 你控制的一个已进化的VT +1 PL，移除影响该VT的一个状态效果。Crit: 失败时，弃置你套牌顶的一张牌。"
@@ -2208,7 +2208,7 @@
   "zh_CN": "Lock: 如果此VT有Snap，与此VT相邻的未锁定的VT各+1 PL。"
  },
  "Lock: If this VT is Unlocked, draw 1 card. If this VT is Locked, discard the top card of your Opp’s deck.": {
-  "de": "Lock: Ist dieser VT entsperrt, ziehe 1 Karte. Ist dieser VT gesperrt, lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Lock: Ist dieser VT entsperrt, ziehe 1 Karte. Ist dieser VT gesperrt, wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Lock: si este VT está desbloqueado, roba 1 carta. Si este VT está bloqueado, descarta la carta superior del mazo de tu oponente.",
   "ja": "Lock: このVTがアンロック状態なら、カードを1枚引く。このVTがロック中なら、相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "Lock: 如果此VT未锁定，抽1张牌。如果此VT已锁定，弃置对手套牌顶的一张牌。"
@@ -2220,7 +2220,7 @@
   "zh_CN": "Lock: 翻开你套牌顶的2张牌，将其中1张加入你的手牌，Crit: 成功时，将另一张放回你的套牌顶。失败时，将另一张放回你的套牌底。"
  },
  "Look at the top 2 cards of you Opp's deck, discard one, and add one to their hand.": {
-  "de": "Sieh dir die obersten 2 Karten des gegnerischen Decks an, lege eine ab und gib die andere deinem Gegner auf die Hand.",
+  "de": "Sieh dir die obersten 2 Karten des gegnerischen Decks an, wirf eine ab und gib die andere deinem Gegner auf die Hand.",
   "es": "Mira las 2 cartas superiores del mazo de tu oponente, descarta una y añade una a su mano.",
   "ja": "相手のデッキの上から2枚を見て、1枚を捨て、1枚を相手の手札に加える。",
   "zh_CN": "查看对手套牌顶的2张牌，弃置一张，将另一张加入其手牌。"
@@ -2232,7 +2232,7 @@
   "zh_CN": "Low Tide: 你控制的未锁定的后台VT各+1 PL。High Tide: 对手被Submerge的VT各-1 PL。"
  },
  "Low Tide: +1 PL to this VT for each PL8 VT in your discard pile. High Tide: Discard 1 of your Backstage PL8 VT's.": {
-  "de": "Low Tide: +1 PL für diesen VT für jeden VT mit PL 8 in deinem Ablagestapel. High Tide: Lege 1 deiner Backstage-VTs mit PL 8 ab.",
+  "de": "Low Tide: +1 PL für diesen VT für jeden VT mit PL 8 in deinem Ablagestapel. High Tide: Wirf 1 deiner Backstage-VTs mit PL 8 ab.",
   "es": "Low Tide: +1 PL a este VT por cada VT de PL8 en tu pila de descarte. High Tide: descarta 1 de tus VT de Backstage de PL8.",
   "ja": "Low Tide: 自分の捨て札置き場のPL8のVT1体につき、このVTに+1 PL。High Tide: 自分のバックステージのPL8のVT1体を捨てる。",
   "zh_CN": "Low Tide: 你的弃牌堆中每有1个PL8的VT，此VT +1 PL。High Tide: 弃置你的一个PL8的后台VT。"
@@ -2256,13 +2256,13 @@
   "zh_CN": "Low Tide: Crit(2): 如果两次都成功，抽2张牌。否则，从你的套牌中搜寻1张世界。High Tide: Crit(2): 如果两次都失败，对手下个回合不能交换其VT。否则，抽一张牌。"
  },
  "Low Tide: Discard one card from your hand, then draw 2 cards.\nHigh Tide: Both players may move an Ally they control to a different VT they control.": {
-  "de": "Low Tide: Lege eine Karte aus deiner Hand ab, dann ziehe 2 Karten.\nHigh Tide: Beide Spieler dürfen einen ihrer Allies zu einem anderen ihrer VTs bewegen.",
+  "de": "Low Tide: Wirf eine Karte aus deiner Hand ab, dann ziehe 2 Karten.\nHigh Tide: Beide Spieler dürfen einen ihrer Allies zu einem anderen ihrer VTs bewegen.",
   "es": "Low Tide: descarta una carta de tu mano y luego roba 2 cartas.\nHigh Tide: ambos jugadores pueden mover un Ally que controlan a otro VT que controlan.",
   "ja": "Low Tide: 手札を1枚捨て、その後カードを2枚引く。\nHigh Tide: 両プレイヤーは、自分のAlly1枚を自分の別のVT1体に移してもよい。",
   "zh_CN": "Low Tide: 弃置一张手牌，然后抽2张牌。\nHigh Tide: 双方玩家可以各将自己控制的一个Ally移到自己控制的另一个VT上。"
  },
  "Low Tide: Discard the top card of your deck. If it's a Support, Submerge an Opp's VT. High Tide: Crit: Submerge an Opp's VT.": {
-  "de": "Low Tide: Lege die oberste Karte deines Decks ab. Ist sie ein Support, wende Submerge auf einen gegnerischen VT an. High Tide: Crit: Wende Submerge auf einen gegnerischen VT an.",
+  "de": "Low Tide: Wirf die oberste Karte deines Decks ab. Ist sie ein Support, wende Submerge auf einen gegnerischen VT an. High Tide: Crit: Wende Submerge auf einen gegnerischen VT an.",
   "es": "Low Tide: descarta la carta superior de tu mazo. Si es un Apoyo, aplica Submerge a un VT de tu oponente. High Tide: Crit: aplica Submerge a un VT de tu oponente.",
   "ja": "Low Tide: 自分のデッキの一番上のカードを捨てる。それがサポートなら、相手のVT1体をSubmergeする。High Tide: Crit: 相手のVT1体をSubmergeする。",
   "zh_CN": "Low Tide: 弃置你套牌顶的一张牌。如果它是支援，Submerge 对手的一个VT。High Tide: Crit: Submerge 对手的一个VT。"
@@ -2298,7 +2298,7 @@
   "zh_CN": "Low Tide: 玩家在自己的回合只能锁定1张卡牌。High Tide: 玩家在自己的回合只能使1个VT进化。"
  },
  "Low Tide: Swap the position of 2 of your VT's. High Tide: Crit: Discard the Active World.": {
-  "de": "Low Tide: Tausche die Positionen von 2 deiner VTs. High Tide: Crit: Lege die aktive World ab.",
+  "de": "Low Tide: Tausche die Positionen von 2 deiner VTs. High Tide: Crit: Wirf die aktive World ab.",
   "es": "Low Tide: intercambia la posición de 2 de tus VT. High Tide: Crit: descarta el Mundo activo.",
   "ja": "Low Tide: 自分のVT2体の位置を入れ替える。High Tide: Crit: アクティブなワールドを捨てる。",
   "zh_CN": "Low Tide: 交换你的2个VT的位置。High Tide: Crit: 弃置当前世界。"
@@ -2364,7 +2364,7 @@
   "zh_CN": "必须附着在电VT上。对手的主场VT不会从此VT获得属性优势。"
  },
  "Once per turn, draw 1 card when you discard a Support from your Opp’s hand or deck.": {
-  "de": "Einmal pro Zug: Ziehe 1 Karte, wenn du einen Support aus der Hand oder dem Deck deines Gegners ablegst.",
+  "de": "Einmal pro Zug: Ziehe 1 Karte, wenn du einen Support aus der Hand oder dem Deck deines Gegners abwirfst.",
   "es": "Una vez por turno, roba 1 carta cuando descartes un Apoyo de la mano o del mazo de tu oponente.",
   "ja": "1ターンに1回、相手の手札またはデッキからサポートを捨てたとき、カードを1枚引く。",
   "zh_CN": "每回合一次，你弃置对手手牌或套牌中的支援时，抽1张牌。"
@@ -2376,7 +2376,7 @@
   "zh_CN": "Passive: 你每有一个后台VT，+1 PL。对手每有一个后台VT，-1 PL。"
  },
  "Passive: +1 PL to this VT. At the start of your turn, you may move this Ally to a Backstage VT you control. At the end of your turn, discard this Ally if it is attached to your Active VT.": {
-  "de": "Passive: +1 PL für diesen VT. Zu Beginn deines Zuges darfst du diesen Ally zu einem deiner Backstage-VTs bewegen. Am Ende deines Zuges lege diesen Ally ab, wenn er an deinem aktiven VT angelegt ist.",
+  "de": "Passive: +1 PL für diesen VT. Zu Beginn deines Zuges darfst du diesen Ally zu einem deiner Backstage-VTs bewegen. Am Ende deines Zuges wirf diesen Ally ab, wenn er an deinem aktiven VT angelegt ist.",
   "es": "Passive: +1 PL a este VT. Al inicio de tu turno, puedes mover este Ally a un VT de Backstage que controlas. Al final de tu turno, descarta este Ally si está unido a tu VT activo.",
   "ja": "Passive: このVTに+1 PL。自分のターンの始めに、このAllyを自分のバックステージのVT1体に移してもよい。自分のターンの終わりに、このAllyが自分のアクティブVTに付いているなら、これを捨てる。",
   "zh_CN": "Passive: 此VT +1 PL。在你的回合开始时，你可以将此Ally移到你控制的一个后台VT上。在你的回合结束时，如果此Ally附着在你的主场VT上，弃置此Ally。"
@@ -2388,19 +2388,19 @@
   "zh_CN": "Passive: 不能再给此VT附着其他Ally。附着在你的主场VT上时，你给后台VT附着Ally时，此VT +1 PL。（上限: +3 PL）"
  },
  "Passive: After combat, you may discard this Ally. When this Ally is discarded from your board, +1 PL to the VT this Ally was attached to.": {
-  "de": "Passive: Nach dem Kampf darfst du diesen Ally ablegen. Wird dieser Ally von deinem Spielfeld abgelegt, +1 PL für den VT, an dem er angelegt war.",
+  "de": "Passive: Nach dem Kampf darfst du diesen Ally abwerfen. Wird dieser Ally von deinem Spielfeld abgeworfen, +1 PL für den VT, an dem er angelegt war.",
   "es": "Passive: después del combate, puedes descartar este Ally. Cuando este Ally se descarta de tu tablero, +1 PL al VT al que estaba unido.",
   "ja": "Passive: 戦闘の後、このAllyを捨ててもよい。このAllyが自分の盤面から捨てられたとき、このAllyが付いていたVTに+1 PL。",
   "zh_CN": "Passive: 战斗后，你可以弃置此Ally。此Ally从你的场上被弃置时，此Ally所附着的VT +1 PL。"
  },
  "Passive: When this VT evolves, you may discard the top card of your Opp’s deck.": {
-  "de": "Passive: Wenn sich dieser VT entwickelt, darfst du die oberste Karte des gegnerischen Decks ablegen.",
+  "de": "Passive: Wenn sich dieser VT entwickelt, darfst du die oberste Karte des gegnerischen Decks abwerfen.",
   "es": "Passive: cuando este VT evoluciona, puedes descartar la carta superior del mazo de tu oponente.",
   "ja": "Passive: このVTが進化したとき、相手のデッキの一番上のカードを捨ててもよい。",
   "zh_CN": "Passive: 此VT进化时，你可以弃置对手套牌顶的一张牌。"
  },
  "Passive: When your Opp. plays a Reinforcement, you may discard this Ally to cancel the Reinforcement. If you do, -1 PL to this VT.": {
-  "de": "Passive: Spielt dein Gegner ein Reinforcement, darfst du diesen Ally ablegen, um das Reinforcement aufzuheben. Tust du das, -1 PL für diesen VT.",
+  "de": "Passive: Spielt dein Gegner ein Reinforcement, darfst du diesen Ally abwerfen, um das Reinforcement aufzuheben. Tust du das, -1 PL für diesen VT.",
   "es": "Passive: cuando tu oponente juega un Reinforcement, puedes descartar este Ally para cancelar el Reinforcement. Si lo haces, -1 PL a este VT.",
   "ja": "Passive: 相手がReinforcementをプレイしたとき、このAllyを捨ててそのReinforcementを打ち消してもよい。そうしたなら、このVTに-1 PL。",
   "zh_CN": "Passive: 对手打出Reinforcement时，你可以弃置此Ally来取消该Reinforcement。若你这样做，此VT -1 PL。"
@@ -2418,7 +2418,7 @@
   "zh_CN": "玩家不能在自己控制的卡牌被打出的那个回合锁定它。"
  },
  "Players may use this ability once on their turn. Crit: On success, discard the top card of your Opp’s deck. On fail, discard the top card of your deck.": {
-  "de": "Spieler dürfen diese Fähigkeit einmal in ihrem Zug nutzen. Crit: Bei Erfolg lege die oberste Karte des gegnerischen Decks ab. Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Spieler dürfen diese Fähigkeit einmal in ihrem Zug nutzen. Crit: Bei Erfolg wirf die oberste Karte des gegnerischen Decks ab. Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Los jugadores pueden usar esta habilidad una vez en su turno. Crit: con éxito, descarta la carta superior del mazo de tu oponente. Si falla, descarta la carta superior de tu mazo.",
   "ja": "プレイヤーは自分のターンにこの能力を1回使える。Crit: 成功時、相手のデッキの一番上のカードを捨てる。失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "玩家每回合可使用此能力一次。Crit: 成功时，弃置其对手套牌顶的一张牌。失败时，弃置自己套牌顶的一张牌。"
@@ -2430,7 +2430,7 @@
   "zh_CN": "玩家每回合可使用此能力一次。查看自己套牌顶的牌，可以将其放回套牌顶或套牌底。"
  },
  "Players must discard 1 card from their hand before playing a Boost.": {
-  "de": "Spieler müssen 1 Karte aus ihrer Hand ablegen, bevor sie einen Boost spielen.",
+  "de": "Spieler müssen 1 Karte aus ihrer Hand abwerfen, bevor sie einen Boost spielen.",
   "es": "Los jugadores deben descartar 1 carta de su mano antes de jugar un Boost.",
   "ja": "プレイヤーはBoostをプレイする前に、手札を1枚捨てなければならない。",
   "zh_CN": "玩家打出Boost前必须弃置1张手牌。"
@@ -2448,7 +2448,7 @@
   "zh_CN": "Positive: 你控制的一个后台VT +2 PL。对手可以交换其2个VT的位置或抽1张牌。Negative: 如果你控制至少3个后台VT，抽1张牌。"
  },
  "Positive: Aftershock: Look at the top 3 cards of your Opp's deck, choose one to discard and shuffle the rest in.\nNegative: Discard the top card of your Opp's deck.": {
-  "de": "Positive: Aftershock: Sieh dir die obersten 3 Karten des gegnerischen Decks an, wähle eine zum Ablegen und mische den Rest ein.\nNegative: Lege die oberste Karte des gegnerischen Decks ab.",
+  "de": "Positive: Aftershock: Sieh dir die obersten 3 Karten des gegnerischen Decks an, wähle eine zum Abwerfen und mische den Rest ein.\nNegative: Wirf die oberste Karte des gegnerischen Decks ab.",
   "es": "Positive: Aftershock: mira las 3 cartas superiores del mazo de tu oponente, elige una para descartar y baraja el resto.\nNegative: descarta la carta superior del mazo de tu oponente.",
   "ja": "Positive: Aftershock: 相手のデッキの上から3枚を見て、1枚を選んで捨て、残りをデッキに入れてシャッフルする。\nNegative: 相手のデッキの一番上のカードを捨てる。",
   "zh_CN": "Positive: Aftershock: 查看对手套牌顶的3张牌，选择一张弃置，其余洗回其套牌。\nNegative: 弃置对手套牌顶的一张牌。"
@@ -2472,7 +2472,7 @@
   "zh_CN": "Positive: 如果你输了上一场战斗，对手的主场VT -1 PL并抽1张牌。Negative: 如果你本回合使VT进化，交换你的2个VT的位置。"
  },
  "Positive: If your Mascot is Paired, trigger Jolt on a VT you control. Negative: Discard your Mascot, +1 PL to this VT.": {
-  "de": "Positive: Ist dein Maskottchen gepaart, löse Jolt bei einem deiner VTs aus. Negative: Lege dein Maskottchen ab, +1 PL für diesen VT.",
+  "de": "Positive: Ist dein Maskottchen gepaart, löse Jolt bei einem deiner VTs aus. Negative: Wirf dein Maskottchen ab, +1 PL für diesen VT.",
   "es": "Positive: si tu Mascota está emparejada, activa Jolt en un VT que controlas. Negative: descarta tu Mascota y +1 PL a este VT.",
   "ja": "Positive: 自分のマスコットがペアなら、自分のVT1体のJoltを誘発する。Negative: 自分のマスコットを捨て、このVTに+1 PL。",
   "zh_CN": "Positive: 如果你的吉祥物已配对，触发你控制的一个VT的Jolt。Negative: 弃置你的吉祥物，此VT +1 PL。"
@@ -2532,7 +2532,7 @@
   "zh_CN": "翻开对手套牌顶的2张牌，你可以将这两张牌按任意顺序放到其套牌顶或套牌底。"
  },
  "Reveal the top 2 cards of your Opp’s deck. Your Opp. may add 1 card to their hand, discard the rest. A VT you control Corrupts your Mascot.": {
-  "de": "Decke die obersten 2 Karten des gegnerischen Decks auf. Dein Gegner darf 1 Karte auf die Hand nehmen, den Rest legt er ab. Einer deiner VTs wendet Corrupt auf dein Maskottchen an.",
+  "de": "Decke die obersten 2 Karten des gegnerischen Decks auf. Dein Gegner darf 1 Karte auf die Hand nehmen, den Rest wirft er ab. Einer deiner VTs wendet Corrupt auf dein Maskottchen an.",
   "es": "Revela las 2 cartas superiores del mazo de tu oponente. Tu oponente puede añadir 1 carta a su mano y descarta el resto. Un VT que controlas aplica Corrupt a tu Mascota.",
   "ja": "相手のデッキの上から2枚を公開する。相手は1枚を手札に加えてもよく、残りは捨てる。自分のVT1体が自分のマスコットをCorruptする。",
   "zh_CN": "翻开对手套牌顶的2张牌。对手可以将其中1张加入其手牌，其余弃置。你控制的一个VT Corrupt 你的吉祥物。"
@@ -2544,13 +2544,13 @@
   "zh_CN": "翻开你套牌顶的2张牌。将翻开的每张支援放回你的套牌底，其余加入你的手牌。"
  },
  "Reveal the top 2 cards of your deck. Your Opp. may discard any number of them. For each card discarded this way, +1 PL to your Active VT, draw the rest.": {
-  "de": "Decke die obersten 2 Karten deines Decks auf. Dein Gegner darf beliebig viele davon ablegen. Für jede so abgelegte Karte +1 PL für deinen aktiven VT, ziehe den Rest.",
+  "de": "Decke die obersten 2 Karten deines Decks auf. Dein Gegner darf beliebig viele davon abwerfen. Für jede so abgeworfene Karte +1 PL für deinen aktiven VT, ziehe den Rest.",
   "es": "Revela las 2 cartas superiores de tu mazo. Tu oponente puede descartar cualquier número de ellas. Por cada carta descartada así, +1 PL a tu VT activo; roba el resto.",
   "ja": "自分のデッキの上から2枚を公開する。相手はそのうち好きな枚数を捨ててもよい。こうして捨てられたカード1枚につき、自分のアクティブVTに+1 PL。残りは引く。",
   "zh_CN": "翻开你套牌顶的2张牌。对手可以弃置其中任意数量的牌。这样每弃置一张，你的主场VT +1 PL，其余的牌由你抽取。"
  },
  "Reveal the top 3 cards of your deck, you may discard any Supports you revealed this way. +1 PL to your Active VT for each Support you discarded. Put the rest on the bottom of your deck.": {
-  "de": "Decke die obersten 3 Karten deines Decks auf, du darfst alle so aufgedeckten Supports ablegen. +1 PL für deinen aktiven VT für jeden abgelegten Support. Lege den Rest unter dein Deck.",
+  "de": "Decke die obersten 3 Karten deines Decks auf, du darfst alle so aufgedeckten Supports abwerfen. +1 PL für deinen aktiven VT für jeden abgeworfenen Support. Lege den Rest unter dein Deck.",
   "es": "Revela las 3 cartas superiores de tu mazo; puedes descartar cualquier Apoyo revelado así. +1 PL a tu VT activo por cada Apoyo que descartaste. Pon el resto abajo de tu mazo.",
   "ja": "自分のデッキの上から3枚を公開し、こうして公開したサポートを好きなだけ捨ててもよい。捨てたサポート1枚につき、自分のアクティブVTに+1 PL。残りはデッキの一番下に置く。",
   "zh_CN": "翻开你套牌顶的3张牌，你可以弃置这样翻开的任意支援。你每弃置一张支援，你的主场VT +1 PL。其余的牌放到你的套牌底。"
@@ -2568,13 +2568,13 @@
   "zh_CN": "翻开你套牌顶的3张牌。Surge: 将X张翻开的牌加入你的手牌。其余放回你的套牌顶。"
  },
  "Reveal the top 3 cards of your deck. Your Opp. chooses one to discard, shuffle the rest back into your deck. Generate(1).": {
-  "de": "Decke die obersten 3 Karten deines Decks auf. Dein Gegner wählt eine zum Ablegen, mische den Rest zurück in dein Deck. Generate(1).",
+  "de": "Decke die obersten 3 Karten deines Decks auf. Dein Gegner wählt eine zum Abwerfen, mische den Rest zurück in dein Deck. Generate(1).",
   "es": "Revela las 3 cartas superiores de tu mazo. Tu oponente elige una para descartar y barajas el resto en tu mazo. Generate(1).",
   "ja": "自分のデッキの上から3枚を公開する。相手が1枚を選んで捨て、残りをデッキに入れてシャッフルする。Generate(1)。",
   "zh_CN": "翻开你套牌顶的3张牌。对手选择其中一张弃置，其余洗回你的套牌。Generate(1)。"
  },
  "Reveal the top two cards of your deck. Your Opp. chooses one to discard and puts the other back on top. Burn any VT spot.": {
-  "de": "Decke die obersten zwei Karten deines Decks auf. Dein Gegner wählt eine zum Ablegen und legt die andere oben zurück. Setze Burn auf einen beliebigen VT-Platz.",
+  "de": "Decke die obersten zwei Karten deines Decks auf. Dein Gegner wählt eine zum Abwerfen und legt die andere oben zurück. Setze Burn auf einen beliebigen VT-Platz.",
   "es": "Revela las dos cartas superiores de tu mazo. Tu oponente elige una para descartar y pone la otra arriba de nuevo. Aplica Burn a un espacio de VT cualquiera.",
   "ja": "自分のデッキの上から2枚を公開する。相手が1枚を選んで捨て、もう1枚を一番上に戻す。VTのスポット1つをBurnする。",
   "zh_CN": "翻开你套牌顶的两张牌。对手选择其中一张弃置，并将另一张放回套牌顶。Burn 任意一个VT位置。"
@@ -2592,7 +2592,7 @@
   "zh_CN": "从你的套牌中搜寻1张PL10的VT。你可以用它使你本回合打出的一个PL9的VT进化。若你这样做，该VT进化时只抽一张牌。"
  },
  "Search your deck for a PL9 VT. If you play that PL9 VT this turn, you may discard the Active World.": {
-  "de": "Durchsuche dein Deck nach einem VT mit PL 9. Spielst du diesen VT mit PL 9 in diesem Zug, darfst du die aktive World ablegen.",
+  "de": "Durchsuche dein Deck nach einem VT mit PL 9. Spielst du diesen VT mit PL 9 in diesem Zug, darfst du die aktive World abwerfen.",
   "es": "Busca un VT de PL9 en tu mazo. Si juegas ese VT de PL9 este turno, puedes descartar el Mundo activo.",
   "ja": "自分のデッキからPL9のVTを探す。今ターンにそのPL9のVTをプレイしたなら、アクティブなワールドを捨ててもよい。",
   "zh_CN": "从你的套牌中搜寻一张PL9的VT。如果你本回合打出该PL9的VT，你可以弃置当前世界。"
@@ -2616,7 +2616,7 @@
   "zh_CN": "从你的套牌中搜寻一张VT或吉祥物。对手可以交换其2个VT的位置。"
  },
  "Search your deck for a VT. Crit: On success, search your deck for a Mascot. On fail, discard the top card of your deck.": {
-  "de": "Durchsuche dein Deck nach einem VT. Crit: Bei Erfolg durchsuche dein Deck nach einem Maskottchen. Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Durchsuche dein Deck nach einem VT. Crit: Bei Erfolg durchsuche dein Deck nach einem Maskottchen. Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Busca un VT en tu mazo. Crit: con éxito, busca una Mascota en tu mazo. Si falla, descarta la carta superior de tu mazo.",
   "ja": "自分のデッキからVTを探す。Crit: 成功時、自分のデッキからマスコットを探す。失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "从你的套牌中搜寻一张VT。Crit: 成功时，从你的套牌中搜寻一张吉祥物。失败时，弃置你套牌顶的一张牌。"
@@ -2634,7 +2634,7 @@
   "zh_CN": "将你的1张手牌洗入套牌，抽1张牌。如果这是你本回合锁定的第一个VT，从你的套牌中搜寻一张吉祥物。"
  },
  "Shuffle a Support from your discard pile into your deck. Grow: Discard the top card of your deck.": {
-  "de": "Mische einen Support aus deinem Ablagestapel in dein Deck. Grow: Lege die oberste Karte deines Decks ab.",
+  "de": "Mische einen Support aus deinem Ablagestapel in dein Deck. Grow: Wirf die oberste Karte deines Decks ab.",
   "es": "Baraja un Apoyo de tu pila de descarte en tu mazo. Grow: descarta la carta superior de tu mazo.",
   "ja": "自分の捨て札置き場のサポート1枚をデッキに入れてシャッフルする。Grow: 自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "将你弃牌堆中的一张支援洗入你的套牌。Grow: 弃置你套牌顶的一张牌。"
@@ -2724,7 +2724,7 @@
   "zh_CN": "交换你的2个VT的位置。"
  },
  "Swap the position of 2 of your VT's. Crit: On success, draw 1 card. On fail, discard the top card of your deck.": {
-  "de": "Tausche die Positionen von 2 deiner VTs. Crit: Bei Erfolg ziehe 1 Karte. Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Tausche die Positionen von 2 deiner VTs. Crit: Bei Erfolg ziehe 1 Karte. Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Intercambia la posición de 2 de tus VT. Crit: con éxito, roba 1 carta. Si falla, descarta la carta superior de tu mazo.",
   "ja": "自分のVT2体の位置を入れ替える。Crit: 成功時、カードを1枚引く。失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "交换你的2个VT的位置。Crit: 成功时，抽1张牌。失败时，弃置你套牌顶的一张牌。"
@@ -2742,7 +2742,7 @@
   "zh_CN": "交换你的2个VT的位置。Calamity: 你控制的一个VT Corrupt 此吉祥物。"
  },
  "Target all VT’s you control. For each VT you targeted this way, you may Crit: On success, Feed that VT. On fail, discard the top card of your deck.": {
-  "de": "Wähle alle deine VTs als Ziel. Für jeden so gewählten VT darfst du Crit: Bei Erfolg wende Feed auf diesen VT an. Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Wähle alle deine VTs als Ziel. Für jeden so gewählten VT darfst du Crit: Bei Erfolg wende Feed auf diesen VT an. Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Elige como objetivo a todos los VT que controlas. Por cada VT al que apuntaste así, puedes hacer Crit: con éxito, aplica Feed a ese VT. Si falla, descarta la carta superior de tu mazo.",
   "ja": "自分のVTすべてを対象にする。こうして対象にしたVT1体につき、Critしてもよい: 成功時、そのVTにFeedする。失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "以你控制的所有VT为目标。你这样选择的每个VT，你可以Crit: 成功时，Feed 该VT。失败时，弃置你套牌顶的一张牌。"
@@ -2784,7 +2784,7 @@
   "zh_CN": "玩家在自己的回合第一次Crit失败时，可以再次尝试该Crit。若这样做，其控制的一个VT -1 PL。"
  },
  "The first time an Opp's card is discarded during your turn, +1 PL to a Backstage VT you control.": {
-  "de": "Das erste Mal, wenn in deinem Zug eine Karte deines Gegners abgelegt wird, +1 PL für einen deiner Backstage-VTs.",
+  "de": "Das erste Mal, wenn in deinem Zug eine Karte deines Gegners abgeworfen wird, +1 PL für einen deiner Backstage-VTs.",
   "es": "La primera vez que se descarta una carta de tu oponente durante tu turno, +1 PL a un VT de Backstage que controlas.",
   "ja": "自分のターン中に初めて相手のカードが捨てられたとき、自分のバックステージのVT1体に+1 PL。",
   "zh_CN": "在你的回合第一次有对手的牌被弃置时，你控制的一个后台VT +1 PL。"
@@ -2796,7 +2796,7 @@
   "zh_CN": "你控制的另一个VT每回合第一次离开场上时，此VT +1 PL。如果你控制的相邻VT离开场上，Revive 此VT。"
  },
  "The first time each turn a player discards a card from their hand or deck, they may Crit: That player returns the discarded card to their deck instead.": {
-  "de": "Das erste Mal pro Zug, wenn ein Spieler eine Karte aus seiner Hand oder seinem Deck ablegt, darf er Crit: Dieser Spieler legt die abgelegte Karte stattdessen zurück in sein Deck.",
+  "de": "Das erste Mal pro Zug, wenn ein Spieler eine Karte aus seiner Hand oder seinem Deck abwirft, darf er Crit: Dieser Spieler legt die abgeworfene Karte stattdessen zurück in sein Deck.",
   "es": "La primera vez que un jugador descarta una carta de su mano o de su mazo cada turno, puede hacer Crit: ese jugador devuelve la carta descartada a su mazo en su lugar.",
   "ja": "毎ターン、プレイヤーが初めて手札またはデッキからカードを捨てたとき、Critしてもよい: 捨てる代わりに、そのプレイヤーはそのカードをデッキに戻す。",
   "zh_CN": "每回合玩家第一次从手牌或套牌弃置牌时，可以Crit: 该玩家改为将被弃置的牌放回其套牌。"
@@ -2856,7 +2856,7 @@
   "zh_CN": "Undertow 1。"
  },
  "Unity(1): +1 PL to up to 2 VT’s you control with Unity. Crit: On success, discard the top card of your Opp's deck. On fail, discard the top card of your deck.": {
-  "de": "Unity(1): +1 PL für bis zu 2 deiner VTs mit Unity. Crit: Bei Erfolg lege die oberste Karte des gegnerischen Decks ab. Bei Misserfolg lege die oberste Karte deines Decks ab.",
+  "de": "Unity(1): +1 PL für bis zu 2 deiner VTs mit Unity. Crit: Bei Erfolg wirf die oberste Karte des gegnerischen Decks ab. Bei Misserfolg wirf die oberste Karte deines Decks ab.",
   "es": "Unity(1): +1 PL a hasta 2 VT que controlas con Unity. Crit: con éxito, descarta la carta superior del mazo de tu oponente. Si falla, descarta la carta superior de tu mazo.",
   "ja": "Unity(1): Unityを持つ自分のVT最大2体に+1 PL。Crit: 成功時、相手のデッキの一番上のカードを捨てる。失敗時、自分のデッキの一番上のカードを捨てる。",
   "zh_CN": "Unity(1): 你控制的最多2个带Unity的VT各+1 PL。Crit: 成功时，弃置对手套牌顶的一张牌。失败时，弃置你套牌顶的一张牌。"
@@ -2886,7 +2886,7 @@
   "zh_CN": "Unity(3): 对手没有附着Ally的每个后台VT各-1 PL。"
  },
  "Unity(3): Generate(2). -1 PL to a VT you control. At the end of your turn, you and your Opp. discard 1 card from your hands.": {
-  "de": "Unity(3): Generate(2). -1 PL für einen deiner VTs. Am Ende deines Zuges legen du und dein Gegner je 1 Karte aus eurer Hand ab.",
+  "de": "Unity(3): Generate(2). -1 PL für einen deiner VTs. Am Ende deines Zuges werfen du und dein Gegner je 1 Karte aus eurer Hand ab.",
   "es": "Unity(3): Generate(2). -1 PL a un VT que controlas. Al final de tu turno, tú y tu oponente descartáis 1 carta de vuestra mano.",
   "ja": "Unity(3): Generate(2)。自分のVT1体に-1 PL。自分のターンの終わりに、自分と相手は手札を1枚ずつ捨てる。",
   "zh_CN": "Unity(3): Generate(2)。你控制的一个VT -1 PL。在你的回合结束时，你和对手各弃置1张手牌。"
@@ -2898,7 +2898,7 @@
   "zh_CN": "被Submerge的VT不能被施加增益。"
  },
  "When a Bolster token is discarded from a VT you control, +2 PL to your Active VT.": {
-  "de": "Wenn eine Bolster-Marke von einem deiner VTs abgelegt wird, +2 PL für deinen aktiven VT.",
+  "de": "Wenn eine Bolster-Marke von einem deiner VTs abgeworfen wird, +2 PL für deinen aktiven VT.",
   "es": "Cuando se descarta una ficha de Bolster de un VT que controlas, +2 PL a tu VT activo.",
   "ja": "自分のVTからBolsterトークンが捨てられたとき、自分のアクティブVTに+2 PL。",
   "zh_CN": "你控制的VT上的Bolster指示物被弃置时，你的主场VT +2 PL。"
@@ -2934,19 +2934,19 @@
   "zh_CN": "此吉祥物改变所配对的VT时，你控制的一个VT +1 PL。"
  },
  "When this VT is discarded from anywhere, +1 PL to two Backstage VT's you control.": {
-  "de": "Wenn dieser VT von irgendwo abgelegt wird, +1 PL für zwei deiner Backstage-VTs.",
+  "de": "Wenn dieser VT von irgendwo abgeworfen wird, +1 PL für zwei deiner Backstage-VTs.",
   "es": "Cuando este VT se descarta desde cualquier lugar, +1 PL a dos VT de Backstage que controlas.",
   "ja": "このVTがどこからでも捨てられたとき、自分のバックステージのVT2体に+1 PL。",
   "zh_CN": "此VT从任何位置被弃置时，你控制的两个后台VT各+1 PL。"
  },
  "When this World is discarded, both players may discard up to 3 cards from their hand and draw the same amount of cards they discarded this way.": {
-  "de": "Wenn diese World abgelegt wird, dürfen beide Spieler bis zu 3 Karten aus ihrer Hand ablegen und genauso viele Karten ziehen, wie sie so abgelegt haben.",
+  "de": "Wenn diese World abgeworfen wird, dürfen beide Spieler bis zu 3 Karten aus ihrer Hand abwerfen und genauso viele Karten ziehen, wie sie so abgeworfen haben.",
   "es": "Cuando este Mundo se descarta, ambos jugadores pueden descartar hasta 3 cartas de su mano y robar tantas cartas como descartaron así.",
   "ja": "このワールドが捨てられたとき、両プレイヤーは手札を最大3枚捨て、こうして捨てた枚数と同じ枚数のカードを引いてもよい。",
   "zh_CN": "此世界被弃置时，双方玩家可以各弃置最多3张手牌，并抽取与这样弃置的张数相同的牌。"
  },
  "When this World is discarded, both players return their Mascot to their deck.": {
-  "de": "Wenn diese World abgelegt wird, legen beide Spieler ihr Maskottchen zurück in ihr Deck.",
+  "de": "Wenn diese World abgeworfen wird, legen beide Spieler ihr Maskottchen zurück in ihr Deck.",
   "es": "Cuando este Mundo se descarta, ambos jugadores devuelven su Mascota a su mazo.",
   "ja": "このワールドが捨てられたとき、両プレイヤーは自分のマスコットをデッキに戻す。",
   "zh_CN": "此世界被弃置时，双方玩家各将自己的吉祥物放回套牌。"
@@ -2982,7 +2982,7 @@
   "zh_CN": "你从套牌抽牌时，Crit(2): 如果两次都成功，再抽一次。（此效果不与自身叠加）"
  },
  "When you evolve a VT, you may discard 1 card from the top of your deck. If you do, +1 PL to an adjacent VT to the VT that evolved.": {
-  "de": "Wenn du einen VT entwickelst, darfst du 1 Karte von oben von deinem Deck ablegen. Tust du das, +1 PL für einen VT neben dem entwickelten VT.",
+  "de": "Wenn du einen VT entwickelst, darfst du 1 Karte von oben von deinem Deck abwerfen. Tust du das, +1 PL für einen VT neben dem entwickelten VT.",
   "es": "Cuando evolucionas un VT, puedes descartar 1 carta de la parte superior de tu mazo. Si lo haces, +1 PL a un VT adyacente al VT que evolucionó.",
   "ja": "VTを進化させたとき、自分のデッキの一番上から1枚を捨ててもよい。そうしたなら、進化したVTに隣接するVT1体に+1 PL。",
   "zh_CN": "你使VT进化时，可以弃置你套牌顶的1张牌。若你这样做，与进化的VT相邻的一个VT +1 PL。"
@@ -3054,13 +3054,13 @@
   "zh_CN": "对手打出吉祥物时，从你的套牌中搜寻一张吉祥物，翻开并加入你的手牌。"
  },
  "When your Opp. plays a Reinforcement you may look at the top card of your deck and either discard it or put it back on top. Crit: Draw 1 card.": {
-  "de": "Wenn dein Gegner ein Reinforcement spielt, darfst du dir die oberste Karte deines Decks ansehen und sie entweder ablegen oder oben zurücklegen. Crit: Ziehe 1 Karte.",
+  "de": "Wenn dein Gegner ein Reinforcement spielt, darfst du dir die oberste Karte deines Decks ansehen und sie entweder abwerfen oder oben zurücklegen. Crit: Ziehe 1 Karte.",
   "es": "Cuando tu oponente juega un Reinforcement, puedes mirar la carta superior de tu mazo y descartarla o ponerla de nuevo arriba. Crit: roba 1 carta.",
   "ja": "相手がReinforcementをプレイしたとき、自分のデッキの一番上のカードを見て、捨てるか一番上に戻してもよい。Crit: カードを1枚引く。",
   "zh_CN": "对手打出Reinforcement时，你可以查看你套牌顶的牌，并弃置它或将它放回套牌顶。Crit: 抽1张牌。"
  },
  "When your Opp. plays a Support, cancel its effect then discard it.": {
-  "de": "Wenn dein Gegner einen Support spielt, hebe dessen Effekt auf und lege ihn dann ab.",
+  "de": "Wenn dein Gegner einen Support spielt, hebe dessen Effekt auf und wirf ihn dann ab.",
   "es": "Cuando tu oponente juega un Apoyo, cancela su efecto y luego descártalo.",
   "ja": "相手がサポートをプレイしたとき、その効果を打ち消してから捨てる。",
   "zh_CN": "对手打出支援时，取消其效果，然后弃置它。"
@@ -3072,7 +3072,7 @@
   "zh_CN": "对手打出支援时，立即将此牌作为它的复制打出。"
  },
  "When your Opp. plays a Support, you may discard 1 Support from your hand of the same subtype to cancel theirs.": {
-  "de": "Wenn dein Gegner einen Support spielt, darfst du 1 Support desselben Subtyps aus deiner Hand ablegen, um seinen aufzuheben.",
+  "de": "Wenn dein Gegner einen Support spielt, darfst du 1 Support desselben Subtyps aus deiner Hand abwerfen, um seinen aufzuheben.",
   "es": "Cuando tu oponente juega un Apoyo, puedes descartar 1 Apoyo de tu mano del mismo subtipo para cancelar el suyo.",
   "ja": "相手がサポートをプレイしたとき、手札の同じサブタイプのサポート1枚を捨てて、それを打ち消してもよい。",
   "zh_CN": "对手打出支援时，你可以弃置1张同一子类型的手牌支援来取消对手的支援。"
@@ -3084,7 +3084,7 @@
   "zh_CN": "对手打出世界时，抽2张牌。"
  },
  "When your Opp. plays a second Ally in the same turn, discard 1 Ally attached to your Opp’s Active VT.": {
-  "de": "Wenn dein Gegner im selben Zug einen zweiten Ally spielt, lege 1 Ally ab, der am aktiven VT deines Gegners angelegt ist.",
+  "de": "Wenn dein Gegner im selben Zug einen zweiten Ally spielt, wirf 1 Ally ab, der am aktiven VT deines Gegners angelegt ist.",
   "es": "Cuando tu oponente juega un segundo Ally en el mismo turno, descarta 1 Ally unido al VT activo de tu oponente.",
   "ja": "相手が同じターンに2枚目のAllyをプレイしたとき、相手のアクティブVTに付いているAlly1枚を捨てる。",
   "zh_CN": "对手在同一回合打出第二个Ally时，弃置附着在对手主场VT上的1个Ally。"
@@ -3102,7 +3102,7 @@
   "zh_CN": "对手打出Ally时，Coin Pile。"
  },
  "When your Opp. plays an Ally, Surge: Look at the top X cards of your deck. You may discard any number of them, then put the rest back on top in any order.": {
-  "de": "Wenn dein Gegner einen Ally spielt, Surge: Sieh dir die obersten X Karten deines Decks an. Du darfst beliebig viele davon ablegen, den Rest legst du in beliebiger Reihenfolge oben zurück.",
+  "de": "Wenn dein Gegner einen Ally spielt, Surge: Sieh dir die obersten X Karten deines Decks an. Du darfst beliebig viele davon abwerfen, den Rest legst du in beliebiger Reihenfolge oben zurück.",
   "es": "Cuando tu oponente juega un Ally, Surge: mira las X cartas superiores de tu mazo. Puedes descartar cualquier número de ellas y poner el resto arriba de nuevo en el orden que quieras.",
   "ja": "相手がAllyをプレイしたとき、Surge: 自分のデッキの上からX枚を見る。そのうち好きな枚数を捨ててもよく、残りは好きな順で一番上に戻す。",
   "zh_CN": "对手打出Ally时，Surge: 查看你套牌顶的X张牌。你可以弃置其中任意数量，然后将其余按任意顺序放回套牌顶。"
@@ -3150,7 +3150,7 @@
   "zh_CN": "你和对手各Crit(2): 每成功一次，该玩家抽1张牌。"
  },
  "You and your Opp. discard the top card of your decks. Search your discard pile for a card of the same type as the card you discarded.": {
-  "de": "Du und dein Gegner legen jeweils die oberste Karte eures Decks ab. Durchsuche deinen Ablagestapel nach einer Karte desselben Typs wie deine abgelegte Karte.",
+  "de": "Du und dein Gegner werfen jeweils die oberste Karte eures Decks ab. Durchsuche deinen Ablagestapel nach einer Karte desselben Typs wie deine abgeworfene Karte.",
   "es": "Tú y tu oponente descartáis la carta superior de vuestros mazos. Busca en tu pila de descarte una carta del mismo tipo que la carta que descartaste.",
   "ja": "自分と相手は、それぞれ自分のデッキの一番上のカードを捨てる。自分が捨てたカードと同じ種類のカードを、自分の捨て札置き場から探す。",
   "zh_CN": "你和对手各弃置自己套牌顶的一张牌。从你的弃牌堆中搜寻一张与你弃置的牌类型相同的牌。"
@@ -3162,13 +3162,13 @@
   "zh_CN": "你和对手可以各以一个VT为目标，这些VT各+1 PL。Decay 对手控制的最多2个已进化的VT。"
  },
  "You may discard the Active World. If you do, you and your Opp. discard the top card of your decks.": {
-  "de": "Du darfst die aktive World ablegen. Tust du das, legen du und dein Gegner die oberste Karte eures Decks ab.",
+  "de": "Du darfst die aktive World abwerfen. Tust du das, werfen du und dein Gegner die oberste Karte eures Decks ab.",
   "es": "Puedes descartar el Mundo activo. Si lo haces, tú y tu oponente descartáis la carta superior de vuestros mazos.",
   "ja": "アクティブなワールドを捨ててもよい。そうしたなら、自分と相手はそれぞれデッキの一番上のカードを捨てる。",
   "zh_CN": "你可以弃置当前世界。若你这样做，你和对手各弃置自己套牌顶的一张牌。"
  },
  "You may discard up to 3 cards from the top of your deck. For every PL9 VT you discarded this way, -1 PL to an Opp’s Backstage VT.": {
-  "de": "Du darfst bis zu 3 Karten von oben von deinem Deck ablegen. Für jeden so abgelegten VT mit PL 9 -1 PL für einen Backstage-VT deines Gegners.",
+  "de": "Du darfst bis zu 3 Karten von oben von deinem Deck abwerfen. Für jeden so abgeworfenen VT mit PL 9 -1 PL für einen Backstage-VT deines Gegners.",
   "es": "Puedes descartar hasta 3 cartas de la parte superior de tu mazo. Por cada VT de PL9 que descartaste así, -1 PL a un VT de Backstage de tu oponente.",
   "ja": "自分のデッキの上から最大3枚を捨ててもよい。こうして捨てたPL9のVT1枚につき、相手のバックステージのVT1体に-1 PL。",
   "zh_CN": "你可以弃置你套牌顶的最多3张牌。你这样弃置的每个PL9的VT，使对手的一个后台VT -1 PL。"
@@ -3264,19 +3264,19 @@
   "zh_CN": "对手下个回合不能交换其VT的位置。"
  },
  "Your Opp. chooses to either discard the top card of their deck and 1 card from their hand, or -1 PL to 2 of their VT's.": {
-  "de": "Dein Gegner wählt: Entweder legt er die oberste Karte seines Decks und 1 Karte aus seiner Hand ab, oder -1 PL für 2 seiner VTs.",
+  "de": "Dein Gegner wählt: Entweder wirft er die oberste Karte seines Decks und 1 Karte aus seiner Hand ab, oder -1 PL für 2 seiner VTs.",
   "es": "Tu oponente elige: descartar la carta superior de su mazo y 1 carta de su mano, o -1 PL a 2 de sus VT.",
   "ja": "相手は、自分のデッキの一番上のカードと手札1枚を捨てるか、自分のVT2体に-1 PLを受けるかを選ぶ。",
   "zh_CN": "对手选择: 弃置其套牌顶的1张牌和其一张手牌，或其2个VT各-1 PL。"
  },
  "Your Opp. discards 1 card from their hand. You may Invoke(1): -1 PL to 2 of your Opp’s Backstage VT's.": {
-  "de": "Dein Gegner legt 1 Karte aus seiner Hand ab. Du darfst Invoke(1): -1 PL für 2 Backstage-VTs deines Gegners.",
+  "de": "Dein Gegner wirft 1 Karte aus seiner Hand ab. Du darfst Invoke(1): -1 PL für 2 Backstage-VTs deines Gegners.",
   "es": "Tu oponente descarta 1 carta de su mano. Puedes pagar Invoke(1): -1 PL a 2 VT de Backstage de tu oponente.",
   "ja": "相手は手札を1枚捨てる。Invoke(1)してもよい: 相手のバックステージのVT2体に-1 PL。",
   "zh_CN": "对手弃置1张手牌。你可以Invoke(1): 对手的2个后台VT各-1 PL。"
  },
  "Your Opp. discards 2 cards from their hand. Havoc: Your Opp. draws 1 extra card when evolving VT’s this turn.": {
-  "de": "Dein Gegner legt 2 Karten aus seiner Hand ab. Havoc: Dein Gegner zieht in diesem Zug 1 zusätzliche Karte, wenn er VTs entwickelt.",
+  "de": "Dein Gegner wirft 2 Karten aus seiner Hand ab. Havoc: Dein Gegner zieht in diesem Zug 1 zusätzliche Karte, wenn er VTs entwickelt.",
   "es": "Tu oponente descarta 2 cartas de su mano. Havoc: tu oponente roba 1 carta extra al evolucionar VT este turno.",
   "ja": "相手は手札を2枚捨てる。Havoc: 今ターン、相手はVTを進化させるとき、カードを1枚多く引く。",
   "zh_CN": "对手弃置2张手牌。Havoc: 本回合对手使VT进化时多抽1张牌。"

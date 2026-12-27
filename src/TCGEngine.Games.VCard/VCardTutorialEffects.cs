@@ -46,17 +46,27 @@ public static class VCardEffectsLesson
         string? requires = null, string? card = null, string[]? answers = null) =>
         new(id, kind, anchors, rule, $"vcard.tutorial.fx.{id}.title", $"vcard.tutorial.fx.{id}.body", expects, requires, null, card, answers);
 
+    private static VCardTutorialAsk Ask(DecisionKind kind, string id, string? option = null) =>
+        new(kind, $"vcard.tutorial.fx.{id}.title", $"vcard.tutorial.fx.{id}.body", option);
+
     /// <summary>The script.</summary>
     public static IReadOnlyList<VCardTutorialStep> Steps { get; } =
     [
         Step("intro", VCardTutorialKind.Read, ["Hand.Me"], "4.4.0"),
         Step("lock", VCardTutorialKind.Act, ["ActiveSpot.Me"], "6.2.2.2g", "ActivateAbilityAction:Lock", card: Ikumi),
-        Step("crit", VCardTutorialKind.Read, ["ActiveSpot.Me"], "8.1.0.1", answers: [Ikumi]),
+        Step("crit", VCardTutorialKind.Read, ["ActiveSpot.Me"], "8.1.0.1", answers: [Ikumi]) with
+        {
+            Asks = [Ask(DecisionKind.ChooseTarget, "critAsk")],
+        },
         Step("backstage", VCardTutorialKind.Act, ["Hand.Me", "Backstage.Me.0"], "3.1.3.1", "PlayCardAction:Vt", "Backstage.Me.0", Juniper),
         Step("boost", VCardTutorialKind.Act, ["Hand.Me", "ActiveSpot.Me", "Backstage.Me.0"], "4.1.3.4a", "PlayCardAction:Support", card: DoubleDown),
         Step("ally", VCardTutorialKind.Act, ["Hand.Me", "ActiveSpot.Me"], "4.1.3.5a", "PlayCardAction:Support", card: CriticalCondition),
         Step("burn", VCardTutorialKind.Act, ["Backstage.Me.0", "ActiveSpot.Opponent"], "6.2.2.2g", "ActivateAbilityAction:Lock", card: Juniper),
-        Step("burnResult", VCardTutorialKind.Read, ["ActiveSpot.Opponent"], "8.1.0.1", answers: [FireShield, Buffpup]),
+        Step("burnResult", VCardTutorialKind.Read, ["ActiveSpot.Opponent"], "8.1.0.1", answers: [FireShield, Buffpup]) with
+        {
+            // Juniper's Lock has a price and then a target: two questions in a row, each with its own words.
+            Asks = [Ask(DecisionKind.ChooseCard, "discardAsk"), Ask(DecisionKind.ChooseTarget, "burnAsk", "spot:active")],
+        },
         Step("endTurn", VCardTutorialKind.Act, ["EndTurn.Me"], "6.2.2.2i", "PassPriorityAction:Main"),
         Step("reinforce", VCardTutorialKind.Act, ["Hand.Me"], "4.1.3.6", "PlayCardAction:Support", card: Reaper),
         Step("advantage", VCardTutorialKind.Read, ["ActiveSpot.Me", "ActiveSpot.Opponent"], "4.3.1.2"),

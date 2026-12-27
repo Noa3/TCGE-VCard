@@ -24,6 +24,9 @@ internal sealed class VCardLessonRun
     public MatchState State => Engine.State;
     public List<string> Trace { get; } = [];
     public int Questions { get; private set; }
+    /// <summary>The words the lesson had for each question, with the number of answers it left; and the questions it had none for.</summary>
+    public List<(string TitleId, int Answers)> Explained { get; } = [];
+    public List<string> Unexplained { get; } = [];
     private readonly VCardBot _bot = new(seed: 11);
 
     public VCardLessonRun(VCardLesson lesson)
@@ -139,6 +142,8 @@ internal sealed class VCardLessonRun
             var allowed = VCardTutorial.AllowedOptions(Session.Current, request.Options.ToList(), DefinitionOf0);
             var picks = allowed.Where(option => option.Enabled)
                 .Take(Math.Max(request.MinSelections, Math.Min(1, request.MaxSelections))).Select(option => option.Id).ToArray();
+            if (Session.Current?.AskFor(request.Kind) is not { } words) Unexplained.Add(request.Prompt);
+            else Explained.Add((words.TitleId, allowed.Count));
             Trace.Add($"answer: {request.Prompt} -> {string.Join(",", allowed.Where(option => picks.Contains(option.Id)).Select(option => option.Label))}");
             Assert.True(Engine.SubmitAnswer(new DecisionAnswer(request.Id, picks)).Accepted);
             Questions++;

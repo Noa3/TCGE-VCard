@@ -60,7 +60,9 @@ public partial class MatchScreen
     private string QuestionText(DecisionView decision)
     {
         var text = DecisionLabels.Prompt(decision, UiLocalization.Text);
-        return _presentation == MatchPresentationProfile.VCard ? VCardEffectPresentation.Question(text) : text;
+        if (_presentation != MatchPresentationProfile.VCard) return text;
+        text = VCardEffectPresentation.Question(text);
+        return DiscardReason(decision) is { } reason ? text + "\n" + reason : text;
     }
 
     /// <summary>The show's own light on the main button instead of the shared brass.</summary>

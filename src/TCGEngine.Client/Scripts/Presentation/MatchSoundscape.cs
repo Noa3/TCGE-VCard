@@ -121,7 +121,8 @@ public partial class MatchSoundscape : Node
     }
     private AudioStreamWav? Load(string bank,string kind)
     {
-        if(bank==VCardPartyMusic.Bank&&kind=="music")return null; // its music is the party's, not one looped file
+        // Its music is the party's, not one looped file, and there is no hall under it: people are only heard when something happens.
+        if(bank==VCardPartyMusic.Bank)return null;
         // A profile is trusted code, but do not allow accidental path traversal from a future provider.
         var key=bank+"/"+kind;
         if(_missing.Contains(key))return null;

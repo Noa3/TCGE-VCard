@@ -126,6 +126,14 @@ public static class VCardEffectPresentation
     public static string Question(string prompt) =>
         System.Text.RegularExpressions.Regex.Replace(prompt, @"\s*[\(\uff08]\d+(?:\.\d+)+[a-z]?[\)\uff09]", "");
 
+    /// <summary>True when the rules ask for cards that leave the player's own hand for the discard pile; read from the received English question.</summary>
+    public static bool AsksForDiscard(string prompt) => prompt.Contains(" to discard from your hand", StringComparison.Ordinal)
+        || prompt.Contains(" to discard down to ", StringComparison.Ordinal);
+
+    /// <summary>The name of the card whose effect asks for a discard without quoting itself ("Juniper: choose a card to discard from your hand."); null for every other question.</summary>
+    public static string? DiscardAskedBy(string prompt) =>
+        System.Text.RegularExpressions.Regex.Match(prompt, @"^(.+): choose (?:a card|\d+ cards) to discard from your hand\.$") is { Success: true } asked ? asked.Groups[1].Value : null;
+
     /// <summary>The badge as printed on the card's gold plate: "SNAP", "ALLY"; null for none.</summary>
     public static string? Badge(CardEffectState state) =>
         (state.Subtype ?? state.EffectType)?.ToUpperInvariant();

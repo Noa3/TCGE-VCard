@@ -38,6 +38,8 @@ public partial class MatchScreen
         {
             "Score" when seat is { } owner => Global(HudRect(owner)),
             "EndTurn" => _primary is { } primary && primary.IsVisibleInTree() ? primary.GetGlobalRect() : null,
+            // The open question, what is chosen for it and the button that sends the answer.
+            "Question" => GetNode<Control>("Rail") is var rail && rail.IsVisibleInTree() ? rail.GetGlobalRect() : null,
             "Hand" when seat is { } owner && owner == _view.Viewer => HandRect(),
             // One card wherever it lies: its face in the hand, or its body on the table.
             "Card" when parts.Length > 1 && long.TryParse(parts[1], out var card) => CardRect(new CardInstanceId(card)),
@@ -51,6 +53,27 @@ public partial class MatchScreen
         };
         return local;
     }
+
+    /// <summary>
+    /// Where the open question can be answered on the table: its cards and its spots, in global coordinates. <c>Reach</c> is where
+    /// a click has to get through: a hand card lifts under the pointer, so its own place and the strip it rises into belong to it.
+    /// </summary>
+    public IReadOnlyList<(Rect2 Seen, Rect2 Reach)> AnswerRects()
+    {
+        if (_view?.PendingDecisions.FirstOrDefault() is not { } decision) return [];
+        var places = decision.Options.Where(option => option.Enabled && option.Card is not null).Select(option => (Seen: CardRect(option.Card!.Value), Reach: AnswerReach(option.Card!.Value)));
+        places = places.Concat(VCardStageChoices.QuestionSpots(_view, decision).Keys.Select(spot => (SpotRect(spot), SpotRect(spot))));
+        return places.Where(place => place is { Seen: not null, Reach: not null }).Select(place => (place.Seen!.Value, place.Reach!.Value)).ToArray();
+    }
+
+    private Rect2? AnswerReach(CardInstanceId id) => _hand.TryGetRestRect(id, out var rest)
+        ? rest.GrowIndividual(0, _hand.Lift * _hand.GetGlobalTransform().Scale.Y, 0, 0) : CardRect(id);
+
+    /// <summary>True once an answer is chosen and only the main button is left to press.</summary>
+    public bool AnswerChosen => _view?.PendingDecisions.FirstOrDefault() is { } decision && _selectedOptions.Count > 0 && ActionSelection.CanConfirm(decision, _selectedOptions);
+
+    /// <summary>What the main button says now, in the player's language.</summary>
+    public string MainButtonCaption => _primary.Text.TrimEnd(' ', '→');
 
     /// <summary>The hand card under the player's finger while it is dragged, in global coordinates.</summary>
     public Rect2? DraggedCardRect => _hand.DraggedRect;

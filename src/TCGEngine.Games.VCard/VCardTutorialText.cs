@@ -133,7 +133,13 @@ public static class VCardTutorialText
                 "Lock Ikumi",
 
             ["vcard.tutorial.fx.lock.body"] =
-                "Click Ikumi and press the round Lock button; the card turns sideways and its Lock effect works once. It flips a coin (a Crit): on heads the table asks who gets +1 PL, so choose Ikumi.",
+                "Click Ikumi and press the round Lock button. The card turns sideways and its Lock effect works once: you draw a card and flip a coin (a Crit).",
+
+            ["vcard.tutorial.fx.critAsk.title"] =
+                "Heads! Who gets +1 PL?",
+
+            ["vcard.tutorial.fx.critAsk.body"] =
+                "The coin landed on heads, so the Crit works. Click Ikumi, your Active VTuber: the combat is about to start and every Power Level counts.",
 
             ["vcard.tutorial.fx.crit.title"] =
                 "Crit: a coin flip",
@@ -163,7 +169,19 @@ public static class VCardTutorialText
                 "Lock for a Burn",
 
             ["vcard.tutorial.fx.burn.body"] =
-                "Lock Juniper: click it on the Backstage and press Lock. The table asks for a card to discard (choose Fire Shield) and a spot to Burn (choose your opponent's Active Spot).",
+                "Click Juniper on the Backstage and press Lock. The effect has a price: you discard a card from your hand, and in return a spot of your opponent Burns. The table asks for one after the other.",
+
+            ["vcard.tutorial.fx.discardAsk.title"] =
+                "First the price: discard a card",
+
+            ["vcard.tutorial.fx.discardAsk.body"] =
+                "To discard means that the card goes from your hand to your discard pile. Click Fire Shield: you have already played two Supports, so you cannot use it this turn anyway.",
+
+            ["vcard.tutorial.fx.burnAsk.title"] =
+                "Now the reward: which spot Burns?",
+
+            ["vcard.tutorial.fx.burnAsk.body"] =
+                "Click your opponent's Active Spot. The card there fights yours in a moment, and a Burn makes it weaker.",
 
             ["vcard.tutorial.fx.burnResult.title"] =
                 "Burn",
@@ -332,7 +350,13 @@ public static class VCardTutorialText
                 "Sperre Ikumi",
 
             ["vcard.tutorial.fx.lock.body"] =
-                "Klicke Ikumi an und drücke den runden Sperren-Knopf; die Karte dreht sich quer und ihr Lock-Effekt wirkt einmal. Er wirft eine Münze (ein Crit): Bei Kopf fragt der Tisch, wer +1 PL bekommt – wähle Ikumi.",
+                "Klicke Ikumi an und drücke den runden Sperren-Knopf. Die Karte dreht sich quer und ihr Lock-Effekt wirkt einmal: Du ziehst eine Karte und wirfst eine Münze (ein Crit).",
+
+            ["vcard.tutorial.fx.critAsk.title"] =
+                "Kopf! Wer bekommt +1 PL?",
+
+            ["vcard.tutorial.fx.critAsk.body"] =
+                "Die Münze zeigt Kopf, also wirkt der Crit. Klicke Ikumi an, deinen aktiven VTuber: Gleich kommt der Kampf, und jedes Power Level zählt.",
 
             ["vcard.tutorial.fx.crit.title"] =
                 "Crit: ein Münzwurf",
@@ -362,7 +386,19 @@ public static class VCardTutorialText
                 "Sperren für einen Burn",
 
             ["vcard.tutorial.fx.burn.body"] =
-                "Sperre Juniper: Klicke ihn auf dem Backstage an und drücke Sperren. Der Tisch fragt nach einer Karte zum Ablegen (wähle Fire Shield) und einem Platz zum Brennen (wähle den aktiven Platz deines Gegners).",
+                "Klicke Juniper auf dem Backstage an und drücke Sperren. Der Effekt hat einen Preis: Du wirfst eine Handkarte ab, und dafür brennt ein Platz deines Gegners. Der Tisch fragt dich beides nacheinander.",
+
+            ["vcard.tutorial.fx.discardAsk.title"] =
+                "Erst der Preis: Wirf eine Karte ab",
+
+            ["vcard.tutorial.fx.discardAsk.body"] =
+                "Abwerfen heißt: Die Karte kommt aus deiner Hand auf deine Ablage. Klicke Fire Shield an. Du hast schon zwei Supports ausgespielt und kannst sie in diesem Zug sowieso nicht mehr nutzen.",
+
+            ["vcard.tutorial.fx.burnAsk.title"] =
+                "Jetzt die Belohnung: Welcher Platz brennt?",
+
+            ["vcard.tutorial.fx.burnAsk.body"] =
+                "Klicke den aktiven Platz deines Gegners an. Die Karte dort kämpft gleich gegen deine, und ein Burn macht sie schwächer.",
 
             ["vcard.tutorial.fx.burnResult.title"] =
                 "Burn",
@@ -531,7 +567,13 @@ public static class VCardTutorialText
                 "Bloquea a Ikumi",
 
             ["vcard.tutorial.fx.lock.body"] =
-                "Haz clic en Ikumi y pulsa el botón redondo de bloquear; la carta se gira de lado y su efecto Lock actúa una vez. Lanza una moneda (un Crit): si sale cara, la mesa pregunta quién recibe +1 PL; elige a Ikumi.",
+                "Haz clic en Ikumi y pulsa el botón redondo de bloquear. La carta se gira de lado y su efecto Lock actúa una vez: robas una carta y lanzas una moneda (un Crit).",
+
+            ["vcard.tutorial.fx.critAsk.title"] =
+                "¡Cara! ¿Quién recibe +1 PL?",
+
+            ["vcard.tutorial.fx.critAsk.body"] =
+                "Ha salido cara, así que el Crit funciona. Haz clic en Ikumi, tu VTuber activo: el combate está a punto de empezar y cada Power Level cuenta.",
 
             ["vcard.tutorial.fx.crit.title"] =
                 "Crit: lanzar una moneda",
@@ -561,7 +603,19 @@ public static class VCardTutorialText
                 "Bloquea para un Burn",
 
             ["vcard.tutorial.fx.burn.body"] =
-                "Bloquea a Juniper: haz clic en él en el Backstage y pulsa Bloquear. La mesa pide una carta que descartar (elige Fire Shield) y un puesto que quemar (elige el puesto activo de tu rival).",
+                "Haz clic en Juniper en el Backstage y pulsa Bloquear. El efecto tiene un precio: descartas una carta de tu mano y, a cambio, se quema un puesto de tu rival. La mesa te pregunta una cosa después de la otra.",
+
+            ["vcard.tutorial.fx.discardAsk.title"] =
+                "Primero el precio: descarta una carta",
+
+            ["vcard.tutorial.fx.discardAsk.body"] =
+                "Descartar significa que la carta pasa de tu mano a tu pila de descartes. Haz clic en Fire Shield: ya has jugado dos Apoyos, así que en este turno no podrías usarla.",
+
+            ["vcard.tutorial.fx.burnAsk.title"] =
+                "Ahora la recompensa: ¿qué puesto se quema?",
+
+            ["vcard.tutorial.fx.burnAsk.body"] =
+                "Haz clic en el puesto activo de tu rival. La carta que hay allí lucha enseguida contra la tuya, y un Burn la debilita.",
 
             ["vcard.tutorial.fx.burnResult.title"] =
                 "Burn",
@@ -730,7 +784,13 @@ public static class VCardTutorialText
                 "Ikumiをロック",
 
             ["vcard.tutorial.fx.lock.body"] =
-                "Ikumiをクリックして丸いロックボタンを押します。カードは横向きになり、Lock効果が1回働きます。コインを投げ（Crit）、表が出たら誰に+1 PLかを聞かれるので、Ikumiを選びます。",
+                "Ikumiをクリックして丸いロックボタンを押します。カードが横向きになり、Lock効果が1回働きます。カードを1枚引き、コインを投げます（Crit）。",
+
+            ["vcard.tutorial.fx.critAsk.title"] =
+                "表です！ +1 PLは誰に？",
+
+            ["vcard.tutorial.fx.critAsk.body"] =
+                "コインは表なので、Critは成功です。アクティブVTuberのIkumiをクリックしてください。もうすぐ戦闘なので、Power Levelが1つでも大切です。",
 
             ["vcard.tutorial.fx.crit.title"] =
                 "Crit：コイン投げ",
@@ -760,7 +820,19 @@ public static class VCardTutorialText
                 "ロックしてBurn",
 
             ["vcard.tutorial.fx.burn.body"] =
-                "Juniperをロックします。バックステージでクリックしてロックを押してください。捨てるカード（Fire Shield）と、Burnを置くスポット（相手のアクティブスポット）を聞かれます。",
+                "バックステージのJuniperをクリックしてロックを押します。この効果には代償があり、手札を1枚捨てると、代わりに相手のスポット1つにBurnが置かれます。テーブルが順番に聞いてきます。",
+
+            ["vcard.tutorial.fx.discardAsk.title"] =
+                "まずは代償：カードを1枚捨てる",
+
+            ["vcard.tutorial.fx.discardAsk.body"] =
+                "「捨てる」とは、手札のカードを自分の捨て札に置くことです。Fire Shieldをクリックしてください。サポートはもう2枚使ったので、このターンはどのみち使えません。",
+
+            ["vcard.tutorial.fx.burnAsk.title"] =
+                "次はごほうび：Burnを置くスポットは？",
+
+            ["vcard.tutorial.fx.burnAsk.body"] =
+                "相手のアクティブスポットをクリックしてください。そこのカードはこのあとあなたのカードと戦います。Burnがあると弱くなります。",
 
             ["vcard.tutorial.fx.burnResult.title"] =
                 "Burn",
@@ -929,7 +1001,13 @@ public static class VCardTutorialText
                 "锁定 Ikumi",
 
             ["vcard.tutorial.fx.lock.body"] =
-                "点击 Ikumi 并按圆形的锁定按钮；卡牌横置，它的 Lock 效果生效一次。它会抛一枚硬币（Crit）：正面时牌桌会问谁获得 +1 PL，请选择 Ikumi。",
+                "点击 Ikumi 并按圆形的锁定按钮。卡牌横置，它的 Lock 效果生效一次：你抽一张牌，并抛一枚硬币（Crit）。",
+
+            ["vcard.tutorial.fx.critAsk.title"] =
+                "正面！谁获得 +1 PL？",
+
+            ["vcard.tutorial.fx.critAsk.body"] =
+                "硬币是正面，所以 Crit 成功。点击你的主场VTuber Ikumi：战斗马上开始，每一点 Power Level 都很重要。",
 
             ["vcard.tutorial.fx.crit.title"] =
                 "Crit：抛硬币",
@@ -959,7 +1037,19 @@ public static class VCardTutorialText
                 "锁定并施加 Burn",
 
             ["vcard.tutorial.fx.burn.body"] =
-                "锁定 Juniper：在后台点击它并按锁定。牌桌会让你选一张弃牌（选 Fire Shield）和一个要灼烧的位置（选对手的主场）。",
+                "在后台点击 Juniper 并按锁定。这个效果有代价：你从手牌弃掉一张卡，作为回报，对手的一个位置会被灼烧。牌桌会依次询问你。",
+
+            ["vcard.tutorial.fx.discardAsk.title"] =
+                "先付代价：弃一张卡",
+
+            ["vcard.tutorial.fx.discardAsk.body"] =
+                "“弃牌”是指把手牌中的一张卡放进自己的弃牌堆。请点击 Fire Shield：你已经打出过两张支援牌，这回合反正也用不了它。",
+
+            ["vcard.tutorial.fx.burnAsk.title"] =
+                "再选回报：灼烧哪个位置？",
+
+            ["vcard.tutorial.fx.burnAsk.body"] =
+                "点击对手的主场。那里的卡马上要和你的卡战斗，灼烧会让它变弱。",
 
             ["vcard.tutorial.fx.burnResult.title"] =
                 "Burn（灼烧）",

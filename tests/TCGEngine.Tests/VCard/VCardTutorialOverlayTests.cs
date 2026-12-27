@@ -194,4 +194,26 @@ public sealed class VCardTutorialOverlayTests
         Assert.Equal(Math.Min(Panel.Width, Viewport.Width), plan.Panel.Width, 3);
         Assert.Equal(Math.Min(Panel.Height, Viewport.Height), plan.Panel.Height, 3);
     }
+
+    [Fact]
+    public void AHandCardThatHangsOverTheEdgeIsLitWhereItIsSeenAndNotAHiddenPartsHeightAboveIt()
+    {
+        // Shifted instead of cropped, the light began 116 pixels too high and the visible foot of the card took no click.
+        var card = new VCardRect(811, 746, 199, 270);
+        var plan = VCardTutorialOverlay.Plan(Step("boost"), anchor => anchor == "Hand.Me" ? card : null, Viewport, Panel);
+        var hole = Assert.Single(plan.Holes);
+        Assert.Equal(card.Y - VCardTutorialOverlay.HoleMargin, hole.Y, 3);
+        Assert.Equal(Viewport.Bottom, hole.Bottom, 3);
+        Assert.Equal(hole, Assert.Single(plan.ClickThrough));
+        Assert.True(plan.Panel.IsInside(Viewport) && !plan.Panel.Overlaps(hole));
+    }
+
+    [Fact]
+    public void ThePanelGoesAboveAHandCardWhenAskedToAndBesideItOtherwise()
+    {
+        var card = new VCardRect(700, 700, 180, 180);
+        VCardRect Place(bool above) => VCardTutorialOverlay.Plan(Step("boost"), anchor => anchor == "Hand.Me" ? card : null, Viewport, Panel, above: above).Panel;
+        Assert.True(Place(above: true).Bottom <= card.Y);
+        Assert.True(Place(above: false).X >= card.Right);
+    }
 }
