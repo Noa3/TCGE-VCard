@@ -137,6 +137,8 @@ public partial class VCardTableCheck
         await ShowFlow(view);
         var hint = _screen.GetNode<Label>("Rail/Content/Hint").Text;
         var prompt = VCardEffectPresentation.Question(DecisionLabels.Prompt(decision, UiLocalization.Text)); // the log keeps the paragraph
+        // The first VTuber goes down before anybody has had a turn: the rail also says when it turns up.
+        if (VCardEffectPresentation.PlacesTheFirstFaceDown(decision.Prompt)) prompt += "\n" + UiLocalization.Text("match.vcard.setup_reveal");
         Check(hint == prompt && (FlowEnglish || !hint.StartsWith("Board Setup", StringComparison.Ordinal) && !hint.StartsWith("Choose three", StringComparison.Ordinal)),
             $"flow {moment}: the rail asks the question in the player's language ('{hint}')");
         if (moment.StartsWith("setup", StringComparison.Ordinal))

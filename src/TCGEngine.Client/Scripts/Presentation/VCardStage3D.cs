@@ -88,7 +88,18 @@ public partial class VCardStage3D : Node3D
         UpdateCalm(Array.Empty<DuelFieldSlot>());
         ApplyTurn(_nearTurn);
         ConnectBeat(); ConnectAnswers(); ConnectWorlds();
+        SetNeon(_neon);
         UpdateProcess();
+    }
+
+    private static readonly StringName NeonName = "neon";
+    private float _neon = 1;
+
+    /// <summary>How far above white the LED lines are drawn, for a glow to take them up; 1 without one.</summary>
+    public void SetNeon(float neon)
+    {
+        _neon = neon;
+        foreach (var material in new[] { _floor, _setMaterial, _topMaterial }) material?.SetShaderParameter(NeonName, neon);
     }
 
     /// <summary>The part of the table the floor's picture covers (<c>sizes.json</c>, <c>floor</c>).</summary>

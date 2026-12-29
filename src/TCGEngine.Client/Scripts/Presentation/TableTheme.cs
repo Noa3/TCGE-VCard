@@ -32,5 +32,6 @@ public partial class TableTheme : Resource
     public static IReadOnlyList<string> Ids { get; } = Files.Select(file => file[..^5]).ToArray();
     public static string Resolve(string id) => Ids.Contains(id) ? id : DefaultId;
     /// <summary>An edition that plays on a stage of its own carries no table designs: its table wears nothing.</summary>
-    public static TableTheme Read(string id) => Ids.Count == 0 ? new TableTheme() : GD.Load<TableTheme>(Folder + Resolve(id) + ".tres");
+    /// <remarks>A design that cannot be loaded leaves the table plain; it never keeps a match from opening.</remarks>
+    public static TableTheme Read(string id) => Ids.Count == 0 ? new TableTheme() : GD.Load<TableTheme>(Folder + Resolve(id) + ".tres") ?? new TableTheme();
 }

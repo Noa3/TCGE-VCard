@@ -185,6 +185,8 @@ public partial class MatchResultScreen : Control
         if (!_host) return;
         Request(new RematchMessage {RequestId=NewId(),LobbyId=_lobby},"result.notice.rematch_pending");
     }
+    /// <summary>True for a quick match: its way out is the main menu, not the lobby of a server only this window uses.</summary>
+    public bool LeavesToMenu { set => _leave.Text = value ? "connect.return.leave" : "result.action.leave"; }
     public void RequestLeave() => Request(new LeaveLobbyMessage {RequestId=NewId()},"result.notice.leave_pending");
     private bool CanRequestResultAction()
     {

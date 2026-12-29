@@ -627,7 +627,7 @@ public sealed partial class VCardRules
         if (Effects(state) is not { FailNextCrit.Count: > 0 } context || !context.FailNextCrit.Remove(flipper.Value))
             return null;
         var why = _catalogue.Find(entry.CardId)?.Name ?? "Crit";
-        state.RandomOutcomes.Record(flipper, RandomOutcomeKind.Coin, 2, Enumerable.Repeat(2, crit).ToArray(), why);
+        state.RandomOutcomes.Record(flipper, RandomOutcomeKind.Coin, 2, Enumerable.Repeat(2, crit).ToArray(), why, crit: true);
         runtime.Log($"{state.Player(flipper).DisplayName}'s Crit fails: an effect made it fail.");
         return Enumerable.Repeat(new CoinToss(CoinFace.Tails, flipper, why), crit).ToList();
     }

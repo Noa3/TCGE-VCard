@@ -41,7 +41,7 @@ public partial class MatchScreen
         {
             _attentionStream?.Dispose();
             // This screen's own copy: another match may still be using the cached one when this one disposes of it.
-            _attentionStream = ResourceLoader.Load<AudioStream>(AttentionSound, cacheMode: ResourceLoader.CacheMode.Ignore);
+            _attentionStream = ResourceLoader.Load<AudioStream>(MatchAudio.Preferred(_audio.Bank + "/turn.wav", AttentionSound), cacheMode: ResourceLoader.CacheMode.Ignore);
             player.Stream = _attentionStream;
         }
         player.VolumeDb = MatchAudio.VoiceLevel(preferences.EffectsVolume);

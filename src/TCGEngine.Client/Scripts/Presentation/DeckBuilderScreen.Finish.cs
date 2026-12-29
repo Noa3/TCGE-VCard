@@ -68,15 +68,15 @@ public partial class DeckBuilderScreen
         _finishChoices = copies.Count > 1 ? offeredChoices.Prepend(null).ToArray() : offeredChoices.ToArray();
         _inspectFinish.Clear();
         foreach (var finish in _finishChoices)
-            _inspectFinish.AddItem(finish is null ? UiLocalization.Text("deck_finish.mixed", SplitSummary(copies)) : CopyName(finish));
+            _inspectFinish.AddItem(finish is null ? UiLocalization.Text("deck_finish.mixed", SplitSummary(copies, card.Id)) : CopyName(finish, card.Id));
         _inspectFinish.Select(copies.Count > 1 ? 0 : Math.Max(0, Array.IndexOf(_finishChoices, _builder.FinishOf(card.Id))));
         // A question that is open (replace or close the deck) is modal; a choice that still arrives is refused below.
         _inspectFinish.Disabled = _finishChoices.Length < 2;
         RefreshFinishSplit(card, offered);
     }
 
-    private string SplitSummary(IReadOnlyList<(string Finish, int Count)> copies) =>
-        string.Join(", ", copies.Select(copy => UiLocalization.Text("deck_finish.mixed_part", copy.Count, CopyName(copy.Finish))));
+    private string SplitSummary(IReadOnlyList<(string Finish, int Count)> copies, string cardId) =>
+        string.Join(", ", copies.Select(copy => UiLocalization.Text("deck_finish.mixed_part", copy.Count, CopyName(copy.Finish, cardId))));
 
     /// <summary>
     /// One line per foil or etched finish of a printing that also exists as an ordinary copy, held in two copies or
@@ -96,7 +96,7 @@ public partial class DeckBuilderScreen
         {
             var line = FrontendStyle.Row(6); line.Name = "InspectorFinishSplit_" + finish;
             line.TooltipText = "deck_finish.split_help";
-            var caption = FrontendStyle.Text(UiLocalization.Text("deck_finish.split", CopyName(finish), Held(finish), total),
+            var caption = FrontendStyle.Text(UiLocalization.Text("deck_finish.split", CopyName(finish, card.Id), Held(finish), total),
                 14, FrontendStyle.Sage);
             caption.Name = "InspectorFinishCount_" + finish;
             caption.AutoTranslateMode = AutoTranslateModeEnum.Disabled;
@@ -119,9 +119,10 @@ public partial class DeckBuilderScreen
         VCardHoloLooks.Name(finish, key => UiLocalization.Text(key)) is { Length: > 0 } version ? version :
         UiLocalization.Text(FinishKey(finish));
 
-    /// <summary>The same for the shown deck: the ordinary copy of a card with versions is "normal (no holo)".</summary>
-    private string CopyName(string finish) =>
-        finish.Length == 0 && VCardSource is not null ? UiLocalization.Text("vcard.version.none") :
+    /// <summary>The same for the shown deck: the ordinary copy of a card with versions says whether it has a foil.</summary>
+    private string CopyName(string finish, string cardId) =>
+        finish.Length == 0 && VCardSource is { } source
+            ? UiLocalization.Text(TCGEngine.Games.VCard.VCardVersions.LookOfOrdinary(source.Card(cardId)) == TCGEngine.Games.VCard.VCardHoloLook.None ? "vcard.version.none" : "vcard.version.none_holo") :
         FinishName(finish);
 
     internal static string FinishKey(string finish) => finish switch
@@ -142,7 +143,7 @@ public partial class DeckBuilderScreen
         NeuZeichnen();
         InspectCatalogue(card.Id);
         RefreshModernInspector();
-        SetzeStatus(UiLocalization.Text("deck_finish.set", card.Name, CopyName(finish)));
+        SetzeStatus(UiLocalization.Text("deck_finish.set", card.Name, CopyName(finish, card.Id)));
     }
 
     /// <summary>Moves one copy of the shown printing from one finish to the other; the number of copies stays.</summary>
@@ -157,6 +158,6 @@ public partial class DeckBuilderScreen
         RefreshModernInspector();
         var finish = to == CardFinish.None ? from : to;
         var held = _builder.FinishCopies(id).FirstOrDefault(copy => copy.Finish == finish).Count;
-        SetzeStatus(UiLocalization.Text("deck_finish.split_set", card.Name, held, _builder.CountOf(id), CopyName(finish)));
+        SetzeStatus(UiLocalization.Text("deck_finish.split_set", card.Name, held, _builder.CountOf(id), CopyName(finish, id)));
     }
 }

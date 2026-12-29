@@ -17,7 +17,7 @@ illustration is part of this tree or of a release.
 
 The songs of the VCard table and menu were generated on the author's computer with [ACE Music](https://acemusic.ai) v1 Flash. The
 card sounds, the call to your turn and the build-up before a combat are layered from takes made with MOSS-SoundEffect v2.0 (Apache 2.0).
-In the packages the sounds of a card turning over and of a combat are layered from takes made with
+In the packages the card sounds, the call to your turn and the sounds of the coin are layered from takes made with
 [ElevenLabs](https://elevenlabs.io) Sound Effects. Its terms allow them inside a game but not as separate files, so they are not in
 this repository; a game built from it plays the sounds described above instead.
 The voice that reads the lessons aloud in the packages is made with ElevenLabs text to speech, with speakers of its voice library:

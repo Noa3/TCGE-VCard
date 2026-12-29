@@ -106,11 +106,15 @@ public partial class DeckCardRow : Button
     private Texture2D? _art;
     private VCardHoloLight? _holo;
 
+    /// <summary>The foil of this row's copies; an ordinary copy has one where the real card is only printed as holo.</summary>
+    private VCardHoloLook CopyLook => _finish.Length > 0 ? VCardVersions.LookOf(_finish)
+        : Definition.Id.StartsWith("vcard:", StringComparison.Ordinal) ? VCardVersions.LookOfOrdinary(VCardCatalog.Shared.Find(Definition.Id)) : VCardHoloLook.None;
+
     // The light of a card version over the picture strip; a row without a picture shows it on its colour stripe alone.
     private void SyncHolo()
     {
         var look = _art is null || VCardHoloSettings.Level <= VCardHoloLooks.Off || VCardHoloSettings.Quality <= 0
-            ? VCardHoloLook.None : VCardVersions.LookOf(_finish);
+            ? VCardHoloLook.None : CopyLook;
         if (look == VCardHoloLook.None && _holo is null) return;
         if (_holo is null) { _holo = new VCardHoloLight { Name = "Holo" }; AddChild(_holo); MoveChild(_holo, 0); }
         var width = Math.Min((Size.Y - 4) * (_art?.GetWidth() ?? 1) / (_art?.GetHeight() ?? 1), Size.X * .62f);
@@ -182,11 +186,10 @@ public partial class DeckCardRow : Button
         DrawString(bold, new Vector2(0, baseline), Copies.ToString(System.Globalization.CultureInfo.InvariantCulture),
             HorizontalAlignment.Center, CountWidth, 16, bad ? MatchStyle.Danger : MatchStyle.Gold);
         DrawRect(new Rect2(CountWidth, 5, 4, Size.Y - 10), _stripe);
-        if (_finish.Length > 0 && (!CardFinish.IsVersion(_finish) || VCardVersions.LookOf(_finish) != VCardHoloLook.None))
+        if (CopyLook != VCardHoloLook.None || (_finish.Length > 0 && !CardFinish.IsVersion(_finish)))
         {
             // A foil copy: the stripe catches light, in the colours the foil effect uses.
             var sheen = _finish == CardFinish.Etched
-                || VCardVersions.LookOf(_finish) == VCardHoloLook.Gold
                 ? new[] { new Color("d9c48a"), new Color("f2e6c4"), new Color("b9a46d") }
                 : new[] { new Color("ff9ad5"), new Color("ffe58a"), new Color("8af0ff"), new Color("b79aff") };
             var height = (Size.Y - 10) / sheen.Length;

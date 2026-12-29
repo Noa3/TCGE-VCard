@@ -271,7 +271,28 @@ public partial class VCardStage3D
         _screenOn = _shiftSwapped ? (showing ? Math.Min(1, (float)(plain ? rise : (since - .45) / .3)) : 0) : _shownLook is null ? Math.Max(0, _screenOn * sink) : _screenOn * sink;
         if (!_shiftSwapped && _outgoing is null && _from.A.W == 0) _screenOn = 0;
         _wallMaterial?.SetShaderParameter(ScreenOnName, Math.Clamp(_screenOn, 0, 1));
+        ShowMist(_shiftAt < 0 ? 1 : (float)Math.Clamp(since / (plain ? VCardWorldShift.PlainSeconds : VCardWorldShift.Seconds), 0, 1));
         if (_ground is not null) _ground.Visible = _from.A.W > 0 || _to.A.W > 0;
+    }
+
+    /// <summary>Told when the mist of the World in the pit changes: its colour and how much of it there is (0..1).</summary>
+    public Action<Color, float>? Mist { get; set; }
+    public Color MistColour { get; private set; } = Colors.Black;
+    public float MistAmount { get; private set; }
+
+    /// <summary>The mist follows the change of World: from the old look's light to the new one's.</summary>
+    private void ShowMist(float share)
+    {
+        var amount = Mathf.Lerp(_from.A.W, _to.A.W, share);
+        var from = _from.A.W > 0 ? _from.A : _to.A; var to = _to.A.W > 0 ? _to.A : _from.A;
+        var tone = from.Lerp(to, share);
+        // A cream or golden World would fill the pit with bright haze: its mist is taken down to the light of a deep colour.
+        var light = .2126f * tone.X + .7152f * tone.Y + .0722f * tone.Z;
+        tone *= Math.Min(1, .22f / Math.Max(light, .01f));
+        var colour = new Color(tone.X, tone.Y, tone.Z).LinearToSrgb();
+        if (Mathf.IsEqualApprox(amount, MistAmount) && colour.IsEqualApprox(MistColour)) return;
+        (MistColour, MistAmount) = (colour, amount);
+        Mist?.Invoke(colour, amount);
     }
 
     private void SetTones()
@@ -409,6 +430,7 @@ public partial class VCardStage3D
         _worldMaterials = []; _groundMaterial = null; _ground = null; _worldRoot = null; _screenPort = null; _screenFace = null;
         _wanted = _shown = null; _shownLook = null; _fromFloor = _toFloor = null; _wantedCard = null; _from = _to = WorldTone.None; _shiftAt = -1; _worldSeen = false;
         _screenOn = _clearOn = _clearOff = 0;
+        MistAmount = 0; Mist?.Invoke(MistColour, 0);
         ReleaseWorldPicture();
     }
 }

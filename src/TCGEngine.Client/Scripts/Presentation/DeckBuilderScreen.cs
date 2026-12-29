@@ -227,6 +227,7 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
         _name.TextChanged += wert => _builder.Name = wert;
         spalte.AddChild(_name);
         spalte.AddChild(BuildFormatArea());
+        spalte.AddChild(BuildVCardCompleteBlock());
 
         _deck = new ItemList
         {
@@ -519,6 +520,7 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
         RefreshDeckValidationLanguage();
         UpdateDeckStatistics();
         RefreshRoomUploadFeedback();
+        RefreshVCardComplete();
         RefreshModern();
     }
 

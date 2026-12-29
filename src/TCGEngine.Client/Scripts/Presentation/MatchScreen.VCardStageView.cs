@@ -62,6 +62,7 @@ public partial class MatchScreen
         var text = DecisionLabels.Prompt(decision, UiLocalization.Text);
         if (_presentation != MatchPresentationProfile.VCard) return text;
         text = VCardEffectPresentation.Question(text);
+        if (VCardEffectPresentation.PlacesTheFirstFaceDown(decision.Prompt)) return text + "\n" + UiLocalization.Text("match.vcard.setup_reveal");
         return DiscardReason(decision) is { } reason ? text + "\n" + reason : text;
     }
 

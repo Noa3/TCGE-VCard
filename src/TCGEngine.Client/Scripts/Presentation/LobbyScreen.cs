@@ -33,6 +33,8 @@ public partial class LobbyScreen : Control
 
 
     public event Action? SignOutRequested;
+    /// <summary>Raised when the player wants the main menu back; a saved account stays saved.</summary>
+    public event Action? MainMenuRequested;
     public event Action? DeckBuilderRequested;
     public event Action? InviteFriendRequested;
     public bool InvitationAvailable { get; init; }
@@ -252,7 +254,7 @@ public partial class LobbyScreen : Control
         _count.TooltipText = "lobby.rooms.server_note";
 
 
-        _signOut=FrontendStyle.Action("lobby.sign_out.switch"); _signOut.Name="SignOut";
+        _signOut=FrontendStyle.Action("lobby.sign_out.sign_out"); _signOut.Name="SignOut"; _signOut.Visible=false;
         _signOut.SizeFlagsHorizontal = SizeFlags.ShrinkBegin; left.AddChild(_signOut);
 
 
@@ -323,7 +325,7 @@ public partial class LobbyScreen : Control
     {
 
 
-        _model=model;_signOut.Text=model.AuthenticatedAccount is null?UiLocalization.Text("lobby.sign_out.switch"):UiLocalization.Text("lobby.sign_out.sign_out");
+        _model=model;_signOut.Visible=model.AuthenticatedAccount is not null;
 
 
         if (_pending is not null && responseId==_pending) Complete();
@@ -396,6 +398,7 @@ public partial class LobbyScreen : Control
         _create.Disabled=_pending is not null || _game.ItemCount==0;
 
 
+        ApplyDecks(); FilterRows();
 
 
     }

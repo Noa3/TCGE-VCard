@@ -14,6 +14,7 @@ uniform sampler2D orm_map : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform sampler2D light_map : filter_linear_mipmap_anisotropic, repeat_disable;
 uniform float motion = 1.0;
 uniform float energy = 1.6;                 // LED lines
+uniform float neon = 1.0;                   // and above white where the glow takes them up; 1 without a glow
 uniform float pixel_energy = 0.55;          // the hexagonal pixels under the glass
 uniform float lift = 1.0;                   // brightens dark metal far from the key light
 
@@ -45,7 +46,7 @@ void set_surface(vec2 uv, float time, out vec3 albedo, out vec3 glow, out vec3 o
     // The barricade's rail carries the light that runs round the deck once a bar.
     float away = length(max(abs(world.xz) - deck_half, 0.0));
     float run = away > 0.05 && away < 1.0 ? rail_run(world.xz, deck_half) : 0.0;
-    glow = mix(lines, vec3(1.0), 0.35 * run) * light.r * energy * (max(level, show.w) * (1.0 + 0.16 * beat.z * beat.y) + 1.4 * flash + 1.5 * run)
+    glow = mix(lines, vec3(1.0), 0.35 * run) * light.r * energy * neon * (max(level, show.w) * (1.0 + 0.16 * beat.z * beat.y) + 1.4 * flash + 1.5 * run)
          + mix(dots, white, step(0.88, light.b)) * light.g * pixel_energy * ((0.22 + 0.62 * wave * wave) * twinkle * level + 2.2 * flash)
          + white * spot * (0.075 * level * (0.93 + 0.07 * sin(t * 1.4)) + 0.55 * flash);
     glow = glow * world_level() + w.c * w.crest * (0.4 * light.r + 1.6 * light.g);

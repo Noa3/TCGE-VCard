@@ -46,7 +46,7 @@ public partial class App
     /// The stage game's catalogue for pictures, parsed once: the room's button runs on the UI thread, and the embedded
     /// catalogue is 1.3 MB of JSON. It is immutable, so the download's provider shares it.
     /// </summary>
-    private static readonly Lazy<TCGEngine.Games.VCard.VCardCatalog> VCardPictureCatalogue = new(TCGEngine.Games.VCard.VCardCatalog.Load);
+    private static readonly Lazy<TCGEngine.Games.VCard.VCardCatalog> VCardPictureCatalogue = new(() => TCGEngine.Games.VCard.VCardCatalog.Shared);
 
     /// <summary>
     /// The pictures of a VCard lesson's two decks, from the lesson's button: the same dialog as a room's, which shows the plan

@@ -125,6 +125,7 @@ public partial class ArenaTable
         sun.LightSpecular = _vcardVisible ? .25f : _keySpecular.Value;
         sun.RotationDegrees = sanctumDuel ? new Vector3(-48f, -38f, 0) : new Vector3(-65f, -25f, 0);
         if (own) LightOwnDuelTable(sun);
+        ConfigureRendering();
         UpdateDuelStoneLighting();
         DressTable();
     }

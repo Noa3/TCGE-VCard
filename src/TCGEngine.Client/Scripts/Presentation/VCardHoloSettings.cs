@@ -19,24 +19,19 @@ internal static class VCardHoloSettings
 
     internal static bool Still => CardFoilSettings.ReducedMotion;
 
-    /// <summary>A phone gets one layer of flakes and a light that wanders on its own; the switch shows it to a check on a desktop.</summary>
+    /// <summary>A phone gets a light that wanders on its own; the switch shows it to a check on a desktop.</summary>
     internal static readonly bool Phone = OS.HasFeature("mobile") || OS.GetCmdlineUserArgs().Contains("--vcard-holo-phone");
 
     /// <summary>A light of its own for one card; null when a file of it is missing, and the card then stays an ordinary one.</summary>
     internal static ShaderMaterial? Material(VCardHoloLook look, bool table)
     {
-        const string patterns = "res://Assets/VCardHolo/";
+        const string pattern = "res://Assets/VCardHolo/shards.png";
         var path = table ? "res://Shaders/vcard-holo-table.gdshader" : "res://Shaders/vcard-holo.gdshader";
         if (!ResourceLoader.Exists(path)) return null;
         var material = new ShaderMaterial { Shader = GD.Load<Shader>(path) };
-        foreach (var name in new[] { "flakes", "shards", "grain" })
-        {
-            var file = patterns + name + ".png";
-            if (!ResourceLoader.Exists(file)) { material.Dispose(); return null; }
-            material.SetShaderParameter(name, GD.Load<Texture2D>(file));
-        }
+        if (!ResourceLoader.Exists(pattern)) { material.Dispose(); return null; }
+        material.SetShaderParameter("shards", GD.Load<Texture2D>(pattern));
         material.SetShaderParameter("look", (int)look);
-        material.SetShaderParameter("plain", Phone);
         return material;
     }
 

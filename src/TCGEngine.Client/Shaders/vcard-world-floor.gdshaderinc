@@ -47,22 +47,28 @@ vec3 world_floor(vec2 p, World w, float tile, vec2 deeper, float t) {
     float kind = w.pattern.x;
     float slow = 0.48 + 0.52 * smoothstep(0.15, 0.85, world_noise(p * 0.085 + vec2(t * 0.012, -t * 0.009)));
     float pulse = pow(0.5 + 0.5 * sin(dot(p, vec2(0.71, 0.43)) * 0.8 - t * 1.4 + 6.2831 * world_hash(floor(p * 0.2))), 28.0);
-    vec3 light;
+    vec3 light, hot = vec3(0.0);                // `hot` may rise above white: the glow takes it up
     if (kind > 0.5 && kind < 1.5) {
         // Water: a deep blue-green sea floor, its pattern faint, under two layers of caustics.
         vec3 deep = mix(w.a, w.b, 0.5) * 0.09;
-        light = deep + (w.a * m.r * 0.07 + w.b * m.g * 0.06) + mix(w.c, w.a, 0.35) * world_caustics(p, t) * 0.30 * (0.4 + slow) + w.c * m.b * 0.2;
+        // Sunlight through water has the water's colour, not the accent's: gold caustics looked like mud.
+        vec3 sun = mix(w.a, w.b, 0.5) * 1.15 + vec3(0.10, 0.16, 0.18);
+        light = deep + (w.a * m.r * 0.07 + w.b * m.g * 0.06) + sun * world_caustics(p, t) * 0.42 * (0.4 + slow) + w.c * m.b * 0.2;
     } else if (kind > 3.5 && kind < 4.5) {
         // Fire: a dark crust; the cracks glow, wider and hotter where the heat moves.
         float heat = smoothstep(0.2, 0.9, world_noise(p * 0.16 + vec2(t * 0.03, t * 0.02)));
         float crack = smoothstep(1.0 - (0.40 + 0.55 * heat), 1.0, m.r);
         light = mix(w.a * 0.8, mix(w.b, w.c, 0.5) * 2.2, heat * crack) * crack * (0.65 + 1.3 * heat) + w.a * m.g * 0.06 * heat + w.c * m.b * 0.2;
+        hot = mix(w.a, w.b, 0.35) * pow(crack, 3.0) * smoothstep(0.35, 1.0, heat) * 1.9;
         slow = 1.0;
     } else {
         // Lines thin and dim with a single pulse of light running along them now and then; the fill a glow under the glass.
         light = w.a * m.r * (0.46 + 1.0 * pulse) + w.b * m.g * 0.24 + w.c * m.b * 0.36;
+        if (kind > 1.5 && kind < 2.5) hot = w.a * m.r * m.r * pulse * 1.6;      // current running through the lines
+        // Gold and cream taken down to dusk turn brown; a bright thread along the lines keeps them light.
+        if (kind > 5.5 && kind < 6.5) hot = mix(w.a, vec3(1.0, 0.95, 0.85), 0.5) * m.r * m.r * (0.16 + 0.9 * pulse);
     }
     // Bright colours (cream, pale gold, white tiles) are taken down to dusk: no floor outshines the cards.
     float lum = max(dot(w.a, vec3(0.2126, 0.7152, 0.0722)), dot(w.b, vec3(0.2126, 0.7152, 0.0722)));
-    return light * slow * min(1.0, 0.38 / max(lum, 0.01));
+    return light * slow * min(1.0, 0.38 / max(lum, 0.01)) + hot;
 }

@@ -262,6 +262,18 @@ public static class FrontendStyle
         button.AddThemeColorOverride("font_disabled_color", new Color(UiLook.Now.DisabledText));
     }
 
+    /// <summary>A button that leaves or gives something up: red in every look.</summary>
+    internal static void StyleDanger(Button button)
+    {
+        StyleAction(button);
+        AddFrame(button, "normal", "danger", 14);
+        AddFrame(button, "hover", "danger-hover", 14);
+        AddFrame(button, "pressed", "danger-pressed", 14);
+        AddFrame(button, "hover_pressed", "danger-pressed", 14);
+        foreach (var state in new[] { "font_color", "font_hover_color", "font_pressed_color", "font_hover_pressed_color", "font_focus_color" })
+            button.AddThemeColorOverride(state, Colors.White);
+    }
+
     /// <summary>A small brass caption that names a group of controls, with a rule running to the edge.</summary>
     internal static Control Section(string text)
     {

@@ -12,6 +12,29 @@ public static class VCardPicturePlan
     public static CardImageKey KeyOf(VCardCard card) => new(card.Name, card.SetCode, card.CollectorNumber ?? string.Empty);
 
     /// <summary>
+    /// The pictures a running match shows this viewer now, the most wanted first: the own hand, what lies on the table, the cards of
+    /// the other hand this viewer knows, then every other known card (the discard piles).
+    /// </summary>
+    /// <remarks>
+    /// Read from the viewer's own view: a hidden card is not in it, so nothing is ever loaded that would give one away.
+    /// </remarks>
+    public static IReadOnlyList<CardImageKey> Shown(PlayerView view)
+    {
+        ArgumentNullException.ThrowIfNull(view);
+        var known = new Dictionary<CardInstanceId, CardView>();
+        foreach (var card in view.AllKnownCards) known.TryAdd(card.Id, card);
+        int Rank(ZoneId zone) => zone.Kind switch
+        {
+            ZoneKind.Hand => zone.Owner == view.Viewer ? 0 : 2,
+            ZoneKind.ActiveSpot or ZoneKind.Backstage or ZoneKind.MascotSlot or ZoneKind.AttachedSupport or ZoneKind.WorldZone => 1,
+            _ => 3,
+        };
+        return CardPicturePlan.Order(view.Zones.OrderBy(zone => Rank(zone.Zone)).Select(zone => zone.Cards
+            .Where(card => known.ContainsKey(card.Id)).Select(card => known[card.Id])
+            .Select(card => new CardImageKey(card.Name, card.SetCode ?? string.Empty, card.CollectorNumber ?? string.Empty))));
+    }
+
+    /// <summary>
     /// The starter decks' cards, then the player's own decks' cards, then every other card by set and number, then the
     /// pictures of the versions those decks hold. Only cards the catalogue records an address for are named.
     /// </summary>

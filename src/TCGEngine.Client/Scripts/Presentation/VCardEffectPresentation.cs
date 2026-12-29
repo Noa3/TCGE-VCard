@@ -76,6 +76,13 @@ public static class VCardEffectPresentation
     /// <summary>A status on a board spot: the spot, the status token and its count.</summary>
     public sealed record SpotStatus(ZoneId Spot, string Token, int Amount);
 
+    /// <summary>
+    /// The question for the VTuber that goes face down into the Active Spot before the first turn (6.1.1.5a). Both players place theirs
+    /// then, and each turns the own cards up at the start of the own first turn (6.1.1.6a), which the question itself does not say.
+    /// </summary>
+    public static bool PlacesTheFirstFaceDown(string prompt) =>
+        prompt.StartsWith("Board Setup: choose the Power Level 8 VTuber", StringComparison.Ordinal);
+
     public static bool IsVCardKey(string? key) => key is not null && key.StartsWith(Prefix, StringComparison.Ordinal);
 
     /// <summary>True when the card carries any VCard tag or token.</summary>

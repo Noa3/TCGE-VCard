@@ -46,6 +46,11 @@ void fragment() {
     vec3 lamp = (VIEW_MATRIX * vec4(normalize(vec3(-0.55, 0.60, 0.40)), 0.0)).xyz;
     float form = 0.07 + 0.60 * pow(clamp(dot(normalize(NORMAL), lamp) * 0.5 + 0.5, 0.0, 1.0), 4.0);
     form = mix(form, 1.0, smoothstep(0.45, 0.8, glow));
+    // The World's own light from above on one side and its second colour from the ground: bodies get a bright and a dark side.
+    vec3 n = normalize(NORMAL);
+    float lit_side = pow(clamp(dot(n, lamp), 0.0, 1.0), 1.5);
+    vec3 below = (VIEW_MATRIX * vec4(0.25, -0.85, 0.45, 0.0)).xyz;
+    vec3 shape = world_to_a.rgb * lit_side * 0.16 + world_to_b.rgb * clamp(dot(n, normalize(below)), 0.0, 1.0) * 0.07;
     float pulse = 0.85 + 0.15 * sin(TIME * motion * 1.7 + COLOR.g * 11.0);
-    EMISSION = (light * glow * glow_energy * form * pulse + tint * (0.04 + 0.9 * rim) * (0.35 + 0.65 * body.r)) * world_level() * world_to_a.a;
+    EMISSION = (light * glow * glow_energy * form * pulse + shape * (0.4 + 0.6 * body.r) * (1.0 - glow) + tint * (0.04 + 0.9 * rim) * (0.35 + 0.65 * body.r)) * world_level() * world_to_a.a;
 }

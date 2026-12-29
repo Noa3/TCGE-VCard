@@ -74,8 +74,6 @@ public partial class LobbyScreen
     private void RefreshLobbyDynamicLanguage()
     {
         if (!IsInstanceValid(this) || !IsInsideTree() || IsQueuedForDeletion() || _model is null) return;
-        _signOut.Text = _model.AuthenticatedAccount is null
-            ? UiLocalization.Text("lobby.sign_out.switch") : UiLocalization.Text("lobby.sign_out.sign_out");
         ApplyDecks();
         FilterRows();
     }

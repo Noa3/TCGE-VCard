@@ -255,7 +255,7 @@ public sealed partial class VCardRules
     private bool TossAlleyCrit9(MatchState state, IEffectRuntime runtime, VCardPendingEffect entry, PlayerId owner, string name)
     {
         var tosses = ForcedCritFail5(state, runtime, entry, owner, 1)
-                     ?? new CoinTosser(runtime) { Caption = name }.Toss(owner, "they may Crit: That player returns the discarded card to their deck instead", 1);
+                     ?? new CoinTosser(runtime) { Crit = true, Caption = name }.Toss(owner, "they may Crit: That player returns the discarded card to their deck instead", 1);
         var success = CoinTosser.CountOf(tosses, CoinFace.Heads) > 0;
         if (success)
             RaiseWatch5(state, VCardWatchEvents.CritSuccess, owner, null);

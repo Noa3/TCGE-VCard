@@ -176,18 +176,33 @@ public partial class ArenaTable
         RenderingServer.ViewportSetSize(table.GetViewportRid(), Mathf.RoundToInt(table.Size.X * TableDensity), Mathf.RoundToInt(table.Size.Y * TableDensity));
     }
 
+    private (float Threshold, float Scale, float Intensity, Godot.Environment.GlowBlendModeEnum Blend)? _sceneGlow;
+
+    /// <summary>The glow as the scene sets it, at the highest quality; a game with a stage of its own may ask for another.</summary>
+    private void ConfigureGlow(bool advanced)
+    {
+        var own = _sceneGlow ??= (_environment.GlowHdrThreshold, _environment.GlowHdrScale, _environment.GlowIntensity, _environment.GlowBlendMode);
+        _environment.GlowEnabled = Quality == 2;
+        (_environment.GlowHdrThreshold, _environment.GlowHdrScale) = (own.Threshold, own.Scale);
+        (_environment.GlowIntensity, _environment.GlowBlendMode) = (own.Intensity, own.Blend);
+        ConfigureStageGlow(advanced);
+    }
+
+    partial void ConfigureStageGlow(bool advanced);
+
     private void ConfigureRendering()
     {
         var advanced = ForwardPlus;
         var ultra = advanced && GraphicsPreset == 3;
         var viewport = GetViewport();
         viewport.UseTaa = false;
+        viewport.UseDebanding = _vcardVisible && advanced; // a dark hall is mostly long ramps, which showed steps
         viewport.Msaa3D = Quality == 2 ? Viewport.Msaa.Msaa4X : Quality == 1 ? Viewport.Msaa.Msaa2X : Viewport.Msaa.Disabled;
         UpdateTableResolution();
         _environment.TonemapMode = Godot.Environment.ToneMapper.Aces;
-        _environment.GlowEnabled = Quality == 2;
+        ConfigureGlow(advanced);
         _environment.SsaoEnabled = advanced && Quality > 0;
-        _environment.SsilEnabled = advanced && Quality == 2;
+        _environment.SsilEnabled = advanced && Quality == 2 && !_vcardVisible; // not to be seen on the black deck, a fifth of its frame
         _environment.SsilIntensity = .38f;
         _environment.SsilRadius = 1.35f;
         _environment.SdfgiCascades = 4;

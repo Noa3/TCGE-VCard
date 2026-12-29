@@ -36,6 +36,7 @@ public partial class MatchScreen
             ReducedMotion = _world.ReducedMotion };
         AddChild(_outcomeStage);
         _outcomeStage.ThrowLanded += RefreshPlanarLastRoll;
+        _outcomeStage.CoinViewProvider = VCardCoinView;
         // Above the rendered table (and the table-mode glow), below the crests, hand, rail and every panel.
         MoveChild(_outcomeStage, GetNode<Control>("BoardInput").GetIndex() + 1);
     }
@@ -87,6 +88,7 @@ public partial class MatchScreen
         if (_outcomeStage.Current is null) return found;
         var mine = _outcomeStage.LandingRects().ToList();
         if (_outcomeStage.CaptionPanel.Visible) mine.Add(_outcomeStage.CaptionPanel.GetRect());
+        mine.AddRange(_outcomeStage.WordRects());
         foreach (var (name, other) in OutcomeObstacles())
             if (mine.Any(rect => rect.Intersects(other))) found.Add(name);
         return found;

@@ -88,6 +88,11 @@ public sealed class VCardCatalog
     public IReadOnlyList<VCardCard> BySet(string setCode) =>
         Cards.Where(c => string.Equals(c.SetCode, setCode, StringComparison.OrdinalIgnoreCase)).ToList();
 
+    private static readonly Lazy<VCardCatalog> SharedCatalogue = new(Load);
+
+    /// <summary>The embedded catalogue, read once per process.</summary>
+    public static VCardCatalog Shared => SharedCatalogue.Value;
+
     /// <summary>Loads and validates the embedded catalogue.</summary>
     /// <exception cref="InvalidDataException">The resource is missing, unreadable or inconsistent.</exception>
     public static VCardCatalog Load()

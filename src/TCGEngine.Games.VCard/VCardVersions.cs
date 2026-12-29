@@ -5,32 +5,23 @@ using TCGEngine.Core;
 
 namespace TCGEngine.Games.VCard;
 
-/// <summary>The light a version of a card is shown with. The names are ours and say what the light does.</summary>
+/// <summary>The foil a copy of a card is shown with. The real cards have two.</summary>
 public enum VCardHoloLook
 {
     /// <summary>The print as it is.</summary>
     None = 0,
 
-    /// <summary>One soft sheen that crosses the print (rare).</summary>
-    Gloss = 1,
+    /// <summary>One smooth rainbow over the whole print inside its dark edge: every holo card but the Paradox ones.</summary>
+    Rainbow = 1,
 
-    /// <summary>Broad bands of rainbow light (ultra rare).</summary>
-    Bands = 2,
-
-    /// <summary>Stars and hexagon flakes in two depths (secret rare).</summary>
-    Glitter = 3,
-
-    /// <summary>Facets that split the light (Paradox).</summary>
-    Shards = 4,
-
-    /// <summary>A warm gold shimmer with a lit rim (World).</summary>
-    Gold = 5,
+    /// <summary>Angular facets that split the light, strongest behind the figure (Paradox).</summary>
+    Shatter = 2,
 }
 
 /// <summary>One version of a card a player may pick for a deck: a playable printing and the light it is shown with.</summary>
 /// <param name="Finish">The value a copy carries for it (<see cref="CardFinish.IsVersion"/>).</param>
 /// <param name="Printing">The printing of the catalogue it stands for.</param>
-/// <param name="Look">Its light; <see cref="VCardHoloLook.None"/> for a version that differs by its picture only.</param>
+/// <param name="Look">Its foil; <see cref="VCardHoloLook.None"/> for a version that differs by its picture only.</param>
 public sealed record VCardVersion(string Finish, VCardPrinting Printing, VCardHoloLook Look);
 
 /// <summary>
@@ -43,8 +34,10 @@ public sealed record VCardVersion(string Finish, VCardPrinting Printing, VCardHo
 /// the later sets also a secret rare, a card of the Paradox set also a Paradox printing.
 /// </para>
 /// <para>
-/// <b>The light is ours.</b> The catalogue names a printing's rarity and picture and says nothing about how the real card
-/// looks in the hand. Which light a rarity gets is this game's choice (<see cref="LookOfRarity"/>), not a copy of a foil.
+/// <b>The foil follows the real cards.</b> The catalogue names a printing's rarity and picture and says nothing about foil;
+/// what is known comes from the collectors' FAQ and photos of cards of all four sets. An Ultra Rare
+/// (Power Level 10), a Secret Rare and a Paradox card are only printed as holo; the other kinds exist with and without.
+/// So the ordinary copy of a Power Level 10 VTuber already shines (<see cref="LookOfOrdinary(VCardCard)"/>).
 /// </para>
 /// <para>
 /// <b>Cosmetic.</b> The ordinary copy is what a deck without a choice holds, whatever rarity its card is printed in.
@@ -55,26 +48,54 @@ public static class VCardVersions
     /// <summary>The end of a version's name that says "first edition".</summary>
     public const string FirstEditionMark = ".1st";
 
-    /// <summary>The light a rarity of the catalogue is shown with.</summary>
+    /// <summary>
+    /// The part of a version's name that says "the holo one", for a rarity whose bare name is its print without foil.
+    /// <c>rare</c> and <c>world</c> have always named the holo version here and keep doing so, so that decks and players
+    /// of version 1 know them.
+    /// </summary>
+    public const string HoloMark = ".holo";
+
+    /// <summary>The foil a version named after this rarity alone is shown with.</summary>
     public static VCardHoloLook LookOfRarity(string? rarity) => rarity switch
     {
-        "RARE" => VCardHoloLook.Gloss,
-        "ULTRA_RARE" => VCardHoloLook.Bands,
-        "SECRET_RARE" => VCardHoloLook.Glitter,
-        "PARADOX" => VCardHoloLook.Shards,
-        "WORLD" => VCardHoloLook.Gold,
+        "RARE" or "ULTRA_RARE" or "SECRET_RARE" or "WORLD" => VCardHoloLook.Rainbow,
+        "PARADOX" => VCardHoloLook.Shatter,
         _ => VCardHoloLook.None,
     };
 
+    /// <summary>Whether real cards of this rarity exist with and without foil.</summary>
+    public static bool ExistsBothWays(string? rarity) => rarity is "UNCOMMON" or "RARE" or "MASCOT" or "SUPPORT" or "WORLD";
+
+    /// <summary>The foil of an ordinary copy: a rainbow for a card that is only printed as holo, otherwise none.</summary>
+    public static VCardHoloLook LookOfOrdinary(VCardCard? card) =>
+        card is not null && VCardArtwork.FaceFor(card)?.Rarity is { } rarity && !ExistsBothWays(rarity) ? LookOfRarity(rarity) : VCardHoloLook.None;
+
+    /// <summary>The same for a card a table shows, which names its set and number instead of the catalogue's card.</summary>
+    public static VCardHoloLook LookOfOrdinary(string? setCode, string? collectorNumber) =>
+        setCode is not null && collectorNumber is not null && AlwaysHolo.Value.TryGetValue((setCode, collectorNumber), out var look) ? look : VCardHoloLook.None;
+
+    private static readonly Lazy<IReadOnlyDictionary<(string, string), VCardHoloLook>> AlwaysHolo = new(() =>
+    {
+        var found = new Dictionary<(string, string), VCardHoloLook>();
+        foreach (var card in VCardCatalog.Shared.Cards)
+            if (card.CollectorNumber is { Length: > 0 } number && LookOfOrdinary(card) is var look and not VCardHoloLook.None) found[(card.SetCode, number)] = look;
+        return found;
+    });
+
     /// <summary>
-    /// The light of a copy with this finish, read from the finish alone, so a table needs no catalogue to draw it. None
+    /// The foil of a copy with this finish, read from the finish alone, so a table needs no catalogue to draw it. None
     /// for an ordinary copy, another game's finish and a version of a newer build this one does not know.
     /// </summary>
-    public static VCardHoloLook LookOf(string? finish) => LookOfRarity(RarityOf(finish));
+    public static VCardHoloLook LookOf(string? finish) =>
+        LookOfRarity(RarityOf(finish)) is var look && look == VCardHoloLook.None && IsHoloMarked(finish) && ExistsBothWays(RarityOf(finish))
+            ? VCardHoloLook.Rainbow : look;
+
+    /// <summary>Whether a version is the holo one of a card that also exists without foil; its name says so.</summary>
+    public static bool IsHoloOfTwo(string? finish) => ExistsBothWays(RarityOf(finish)) && LookOf(finish) != VCardHoloLook.None;
 
     /// <summary>The catalogue's rarity a finish names (<c>ULTRA_RARE</c>), or null for a finish that is no version.</summary>
     public static string? RarityOf(string? finish) =>
-        NameOf(finish) is { } name ? (IsFirst(name) ? name[..^FirstEditionMark.Length] : name).Replace('-', '_').ToUpperInvariant() : null;
+        NameOf(finish) is { } name ? WithoutMarks(name).Replace('-', '_').ToUpperInvariant() : null;
 
     /// <summary>Whether a finish names a first-edition printing.</summary>
     public static bool IsFirstEdition(string? finish) => NameOf(finish) is { } name && IsFirst(name);
@@ -89,14 +110,18 @@ public static class VCardVersions
                      .OrderBy(printing => LookOfRarity(printing.Rarity)).ThenBy(printing => printing.Edition == "firstEdition"))
         {
             var look = LookOfRarity(printing.Rarity);
-            // The picture an ordinary copy shows, without a light of its own: that is the ordinary copy.
-            if (look == VCardHoloLook.None && printing.Art == face?.Art) continue;
-            var finish = CardFinish.VersionPrefix + printing.Rarity.ToLowerInvariant().Replace('_', '-')
-                + (printing.Edition == "firstEdition" ? FirstEditionMark : string.Empty);
-            if (CardFinish.IsVersion(finish) && versions.All(version => version.Finish != finish))
-                versions.Add(new VCardVersion(finish, printing, look));
+            var name = CardFinish.VersionPrefix + printing.Rarity.ToLowerInvariant().Replace('_', '-');
+            var edition = printing.Edition == "firstEdition" ? FirstEditionMark : string.Empty;
+            // The picture an ordinary copy shows, without a foil of its own: that is the ordinary copy.
+            if (look != VCardHoloLook.None || printing.Art != face?.Art) Add(name + edition, printing, look);
+            if (look == VCardHoloLook.None && ExistsBothWays(printing.Rarity)) Add(name + HoloMark + edition, printing, VCardHoloLook.Rainbow);
         }
-        return versions;
+        return versions.OrderBy(version => version.Look).ToArray();
+
+        void Add(string finish, VCardPrinting printing, VCardHoloLook look)
+        {
+            if (CardFinish.IsVersion(finish) && versions.All(version => version.Finish != finish)) versions.Add(new VCardVersion(finish, printing, look));
+        }
     }
 
     /// <summary>The version of this card a finish names, or null when the card has none of that name.</summary>
@@ -107,7 +132,7 @@ public static class VCardVersions
     /// (<c>228.secret-rare</c>), or null for a finish that is no version.
     /// </summary>
     public static string? ImageNumber(string? collectorNumber, string? finish) =>
-        NameOf(finish) is { } name && !string.IsNullOrEmpty(collectorNumber) ? collectorNumber + "." + name : null;
+        NameOf(finish) is { } name && !string.IsNullOrEmpty(collectorNumber) ? collectorNumber + "." + name.Replace(HoloMark, "", StringComparison.Ordinal) : null;
 
     /// <summary>The key of a version's own picture where the catalogue has one that differs from the card's usual picture; null otherwise.</summary>
     public static CardImageKey? OwnPicture(VCardCard card, string? finish) =>
@@ -124,6 +149,14 @@ public static class VCardVersions
     }
 
     private static string? NameOf(string? finish) => CardFinish.IsVersion(finish) ? finish![CardFinish.VersionPrefix.Length..] : null;
+
+    private static bool IsHoloMarked(string? finish) => NameOf(finish) is { } name && (IsFirst(name) ? name[..^FirstEditionMark.Length] : name).EndsWith(HoloMark, StringComparison.Ordinal);
+
+    private static string WithoutMarks(string name)
+    {
+        if (IsFirst(name)) name = name[..^FirstEditionMark.Length];
+        return name.EndsWith(HoloMark, StringComparison.Ordinal) ? name[..^HoloMark.Length] : name;
+    }
 
     private static bool IsFirst(string name) => name.EndsWith(FirstEditionMark, StringComparison.Ordinal);
 }

@@ -27,6 +27,12 @@ public sealed record OutcomePiece(int Index, int Value, int Row, int Column, flo
 /// <summary>The look of one throw, derived from its sequence number and results only.</summary>
 public sealed record OutcomeLayout(long Sequence, IReadOnlyList<OutcomePiece> Pieces, int Rows, int Columns)
 {
+    /// <summary>How long the result stays after the pieces rest, when it differs from the common hold (null: the common one).</summary>
+    public double? Hold { get; init; }
+
+    /// <summary>The same, while another throw waits.</summary>
+    public double? QueuedHold { get; init; }
+
     /// <summary>Seconds from the start until the last piece rests.</summary>
     public double Landed => Pieces.Count == 0 ? 0 : Pieces.Max(piece => piece.Delay + piece.Flight);
 }
@@ -77,7 +83,8 @@ public static class RandomOutcomePresentation
         var plain = why.Length == 0;
         if (outcome.Kind == RandomOutcomeKind.Coin)
         {
-            var faces = List(outcome.Results.Select(result => (object)Of(result == 1 ? "random.coin.heads" : "random.coin.tails")));
+            var faces = List(outcome.Results.Select(result => (object)Of(outcome.Crit == true ? result == 1 ? "random.coin.crit" : "random.coin.miss"
+                : result == 1 ? "random.coin.heads" : "random.coin.tails")));
             return outcome.Results.Count == 1
                 ? plain ? Of("random.caption.coin_plain", who, faces) : Of("random.caption.coin", who, reason, faces)
                 : plain ? Of("random.caption.coins_plain", who, outcome.Results.Count, faces) : Of("random.caption.coins", who, outcome.Results.Count, reason, faces);
@@ -183,9 +190,12 @@ public static class RandomOutcomePresentation
     }
 
     /// <summary>The caption's rectangle: centred above the landed pieces, inside the area.</summary>
-    public static OutcomeRect CaptionRect(OutcomeLayout layout, OutcomeRect area, float width, float height)
+    public static OutcomeRect CaptionRect(OutcomeLayout layout, OutcomeRect area, float width, float height) =>
+        CaptionAbove(layout, area, width, height, null);
+
+    private static OutcomeRect CaptionAbove(OutcomeLayout layout, OutcomeRect area, float width, float height, IReadOnlyList<OutcomeRect>? resting)
     {
-        var landing = Landing(layout, area);
+        var landing = resting ?? Landing(layout, area);
         var top = landing.Count == 0 ? area.Y + area.H / 2 : landing.Min(rect => rect.Y);
         width = Math.Min(width, area.W);
         var y = Math.Clamp(top - height - PieceSize(area) * .35f, area.Y, Math.Max(area.Y, area.Bottom - height));
@@ -199,11 +209,16 @@ public static class RandomOutcomePresentation
     /// still centred, that touches neither an obstacle nor a piece (upwards first at an equal distance). Where no height
     /// is free the usual place stays.
     /// </summary>
-    public static OutcomeRect CaptionRect(OutcomeLayout layout, OutcomeRect area, float width, float height, IReadOnlyList<OutcomeRect> obstacles)
+    public static OutcomeRect CaptionRect(OutcomeLayout layout, OutcomeRect area, float width, float height, IReadOnlyList<OutcomeRect> obstacles) =>
+        CaptionRect(layout, area, width, height, obstacles, null);
+
+    /// <summary>The same with the pieces' resting places given (a table that shows them in its own space) instead of the flat layout's.</summary>
+    public static OutcomeRect CaptionRect(OutcomeLayout layout, OutcomeRect area, float width, float height, IReadOnlyList<OutcomeRect> obstacles,
+        IReadOnlyList<OutcomeRect>? resting)
     {
-        var usual = CaptionRect(layout, area, width, height);
+        var usual = CaptionAbove(layout, area, width, height, resting);
         if (obstacles.Count == 0 || !obstacles.Any(usual.Intersects)) return usual;
-        var landing = Landing(layout, area);
+        var landing = resting ?? Landing(layout, area);
         bool Free(OutcomeRect rect) => !obstacles.Any(rect.Intersects) && !landing.Any(rect.Intersects);
         var lowest = area.Y; var highest = Math.Max(area.Y, area.Bottom - usual.H);
         for (var step = 1f; step <= area.H; step += 1f)
@@ -245,7 +260,8 @@ public static class RandomOutcomePresentation
 
     /// <summary>How long a throw stays on the table in total, and its opacity at a time.</summary>
     public static double Duration(OutcomeLayout layout, bool reducedMotion, bool queued) =>
-        (reducedMotion ? ReducedAppearSeconds : layout.Landed + SettleSeconds) + (queued ? QueuedHoldSeconds : HoldSeconds) + FadeSeconds;
+        (reducedMotion ? ReducedAppearSeconds : layout.Landed + SettleSeconds)
+        + (queued ? layout.QueuedHold ?? QueuedHoldSeconds : layout.Hold ?? HoldSeconds) + FadeSeconds;
 
     public static float Opacity(OutcomeLayout layout, double time, bool reducedMotion, bool queued)
     {
@@ -258,7 +274,7 @@ public static class RandomOutcomePresentation
 
     // ------------------------------------------------------------------ hashing
 
-    private static ulong Mix(ulong value)
+    internal static ulong Mix(ulong value)
     {
         value += 0x9E3779B97F4A7C15UL;
         value = (value ^ (value >> 30)) * 0xBF58476D1CE4E5B9UL;
@@ -267,7 +283,7 @@ public static class RandomOutcomePresentation
     }
 
     /// <summary>A number in [0, 1) from lane <paramref name="lane"/> of a hash.</summary>
-    private static float Unit(ulong hash, int lane) => (Mix(hash + (ulong)lane * 0x632BE59BD9B4E019UL) >> 40) / (float)(1UL << 24);
+    internal static float Unit(ulong hash, int lane) => (Mix(hash + (ulong)lane * 0x632BE59BD9B4E019UL) >> 40) / (float)(1UL << 24);
 }
 
 /// <summary>The outcomes of one view that are new to a screen, and whether this view only set the baseline.</summary>

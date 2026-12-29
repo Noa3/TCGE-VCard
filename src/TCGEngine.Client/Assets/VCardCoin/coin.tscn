@@ -1,0 +1,105 @@
+[gd_scene load_steps=14 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/VCardCoin/models/coin.glb" id="1"]
+[ext_resource type="Material" path="res://Assets/VCardCoin/coin.tres" id="2"]
+[ext_resource type="Texture2D" path="res://Assets/VCardCoin/textures/ring-glow.png" id="3"]
+[ext_resource type="Texture2D" path="res://Assets/VCardCoin/textures/spark.png" id="4"]
+
+; One coin of the VCard table: the body (1.5 table units across; VCardCoinPlan.CoinRadius is half of it), the light ring that
+; lies on the table under it and two sparks: a trail while it flies and a burst when a Crit lands. VCardCoinThrow moves them.
+
+[sub_resource type="PlaneMesh" id="ring_mesh"]
+size = Vector2(3.7, 3.7)
+
+[sub_resource type="StandardMaterial3D" id="ring_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+cull_mode = 2
+albedo_color = Color(0.2, 0.9, 1, 1)
+albedo_texture = ExtResource("3")
+disable_receive_shadows = true
+
+[sub_resource type="StandardMaterial3D" id="spark_mat"]
+transparency = 1
+blend_mode = 1
+shading_mode = 0
+vertex_color_use_as_albedo = true
+albedo_texture = ExtResource("4")
+billboard_mode = 1
+disable_receive_shadows = true
+
+[sub_resource type="QuadMesh" id="spark_quad"]
+material = SubResource("spark_mat")
+size = Vector2(0.3, 0.3)
+
+[sub_resource type="Gradient" id="fade"]
+offsets = PackedFloat32Array(0, 0.25, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="fade_tex"]
+gradient = SubResource("fade")
+
+[sub_resource type="ParticleProcessMaterial" id="trail_proc"]
+emission_shape = 1
+emission_sphere_radius = 0.3
+direction = Vector3(0, 1, 0)
+spread = 180.0
+initial_velocity_min = 0.1
+initial_velocity_max = 0.5
+gravity = Vector3(0, 0, 0)
+scale_min = 0.4
+scale_max = 1.0
+color = Color(0.7, 0.95, 1, 1)
+color_ramp = SubResource("fade_tex")
+
+[sub_resource type="ParticleProcessMaterial" id="burst_proc"]
+emission_shape = 1
+emission_sphere_radius = 0.35
+direction = Vector3(0, 1, 0)
+spread = 75.0
+initial_velocity_min = 2.0
+initial_velocity_max = 4.2
+gravity = Vector3(0, -5, 0)
+damping_min = 1.0
+damping_max = 2.0
+scale_min = 0.5
+scale_max = 1.6
+color = Color(1, 0.88, 0.5, 1)
+color_ramp = SubResource("fade_tex")
+
+[node name="Coin" type="Node3D"]
+
+[node name="Body" parent="." instance=ExtResource("1")]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+
+[node name="CoinMesh" parent="Body" index="0"]
+material_override = ExtResource("2")
+
+[node name="Ring" type="MeshInstance3D" parent="."]
+top_level = true
+cast_shadow = 0
+mesh = SubResource("ring_mesh")
+surface_material_override/0 = SubResource("ring_mat")
+
+[node name="Trail" type="GPUParticles3D" parent="."]
+emitting = false
+amount = 28
+lifetime = 0.55
+local_coords = false
+process_material = SubResource("trail_proc")
+draw_pass_1 = SubResource("spark_quad")
+visibility_aabb = AABB(-8, -4, -8, 16, 12, 16)
+
+[node name="Burst" type="GPUParticles3D" parent="."]
+top_level = true
+emitting = false
+amount = 36
+lifetime = 0.8
+one_shot = true
+explosiveness = 1.0
+process_material = SubResource("burst_proc")
+draw_pass_1 = SubResource("spark_quad")
+visibility_aabb = AABB(-6, -2, -6, 12, 8, 12)
+
+[editable path="Body"]

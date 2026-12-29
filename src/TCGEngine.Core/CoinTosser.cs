@@ -153,6 +153,9 @@ public sealed partial class CoinTosser
     /// </remarks>
     public string? Caption { get; init; }
 
+    /// <summary>The flip is for a Crit: the public outcome says so (<see cref="RandomOutcomeView.Crit"/>) and a client may show it as one.</summary>
+    public bool Crit { get; init; }
+
     /// <summary>
     /// Tosses one coin.
     /// </summary>
@@ -201,7 +204,7 @@ public sealed partial class CoinTosser
         var shownWhy = string.IsNullOrWhiteSpace(Caption) ? why : Caption;
         for (var start = 0; start < faces.Length; start += RandomOutcomeLog.MaxResults)
             _runtime.State.RandomOutcomes.Record(who, RandomOutcomeKind.Coin, 2,
-                faces[start..Math.Min(faces.Length, start + RandomOutcomeLog.MaxResults)], shownWhy);
+                faces[start..Math.Min(faces.Length, start + RandomOutcomeLog.MaxResults)], shownWhy, Crit);
     }
 
     /// <summary>

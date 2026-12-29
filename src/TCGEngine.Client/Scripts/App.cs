@@ -1209,6 +1209,7 @@ public partial class App : Control
 
 
         _lobbyScreen.SignOutRequested += SignOutFromLobby;
+        _lobbyScreen.MainMenuRequested += LeaveLobbyForMenu;
         _lobbyScreen.ReplaysRequested += () => _ = _curtain.RunSync("curtain.replays", ShowReplayBrowser);
         _lobbyScreen.DeckBuilderRequested += () => _ = _curtain.RunSync("curtain.workshop", ShowDeckBuilder);
         _lobbyScreen.InviteFriendRequested += () =>
@@ -3388,25 +3389,11 @@ public partial class App
 
 
                 if (!_model.IsInRoom)
-
-
-
-
                 {
-
-
-
-
+                    // A quick match has no lobby worth seeing: its server is this window's own and nobody else is on it.
+                    var quickMatchEnded = _matchOver is not null && IsEphemeralConnection;
                     _matchOver = null;
-
-
-
-
-                    ShowLobby();
-
-
-
-
+                    if (quickMatchEnded) ReturnToMenu(); else ShowLobby();
                 }
 
 
@@ -4382,6 +4369,7 @@ public partial class App
 
 
             _screen.AddChild(_resultScreen);
+            _resultScreen.LeavesToMenu = IsEphemeralConnection;
 
 
 
@@ -5060,6 +5048,7 @@ public partial class App
 
         _matchScreen.ApplyPresence(_model.Presence);
         ContinueEmptyVCardPhase(sicht);
+        WantMatchPictures(sicht);
         if (builtNow) _curtain.Release();
 
 

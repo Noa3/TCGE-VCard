@@ -86,7 +86,7 @@ public sealed class RandomOutcomeLog
     /// <returns>The recorded entry, carrying its sequence.</returns>
     /// <exception cref="ArgumentException">The throw is not one a rule can make (an unknown player, a coin with
     /// other than two sides, a result outside the faces, no results, an empty reason).</exception>
-    public RandomOutcomeView Record(PlayerId who, RandomOutcomeKind kind, int sides, IReadOnlyList<int> results, string why)
+    public RandomOutcomeView Record(PlayerId who, RandomOutcomeKind kind, int sides, IReadOnlyList<int> results, string why, bool crit = false)
     {
         ArgumentNullException.ThrowIfNull(results);
         ArgumentException.ThrowIfNullOrWhiteSpace(why);
@@ -99,7 +99,7 @@ public sealed class RandomOutcomeLog
 
         lock (_gate)
         {
-            var entry = new RandomOutcomeView(++_lastSequence, who, kind, sides, Array.AsReadOnly(results.ToArray()), why);
+            var entry = new RandomOutcomeView(++_lastSequence, who, kind, sides, Array.AsReadOnly(results.ToArray()), why, crit ? true : null);
             _recent.Add(entry);
             if (_recent.Count > Capacity)
                 _recent.RemoveAt(0);

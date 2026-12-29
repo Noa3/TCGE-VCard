@@ -32,9 +32,20 @@ void fragment() {
     if (has_print) {
         vec3 print = texture(TEXTURE, UV).rgb;
         float bright = dot(print, vec3(0.299, 0.587, 0.114));
-        // Mid tones take the light; a highlight has it already and a deep shadow keeps its depth.
-        float take = mix(0.45, 1.0, smoothstep(0.04, 0.45, bright)) * (1.0 - 0.45 * smoothstep(0.72, 1.0, bright));
-        vec3 picture = print + clamp(light, 0.0, 1.0) * (1.0 - print) * take * 0.90;
+        // White cloth and skin are printed on a white ground and stay matt; everything else is ink on foil.
+        float foil = 1.0 - 0.88 * smoothstep(0.36, 0.72, min(print.r, min(print.g, print.b)));
+        vec3 lit = clamp(light, 0.0, 1.0);
+        vec3 picture;
+        if (look == 2) {
+            // Foil that catches no light is darker than paper; that is what lets a facet flash.
+            vec3 dim = print * (1.0 - 0.42 * strength * foil * holo_open(place.xy + uv * place.zw));
+            picture = dim + lit * (1.0 - dim) * mix(0.45, 1.0, foil);
+        } else {
+            // The rainbow shines through the ink: it turns the print's own colour and adds little light of its own. Black stays black.
+            float take = smoothstep(0.02, 0.30, bright) * foil;
+            float grey = dot(lit, vec3(0.3333));
+            picture = print * (1.0 - 0.10 * strength * take + 0.85 * take * (lit - grey)) + lit * (1.0 - print) * take * 0.30;
+        }
         // Under type only a small common gain: at most 4.5 % per step, which keeps nine tenths of the type's contrast.
         vec3 plate = print * (1.0 + 0.045 * clamp(dot(light, vec3(0.45)), 0.0, 1.0));
         COLOR = vec4(mix(picture, plate, type), COLOR.a);

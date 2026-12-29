@@ -14,12 +14,13 @@ public static class VCardHoloLooks
 
     /// <summary>
     /// The light of a shown card. None for a card back, a card that lies face down (its owner's view names it, the table
-    /// still shows that it is hidden), an ordinary copy, the lowest quality and the setting Off.
+    /// still shows that it is hidden), an ordinary copy of a card that exists without foil, the lowest quality and the setting Off.
     /// </summary>
     public static VCardHoloLook Of(CardView? card, bool revealed, int level, int quality) =>
         card is null || !revealed || level <= Off || quality <= 0
         || card.Keywords.Contains(VCardRules.FaceDownTag, StringComparer.Ordinal)
-            ? VCardHoloLook.None : VCardVersions.LookOf(card.Finish);
+            ? VCardHoloLook.None
+            : string.IsNullOrEmpty(card.Finish) ? VCardVersions.LookOfOrdinary(card.SetCode, card.CollectorNumber) : VCardVersions.LookOf(card.Finish);
 
     /// <summary>How strong the light is, 0 to 1.</summary>
     public static float Strength(int level) => level switch { <= Off => 0, Subtle => .55f, _ => 1 };
@@ -29,7 +30,7 @@ public static class VCardHoloLooks
     {
         ArgumentNullException.ThrowIfNull(text);
         if (RarityKey(VCardVersions.RarityOf(finish)) is not { } key) return "";
-        var name = text(key);
+        var name = VCardVersions.IsHoloOfTwo(finish) ? text(key) + " · " + text("vcard.version.holo") : text(key);
         return VCardVersions.IsFirstEdition(finish) ? name + " · " + text("vcard.version.first_edition") : name;
     }
 

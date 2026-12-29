@@ -114,7 +114,7 @@ public sealed partial class VCardRules
     {
         // Every seat sees the coins under the card's name (PlayerView.RandomOutcomes); the log keeps the line's own words.
         var tosses = ForcedCritFail5(state, runtime, entry, flipper, crit) // [v1] "cause your Opp. to fail their next Crit"
-                     ?? new CoinTosser(runtime) { Caption = _catalogue.Find(entry.CardId)?.Name }.Toss(flipper, line.Text, crit);
+                     ?? new CoinTosser(runtime) { Crit = true, Caption = _catalogue.Find(entry.CardId)?.Name }.Toss(flipper, line.Text, crit);
         entry.CritCoins = crit;
         entry.Successes = CoinTosser.CountOf(tosses, CoinFace.Heads);
         entry.Fails = crit - entry.Successes;
@@ -144,7 +144,7 @@ public sealed partial class VCardRules
     private bool TossSearchCrit7(MatchState state, IEffectRuntime runtime, VCardPendingEffect entry, PlayerId player, int crit, string why)
     {
         var tosses = ForcedCritFail5(state, runtime, entry, player, crit)
-                     ?? new CoinTosser(runtime) { Caption = why }.Toss(player, "they must Crit: On fail, they do not search", crit);
+                     ?? new CoinTosser(runtime) { Crit = true, Caption = why }.Toss(player, "they must Crit: On fail, they do not search", crit);
         var success = CoinTosser.CountOf(tosses, CoinFace.Heads) > 0;
         if (success)
             RaiseWatch5(state, VCardWatchEvents.CritSuccess, player, null);
@@ -174,7 +174,7 @@ public sealed partial class VCardRules
     private bool FlipOneAgain7(MatchState state, VCardPendingEffect entry, VCardLine line, IEffectRuntime runtime, PlayerId flipper)
     {
         var tosses = ForcedCritFail5(state, runtime, entry, flipper, 1)
-                     ?? new CoinTosser(runtime) { Caption = _catalogue.Find(entry.CardId)?.Name }.Toss(flipper, line.Text, 1);
+                     ?? new CoinTosser(runtime) { Crit = true, Caption = _catalogue.Find(entry.CardId)?.Name }.Toss(flipper, line.Text, 1);
         var success = CoinTosser.CountOf(tosses, CoinFace.Heads) > 0;
         if (success)
         {
@@ -213,7 +213,7 @@ public sealed partial class VCardRules
     private bool TossCoin7(MatchState state, VCardPendingEffect entry, IEffectRuntime runtime, string caption, PlayerId flipper, string text)
     {
         var success = ForcedCritFail5(state, runtime, entry, flipper, 1) is null
-                      && new CoinTosser(runtime) { Caption = caption }.Toss(flipper, text).Face == CoinFace.Heads;
+                      && new CoinTosser(runtime) { Crit = true, Caption = caption }.Toss(flipper, text).Face == CoinFace.Heads;
         if (success)
             RaiseWatch5(state, VCardWatchEvents.CritSuccess, flipper, null);
         return success;

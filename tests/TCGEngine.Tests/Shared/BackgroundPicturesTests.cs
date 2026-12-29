@@ -210,6 +210,54 @@ public sealed class BackgroundPicturesTests : IDisposable
         Assert.False(runner.Promote(Key(5)));
     }
 
+    /// <summary>A match's own pause is long, so that only what the match asked for is loaded within the test.</summary>
+    private static BackgroundPictureOptions InMatch() => new()
+    {
+        Pause = TimeSpan.FromMilliseconds(1), MatchPause = TimeSpan.FromMinutes(10), ShownPause = TimeSpan.FromMilliseconds(1),
+        SoonPause = TimeSpan.FromMilliseconds(1), Poll = TimeSpan.FromMilliseconds(5), MatchRunning = () => true,
+    };
+
+    [Fact]
+    public async Task What_the_match_shows_comes_first_then_the_own_deck_and_the_rest_keeps_its_long_pause()
+    {
+        var provider = new Provider(_ => Fetch());
+        using var runner = new BackgroundPictureRunner(Store(), provider, Enumerable.Range(1, 8).Select(Key).ToArray(), InMatch());
+        runner.Want([Key(7), Key(5)], [Key(5), Key(6)]);
+        runner.Start();
+        await Until(() => runner.Status.Have == 3);
+        await Task.Delay(150);
+        Assert.Equal([Key(7).Key, Key(5).Key, Key(6).Key], provider.Asked);
+    }
+
+    [Fact]
+    public async Task A_card_that_comes_into_sight_ends_the_long_pause_of_the_others()
+    {
+        var provider = new Provider(_ => Fetch());
+        using var runner = new BackgroundPictureRunner(Store(), provider, Enumerable.Range(1, 5).Select(Key).ToArray(), InMatch());
+        runner.Start();
+        await Until(() => runner.Status.Have == 1);
+        await Task.Delay(100);
+        Assert.Equal([Key(1).Key], provider.Asked);
+        runner.Want([Key(4)], []);
+        await Until(() => runner.Status.Have == 2);
+        runner.Promote(Key(3));
+        await Until(() => runner.Status.Have == 3);
+        await Task.Delay(100);
+        Assert.Equal([Key(1).Key, Key(4).Key, Key(3).Key], provider.Asked);
+    }
+
+    [Fact]
+    public async Task A_picture_the_plan_did_not_name_is_loaded_when_the_match_shows_it_and_counted_once()
+    {
+        var provider = new Provider(_ => Fetch());
+        using var runner = new BackgroundPictureRunner(Store(), provider, [Key(1)], Fast());
+        runner.Want([Key(9)], [Key(9)]); runner.Want([Key(9)], []);
+        runner.Start();
+        await Until(() => runner.Status.Phase == BackgroundPicturesPhase.AllThere);
+        Assert.Equal([Key(9).Key, Key(1).Key], provider.Asked);
+        Assert.Equal((2, 2), (runner.Status.Have, runner.Status.Total));
+    }
+
     [Fact]
     public async Task Another_writer_in_the_folder_holds_it_and_its_pictures_are_not_asked_again()
     {

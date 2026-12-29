@@ -37,6 +37,13 @@
     <EmbeddedResource Include="Data\vcard-effect-types.json">
       <LogicalName>TCGEngine.Games.VCard.Data.vcard-effect-types.json</LogicalName>
     </EmbeddedResource>
+    <!--
+      What bot matches showed each card to be worth in a deck (the completer mode of tools/VCardBotStrength, fitted by
+      tools/VCardBotStrength/fit_deck_weights.py). The deck completer reads it; a card it lacks is worth nothing extra.
+    -->
+    <EmbeddedResource Include="Data\vcard-deck-weights.json">
+      <LogicalName>TCGEngine.Games.VCard.Data.vcard-deck-weights.json</LogicalName>
+    </EmbeddedResource>
   </ItemGroup>
 
 </Project>

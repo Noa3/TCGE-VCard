@@ -421,7 +421,7 @@ public partial class MatchMenu : Control
     private void PlayTestSound()
     {
         // A sound of the match at the level it has there: a tone made for the test would say nothing about the match.
-        _testSound.Stream ??= ResourceLoader.Load<AudioStream>(TestSound);
+        _testSound.Stream ??= ResourceLoader.Load<AudioStream>(MatchAudio.Preferred(TestSound["res://Assets/Audio/".Length..], TestSound));
         _testSound.VolumeDb = MatchAudio.VoiceLevel(_preferences.EffectsVolume);
         _testSound.Play();
     }

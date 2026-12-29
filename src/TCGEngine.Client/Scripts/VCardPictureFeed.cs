@@ -57,6 +57,21 @@ public partial class VCardPictureFeed : Node
         for (var i = list.Count - 1; i >= 0; i--) _runner.Promote(list[i]);
     }
 
+    private IReadOnlyList<CardImageKey> _shown = [], _soon = [];
+
+    /// <summary>
+    /// What the running match shows this viewer now, and what the own deck may still bring: these load before everything else and
+    /// without the long pause a match otherwise keeps. The feed forgets them itself when the match is over.
+    /// </summary>
+    public static void MatchShows(IReadOnlyList<CardImageKey> shown, IReadOnlyList<CardImageKey> soon)
+    {
+        if (_current is not { } feed || feed._shown.SequenceEqual(shown) && feed._soon.SequenceEqual(soon)) return;
+        (feed._shown, feed._soon) = (shown, soon);
+        feed._runner?.Want(shown, soon);
+        if (OS.GetCmdlineUserArgs().Any(arg => arg.StartsWith("--vcard-pictures-from=", StringComparison.Ordinal)))
+            GD.Print($"[Pictures] WANT {shown.Count} shown, {soon.Count} soon: {string.Join(" | ", shown.Select(key => key.Key))}");
+    }
+
     /// <summary>Requests this session made, for scripted checks.</summary>
     public static int Requests => _current?._runner?.Requests ?? 0;
 
@@ -113,6 +128,7 @@ public partial class VCardPictureFeed : Node
     {
         _clock += delta; _metrics += delta;
         _match = _matchRunning(); _heldNow = _held();
+        if (!_match) MatchShows([], []);
         if (_clock >= 1) { _clock = 0; ReadPreferences(); }
         // A loading that waits for another network looks for it more often than one that works.
         if (_metrics >= (_status.Phase == BackgroundPicturesPhase.WaitingForWifi ? 3 : 10)) { _metrics = 0; _metered = AndroidNetwork.IsMetered(); }
@@ -152,11 +168,12 @@ public partial class VCardPictureFeed : Node
         _starting = true;
         var root = CardImageLoader.CaptureRootPreparation();
         var decks = _decksRoot;
-        var scripted = ClientPreferences.IsVisualCheck
+        var check = ClientPreferences.IsVisualCheck || OS.GetCmdlineUserArgs().Any(a => a.StartsWith("--play-check=", StringComparison.Ordinal));
+        var scripted = check
             ? OS.GetCmdlineUserArgs().Select(a => a.StartsWith("--vcard-pictures-from=", StringComparison.Ordinal) ? a["--vcard-pictures-from=".Length..] : null).FirstOrDefault(a => a is not null)
             : null;
         // Scripted runs only: a shorter pause between two requests, to see the end of a long plan.
-        int? scriptedPause = ClientPreferences.IsVisualCheck ? OS.GetCmdlineUserArgs()
+        int? scriptedPause = check ? OS.GetCmdlineUserArgs()
             .Select(a => a.StartsWith("--vcard-pictures-pause=", StringComparison.Ordinal) && int.TryParse(a["--vcard-pictures-pause=".Length..], out var ms) ? ms : (int?)null)
             .FirstOrDefault(v => v is not null) : null;
         _ = Task.Run(() =>
@@ -202,6 +219,7 @@ public partial class VCardPictureFeed : Node
         runner.Saved += key => _saved.Enqueue(key);
         for (var i = _front.Count - 1; i >= 0; i--) runner.Promote(_front[i]);
         _front.Clear();
+        runner.Want(_shown, _soon);
         runner.Start();
     }
 

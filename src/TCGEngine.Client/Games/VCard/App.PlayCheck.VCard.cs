@@ -54,6 +54,51 @@ public partial class App
         if (!PlayCheckPress("QuickVCardMatch")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 20)) return false;
         await PlayCheckShot("quick-setup");
-        return PlayCheckPress("StartQuickVCard") && await PlayCheckMatch();
+        return PlayCheckPress("StartQuickVCard") && await PlayCheckMatch() && await PlayCheckWayBack();
     }
+
+    /// <summary>
+    /// The ways back to the menu: from a quick match's result, and from the lobby of an own server. After each the menu
+    /// must be able to start the next match, which it refuses while a server of this window still runs.
+    /// </summary>
+    private async Task<bool> PlayCheckWayBack()
+    {
+        if (!PlayCheckPress("Leave") || !await PlayCheckMenuIsFree("the result")) return false;
+        if (!PlayCheckPress("StartLocalServer")) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("ConfirmHostServer") is { } host && host.IsVisibleInTree(), 10)) return false;
+        if (!PlayCheckPress("ConfirmHostServer")) return false;
+        if (!await PlayCheckWaitFor(() => _lobbyScreen is not null && _hostAddressWindow is not null, 60)) return false;
+        CloseHostAddress();
+        await PlayCheckWait(2500);
+        await PlayCheckShot("lobby");
+        // Both lines say "Loading ..." until the lobby has shown the server's answer.
+        foreach (var key in new[] { "lobby.rooms.loading", "lobby.decks.loading" })
+            if (PlayCheckShows(_lobbyScreen!, Localization.UiLocalization.Text(key))) { Godot.GD.Print("PLAY_CHECK: the lobby still says ", key); return false; }
+        if (!PlayCheckPress("MainMenu")) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("ConfirmCloseServer") is { } close && close.IsVisibleInTree(), 5)) return false;
+        await PlayCheckShot("close-server");
+        if (!PlayCheckPress("ConfirmCloseServer") || !await PlayCheckMenuIsFree("the lobby")) return false;
+        if (!PlayCheckPress("QuickVCardMatch")) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 10)) return false;
+        if (!PlayCheckPress("StartQuickVCard")) return false;
+        var again = await PlayCheckWaitFor(() => _matchScreen is not null && _model.Game is not null && _matchOver is null, 120);
+        Godot.GD.Print("PLAY_CHECK: second match started ", again);
+        await PlayCheckWait(2000);
+        await PlayCheckShot("second-match");
+        return again;
+    }
+
+    private async Task<bool> PlayCheckMenuIsFree(string from)
+    {
+        var clock = System.Diagnostics.Stopwatch.StartNew();
+        var free = await PlayCheckWaitFor(() => _loginScreen is { } menu && IsInstanceValid(menu) && menu.IsVisibleInTree()
+            && _server is null && !_serverGestoppt && !IsConnected, 30);
+        Godot.GD.Print("PLAY_CHECK: menu after ", from, " free=", free, " after ", clock.ElapsedMilliseconds, " ms");
+        await PlayCheckShot("menu-after-" + (from == "the lobby" ? "lobby" : "result"));
+        return free;
+    }
+
+    private static bool PlayCheckShows(Godot.Node node, string text) =>
+        node is Godot.Label { Visible: true } label && (label.Text == text || label.Tr(label.Text) == text)
+        || node.GetChildren().Any(child => PlayCheckShows(child, text));
 }

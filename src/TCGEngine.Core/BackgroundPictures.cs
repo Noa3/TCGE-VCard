@@ -131,6 +131,10 @@ public sealed class BackgroundPictureOptions
     public Func<bool> Held { get; init; } = () => false;
     public TimeSpan Pause { get; init; } = TimeSpan.FromMilliseconds(1500);
     public TimeSpan MatchPause { get; init; } = TimeSpan.FromSeconds(6);
+    /// <summary>The pause before a picture the running match shows now: nobody should look at an empty card for the sake of the others.</summary>
+    public TimeSpan ShownPause { get; init; } = TimeSpan.FromMilliseconds(250);
+    /// <summary>The pause before a picture the running match may show soon (the rest of the player's own deck).</summary>
+    public TimeSpan SoonPause { get; init; } = TimeSpan.FromMilliseconds(1200);
     public TimeSpan Poll { get; init; } = TimeSpan.FromMilliseconds(500);
     public TimeSpan RetryAfter { get; init; } = TimeSpan.FromMinutes(5);
     /// <summary>The wait after the first run of failures; it doubles up to <see cref="RetryAfter"/>.</summary>
@@ -145,7 +149,8 @@ public sealed class BackgroundPictureOptions
 /// <remarks>
 /// Built on <see cref="CardImageDownloader"/> and <see cref="CardImageStore"/> (atomic writes). A card the source answered
 /// 404 for is written to a file of its own and never asked again; a failure is counted and, after a few in a row, the
-/// runner waits some minutes. A picture that is looked at is moved to the front by <see cref="Promote"/>.
+/// runner waits some minutes. A picture that is looked at is moved to the front by <see cref="Promote"/>, and a running match
+/// says with <see cref="Want"/> which ones it shows and which it may show soon; those do not wait out the match's long pause.
 /// </remarks>
 public sealed class BackgroundPictureRunner : IDisposable
 {
@@ -161,6 +166,10 @@ public sealed class BackgroundPictureRunner : IDisposable
     private readonly HashSet<string> _notOffered = new(StringComparer.OrdinalIgnoreCase);
     private readonly HashSet<string> _skipped = new(StringComparer.OrdinalIgnoreCase);
     private readonly CancellationTokenSource _stop = new();
+    // Not disposed: a late caller may still release it, and it holds nothing of the system's.
+    private readonly SemaphoreSlim _wake = new(0);
+    private readonly List<string> _looked = [];
+    private IReadOnlyList<string> _shown = [], _soon = [];
     private Task? _worker;
     private int _have, _total, _requests;
     private long _bytes;
@@ -228,8 +237,56 @@ public sealed class BackgroundPictureRunner : IDisposable
             else if (_planKeys.Add(key.Key)) { _plan.Add(key); _total++; }
             _pending.Insert(0, key);
             _skipped.Remove(key.Key);
-            return true;
+            _looked.RemoveAll(name => string.Equals(name, key.Key, StringComparison.OrdinalIgnoreCase));
+            _looked.Insert(0, key.Key);
         }
+        Wake();
+        return true;
+    }
+
+    /// <summary>
+    /// What the running match needs, the most wanted first; it replaces what was said before, and two empty lists end it.
+    /// </summary>
+    /// <param name="shown">Cards the player sees now: they come before everything else.</param>
+    /// <param name="soon">Cards the player may see soon; they come next.</param>
+    public void Want(IReadOnlyList<CardImageKey> shown, IReadOnlyList<CardImageKey> soon)
+    {
+        ArgumentNullException.ThrowIfNull(shown);
+        ArgumentNullException.ThrowIfNull(soon);
+        lock (_gate)
+        {
+            foreach (var key in shown.Concat(soon))
+            {
+                if (_notOffered.Contains(key.Key) || !_planKeys.Add(key.Key)) continue;
+                _plan.Add(key); _total++;
+                if (Stored(key)) { _have++; _bytes += _store.Find(key)!.Size; }
+                else _pending.Add(key);
+            }
+            _shown = shown.Select(key => key.Key).ToArray(); _soon = soon.Select(key => key.Key).ToArray();
+        }
+        Wake();
+    }
+
+    private void Wake() { if (_wake.CurrentCount == 0) _wake.Release(); }
+
+    /// <summary>The next picture to ask for and the pause it keeps after the last request; null when none is left. Call it under the gate.</summary>
+    private (CardImageKey Key, TimeSpan Pause)? Next()
+    {
+        if (_pending.Count == 0) return null;
+        var match = _options.MatchRunning();
+        var usual = match ? _options.MatchPause : _options.Pause;
+        TimeSpan AtMost(TimeSpan pause) => pause < usual ? pause : usual;
+        if (_shown.Count + _looked.Count + _soon.Count > 0)
+        {
+            var open = new Dictionary<string, CardImageKey>(StringComparer.OrdinalIgnoreCase);
+            foreach (var key in _pending) if (!_skipped.Contains(key.Key)) open.TryAdd(key.Key, key);
+            foreach (var name in _shown) if (open.TryGetValue(name, out var key)) return (key, AtMost(_options.ShownPause));
+            // Outside a match somebody leafs through a thousand cards: the usual pause stays.
+            foreach (var name in _looked) if (open.TryGetValue(name, out var key)) return (key, match ? AtMost(_options.ShownPause) : usual);
+            foreach (var name in _soon) if (open.TryGetValue(name, out var key)) return (key, AtMost(_options.SoonPause));
+        }
+        foreach (var key in _pending) if (!_skipped.Contains(key.Key)) return (key, usual);
+        return null;
     }
 
     private bool Stored(CardImageKey key) => _store.Find(key) is { } image && File.Exists(image.Path);
@@ -237,6 +294,7 @@ public sealed class BackgroundPictureRunner : IDisposable
     private async Task WorkAsync()
     {
         var token = _stop.Token;
+        System.Diagnostics.Stopwatch? asked = null;
         try
         {
             while (!token.IsCancellationRequested)
@@ -256,13 +314,9 @@ public sealed class BackgroundPictureRunner : IDisposable
                     await Task.Delay(_options.Poll, token).ConfigureAwait(false);
                     continue;
                 }
-                CardImageKey? next = null;
-                lock (_gate)
-                {
-                    foreach (var key in _pending)
-                        if (!_skipped.Contains(key.Key)) { next = key; break; }
-                }
-                if (next is not { } key2)
+                (CardImageKey Key, TimeSpan Pause)? next;
+                lock (_gate) next = Next();
+                if (next is not { } ask)
                 {
                     SaveManifest();
                     Set(BackgroundPicturesPhase.AllThere);
@@ -270,9 +324,14 @@ public sealed class BackgroundPictureRunner : IDisposable
                     continue;
                 }
                 Set(BackgroundPicturesPhase.Working);
-                await AskAsync(key2, token).ConfigureAwait(false);
-                var pause = _options.MatchRunning() ? _options.MatchPause : _options.Pause;
-                await Task.Delay(pause, token).ConfigureAwait(false);
+                // The pause belongs to the picture that comes next, and a card that comes into sight meanwhile ends it.
+                if (asked is not null && ask.Pause - asked.Elapsed is { } left && left > TimeSpan.Zero)
+                {
+                    await _wake.WaitAsync(left < _options.Poll ? left : _options.Poll, token).ConfigureAwait(false);
+                    continue;
+                }
+                await AskAsync(ask.Key, token).ConfigureAwait(false);
+                asked = System.Diagnostics.Stopwatch.StartNew();
             }
         }
         catch (OperationCanceledException) { }
@@ -329,7 +388,11 @@ public sealed class BackgroundPictureRunner : IDisposable
         Changed?.Invoke(Status);
     }
 
-    private void Remove(CardImageKey key) => _pending.RemoveAll(k => string.Equals(k.Key, key.Key, StringComparison.OrdinalIgnoreCase));
+    private void Remove(CardImageKey key)
+    {
+        _pending.RemoveAll(k => string.Equals(k.Key, key.Key, StringComparison.OrdinalIgnoreCase));
+        _looked.RemoveAll(name => string.Equals(name, key.Key, StringComparison.OrdinalIgnoreCase));
+    }
 
     /// <summary>After another writer was in the folder: read what it stored and recount.</summary>
     private void Resync()

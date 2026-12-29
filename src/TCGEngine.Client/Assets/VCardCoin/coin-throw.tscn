@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="PackedScene" path="res://Assets/VCardCoin/coin.tscn" id="1"]
+
+; The stage of one VCard coin throw, in table units (x across, y up, z towards the viewer; the middle line is z = 0).
+; VCardCoinThrow reads the markers and the coin template and drives the light; move the markers to move the throw.
+;   LaunchNear / LaunchFar  where a seat's hand lets go (the viewer's side, the opponent's side)
+;   Anchor                  the first landing place: the stage's emblem on the middle line; further coins follow towards the middle
+;   Center                  the landing place when the emblem is covered or out of sight
+;   Spot                    the follow spot: aimed at the coins by the code; colour, strength, cone and shadow are set here
+
+[node name="CoinThrow" type="Node3D"]
+
+[node name="Spot" type="SpotLight3D" parent="."]
+top_level = true
+transform = Transform3D(1, 0, 0, 0, 0, -1, 0, 1, 0, 5, 7, 0)
+light_color = Color(0.62, 0.92, 1, 1)
+light_energy = 8.0
+light_specular = 0.35
+shadow_enabled = true
+shadow_blur = 2.5
+spot_range = 16.0
+spot_attenuation = 0.6
+spot_angle = 24.0
+spot_angle_attenuation = 1.0
+
+[node name="Coin" parent="." instance=ExtResource("1")]
+visible = false
+
+[node name="Coins" type="Node3D" parent="."]
+
+[node name="LaunchNear" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1.2, 5.6)
+
+[node name="LaunchFar" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1.2, -5.6)
+
+[node name="Anchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.07, 0)
+
+[node name="Center" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+

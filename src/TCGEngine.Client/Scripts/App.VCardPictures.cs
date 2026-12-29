@@ -30,6 +30,20 @@ public partial class App
             .Select(card => new CardImageKey(card.Name, card.SetCode, card.CollectorNumber ?? "")).ToArray());
     }
 
+    private (string Deck, IReadOnlyList<CardImageKey> Pictures) _ownDeckPictures = ("", []);
+
+    /// <summary>Tells the background loading what this view shows and which deck the viewer plays, so that those pictures come first.</summary>
+    private void WantMatchPictures(PlayerView view)
+    {
+        if (!VCardPictureFeed.Enabled || _model.Room.GameId != VCardOffer.GameId) return;
+        var seat = _model.MySeat;
+        var deck = seat >= 0 && seat < _model.Room.Seats.Count ? _model.Room.Seats[seat].DeckId : "";
+        if (_ownDeckPictures.Deck != deck)
+            _ownDeckPictures = (deck, (VCardDeckCards(deck) ?? []).Distinct(StringComparer.Ordinal).Select(PictureCatalogue.Require)
+                .Select(VCardPicturePlan.KeyOf).Concat(VCardVersionPictures(deck)).ToArray());
+        VCardPictureFeed.MatchShows(VCardPicturePlan.Shown(view), _ownDeckPictures.Pictures);
+    }
+
     private void StartVCardPictures() => VCardPictureFeed.Attach(this, WorkshopPath("decks"),
         () => _matchScreen is { } screen && IsInstanceValid(screen),
         () => _pictureDownload is { } dialog && IsInstanceValid(dialog) && !dialog.IsQueuedForDeletion(),

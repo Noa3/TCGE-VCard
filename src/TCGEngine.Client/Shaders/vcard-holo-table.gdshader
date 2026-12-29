@@ -37,5 +37,6 @@ void fragment() {
     vec3 light = holo_light(UV, size, stand);
     float peak = max(max(light.r, light.g), max(light.b, 0.0001));
     ALBEDO = pow(light / peak, vec3(2.2));
-    ALPHA = clamp(peak, 0.0, 1.0) * strength * keep;
+    // The rainbow covers the whole card, the shards only parts of it: small and from above it needs less.
+    ALPHA = clamp(peak, 0.0, 1.0) * strength * keep * (look == 1 ? 0.62 : 0.90);
 }

@@ -40,6 +40,23 @@ if (options.ContainsKey("balance"))
     return;
 }
 
+if (options.ContainsKey("completer-check"))
+{
+    CompleterMeasure.Check(options);
+    return;
+}
+if (options.ContainsKey("completer-summary"))
+{
+    CompleterMeasure.SummaryFile(options["completer-summary"]);
+    return;
+}
+if (options.ContainsKey("completer"))
+{
+    // --completer <difficulty>: decks built from nothing against the four starter decks (Completer.cs).
+    CompleterMeasure.Run(options);
+    return;
+}
+
 var candidate = Enum.Parse<BotDifficulty>(options.GetValueOrDefault("candidate", "Hard"), ignoreCase: true);
 var opponent = Enum.Parse<BotDifficulty>(options.GetValueOrDefault("opponent", "Normal"), ignoreCase: true);
 var seeds = int.Parse(options.GetValueOrDefault("seeds", "15"), CultureInfo.InvariantCulture);

@@ -26,7 +26,8 @@ public partial class MatchAudio : Node
     private float _level = .7f;
     private bool _muted, _suppressed;
     private static readonly MatchSoundKind[] WarmOrder =
-        [MatchSoundKind.Arrival, MatchSoundKind.Reveal, MatchSoundKind.Stack, MatchSoundKind.Attack, MatchSoundKind.Block];
+        [MatchSoundKind.Arrival, MatchSoundKind.Reveal, MatchSoundKind.Stack, MatchSoundKind.Attack, MatchSoundKind.Block,
+         MatchSoundKind.CoinToss, MatchSoundKind.CoinLand, MatchSoundKind.CoinCrit, MatchSoundKind.CoinMiss];
     private int _warmIndex;
     public int ActiveCount => _voices.Count(v => v.Player.Playing);
     public int TotalStarted { get; private set; }
@@ -110,12 +111,20 @@ public partial class MatchAudio : Node
     public void PlayNow(MatchSoundCue cue)
     {
         var now = Time.GetTicksMsec();
-        if (_muted || _suppressed || now < _next.GetValueOrDefault(cue.Kind)) return;
-        if (_voices.FirstOrDefault(v => !v.Player.Playing) is not { } voice || Stream(cue.Kind) is not { } stream) return;
-        _next[cue.Kind] = now + Apart;
+        var kind = Streams(cue.Kind) is null && MatchSoundCues.Fallback(cue.Kind) is { } other ? other : cue.Kind;
+        if (_muted || _suppressed || now < _next.GetValueOrDefault(kind)) return;
+        var voice = _voices.FirstOrDefault(v => !v.Player.Playing);
+        // Several coins fill every voice; the answer to the throw displaces the oldest of them.
+        if (voice is null && cue.Kind is MatchSoundKind.CoinCrit or MatchSoundKind.CoinMiss)
+            voice = _voices.Where(v => v.Cue.Kind is MatchSoundKind.CoinToss or MatchSoundKind.CoinLand).MaxBy(v => v.Player.GetPlaybackPosition());
+        if (voice is null || Stream(kind) is not { } stream) return;
+        _next[kind] = now + Apart;
         voice.Cue = cue; voice.Player.Stream = stream; voice.Player.PitchScale = 1; voice.Player.Play();
         TotalStarted++; Heard?.Invoke(cue);
     }
+
+    /// <summary>A studio's sound where this build has it, otherwise the repository's own.</summary>
+    internal static string Preferred(string studioFile, string own) => ResourceLoader.Exists(StudioFolder + studioFile) ? StudioFolder + studioFile : own;
 
     private AudioStream? Stream(MatchSoundKind kind)
     {
@@ -129,14 +138,15 @@ public partial class MatchAudio : Node
     {
         if (_streams.TryGetValue(kind, out var streams)) return streams;
         if (_missing.Contains(kind)) return null;
-        var file = $"{_bank}/{kind.ToString().ToLowerInvariant()}.wav";
+        var file = $"{_bank}/{MatchSoundCues.FileName(kind)}.wav";
         // Sounds from a studio's library may be played by the game but not handed out as files: a build that has them
         // prefers them, the repository's own sounds stand in everywhere else.
-        var path = StudioFolder + file;
-        if (!ResourceLoader.Exists(path)) path = "res://Assets/Audio/" + file;
+        var path = Preferred(file, "res://Assets/Audio/" + file);
         if (!ResourceLoader.Exists(path))
         {
-            _missing.Add(kind); GD.PushWarning("Missing presentation audio: " + path); return null;
+            _missing.Add(kind);
+            if (!MatchSoundCues.IsCoin(kind)) GD.PushWarning("Missing presentation audio: " + path);
+            return null;
         }
         // A different match may overlap this one: never dispose its cached stream wrapper.
         var first = ResourceLoader.Load<AudioStream>(path, cacheMode:ResourceLoader.CacheMode.Ignore);

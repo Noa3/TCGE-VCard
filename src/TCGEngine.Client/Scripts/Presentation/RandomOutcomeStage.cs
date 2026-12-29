@@ -24,11 +24,13 @@ namespace TCGEngine.Client.Presentation;
 /// </remarks>
 public partial class RandomOutcomeStage : Control
 {
-    private sealed class Throw(RandomOutcomeView outcome, OutcomeLayout layout, MatchHistoryText caption)
+    private sealed class Throw(RandomOutcomeView outcome, OutcomeLayout layout, MatchHistoryText caption, ICoinThrowView? view)
     {
         public RandomOutcomeView Outcome { get; } = outcome;
-        public OutcomeLayout Layout { get; } = layout;
+        public OutcomeLayout Layout { get; set; } = layout;
         public MatchHistoryText Caption { get; } = caption;
+        /// <summary>The table's own view of this coin throw, or null for the stage's flat drawing.</summary>
+        public ICoinThrowView? View { get; } = view;
         public double Time { get; set; }
     }
 
@@ -51,6 +53,15 @@ public partial class RandomOutcomeStage : Control
     public Func<IReadOnlyList<Rect2>>? ObstacleProvider { get; set; }
 
     public bool ReducedMotion { get; set; }
+
+    /// <summary>
+    /// Asked for each coin throw that comes onto the table: the table's own view of it, or null for the flat coin. Set by the
+    /// match screen.
+    /// </summary>
+    public Func<ICoinThrowView?>? CoinViewProvider { get; set; }
+
+    /// <summary>Whether the throw on the table is drawn by a table view that a click or key can skip.</summary>
+    public bool Skippable => _current is { View: not null } && !Landed;
 
     /// <summary>The throw on the table now, or null.</summary>
     public RandomOutcomeView? Current => _current?.Outcome;
@@ -100,7 +111,9 @@ public partial class RandomOutcomeStage : Control
     public void Enqueue(RandomOutcomeView outcome, MatchHistoryText caption)
     {
         if (!RandomOutcomePresentation.IsDrawable(outcome)) return;
-        _waiting.Enqueue(new Throw(outcome, RandomOutcomePresentation.Layout(outcome), caption));
+        var view = outcome.Kind == RandomOutcomeKind.Coin ? CoinViewProvider?.Invoke() : null;
+        if (view is not null && !view.Handles(outcome)) view = null;
+        _waiting.Enqueue(new Throw(outcome, view?.Layout(outcome) ?? RandomOutcomePresentation.Layout(outcome), caption, view));
         while (_waiting.Count > QueueLimit) _waiting.Dequeue();
         if (_current is null) Next();
         SetProcess(true);
@@ -109,7 +122,7 @@ public partial class RandomOutcomeStage : Control
     /// <summary>Takes every throw off the table at once (a new screen state, a reset).</summary>
     public void Clear()
     {
-        _waiting.Clear(); _current = null;
+        _waiting.Clear(); _current?.View?.End(); _current = null;
         if (_captionPanel is not null) _captionPanel.Visible = false;
         SetProcess(false); QueueRedraw();
     }
@@ -122,6 +135,7 @@ public partial class RandomOutcomeStage : Control
         _current.Time += seconds;
         if (!wasLanded && Landed) ThrowLanded?.Invoke();
         if (_current.Time >= Duration(_current)) Next();
+        else ShowView();
         UpdateCaption(); QueueRedraw();
         if (_current is null) SetProcess(false);
     }
@@ -133,10 +147,29 @@ public partial class RandomOutcomeStage : Control
     // captions the match screen places each frame) can settle after the throw landed, and so can the camera of a new table.
     public override void _Process(double delta) { if (!Paused) Advance(delta); else if (_current is not null) UpdateCaption(); }
 
+    /// <summary>A click or key during a throw of a table's own view jumps to its end: the result is shown at once.</summary>
+    public void Skip()
+    {
+        if (!Skippable || _current is null) return;
+        Advance(Math.Max(0, _current.Layout.Landed - _current.Time) + .001);
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (@event is InputEventMouseButton { Pressed: true } or InputEventScreenTouch { Pressed: true } or InputEventKey { Pressed: true, Echo: false } && Skippable) Skip();
+    }
+
+    private void ShowView()
+    {
+        if (_current is { View: { } view } item) view.Update(item.Layout, item.Time, RandomOutcomePresentation.Opacity(item.Layout, item.Time, ReducedMotion, _waiting.Count > 0), ReducedMotion);
+    }
+
     private void Next()
     {
+        _current?.View?.End();
         _current = _waiting.Count > 0 ? _waiting.Dequeue() : null;
         if (_current is null) { _captionPanel.Visible = false; return; }
+        if (_current.View is { } view) { _current.Layout = view.Begin(_current.Outcome, _current.Layout); ShowView(); }
         _shown.Add(_current.Outcome.Sequence);
         if (_shown.Count > 64) _shown.RemoveAt(0);
         _caption.Text = _current.Caption.Format(UiLocalization.Text);
@@ -154,7 +187,14 @@ public partial class RandomOutcomeStage : Control
 
     /// <summary>The landing rectangles of the current throw (empty without one).</summary>
     internal IReadOnlyList<Rect2> LandingRects() => _current is null ? Array.Empty<Rect2>()
+        : _current.View is { } view ? view.Landing(_current.Layout)
         : RandomOutcomePresentation.Landing(_current.Layout, Area()).Select(r => new Rect2(r.X, r.Y, r.W, r.H)).ToArray();
+
+    /// <summary>The words a table view puts under the resting coins (empty for the flat drawing and before the coins land).</summary>
+    internal IReadOnlyList<Rect2> WordRects() => _current is { View: { } view } item && Landed ? view.Words(this, item.Layout) : Array.Empty<Rect2>();
+
+    /// <summary>Seconds into the throw at which every piece rests (what <see cref="Landed"/> waits for); 0 without a throw.</summary>
+    internal double LandedAt => _current?.Layout.Landed ?? 0;
 
     /// <summary>Whether every piece of the current throw lies at rest.</summary>
     internal bool Landed => _current is not null && (ReducedMotion || _current.Time >= _current.Layout.Landed);
@@ -167,7 +207,8 @@ public partial class RandomOutcomeStage : Control
         size.Y = Math.Max(size.Y, _captionPanel.GetCombinedMinimumSize().Y);
         var obstacles = ObstacleProvider?.Invoke().Select(r => new OutcomeRect(r.Position.X, r.Position.Y, r.Size.X, r.Size.Y)).ToArray()
             ?? Array.Empty<OutcomeRect>();
-        var rect = RandomOutcomePresentation.CaptionRect(_current.Layout, area, size.X, size.Y, obstacles);
+        var landing = _current.View is null ? null : LandingRects().Select(r => new OutcomeRect(r.Position.X, r.Position.Y, r.Size.X, r.Size.Y)).ToArray();
+        var rect = RandomOutcomePresentation.CaptionRect(_current.Layout, area, size.X, size.Y, obstacles, landing);
         _captionPanel.Position = new Vector2(rect.X, rect.Y);
         // Set explicitly every time: a container never shrinks on its own.
         _captionPanel.Size = new Vector2(rect.W, size.Y);
@@ -217,8 +258,9 @@ public partial class RandomOutcomeStage : Control
     {
         if (_current is not { } item) return;
         var area = Area();
-        var landing = RandomOutcomePresentation.Landing(item.Layout, area);
         var opacity = RandomOutcomePresentation.Opacity(item.Layout, item.Time, ReducedMotion, _waiting.Count > 0);
+        if (item.View is { } view) { view.Draw(this, item.Layout, item.Time, opacity, ReducedMotion); return; }
+        var landing = RandomOutcomePresentation.Landing(item.Layout, area);
         var coin = item.Outcome.Kind == RandomOutcomeKind.Coin;
         var planar = RandomOutcomePresentation.IsPlanarDie(item.Outcome);
         foreach (var piece in item.Layout.Pieces)

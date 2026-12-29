@@ -32,7 +32,8 @@ void fragment() {
     float scan = exp(-pow((snapped.y - (fract(t * 0.11) * 2.6 - 1.3)) * 7.0, 2.0));
     vec3 tint = mix(far_tone.rgb, near_tone.rgb, smoothstep(-0.9, 0.9, uv.y));
     vec3 colour = mix(gold.rgb, tint, 0.18);
-    colour = mix(colour, world_to_c.rgb, world_to_a.a * world_front.w * 0.85);
+    // Under a World the screen runs in its main light and its accent; gold accents alone left it looking like no World at all.
+    colour = mix(colour, mix(world_to_a.rgb, world_to_c.rgb, 0.25 + 0.5 * wave), world_to_a.a * world_front.w * 0.9);
     float bar = floor((snapped.x + 1.0) * 14.0);
     float tall = 0.10 + 0.30 * abs(sin(bar * 1.31 + t * 1.2)) * abs(sin(bar * 0.47 + 0.6));
     tall = mix(tall, 0.06 + 0.34 * bar_level(bar * 2.0, abs(bar - 14.0) / 14.0), beat.y);

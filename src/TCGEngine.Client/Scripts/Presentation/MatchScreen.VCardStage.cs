@@ -90,6 +90,8 @@ public partial class MatchScreen
         _vcardFaceDown.Clear(); _vcardFaceDownOwn.Clear();
         foreach (var (id, own) in _vcardFaceDownNow) { _vcardFaceDown.Add(id); if (own) _vcardFaceDownOwn.Add(id); }
         _world.VCardStage?.ApplyView(view);
+        // The coin's scene and pictures load with the table, not in the middle of the first throw.
+        if (_presentation == MatchPresentationProfile.VCard && !_world.ReducedMotion) _ = VCardCoinView();
         ApplyVCardWorld(view);
     }
 

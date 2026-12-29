@@ -24,6 +24,8 @@ public enum RandomOutcomeKind
 /// <param name="Sides">Faces per die (2 for coins).</param>
 /// <param name="Results">One value per coin or die, in throw order.</param>
 /// <param name="Why">The card or rule that asked, in English, for the caption (e.g. a card name, or "die").</param>
+/// <param name="Crit">True when the flip is for a Crit (an optional field: an older end ignores it, and an absent one means
+/// a plain flip of heads and tails).</param>
 /// <remarks>
 /// The results come from the match's own seeded random stream - the same draws the rules already made - so they
 /// are identical on every screen and in every replay. Recording them must not draw anything new.
@@ -34,7 +36,8 @@ public sealed record RandomOutcomeView(
     RandomOutcomeKind Kind,
     int Sides,
     IReadOnlyList<int> Results,
-    string Why);
+    string Why,
+    bool? Crit = null);
 
 /// <summary>The match's recent coin flips and die rolls, oldest first (bounded; public information).</summary>
 public sealed record RandomOutcomeFeedView(IReadOnlyList<RandomOutcomeView> Recent);

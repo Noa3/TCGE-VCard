@@ -31,6 +31,7 @@ uniform float ring_radius = 4.45;           // the ring of level bars; it ends a
 uniform float truss_depth = 3.38;
 uniform float emblem_x = 5.0;
 uniform float motion = 1.0;
+uniform float neon = 1.0;                   // the LED lines above white where the glow takes them up; 1 without a glow
 uniform float near_turn = 1.0;
 uniform float flash_near = 0.0;
 uniform float flash_far = 0.0;
@@ -176,12 +177,12 @@ void fragment() {
     float run = rim > -0.52 && rim < -0.10 ? rail_run(g, deck_half) : 0.0;
 
     ALBEDO = texture(albedo_map, UV).rgb * 0.62;
-    EMISSION = mix(line_tint, vec3(1.0), 0.35 * run) * light.r * (0.95 * level * mix(1.0, 0.94 + 0.12 * beat.z, beat.y) + 1.6 * flash + 1.5 * run) * mix(1.0, 0.75, calm)
+    EMISSION = mix(line_tint, vec3(1.0), 0.35 * run) * light.r * neon * (0.95 * level * mix(1.0, 0.94 + 0.12 * beat.z, beat.y) + 1.6 * flash + 1.5 * run) * mix(1.0, 0.75, calm)
              + pixel_tint * pixel
              + haze * (0.55 + 2.2 * light.g) * (1.0 - 0.35 * calm)
              + mirrored
              + vec3(1.0, 0.66, 0.32) * warm * 0.10
-             + mix(world_gold.rgb, w.c, w.strength) * spill * 0.05
+             + mix(world_gold.rgb, mix(w.a, w.c, 0.4), w.strength) * spill * mix(0.05, 0.11, w.strength)
              + mix(w.a, w.b, step(0.5, pat.y)) * pat.x * w.pattern.z * w.strength * 0.04 * (1.0 - 0.85 * calm);
     // The World's own floor carries it: strongest between and around the places, calm under the cards.
     vec2 deeper = -view.xz / max(-view.y, 0.35) * 0.45;

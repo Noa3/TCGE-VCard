@@ -5,13 +5,28 @@ using TCGEngine.Core;
 
 namespace TCGEngine.Client.Presentation;
 
-public enum MatchSoundKind { Arrival, Reveal, Stack, Attack, Block }
+public enum MatchSoundKind { Arrival, Reveal, Stack, Attack, Block, CoinToss, CoinLand, CoinCrit, CoinMiss }
 public readonly record struct MatchSoundCue(MatchSoundKind Kind, CardInstanceId? Card = null,
     StackItemId? Stack = null, TableLink? Link = null);
 
 /// <summary>Coalesced public presentation cues, never inferred spell resolution or damage.</summary>
 public static class MatchSoundCues
 {
+    /// <summary>The file name of a kind in a bank: <c>arrival</c>, <c>coin-toss</c> (a file may be dropped in without code).</summary>
+    public static string FileName(MatchSoundKind kind) =>
+        System.Text.RegularExpressions.Regex.Replace(kind.ToString(), "(?<=.)([A-Z])", "-$1").ToLowerInvariant();
+
+    /// <summary>The coin's own sounds: a bank that has no file for one is not a fault.</summary>
+    public static bool IsCoin(MatchSoundKind kind) => kind is >= MatchSoundKind.CoinToss and <= MatchSoundKind.CoinMiss;
+
+    /// <summary>The sound that stands in while a kind's own file is missing, or null for silence.</summary>
+    public static MatchSoundKind? Fallback(MatchSoundKind kind) => kind switch
+    {
+        MatchSoundKind.CoinLand => MatchSoundKind.Arrival,
+        MatchSoundKind.CoinCrit => MatchSoundKind.Attack,
+        _ => null,
+    };
+
     public static IReadOnlyList<MatchSoundCue> Select(PublicPresentationDelta delta)
     {
         if (delta.IsBaseline) return Array.Empty<MatchSoundCue>();

@@ -69,6 +69,10 @@ public partial class LobbyScreen
         var replays=FrontendStyle.Action("lobby.replays.browse"); replays.Name="BrowseReplays"; column.AddChild(replays);
         replays.Pressed+=()=>{ if (CanUseLobbyButton(replays)) ReplaysRequested?.Invoke(); };
         decks.Pressed+=()=>{ if (CanUseLobbyButton(decks)) ShowDecks(); };
+        // The way out is the last button of the column and the only red one.
+        var menu=FrontendStyle.Action("connect.return.leave"); menu.Name="MainMenu"; FrontendStyle.StyleDanger(menu);
+        UiActionGlyphs.Apply(menu,UiActionGlyph.Back); column.AddChild(menu);
+        menu.Pressed+=()=>{ if (CanUseLobbyButton(menu)) MainMenuRequested?.Invoke(); };
     }
     private void CreateRoom()
     {

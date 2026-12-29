@@ -6,12 +6,15 @@
 // dark. Rings and trail points are told once with the time they began (VCardStage3D.Answers); `clock` does the rest.
 
 const int RINGS = 8;
+const int COINS = 6;
 const float HEX = 0.235;                        // pitch of the floor's hexagons (the art tools' VCardStage/textures.py)
 
 uniform float clock = 0.0;
 uniform float answering = 0.0;                  // 0 while there is nothing to show: the whole part is skipped
 uniform vec4 ring_at[8];                        // x, z, start on the clock, table units a second
 uniform vec4 ring_look[8];                      // colour (linear) times strength, reach
+uniform vec4 coin_at[6];                        // a thrown coin over the deck: x, z, light, radius of its light
+uniform vec4 coin_look[6];                      // its colour (linear)
 uniform vec4 pointer = vec4(0.0);               // x, z, light, light on the spot below
 uniform vec4 pointer_spot = vec4(0.0);          // the spot under the pointer that can be chosen: middle and half size
 uniform vec4 pointer_tone : source_color = vec4(0.37, 0.84, 1.0, 1.0);
@@ -68,6 +71,15 @@ vec3 floor_answers(vec2 p, float calm, float texel) {
         under += ring_look[i].rgb * exp(-near * near / (thick * thick * 2.0)) * fade;
     }
 
+    // The hexagons under a coin light up: a wide faint patch while it is high, a small bright one where it comes down.
+    vec3 coins = vec3(0.0);
+    for (int i = 0; i < COINS; i++) {
+        if (coin_at[i].z <= 0.0) continue;
+        float away = (distance(cell.xy, coin_at[i].xy) + (cell.w - 0.5) * 0.28) / max(coin_at[i].w, 0.1);
+        float patch_light = 1.0 - smoothstep(0.30, 1.0, away);
+        coins = max(coins, coin_look[i].rgb * patch_light * patch_light * coin_at[i].z);
+    }
+
     float touch = pointer.z * smoothstep(1.02, 0.10, distance(cell.xy, pointer.xy) + (cell.w - 0.5) * 0.30);
     if (pointer.z > 0.0 && trail_0.w > 0.5) touch = max(touch, 0.8 * pointer.z * trail_part(cell.xy, vec4(pointer.xy, clock, 1.0), trail_0));
     touch = max(touch, 0.8 * trail_part(cell.xy, trail_0, trail_1));
@@ -81,6 +93,6 @@ vec3 floor_answers(vec2 p, float calm, float texel) {
     float spot = pointer.w * smoothstep(0.85, 0.0, length(beside) + (cell.w - 0.5) * 0.2);
     vec3 hand = pointer_tone.rgb * (0.95 * touch * touch + 1.25 * spot);
 
-    return min(lit, vec3(2.4)) * lens * mix(1.0, 0.34, calm) + under * mix(0.10, 0.04, calm)
+    return (min(lit, vec3(2.4)) + coins * 1.5) * lens * mix(1.0, 0.34, calm) + under * mix(0.10, 0.04, calm)
          + hand * lens * mix(1.0, 0.45, calm * (1.0 - pointer.w));
 }

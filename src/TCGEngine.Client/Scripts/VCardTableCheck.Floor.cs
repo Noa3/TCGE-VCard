@@ -65,6 +65,13 @@ public partial class VCardTableCheck
 
     private static StageWave[] Rings(VCardStage3D stage) => stage.Waves.OfType<StageWave>().Where(ring => ring.End > stage.WaveClock).ToArray();
 
+    /// <summary>Waits until every coin the match threw has left the table and the last ring has faded: coins send rings of their own.</summary>
+    private async Task FloorAtRest(VCardStage3D stage)
+    {
+        var throws = _screen.OutcomeStage;
+        for (var frame = 0; frame < 3600 && (frame < 240 || throws.Current is not null || throws.Waiting > 0 || Rings(stage).Length > 0); frame++) await Frames(1);
+    }
+
     private static readonly ZoneKind[] StageZones = [ZoneKind.ActiveSpot, ZoneKind.Backstage, ZoneKind.MascotSlot, ZoneKind.AttachedSupport, ZoneKind.WorldZone];
 
     private static HashSet<CardInstanceId> OnStage(PlayerView view) =>
@@ -129,12 +136,12 @@ public partial class VCardTableCheck
         Check(_screen.VCardFlips - flips is var turned && turned > 0 && stage.RevealsShown == turned, $"floor: every card that turned face up sent a ring once it lay face up ({stage.RevealsShown} of {_screen.VCardFlips - flips})");
 
         // The same view again, as a language change shows it, and a match joined in the middle.
-        await Frames(240);
-        var before = stage.LandingsShown;
+        await FloorAtRest(stage);
+        var before = stage.LandingsShown; var coins = stage.CoinRings;
         _screen.Apply(last); await Frames(2);
         _screen.SetGameFormat(VCardFormat.Standard.Name); _screen.SetArtworkGame(VCardOffer.GameId);
         _screen.Apply(engine.ViewFor(me)); await Frames(2);
-        Check(stage.LandingsShown == before && Rings(stage).Length == 0, "floor: the same view again and a match joined in the middle send no ring");
+        Check(stage.LandingsShown == before && stage.CoinRings == coins && Rings(stage).Length == 0, "floor: the same view again and a match joined in the middle send no ring");
         ResyncHud(last);
     }
 
@@ -221,7 +228,7 @@ public partial class VCardTableCheck
 
     private async Task CheckFloorMiddleQuality(VCardStage3D stage, PlayerId me)
     {
-        World.SetQuality(1, false); await Frames(240);
+        World.SetQuality(1, false); await FloorAtRest(stage);
         stage.Land(new StageLanding(new CardInstanceId(1), VCardRules.ActiveSpot(me), StageWaveSize.Large, "Fire", false), new Vector2(0, 1.78f));
         Check(Rings(stage).Length == 1, $"floor: at the middle quality a card sends one ring ({Rings(stage).Length})");
     }

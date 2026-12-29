@@ -90,9 +90,11 @@ public partial class App
 
     private void LeaveLostMatch(string? reason)
     {
+        var quickMatch = IsEphemeralConnection;
         ++_connectionGeneration; _connection?.Dispose();
         _model.Disconnected(); _model.SetDeckLegalities(Array.Empty<Model.DeckLegality>()); _tokenGeholt = false; _pendingRejoin = null;
         ShowConnect(allowAutoConnect: false);
+        if (quickMatch) _ = CleanupHostingAsync();
         Zeile(reason ?? Localization.UiLocalization.Text("connect.lost_retry_match"), Ui.ArenaTheme.Warning);
     }
 

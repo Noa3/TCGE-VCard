@@ -8,7 +8,8 @@ namespace TCGEngine.Client.Presentation;
 
 /// <summary>
 /// The VCard floor answering the player: hexagons light up under the pointer and fade behind it, and every card that
-/// lands sends a ring over the floor, followed by two weaker ones on the next beats of the music.
+/// lands sends a ring over the floor, followed by two weaker ones on the next beats of the music. A thrown coin lights the
+/// hexagons under it and sends rings where it touches the deck; a Crit answers in gold.
 /// </summary>
 /// <remarks>
 /// <para>
@@ -25,7 +26,7 @@ namespace TCGEngine.Client.Presentation;
 public partial class VCardStage3D
 {
     private static readonly StringName ClockName = "clock", AnsweringName = "answering", RingAtName = "ring_at", RingLookName = "ring_look",
-        PointerName = "pointer", PointerSpotName = "pointer_spot", PointerToneName = "pointer_tone", TrailFadeName = "trail_fade", PadName = "pad";
+        CoinAtName = "coin_at", CoinLookName = "coin_look", PointerName = "pointer", PointerSpotName = "pointer_spot", PointerToneName = "pointer_tone", TrailFadeName = "trail_fade", PadName = "pad";
     private static readonly StringName[] TrailNames = Enumerable.Range(0, StageTrail.Length).Select(i => new StringName("trail_" + i)).ToArray();
 
     private readonly StageWaves _waves = new();
@@ -49,6 +50,47 @@ public partial class VCardStage3D
 
     /// <summary>How many cards that turned face up have, for checks.</summary>
     public int RevealsShown { get; private set; }
+
+    /// <summary>The most coins that light the floor at a time.</summary>
+    public const int CoinLimit = 6;
+    private readonly Vector4[] _coinAt = new Vector4[CoinLimit], _coinLook = new Vector4[CoinLimit];
+    private int _coinsLit;
+    private bool _coinsChanged;
+
+    /// <summary>How many coins light the floor now, and how many rings coins have sent over it, for checks.</summary>
+    public int CoinsLit => _coinsLit;
+    public int CoinRings { get; private set; }
+
+    /// <summary>
+    /// The coins of a throw as the floor sees them this frame, none when it is over. False when the floor stands still and the
+    /// coin has only its own light.
+    /// </summary>
+    public bool ShowCoins(IReadOnlyList<CoinFloorLight> coins)
+    {
+        if (!Moves) return false;
+        var count = Math.Min(coins.Count, CoinLimit);
+        if (count == 0 && _coinsLit == 0) return true;
+        for (var i = 0; i < CoinLimit; i++)
+        {
+            if (i >= count) { _coinAt[i] = _coinLook[i] = default; continue; }
+            var tone = coins[i].Tone.SrgbToLinear();
+            _coinAt[i] = new Vector4(coins[i].At.X, coins[i].At.Y, coins[i].Light, coins[i].Radius);
+            _coinLook[i] = new Vector4(tone.R, tone.G, tone.B, 0);
+        }
+        _coinsLit = count; _coinsChanged = true;
+        return true;
+    }
+
+    /// <summary>A coin touched the deck: a small ring, a large one in gold for a Crit, and one over the whole floor when every coin was one.</summary>
+    public void CoinRing(CoinTouch touch, Vector2 at, bool near)
+    {
+        if (!Moves) return;
+        var gold = touch is CoinTouch.Crit or CoinTouch.AllCrit;
+        var size = touch switch { CoinTouch.Crit => StageWaveSize.Large, CoinTouch.AllCrit => StageWaveSize.Point, _ => StageWaveSize.Small };
+        _waves.Single(new(at.X, at.Y), size, Hex(gold ? VCardStageStyle.World : near ? _near : _far), _clock, _rhythm.BeatSeconds,
+            strength: touch == CoinTouch.Bounce ? .45f : 1f);
+        CoinRings++;
+    }
 
     /// <summary>Where the floor answers the pointer, how brightly, and whether a spot that can be chosen lies there, for checks.</summary>
     public (Vector2? At, float Light, float Spot) PointerLight => (_pointAt, _pointLight, _spotLight);
@@ -112,7 +154,7 @@ public partial class VCardStage3D
         _spotLight = Mathf.MoveToward(_spotLight, spot ? 1 : 0, delta / (spot ? .12f : .25f));
         var trailed = _quality > 1 && _trail.Move(on ? new(_pointShown.X, _pointShown.Y) : null, _clock);
 
-        var active = _pointLight > 0 || _spotLight > 0 || _clock < _waves.Until || _clock < _trail.Until;
+        var active = _coinsLit > 0 || _pointLight > 0 || _spotLight > 0 || _clock < _waves.Until || _clock < _trail.Until;
         if (!active && !_answering) return;
         if (active != _answering)
         {
@@ -125,6 +167,7 @@ public partial class VCardStage3D
             material.SetShaderParameter(ClockName, clock); material.SetShaderParameter(PointerName, pointer); material.SetShaderParameter(PointerSpotName, chosen);
         }
         if (trailed) TellTrail();
+        if (_coinsChanged) TellCoins();
         if (_wavesTold != _waves.Version) TellWaves();
     }
 
@@ -154,6 +197,12 @@ public partial class VCardStage3D
         }
     }
 
+    private void TellCoins()
+    {
+        _coinsChanged = false;
+        foreach (var material in _answerMaterials) { material.SetShaderParameter(CoinAtName, _coinAt); material.SetShaderParameter(CoinLookName, _coinLook); }
+    }
+
     /// <summary>Hands the rings over; only when one was made.</summary>
     private void TellWaves()
     {
@@ -172,6 +221,7 @@ public partial class VCardStage3D
     private void StillAnswers()
     {
         _waves.Clear(); _trail.Clear(); _pointAt = null; _pointLight = _spotLight = 0; _answering = false;
+        Array.Clear(_coinAt); Array.Clear(_coinLook); _coinsLit = 0; TellCoins();
         foreach (var material in _answerMaterials) material.SetShaderParameter(AnsweringName, 0f);
         TellTrail();
     }

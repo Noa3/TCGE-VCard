@@ -68,6 +68,40 @@ public partial class App
         if (!forgotten)
             _loginScreen?.ShowNotice("account.sign_out_partial", true);
     }
+    /// <summary>Back to the main menu. Unlike signing out, this keeps the saved account and address.</summary>
+    /// <remarks>
+    /// The server of a quick match ends with it: while one runs, the menu refuses the next quick match. A server opened for
+    /// friends may have players in its rooms, so closing that one is asked first.
+    /// </remarks>
+    private void LeaveLobbyForMenu()
+    {
+        if(_model.IsInRoom || _model.IsPlaying)return;
+        if(CanInviteHostedServer && !IsEphemeralConnection)AskToCloseServer();
+        else ReturnToMenu();
+    }
+    private void ReturnToMenu()
+    {
+        var ownServer=_server is not null && (IsEphemeralConnection || CanInviteHostedServer);
+        ForgetChat();
+        _preferAccountEntry=_model.AuthenticatedAccount is not null;
+        ++_connectionGeneration;_connection?.Dispose();_model.Disconnected();
+        ShowConnect(allowAutoConnect:false);
+        if(ownServer)_ = CleanupHostingAsync();
+    }
+    private void AskToCloseServer()
+    {
+        if(_lobbyScreen is not { } lobby || !IsInstanceValid(lobby) || lobby.FindChild("CloseServer",true,false) is not null)return;
+        var (window,body,actions)=FrontendStyle.SetupDialog("CloseServer","hosting.close.title","hosting.close.title",28);
+        lobby.AddChild(window);FrontendStyle.Dim(lobby,window);
+        body.AddChild(FrontendStyle.Text("hosting.close.description",16,FrontendStyle.Sage,true));
+        var close=FrontendStyle.Action("hosting.close.confirm");close.Name="ConfirmCloseServer";FrontendStyle.StyleDanger(close);
+        close.SizeFlagsHorizontal=Control.SizeFlags.ExpandFill;close.CustomMinimumSize=new Vector2(0,50);actions.AddChild(close);
+        var stay=FrontendStyle.Action("common.cancel");stay.CustomMinimumSize=new Vector2(150,50);actions.AddChild(stay);
+        void Close(){window.Hide();window.QueueFree();}
+        window.CloseRequested+=Close;stay.Pressed+=Close;
+        close.Pressed+=()=>{if(window.IsQueuedForDeletion() || _model.IsInRoom || _model.IsPlaying)return;Close();ReturnToMenu();};
+        window.PopupCentered(new Vector2I(620,360));stay.GrabFocus();
+    }
     private void RejectEntry(string message)
     {
         CancelEntryAttempt();
