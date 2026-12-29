@@ -107,6 +107,9 @@ public sealed class AccountStore
     /// </remarks>
     public string StorePath => _pfad;
 
+    /// <summary>The names of all accounts, for the server's own housekeeping.</summary>
+    public IReadOnlyList<string> Names { get { lock (_gate) return _konten.Keys.ToArray(); } }
+
     /// <summary>How many accounts exist. Safe to show; a name list is not.</summary>
     public int Count
     {

@@ -314,6 +314,9 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
 
     public int LobbyCount => _rooms.Count;
 
+    /// <summary>The most rooms at a time, 0 for any number.</summary>
+    public int MaxRooms { get; init; }
+
 
 
     // ------------------------------------------------------------------ sessions
@@ -818,6 +821,12 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
         // request for seven seats is answered with six and the host never learns their game is not
 
         // the one they asked for.
+
+        if (MaxRooms > 0 && _rooms.Count >= MaxRooms)
+        {
+            error = "This server has no free room at the moment. Please try again later.";
+            return LobbyView.Empty;
+        }
 
         if (maxPlayers < 2 || maxPlayers > 6)
 
@@ -2356,11 +2365,13 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
 
     /// <para>
 
-    /// <b>Never touches a started game.</b> A disconnect mid-match is the engine's problem - the
+    /// <b>A started game stays as long as somebody can still be in it.</b> A disconnect mid-match is the engine's problem: the
 
-    /// match keeps going and the seat stays - and closing the room would take the replay and the
+    /// match keeps going and the seat waits. Only when that time is over for every seat (<see cref="MatchRoom.Deserted"/>) and
 
-    /// remaining players with it.
+    /// nobody watches either does the room go. Without that, every match whose players closed the game instead of pressing
+
+    /// "leave" stayed until the server was restarted, and a server with a limit of rooms was full after that many matches.
 
     /// </para>
 
@@ -2378,8 +2389,15 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
 
         {
 
-            if (room.Started || !room.ShouldClose)
+            if (room.Started)
+            {
+                if (room.Deserted && !_sessions.Values.Any(session => session.LobbyId == id)
+                    )
+                    _rooms.TryRemove(id, out _);
+                continue;
+            }
 
+            if (!room.ShouldClose)
                 continue;
 
 

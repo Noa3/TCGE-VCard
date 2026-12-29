@@ -273,7 +273,7 @@ public partial class App : Control
 
 
 
-    private string _adresse = "ws://127.0.0.1:8787/ws";
+    private string _adresse = ConnectTargets.Default.Address!;
 
 
 
@@ -650,7 +650,7 @@ public partial class App : Control
 
 
 
-        login.Configure(saved.Adresse.Length > 0 ? saved.Adresse : _adresse, saved.Name.Length > 0 ? saved.Name : _name.Length > 0 ? _name : ClientEdition.DefaultPlayerName, saved.AutoVerbinden);
+        login.Configure(EntryAddress(saved), EntryName(saved), saved.AutoVerbinden);
 
 
 
@@ -687,7 +687,7 @@ public partial class App : Control
 
         login.SetAccountMode(_preferAccountEntry || saved.Account);
         if (_preferAccountEntry) login.OpenOnline(focus: false);
-        login.Configure(saved.Adresse.Length > 0 ? saved.Adresse : _adresse, saved.Name.Length > 0 ? saved.Name : _name.Length > 0 ? _name : ClientEdition.DefaultPlayerName, saved.AutoVerbinden);
+        login.Configure(EntryAddress(saved), EntryName(saved), saved.AutoVerbinden);
         if (allowAutoConnect && saved.Account && saved.AutoVerbinden && !IsVisualCheck)
             _ = AutoAccountAsync(login, saved);
 
@@ -2427,7 +2427,7 @@ public partial class App : Control
 
 
 
-        var uri = new Uri(_adresse);
+        if (OfficialServer.IsAlias(_adresse)) return Localization.UiLocalization.Text("login.preset_official"); var uri = new Uri(_adresse);
 
 
 
@@ -2642,7 +2642,7 @@ public partial class App
 
 
 
-            using var http = new System.Net.Http.HttpClient { Timeout = TimeSpan.FromSeconds(5) };
+            using var http = new System.Net.Http.HttpClient(OfficialServer.Handler()) { Timeout = TimeSpan.FromSeconds(5) };
 
 
 
@@ -2810,8 +2810,9 @@ public partial class App
     /// exact mapping instead of repeating it: a refused loopback port and a refused local bridge are
     /// two different sentences, and only the second one tells the player what to do about it.
     /// </remarks>
-    internal static string ConnectFailureNotice(string address) => Localization.UiLocalization.Text(
-        BridgeFailureKey(address) ?? "connect.failed_check");
+    internal static string ConnectFailureNotice(string address, int refusedWith = 0) => Localization.UiLocalization.Text(
+        BridgeFailureKey(address) ?? (refusedWith == 503 ? "connect.failed_full" : refusedWith == 429 ? "connect.failed_too_many"
+            : OfficialServer.IsAlias(address) ? "connect.failed_official" : "connect.failed_check"));
 
     /// <summary>The sentence for a refused local bridge of a game that connects through one; null otherwise.</summary>
     private static string? BridgeFailureKey(string address)
@@ -2936,7 +2937,7 @@ public partial class App
 
 
 
-            if(generation==_connectionGeneration && IsInsideTree() && !_closing)RejectEntry(ConnectFailureNotice(_adresse));
+            if(generation==_connectionGeneration && IsInsideTree() && !_closing)RejectEntry(ConnectFailureNotice(_adresse, connection.RefusedWith));
 
 
 

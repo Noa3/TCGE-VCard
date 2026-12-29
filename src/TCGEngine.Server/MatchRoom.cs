@@ -487,6 +487,15 @@ public sealed partial class MatchRoom
         }
     }
 
+    /// <summary>
+    /// A started room without a player: nobody sits in it any more and no seat waits for somebody to come back, so the time to
+    /// reconnect (<see cref="DisconnectGraceSeconds"/>) is over for every one of them. Whoever only watches is not known here.
+    /// </summary>
+    public bool Deserted
+    {
+        get { lock (_gate) return Started && !_seats.Any(s => s.Occupied && !s.IsBot); }
+    }
+
     public void Leave(string sessionId)
     {
         lock (_gate)

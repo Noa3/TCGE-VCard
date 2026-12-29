@@ -20,7 +20,7 @@ public sealed class ReplayArchiveClient : IDisposable
             || (_origin.Scheme == "http" && !_origin.IsLoopback))
             throw new ArgumentException("Replay credentials require HTTPS or an owned loopback server.", nameof(address));
         _credential = credential;
-        _http = new HttpClient(handler ?? new HttpClientHandler { AllowAutoRedirect = false, UseCookies = false })
+        _http = new HttpClient(handler ?? OfficialServer.Handler())
             { Timeout = TimeSpan.FromSeconds(20) };
     }
 

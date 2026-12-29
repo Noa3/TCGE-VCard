@@ -26,7 +26,7 @@ public sealed class AccountClient : IDisposable
     private readonly HttpClient _http;
     public AccountClient(HttpMessageHandler? handler=null)
     {
-        _http=new HttpClient(handler??new HttpClientHandler {AllowAutoRedirect=false,UseCookies=false})
+        _http=new HttpClient(handler??OfficialServer.Handler())
             {Timeout=Timeout.InfiniteTimeSpan};
     }
     public static bool Confirms(WelcomeMessage welcome,string request,string? account)=>

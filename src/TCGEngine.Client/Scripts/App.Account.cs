@@ -38,6 +38,16 @@ public partial class App
             if (pending is not null) GD.PushWarning("Automatic account sign-in could not be saved.");
         }
     }
+    /// <summary>What the online form starts with: the saved server, else the last one, but never the server of a match on this device that is over.</summary>
+    private string EntryAddress(GespeicherteAnmeldung saved) =>
+        saved.Adresse.Length > 0 ? saved.Adresse
+        : OfficialServer.Current is not null && Uri.TryCreate(_adresse, UriKind.Absolute, out var last) && last.IsLoopback ? ConnectTargets.Default.Address! : _adresse;
+
+    /// <summary>The name the form offers. Where everybody meets, the plain default is taken as soon as one person kept it.</summary>
+    private string EntryName(GespeicherteAnmeldung saved) =>
+        saved.Name.Length > 0 ? saved.Name : _name.Length > 0 ? _name
+        : ClientEdition.DefaultPlayerName + (OfficialServer.Current is null ? "" : " " + System.Security.Cryptography.RandomNumberGenerator.GetInt32(1000, 10000));
+
     private async Task AutoAccountAsync(LoginScreen screen, GespeicherteAnmeldung saved)
     {
         // Exact saved destination only; AccountClient enforces TLS before sending a secret.

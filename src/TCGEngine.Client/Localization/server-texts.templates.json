@@ -224,7 +224,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:141"
+        "src/TCGEngine.Server/AccountStore.cs:144"
       ]
     },
     {
@@ -247,7 +247,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:149"
+        "src/TCGEngine.Server/AccountStore.cs:152"
       ]
     },
     {
@@ -352,7 +352,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:236"
+        "src/TCGEngine.Server/UserDeckStore.cs:249"
       ]
     },
     {
@@ -726,7 +726,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:249"
+        "src/TCGEngine.Server/UserDeckStore.cs:262"
       ]
     },
     {
@@ -2814,7 +2814,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:157"
+        "src/TCGEngine.Server/AccountStore.cs:160"
       ]
     },
     {
@@ -2925,7 +2925,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:178"
+        "src/TCGEngine.Server/AccountStore.cs:181"
       ]
     },
     {
@@ -2937,7 +2937,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:135"
+        "src/TCGEngine.Server/AccountStore.cs:138"
       ]
     },
     {
@@ -3031,8 +3031,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:398",
-        "src/TCGEngine.Server/UserDeckStore.cs:426"
+        "src/TCGEngine.Server/UserDeckStore.cs:411",
+        "src/TCGEngine.Server/UserDeckStore.cs:439"
       ]
     },
     {
@@ -3044,9 +3044,9 @@
       "arguments": [],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:198",
-        "src/TCGEngine.Server/UserDeckStore.cs:204",
-        "src/TCGEngine.Server/UserDeckStore.cs:261"
+        "src/TCGEngine.Server/UserDeckStore.cs:211",
+        "src/TCGEngine.Server/UserDeckStore.cs:217",
+        "src/TCGEngine.Server/UserDeckStore.cs:274"
       ]
     },
     {
@@ -3093,7 +3093,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:411"
+        "src/TCGEngine.Server/UserDeckStore.cs:424"
       ]
     },
     {
@@ -3105,7 +3105,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:210"
+        "src/TCGEngine.Server/UserDeckStore.cs:223"
       ]
     },
     {
@@ -3874,6 +3874,17 @@
     },
     {
       "template": "This server does not offer that room option.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.cs"
+      ]
+    },
+    {
+      "template": "This server has no free room at the moment. Please try again later.",
       "kinds": [
         "server"
       ],
@@ -6627,7 +6638,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/CoinTosser.cs:172"
+        "src/TCGEngine.Core/CoinTosser.cs:175"
       ]
     },
     {
@@ -6642,7 +6653,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/CoinTosser.cs:172"
+        "src/TCGEngine.Core/CoinTosser.cs:175"
       ]
     },
     {

@@ -318,6 +318,7 @@
   "This rules module cannot inspect snapshots with isolated state.": "此规则模块无法检查带有隔离状态的快照。",
   "This rules module does not support player targets.": "此规则模块不支持以玩家为目标。",
   "This server does not offer that room option.": "本服务器不提供该房间选项。",
+  "This server has no free room at the moment. Please try again later.": "此服务器目前没有空闲房间，请稍后再试。",
   "This server reads no deck text of that game.": "本服务器无法读取该游戏的牌表。",
   "This view policy cannot inspect snapshots with isolated state.": "此视图策略无法检查带有隔离状态的快照。",
   "Too many accounts from this address. Try again later.": "来自此地址的账户过多。请稍后再试。",

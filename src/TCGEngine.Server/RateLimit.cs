@@ -41,6 +41,9 @@ public static class RateLimit
         {
             var jetzt = DateTimeOffset.UtcNow;
 
+            // Every address that ever asked leaves an entry behind; the longest window is ten minutes.
+            if (_fenster.Count > 2000) Aufraeumen(TimeSpan.FromMinutes(10));
+
             if (!_fenster.TryGetValue(schluessel, out var f) || jetzt - f.Start >= fenster)
             {
                 _fenster[schluessel] = new Fenster(jetzt, 1);

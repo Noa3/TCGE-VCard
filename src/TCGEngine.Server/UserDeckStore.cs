@@ -90,6 +90,19 @@ public sealed class UserDeckStore
 
     public string Root => _root;
 
+    /// <summary>Deletes the folders of all owners but the known ones, if nothing was written there since <paramref name="before"/>.</summary>
+    public int RemoveOthers(IReadOnlySet<string> known, DateTime before)
+    {
+        var removed = 0;
+        foreach (var owner in Directory.EnumerateDirectories(_root).SelectMany(Directory.EnumerateDirectories).SelectMany(Directory.EnumerateDirectories).ToArray())
+        {
+            if (!IsHash(Path.GetFileName(owner)) || known.Contains(Path.GetFileName(owner)) || Directory.GetLastWriteTimeUtc(owner) >= before
+                || new DirectoryInfo(owner).LinkTarget is not null) continue;
+            Directory.Delete(owner, recursive: true); removed++;
+        }
+        return removed;
+    }
+
     /// <summary>
     /// The stable principal of a session: the proven account, or the server-issued session id.
     /// </summary>

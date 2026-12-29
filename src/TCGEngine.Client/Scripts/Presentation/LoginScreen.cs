@@ -67,6 +67,7 @@ public partial class LoginScreen : Control
     private LineEdit _address = null!, _name = null!, _password = null!;
     private OptionButton _preset = null!;
     private Label _presetNote = null!;
+    private Control _addressField = null!;
     private bool _applyingPreset;
     private CheckBox _remember = null!;
     private Button _connect = null!, _register = null!, _registrationToggle = null!;
@@ -133,7 +134,7 @@ public partial class LoginScreen : Control
         }
         fields.AddChild(FrontendStyle.Field("login.field_preset", _preset));
         _preset.ItemSelected += index => ApplyPreset(PresetIdAt((int)index));
-        _address=FrontendStyle.Input("ServerAddress",Net.ConnectTargets.TcgEngineAddress); fields.AddChild(FrontendStyle.Field("login.field_address",_address));
+        _address=FrontendStyle.Input("ServerAddress",Net.ConnectTargets.TcgEngineAddress); _addressField=FrontendStyle.Field("login.field_address",_address); fields.AddChild(_addressField);
         // What the chosen server means, in one line under the address. Hidden for the targets that
         // need no explaining, so a form nobody touched is exactly the form it always was.
         _presetNote = FrontendStyle.Text("", 14, MatchStyle.Gold, true); _presetNote.Name = "ServerPresetNote";
@@ -287,7 +288,10 @@ public partial class LoginScreen : Control
     {
         var target = Net.ConnectTargets.Resolve(id);
         _applyingPreset = true;
+        // The official server has a name and no address a player could need; a custom one starts empty instead of with its stand-in.
+        _addressField.Visible = target.Id != Net.ConnectTargets.OfficialId;
         if (target.Address is { } address) _address.Text = address;
+        else if (Net.OfficialServer.IsAlias(_address.Text)) _address.Text = "";
         _applyingPreset = false;
         // The key goes in, not the translated text, so a language switch re-reads it like every other
         // caption here. No note means a hidden label: a hidden control asks a container for no room,

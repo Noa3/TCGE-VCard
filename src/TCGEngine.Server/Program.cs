@@ -136,6 +136,22 @@ public sealed class HostedServer
             args.Add(options.BotDifficulty.ToString());
         }
 
+        var usual = new ServerOptions();
+        void Number(string name, int value, int standard)
+        {
+            if (value == standard) return;
+            args.Add(name);
+            args.Add(value.ToString(System.Globalization.CultureInfo.InvariantCulture));
+        }
+        Number("--max-connections", options.MaxConnections, usual.MaxConnections);
+        Number("--max-connections-per-address", options.MaxConnectionsPerAddress, usual.MaxConnectionsPerAddress);
+        Number("--max-rooms", options.MaxRooms, usual.MaxRooms);
+        Number("--messages-per-second", options.MessagesPerSecond, usual.MessagesPerSecond);
+        Number("--hello-seconds", options.HelloSeconds, usual.HelloSeconds);
+        Number("--guest-deck-hours", options.GuestDeckHours, usual.GuestDeckHours);
+        if (options.CertificateFile is { } certificateFile) { args.Add("--certificate"); args.Add(certificateFile); }
+        if (options.CertificateKeyFile is { } keyFile) { args.Add("--certificate-key"); args.Add(keyFile); }
+
         if (options.BotPace > TimeSpan.Zero)
         {
             args.Add("--bot-pace");
@@ -218,6 +234,22 @@ public sealed class HostedServer
     // can never be created against a card pool that is not fully loaded. A pool that is half-imported
     // would fail at the first deck, in the middle of a game, with no useful message.
     var options = ServerOptions.FromArgs(args);
+    if (certificate is null && options.CertificateFile is { } certificateFile)
+    {
+        try
+        {
+            using var pem = System.Security.Cryptography.X509Certificates.X509Certificate2.CreateFromPemFile(certificateFile, options.CertificateKeyFile);
+            // A key straight from a PEM file is not one every platform's TLS can use; through PKCS #12 it is.
+            certificate = new System.Security.Cryptography.X509Certificates.X509Certificate2(
+                pem.Export(System.Security.Cryptography.X509Certificates.X509ContentType.Pkcs12));
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException)
+        {
+            // Never without TLS instead: whoever names a certificate wants no plain connection.
+            Console.Error.WriteLine($"The certificate could not be read, so the server was not started: {ex.Message}");
+            return 1;
+        }
+    }
 
 
     // The games this server offers. Every game is a module that registers itself;
@@ -313,7 +345,7 @@ public sealed class HostedServer
         sp.GetRequiredService<SpielRegistry>(),
         // Das Deckverzeichnis: der Produktionsserver ist damit immer im strikten Modus. Ein Server
         // ohne Verzeichnis gaebe jedem Sitz ein Standarddeck - genau das, was hier nicht passieren soll.
-        options.DeckDirectory) { BotPace = options.BotPace });
+        options.DeckDirectory) { BotPace = options.BotPace, MaxRooms = options.MaxRooms });
 
     builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
         .WithOrigins(options.AllowedOrigins.ToArray())
@@ -322,10 +354,18 @@ public sealed class HostedServer
 
     // The WebSocket middleware is registered on the pipeline, not per listener: UseWebSockets lives on
     // IApplicationBuilder, and a ListenOptions has no such method.
-    builder.WebHost.ConfigureKestrel(k => k.Listen(options.Host, options.Port, listener =>
+    builder.WebHost.ConfigureKestrel(k =>
     {
-        if (certificate is not null) listener.UseHttps(certificate);
-    }));
+        // The largest body any endpoint takes is a name and a password.
+        k.Limits.MaxRequestBodySize = 16 * 1024;
+        // A little more than the players, so that a full server still answers and says that it is full.
+        if (options.MaxConnections > 0) k.Limits.MaxConcurrentConnections = options.MaxConnections + 64;
+        k.Listen(options.Host, options.Port, listener =>
+        {
+            if (certificate is not null) listener.UseHttps(certificate);
+        });
+    });
+    var gate = new ConnectionGate(options.MaxConnections, options.MaxConnectionsPerAddress);
 
     await using var app = builder.Build();
     if (lauf is not null)
@@ -517,6 +557,13 @@ public sealed class HostedServer
             return;
         }
 
+        using var pass = gate.TryEnter(context.Connection.RemoteIpAddress, out var refusal);
+        if (pass is null)
+        {
+            context.Response.StatusCode = refusal;
+            return;
+        }
+
         using var socket = await context.WebSockets.AcceptWebSocketAsync(new Microsoft.AspNetCore.Http.WebSocketAcceptContext
         {
             // Views shrink to a tenth. On the own device there is no line to spare, only the work.
@@ -532,7 +579,10 @@ public sealed class HostedServer
             context.RequestServices.GetRequiredService<AccountStore>(),
             context.RequestServices.GetRequiredService<WebSocketSession.AccountTickets>(),
             context.Request.IsHttps,
-            context.Connection.RemoteIpAddress is { } peerAddress && IPAddress.IsLoopback(peerAddress));
+            context.Connection.RemoteIpAddress is { } peerAddress && IPAddress.IsLoopback(peerAddress))
+        {
+            MessagesPerSecond = options.MessagesPerSecond, HelloLimit = TimeSpan.FromSeconds(options.HelloSeconds),
+        };
         await session.RunAsync(timeout.Token);
     });
 
@@ -561,8 +611,28 @@ public sealed class HostedServer
     // Register only the owning handle; another server must never release this instance's waiter.
     using var ready = app.Lifetime.ApplicationStarted.Register(() => lauf?._gebaut.TrySetResult());
 
+    using var sweep = options.GuestDeckHours > 0 ? new Timer(_ => ForgetGuestDecks(app.Services, options.GuestDeckHours),
+        null, TimeSpan.Zero, TimeSpan.FromHours(1)) : null;
+
     await app.RunAsync();
     return 0;
+
+    // A guest is a new person with every connection, so nobody can ever ask for a guest's stored decks again.
+    static void ForgetGuestDecks(IServiceProvider services, int hours)
+    {
+        try
+        {
+            var registry = services.GetRequiredService<LobbyRegistry>();
+            var known = services.GetRequiredService<AccountStore>().Names.Select(name => "account:" + UserDeckStore.NormalizeAccount(name))
+                .Concat(registry.Sessions.Select(UserDeckStore.PrincipalOf)).Select(UserDeckStore.OwnerHash).ToHashSet(StringComparer.Ordinal);
+            if (registry.DeckStore?.RemoveOthers(known, DateTime.UtcNow.AddHours(-hours)) is > 0 and var gone)
+                Console.WriteLine($"{gone} deck folder(s) of guests removed.");
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or ObjectDisposedException)
+        {
+            Console.Error.WriteLine($"Old guest decks could not be removed: {ex.Message}");
+        }
+    }
     }
 }
 
@@ -715,8 +785,25 @@ public sealed record ServerOptions
     public IReadOnlyList<string> AllowedOrigins { get; init; } =
         new[] { "http://localhost", "http://127.0.0.1" };
 
+    /// <summary>The server's own TLS certificate and its key as PEM files; without them it speaks plain HTTP.</summary>
+    public string? CertificateFile { get; init; }
+    public string? CertificateKeyFile { get; init; }
+
+    /// <summary>Bounds for a server anybody can reach (<see cref="ConnectionGate"/>, <see cref="MessageAllowance"/>); 0 is none.</summary>
+    public int MaxConnections { get; init; }
+    public int MaxConnectionsPerAddress { get; init; }
+    public int MaxRooms { get; init; }
+    public int MessagesPerSecond { get; init; }
+
+    /// <summary>A connection that has not said who it is after this many seconds is dropped.</summary>
+    public int HelloSeconds { get; init; } = 30;
+
+    /// <summary>Stored decks of guests are deleted after this many hours; 0 keeps them.</summary>
+    public int GuestDeckHours { get; init; }
+
     public static ServerOptions FromArgs(string[] args)
     {
+        static int Count(string text) => Math.Max(0, int.Parse(text, System.Globalization.CultureInfo.InvariantCulture));
         var options = new ServerOptions();
 
         for (var i = 0; i < args.Length; i++)
@@ -769,6 +856,38 @@ public sealed record ServerOptions
                     options = options with { DeckDirectory = args[++i] };
                     break;
 
+                case "--certificate" when i + 1 < args.Length:
+                    options = options with { CertificateFile = args[++i] };
+                    break;
+
+                case "--certificate-key" when i + 1 < args.Length:
+                    options = options with { CertificateKeyFile = args[++i] };
+                    break;
+
+                case "--max-connections" when i + 1 < args.Length:
+                    options = options with { MaxConnections = Count(args[++i]) };
+                    break;
+
+                case "--max-connections-per-address" when i + 1 < args.Length:
+                    options = options with { MaxConnectionsPerAddress = Count(args[++i]) };
+                    break;
+
+                case "--max-rooms" when i + 1 < args.Length:
+                    options = options with { MaxRooms = Count(args[++i]) };
+                    break;
+
+                case "--messages-per-second" when i + 1 < args.Length:
+                    options = options with { MessagesPerSecond = Count(args[++i]) };
+                    break;
+
+                case "--hello-seconds" when i + 1 < args.Length:
+                    options = options with { HelloSeconds = Math.Max(1, Count(args[++i])) };
+                    break;
+
+                case "--guest-deck-hours" when i + 1 < args.Length:
+                    options = options with { GuestDeckHours = Count(args[++i]) };
+                    break;
+
                 case "--allow-origin" when i + 1 < args.Length:
                     options = options with
                     {
@@ -795,6 +914,16 @@ public sealed record ServerOptions
                           --bot-difficulty <level>   Casual | Normal | Hard | Ultra (knows every card)
                           --bot-pace <ms>            Rest of a bot after each visible move (default 0)
                           --allow-origin <origin>    Extra browser origin allowed to connect
+
+                        For a server on the internet (0 or left out: no limit):
+                          --certificate <file.pem>   TLS certificate; players then connect with wss://
+                          --certificate-key <file>   Its private key
+                          --max-connections <n>      Players at a time
+                          --max-connections-per-address <n>
+                          --max-rooms <n>            Rooms at a time
+                          --messages-per-second <n>  Per player; faster ones are slowed down
+                          --hello-seconds <n>        Drop connections that never say who they are (default 30)
+                          --guest-deck-hours <n>     Delete the stored decks of guests after this time
 
                         Endpoints:
                           ws://host:port/ws          the game

@@ -52,6 +52,9 @@ public static partial class ConnectTargets
     /// <summary>The application's own server. The default, and unchanged in every way.</summary>
     public const string TcgEngineId = "tcgengine";
 
+    /// <summary>The server of whoever built this program (<see cref="OfficialServer"/>); offered first when the build names one.</summary>
+    public const string OfficialId = "official";
+
     /// <summary>Whatever is in the address field. The state the picker moves to when the player types.</summary>
     public const string CustomId = "custom";
 
@@ -65,13 +68,27 @@ public static partial class ConnectTargets
     public const int GuestNameMaximum = 40;
 
     /// <summary>The choices, in the order the picker shows them. The first is the default.</summary>
-    public static IReadOnlyList<ConnectTarget> All { get; } = Build();
+    public static IReadOnlyList<ConnectTarget> All { get; } = Build(OfficialServer.Current is not null);
 
-    private static ConnectTarget[] Build()
+    /// <summary>
+    /// Whether a saved address is only what the form was filled with before there was an official server, and nobody's choice.
+    /// Somebody who ticked "connect automatically" there would otherwise dial their own device at every start.
+    /// </summary>
+    /// <param name="address">The saved address.</param>
+    /// <param name="besideOfficial">Whether the build that saved it offered the official server: then it was a choice.</param>
+    /// <param name="account">Whether an account was saved with it: that only happens after a sign-in that worked.</param>
+    /// <param name="official">Whether this build has an official server.</param>
+    public static bool IsFormerDefault(string address, bool besideOfficial, bool account, bool official) =>
+        official && !besideOfficial && !account && string.Equals(address.Trim(), TcgEngineAddress, StringComparison.OrdinalIgnoreCase);
+
+    /// <summary>The choices of a build with or without an official server.</summary>
+    public static ConnectTarget[] Build(bool official)
     {
+        // With an official server nobody has to know what an address on this device means; the custom entry still takes one.
         var targets = new List<ConnectTarget>
         {
-            new(TcgEngineId, "login.preset_tcgengine", TcgEngineAddress, NoteKey: null, BridgeEndpoint: null, RequiresGuestName: false),
+            official ? new(OfficialId, "login.preset_official", OfficialServer.Alias, "login.preset_note_official", BridgeEndpoint: null, RequiresGuestName: false)
+                : new(TcgEngineId, "login.preset_tcgengine", TcgEngineAddress, NoteKey: null, BridgeEndpoint: null, RequiresGuestName: false),
         };
         AddGameTargets(targets);
         targets.Add(new(CustomId, "login.preset_custom", null, NoteKey: null, BridgeEndpoint: null, RequiresGuestName: false));

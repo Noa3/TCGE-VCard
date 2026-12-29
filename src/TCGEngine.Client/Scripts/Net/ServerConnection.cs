@@ -49,6 +49,9 @@ public sealed class ServerConnection : IDisposable
 
     public ConnectionState State { get; private set; } = ConnectionState.Disconnected;
 
+    /// <summary>The HTTP status a server refused the connection with (503 full, 429 too many from here); 0 when it never answered.</summary>
+    public int RefusedWith { get; private set; }
+
     /// <summary>Why the connection ended. Empty while connected.</summary>
     public string LastError { get; private set; } = string.Empty;
 
@@ -103,9 +106,10 @@ public sealed class ServerConnection : IDisposable
             _socket.Options.KeepAliveInterval = TimeSpan.FromSeconds(10); _socket.Options.KeepAliveTimeout = TimeSpan.FromSeconds(15);
 #endif
         }
-        // Hello may carry a one-use account proof: a redirect must never choose its recipient.
-        _handshake=new System.Net.Http.HttpMessageInvoker(new System.Net.Http.SocketsHttpHandler
-        {AllowAutoRedirect=false,UseCookies=false,PooledConnectionLifetime=TimeSpan.Zero});
+        // Hello may carry a one-use account proof: a redirect must never choose its recipient. The handler also knows the way to
+        // the official server, whose address this class never sees.
+        _handshake = new System.Net.Http.HttpMessageInvoker(OfficialServer.Handler());
+        _socket.Options.CollectHttpResponseDetails = true;
 
         try
         {
@@ -113,6 +117,7 @@ public sealed class ServerConnection : IDisposable
         }
         catch (Exception ex) when (ex is not OperationCanceledException)
         {
+            RefusedWith = (int)_socket.HttpStatusCode;
             State = ConnectionState.Failed;
             LastError = ex.Message;
             StateChanged?.Invoke(State);

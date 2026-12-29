@@ -113,6 +113,12 @@ public sealed partial class WebSocketSession : ISessionSink
         _replayTransport = secureTransport || replayLoopback;
     }
 
+    /// <summary>How many messages a second this connection may send, 0 for any number.</summary>
+    public int MessagesPerSecond { get; init; }
+
+    /// <summary>How long a connection may stay without having said who it is.</summary>
+    public TimeSpan HelloLimit { get; init; } = TimeSpan.FromSeconds(30);
+
     private Session? _session;
     /// <summary>The client sends heartbeats, so silence means that it is gone.</summary>
     private bool _beating;
@@ -184,6 +190,8 @@ public sealed partial class WebSocketSession : ISessionSink
             using var accumulated = new MemoryStream();
             // Runs from the first heartbeat on; every message winds it up again.
             using var silence = new Timer(_ => _socket.Abort());
+            using var greeting = new Timer(_ => { if (_session is null) _socket.Abort(); }, null, HelloLimit, Timeout.InfiniteTimeSpan);
+            var allowance = new MessageAllowance(MessagesPerSecond);
 
             while (_socket.State == WebSocketState.Open && !linked.Token.IsCancellationRequested)
             {
@@ -218,6 +226,7 @@ public sealed partial class WebSocketSession : ISessionSink
                 ConfirmReturnToken();
                 await HandleAsync(text).ConfigureAwait(false);
                 if (_beating) silence.Change(HeartbeatMessage.SilenceLimit, Timeout.InfiniteTimeSpan);
+                if (allowance.Take() is var pause && pause > TimeSpan.Zero) await Task.Delay(pause, linked.Token).ConfigureAwait(false);
             }
         }
         catch (OperationCanceledException)

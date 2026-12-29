@@ -29,9 +29,22 @@ public partial class App
             await PlayCheckWait(500);
         }
         // --play-check-server=ws://...: the match is played on a running server, so a check can take the line away and give it back.
+        // --play-check-server=official: the server this build names, reached as a player does, over the form.
         if (PlayCheckArg("play-check-server") is { Length: > 0 } address)
         {
-            await ConnectAsync(address, ClientEdition.DefaultPlayerName + " " + NewId()[..4]);
+            if (address != "official") await ConnectAsync(address, ClientEdition.DefaultPlayerName + " " + NewId()[..4]);
+            else
+            {
+                if (Net.OfficialServer.Current is null) { GD.Print("PLAY_CHECK: this build names no official server"); return false; }
+                // The form is open already when a saved sign-in is being tried; its tile would close it then.
+                if (PlayCheckFind<Godot.BaseButton>("ConnectServer") is not { } connect || !connect.IsVisibleInTree())
+                    if (!PlayCheckPress("OpenOnline")) return false;
+                await PlayCheckWait(1200);
+                await PlayCheckShot("online");
+                if (PlayCheckFind<Godot.LineEdit>("ServerAddress") is { } field && field.IsVisibleInTree()) { GD.Print("PLAY_CHECK: the form shows an address"); return false; }
+                if (!PlayCheckPress("ConnectServer")) return false;
+                if (await PlayCheckWaitFor(() => _model.SessionId.Length > 0 && _lobbyScreen is not null, 30)) { await PlayCheckWait(2500); await PlayCheckShot("official-lobby"); }
+            }
             if (!await PlayCheckWaitFor(() => _model.SessionId.Length > 0, 20)) { GD.Print("PLAY_CHECK: no session on ", address); return false; }
             var setup = StartQuickVCardMatchAsync("vcard-standard", new(TCGEngine.Games.VCard.VCardStarterDecks.WaterId), new(TCGEngine.Games.VCard.VCardStarterDecks.FireId), false);
             await Task.WhenAny(setup, Task.Delay(TimeSpan.FromSeconds(60)));

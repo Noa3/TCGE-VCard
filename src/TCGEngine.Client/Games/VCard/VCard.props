@@ -8,6 +8,8 @@
   -->
   <ItemGroup>
     <Compile Include="Games/VCard/**/*.cs" />
+    <!-- The server a build names for its players (OfficialServer/README.md); a build without such a file has none. -->
+    <EmbeddedResource Include="OfficialServer/*.json" Condition="'$(TcgeEdition)' == 'vcard'" LogicalName="TCGEngine.Client.OfficialServer.json" />
     <EmbeddedResource Include="Assets/Audio/Soundscape/vcard/party.json" LogicalName="TCGEngine.Client.VCardParty.json" />
     <EmbeddedResource Include="Localization/vcard-effects.json" LogicalName="TCGEngine.Client.VCardEffects.json" />
     <Compile Include="Scripts/**/*VCard*.cs" Exclude="Scripts/*Check*.cs;Scripts/*Probe*.cs;Scripts/*Repro*.cs;Scripts/*Smoke*.cs" Condition="'$(TcgeEdition)' != 'all'" />
