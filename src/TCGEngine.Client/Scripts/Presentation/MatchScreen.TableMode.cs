@@ -531,7 +531,9 @@ public partial class MatchScreen
             var offer = entry.First;
             SelectAction(offer);
             // Same rule as the list row: nothing left to choose means the click was the decision.
-            if (ReferenceEquals(_pending, offer) && !ActionSelection.HasTargets(offer.Action)
+            // On the duel table the attacker is the source of its own attack (the target is asked next, or there is none): the
+            // symbol sends it, with no second button.
+            if (ReferenceEquals(_pending, offer) && (!ActionSelection.HasTargets(offer.Action) || (OwnDuelTable && offer.Action is DeclareAttackersAction))
                 && offer.Action is not AssignCombatDamageAction) Confirm();
             return;
         }
@@ -723,8 +725,8 @@ public partial class MatchScreen
     }
 
     /// <summary>
-    /// Whether a card is used by its round symbol alone, never by a second tap on it or by dropping it on the table: at the
-    /// VCard stage, and in every game on a phone, where a finger easily taps twice.
+    /// Whether a card is used by its round symbol alone, never by a second tap on it or by dropping it on the table: at a
+    /// stage of its own, and in every game on a phone, where a finger easily taps twice.
     /// </summary>
     private bool SymbolOnly =>
         VCardStageTable ||

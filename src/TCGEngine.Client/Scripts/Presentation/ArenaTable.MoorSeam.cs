@@ -139,6 +139,7 @@ public partial class ArenaTable
 
     private void PublishMoorSurface()
     {
+        if (!_stone) return;
         PublishLandforms();
         RefreshMoorRelief();
         _water.SetShaderParameter("moor_near", _moorNear.Surface);

@@ -121,7 +121,9 @@ public partial class CardFace : Control
 
     // A game's tokens may read by their printed names; every other counter keeps "{type} ×{amount}".
     private static string CounterSummary(CardView card) =>
-        VCardEffectPresentation.CounterSummary(card.Counters);
+        CounterSummary(card.Counters);
+    private static string CounterSummary(IReadOnlyList<(string Type, int Amount)> counters) =>
+        VCardEffectPresentation.CounterSummary(counters);
 
     private void Medallion(Vector2 centre, float radius, Color color)
     {

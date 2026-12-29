@@ -46,7 +46,15 @@ public sealed class PlayerView
 
     public required IReadOnlyList<StackView> Stack { get; init; }
 
-    public required IReadOnlyList<CardView> AllKnownCards { get; init; }
+    public required IReadOnlyList<CardView> AllKnownCards { get => _known; init => _known = value; }
+    private IReadOnlyList<CardView> _known = [];
+
+    /// <summary>The same view with another card list: a connection leaves the list out while it is unchanged and puts it back at the other end.</summary>
+    public PlayerView WithKnownCards(IReadOnlyList<CardView> cards)
+    {
+        var copy = (PlayerView)MemberwiseClone(); copy._known = cards;
+        return copy;
+    }
 
     /// <summary>Authorized printed identities for inspection only, never current table characteristics.</summary>
     public IReadOnlyList<CardInspectionView> InspectableCards { get; init; } = Array.Empty<CardInspectionView>();
@@ -234,7 +242,10 @@ public sealed record CardView(
     /// </summary>
     public PlayerId? DefendingPlayer { get; init; }
 
-    /// <summary>Exact current card attack target, only when both endpoints are disclosed. Null for legacy views.</summary>
+    /// <summary>
+    /// Exact current card attack target. This server names it only when both endpoints are disclosed; a server may also name
+    /// a face-down card on the field, by the id its zone already shows. Null for legacy views and direct attacks.
+    /// </summary>
     public CardInstanceId? AttackedCard { get; init; }
 
     /// <summary>
@@ -272,6 +283,14 @@ public sealed record DecisionView(DecisionId Id, DecisionKind Kind, string Promp
 {
     /// <summary>All offered options must be returned in the chosen order.</summary>
     public bool RequiresOrdering { get; init; }
+
+    /// <summary>Catalogue key of the question when the sender has one; the received English prompt stays the fallback.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? PromptKey { get; init; }
+
+    /// <summary>The values <see cref="PromptKey"/> is filled with, as received.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? PromptArgs { get; init; }
 }
 
 /// <summary>

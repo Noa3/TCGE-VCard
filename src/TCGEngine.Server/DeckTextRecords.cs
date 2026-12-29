@@ -68,5 +68,8 @@ public static class DeckListLoader
 
         /// <summary>The deck lines whose finish could not be kept.</summary>
         public IReadOnlyList<string> FinishesNotKept { get; init; } = Array.Empty<string>();
+
+        /// <summary>The lines whose printing is not listed; another printing of the same card is dealt.</summary>
+        public IReadOnlyList<string> PrintingsReplaced { get; init; } = Array.Empty<string>();
     }
 }

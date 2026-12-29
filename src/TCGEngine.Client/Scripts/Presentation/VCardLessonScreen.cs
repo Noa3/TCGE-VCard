@@ -71,6 +71,12 @@ public partial class VCardLessonScreen : Control
     private Label _title = null!, _body = null!, _progress = null!, _hint = null!, _rule = null!;
     private Button _next = null!, _back = null!, _skip = null!, _leave = null!, _restart = null!, _pictures = null!, _nextLesson = null!, _playBot = null!, _tip = null!;
     private bool _doneMarked;
+    private readonly VCardLessonVoice _voice = new() { Name = "VCardLessonVoice" };
+    private Button _voiceSwitch = null!, _voiceAgain = null!;
+    /// <summary>The recording of the text the panel shows; null for a text nobody recorded.</summary>
+    private string? _spoken;
+    private bool _voiced, _held;
+    private string? _voicedLocale;
 
     /// <summary>The lesson played; set before the screen enters the tree.</summary>
     public VCardLesson Lesson { get; set; } = VCardLessons.First;
@@ -102,6 +108,9 @@ public partial class VCardLessonScreen : Control
     /// <summary>The tutorial's progress, for checks.</summary>
     public VCardTutorialSession? Session => _session;
 
+    /// <summary>The voice that reads the panel aloud, for checks.</summary>
+    public VCardLessonVoice Voice => _voice;
+
     /// <summary>The table, for checks.</summary>
     public MatchScreen? Table => _match;
 
@@ -114,6 +123,8 @@ public partial class VCardLessonScreen : Control
         // the panel sit above that, or a hand card would look lit when it is not and could cover the Next button.
         _veil = new LessonVeil { Name = "VCardLessonVeil", ZIndex = 200, RimColor = VCardStageStyle.Backstage };
         AddChild(_veil);
+        AddChild(_voice);
+        _voice.Spoke += speaks => _match?.SetVoiceOver(speaks);
         BuildPanel();
         StartLesson();
     }
@@ -131,6 +142,10 @@ public partial class VCardLessonScreen : Control
         AddChild(_panel);
         coach.Moved += () => _movedFor = Placement;
         (_progress, _title, _body, _rule, _hint) = (coach.Progress, coach.Title, coach.Body, coach.Rule, coach.Hint);
+        _voiceAgain = coach.AddSymbol(UiActionGlyph.Repeat, "lesson.voice.repeat", "VoiceAgain");
+        _voiceSwitch = coach.AddSymbol(UiActionGlyph.Voice, "lesson.voice.off", "VoiceSwitch");
+        _voiceAgain.Pressed += _voice.Repeat;
+        _voiceSwitch.Pressed += () => { _voice.Switch(!_voice.On); RefreshVoice(); };
         _back = coach.Add("lesson.vcard.back", "Back");
         _next = coach.Add("lesson.vcard.next", "Next", true);
         _nextLesson = coach.Add("lesson.vcard.next_lesson", "NextLesson", true);
@@ -274,6 +289,8 @@ public partial class VCardLessonScreen : Control
     public override void _Process(double delta)
     {
         if (_engine is not { } engine || _session is not { } session || _match is null) return;
+        _voice.Follow(_spoken, _panel.Visible && !_match.VCardShowPlaying && LoadingCurtain.Current is not { Active: true });
+        _held = false;
         // An entrance or a combat is watched, not talked over: the lesson's pages and the sparring partner wait for it.
         if (_match.VCardShowPlaying) { _wait = 0; PlaceVeil(); return; }
         // A question comes before every action, and whose question it is decides who answers (VCardLessonTurns).
@@ -281,6 +298,8 @@ public partial class VCardLessonScreen : Control
         var sparring = move is VCardLessonMove.BotAnswers or VCardLessonMove.BotActs;
         if (move == VCardLessonMove.Continue || sparring && (_freePlay || !session.HoldsSparring))
         {
+            // A page that goes on by itself is read to its end first; a press anywhere goes on at once (_Input).
+            if (!_freePlay && session.Current is { Kind: VCardTutorialKind.Event } && _voice.Holds) { _held = true; PlaceVeil(); return; }
             _wait += delta;
             var watched = !_freePlay && session.Current is { Kind: VCardTutorialKind.Event, Until: VCardTutorialUntil.SparringReady };
             if (_wait < (move == VCardLessonMove.Continue ? ContinuePause : watched ? WatchedPause : BotPause)) { PlaceVeil(); return; }
@@ -291,6 +310,17 @@ public partial class VCardLessonScreen : Control
         }
         _wait = 0;
         PlaceVeil();
+    }
+
+    public override void _Input(InputEvent @event)
+    {
+        if (!_held || !@event.IsPressed() || @event.IsEcho()) return;
+        var pressed = @event switch
+        {
+            InputEventMouseButton { ButtonIndex: MouseButton.Left } mouse => !_panel.GetGlobalRect().HasPoint(mouse.Position),
+            _ => @event.IsActionPressed("ui_accept"),
+        };
+        if (pressed) _voice.Hush();
     }
 
     /// <summary>One move that is not the learner's: the sparring partner's answer or action, or a phase that only continues.</summary>
@@ -376,6 +406,20 @@ public partial class VCardLessonScreen : Control
         return LessonViews.WithView(view, offers, questions);
     }
 
+    /// <summary>Which recording belongs to the panel's text, and whether the two symbols are of any use.</summary>
+    private void RefreshVoice()
+    {
+        if (_voicedLocale != Locale)
+        {
+            _voicedLocale = Locale;
+            var first = Lesson.Steps[0].BodyId;
+            _voiced = VCardTutorialText.Text(first, Locale) is { } words && VCardLessonVoice.Exists(VCardLessonVoiceLine.File(Locale, first, words));
+        }
+        _voiceSwitch.Visible = _voiced && _body.Visible;
+        _voiceAgain.Visible = _voiceSwitch.Visible && _voice.On && VCardLessonVoice.Exists(_spoken);
+        LessonCoach.SetSymbol(_voiceSwitch, _voice.On ? UiActionGlyph.Voice : UiActionGlyph.VoiceOff, _voice.On ? "lesson.voice.off" : "lesson.voice.on");
+    }
+
     private string Locale => UiCatalogue.NormalizeLocale(TranslationServer.GetLocale());
 
     private void RefreshText()
@@ -418,12 +462,15 @@ public partial class VCardLessonScreen : Control
         var width = puzzle && !stuck ? 330 : 440;
         _panel.CustomMinimumSize = new Vector2(small ? 0 : width, 0);
         _body.CustomMinimumSize = new Vector2(width - 40, 0); _hint.CustomMinimumSize = new Vector2(width - 40, 0);
+        // What the voice says is the text of the panel, by its key; null where the text holds a number or a button's caption.
+        string? key = null;
         if (complete && !_doneMarked) { _doneMarked = true; Progress?.MarkDone(Lesson.Id); }
         if (stuck)
         {
             _progress.Text = "";
             _title.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed_title" : "lesson.vcard.stuck_title");
-            _body.Text = UiLocalization.Text(puzzle ? "lesson.vcard.failed" : "lesson.vcard.stuck");
+            key = puzzle ? "lesson.vcard.failed" : "lesson.vcard.stuck";
+            _body.Text = UiLocalization.Text(key);
         }
         else if (over)
         {
@@ -436,7 +483,8 @@ public partial class VCardLessonScreen : Control
         {
             _progress.Text = "";
             _title.Text = UiLocalization.Text(_freePlay ? "lesson.vcard.free_title" : "lesson.vcard.complete_title");
-            _body.Text = UiLocalization.Text(_freePlay ? "lesson.vcard.free" : last ? "lesson.vcard.complete_last" : Lesson.Number == 1 ? "lesson.vcard.complete" : "lesson.vcard.complete2");
+            if (!_freePlay) key = last ? "lesson.vcard.complete_last" : Lesson.Number == 1 ? "lesson.vcard.complete" : "lesson.vcard.complete2";
+            _body.Text = UiLocalization.Text(key ?? "lesson.vcard.free");
         }
         else
         {
@@ -447,6 +495,7 @@ public partial class VCardLessonScreen : Control
             // The second half of an answer is a button somewhere else: the panel names it once the choice is made.
             _body.Text = _asking is { Chosen: true } ? UiLocalization.Text("lesson.vcard.ask_confirm", _match!.MainButtonCaption)
                 : VCardTutorialText.Text(said, Locale) ?? VCardTutorialText.Text(said) ?? "";
+            if (_asking is not { Chosen: true }) key = said;
             _rule.Text = UiLocalization.Text("lesson.vcard.rule", step.Rule);
             _rule.Visible = _asking is null;
             if (step.Kind == VCardTutorialKind.Event && engine.State.PriorityPlayer == _opponent)
@@ -455,6 +504,8 @@ public partial class VCardLessonScreen : Control
                 _hint.Text = "";
         }
         _hint.Visible = _hint.Text.Length > 0;
+        _spoken = key is null ? null : VCardLessonVoiceLine.File(Locale, key, _body.Text);
+        RefreshVoice();
         _panel.ResetSize();
         // Enter and Space work on the page's one main button, so the lesson can be read with the keyboard alone.
         if (_next.Visible && !_next.HasFocus() && IsInsideTree()) _next.GrabFocus(true);

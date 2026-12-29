@@ -15,13 +15,15 @@ namespace TCGEngine.Client;
 /// </summary>
 /// <remarks>
 /// Harmless: without the option nothing of this runs. <c>--play-check-game=&lt;game id&gt;</c> chooses what is played
-/// (default: the edition's game). The game parts are <c>App.PlayCheck.&lt;Game&gt;.cs</c> under Games/.
+/// (default: the edition's game), <c>--play-check-pace=N</c> takes a picture every N actions. The game parts are <c>App.PlayCheck.&lt;Game&gt;.cs</c> under Games/.
 /// </remarks>
 public partial class App
 {
     private static bool _playCheckStarted;
     private string? _playCheckOut;
     private int _playCheckShot;
+    private int _playCheckWatchShots;
+    private DateTime _playCheckNextWatch;
     private readonly HashSet<string> _playCheckBareKeys = new(StringComparer.Ordinal);
 
     private static string? PlayCheckArg(string name)
@@ -89,12 +91,21 @@ public partial class App
         GD.Print("PLAY_CHECK: match started true");
         await PlayCheckWait(3000);
         await PlayCheckShot("opening");
-        var until = DateTime.UtcNow.AddMinutes(20);
+        var until = DateTime.UtcNow.AddMinutes(double.TryParse(PlayCheckArg("play-check-minutes"), System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out var minutes) ? minutes : 20);
         var pictures = 0;
+        // --play-check-pace=N: a picture after every N actions, up to twelve, to look at a match closely.
+        var pace = int.TryParse(PlayCheckArg("play-check-pace"), out var asked) && asked > 0 ? asked : 0;
         while (_matchOver is null && DateTime.UtcNow < until)
         {
-            await DemoPlay(80);
-            if (pictures < 3 && _matchOver is null) await PlayCheckShot("play-" + ++pictures);
+            await DemoPlay(pace > 0 ? pace : 80);
+            if (pictures < (pace > 0 ? 12 : 3) && _matchOver is null) await PlayCheckShot("play-" + ++pictures);
+            // --play-check-wish=watch: a picture every six seconds with the notice line, to see what a leaving or returning player causes.
+            if ((PlayCheckArg("play-check-wish") ?? "").Contains("watch", StringComparison.Ordinal) && _matchOver is null && DateTime.UtcNow >= _playCheckNextWatch && _playCheckWatchShots < 16)
+            {
+                _playCheckNextWatch = DateTime.UtcNow.AddSeconds(6);
+                GD.Print("PLAY_CHECK: watch ", ++_playCheckWatchShots, " connected=", IsConnected, " returning=", _returnPanel?.State ?? "no", " status=", _status.Text);
+                await PlayCheckShot("watch-" + _playCheckWatchShots);
+            }
         }
         var over = _matchOver is not null;
         GD.Print("PLAY_CHECK: result ", over ? Ergebnis ?? "(shown)" : "none after 20 minutes");
@@ -132,6 +143,8 @@ public partial class App
 
     private async Task PlayCheckShot(string name)
     {
+        // Pages and dialogs fade in and out for a quarter of a second; a picture taken meanwhile shows two of them at once.
+        await PlayCheckWait(450);
         for (var i = 0; i < 4; i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         PlayCheckTexts(GetTree().Root, name);
         if (DisplayServer.GetName() == "headless" || _playCheckOut is null)

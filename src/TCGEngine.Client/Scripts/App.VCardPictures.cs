@@ -115,6 +115,31 @@ public partial class App
         _ = total;
     }
 
+    private Window? _pictureLoading;
+
+    /// <summary>The window about the card pictures, from the main menu's line: how far they are, why the loading waits, and the switch.</summary>
+    private void OpenPictureLoading()
+    {
+        if (_pictureLoading is { } open && IsInstanceValid(open) && !open.IsQueuedForDeletion()) { open.GrabFocus(); return; }
+        if (!MenuIsFree()) return;
+        // Whoever looks at a loading that waits after failures wants it to go on: it tries again now.
+        VCardPictureFeed.Retry();
+        var size = new Vector2I(700, 520);
+        var (window, body) = FrontendStyle.Dialog("VCardPicturesWindow", "pictures.ask.title", size, 12);
+        _pictureLoading = window;
+        void Close()
+        {
+            if (ReferenceEquals(_pictureLoading, window)) _pictureLoading = null;
+            if (IsInstanceValid(window)) { window.Hide(); window.QueueFree(); }
+        }
+        body.AddChild(new VCardPicturesPanel(Close));
+        window.CloseRequested += Close;
+        window.WindowInput += input => { if (input.IsActionPressed("ui_cancel")) Close(); };
+        AddChild(window);
+        DimBehind(window);
+        window.PopupCentered(size);
+    }
+
     private CanvasLayer? _optionsLayer;
 
     /// <summary>The options of the device (visuals, sound, display) outside a match, from the main menu.</summary>

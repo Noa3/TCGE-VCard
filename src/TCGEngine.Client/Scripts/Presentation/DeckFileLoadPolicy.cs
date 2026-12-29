@@ -39,7 +39,7 @@ public static class DeckFileLoadPolicy
         DeckPrintingLookup? printings = null;
         Dictionary<string, CardDefinition>? byId = null;
         var expected = parsed.Cards.GroupBy(entry => (entry.SetCode is not null || entry.CollectorNumber is not null
-                ? (printings ??= new DeckPrintingLookup(source.All, source.SetNamesFor)).Find(entry.Name, entry.SetCode, entry.CollectorNumber)!
+                ? (printings ??= new DeckPrintingLookup(source.All, source.SetNamesFor)).FindOrStandIn(entry.Name, entry.SetCode, entry.CollectorNumber, source.StandInFor, out _)!
                 // Mirror DeckBuilder's game-specific resolution, rather than overriding a game's printing choice with a colliding starter ID.
                 : (byId ??= replacement.CardNames()).GetValueOrDefault(entry.Name) ?? source.Find(entry.Name)!).Id, StringComparer.OrdinalIgnoreCase)
             .ToDictionary(group => group.Key, group => group.Sum(entry => (long)entry.Count), StringComparer.OrdinalIgnoreCase);

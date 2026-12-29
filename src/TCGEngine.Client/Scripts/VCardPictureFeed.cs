@@ -32,7 +32,7 @@ public partial class VCardPictureFeed : Node
     private BackgroundPictureRunner? _runner;
     private IDisposable? _provider;
     private IReadOnlyList<CardImageKey>? _plan;
-    private bool _starting;
+    private bool _starting, _counted;
     private readonly List<CardImageKey> _front = [];
     private double _clock, _quiet, _metrics = 99;
     private volatile bool _enabled, _allowMobile, _metered, _match, _heldNow, _paused;
@@ -73,6 +73,13 @@ public partial class VCardPictureFeed : Node
     /// <summary>Reads the preferences again at once (the options just changed them).</summary>
     public static void Refresh() => _current?.ReadPreferences();
 
+    /// <summary>Asks again now instead of after the wait that follows failures, and looks at the network again.</summary>
+    public static void Retry()
+    {
+        if (_current is not { } feed) return;
+        feed._metrics = 99; feed._runner?.RetryNow();
+    }
+
     public override void _EnterTree() => CardArtworkCache.PictureMissing += Missing;
 
     public override void _ExitTree()
@@ -86,7 +93,8 @@ public partial class VCardPictureFeed : Node
     {
         // Android puts the app to sleep: the worker idles while it sleeps and goes on when it wakes.
         if (what == NotificationApplicationPaused) _paused = true;
-        else if (what == NotificationApplicationResumed) { _paused = false; _metrics = 99; }
+        // What failed while it fell asleep, without a network, is no reason to wait now.
+        else if (what == NotificationApplicationResumed) { _paused = false; Retry(); }
     }
 
     private void Missing(string game, CardImageKey key)
@@ -106,9 +114,11 @@ public partial class VCardPictureFeed : Node
         _clock += delta; _metrics += delta;
         _match = _matchRunning(); _heldNow = _held();
         if (_clock >= 1) { _clock = 0; ReadPreferences(); }
-        if (_metrics >= 10) { _metrics = 0; _metered = AndroidNetwork.IsMetered(); }
+        // A loading that waits for another network looks for it more often than one that works.
+        if (_metrics >= (_status.Phase == BackgroundPicturesPhase.WaitingForWifi ? 3 : 10)) { _metrics = 0; _metered = AndroidNetwork.IsMetered(); }
         while (_saved.TryDequeue(out var key)) CardArtworkCache.Refresh(GetTree(), VCardOffer.GameId, key);
 
+        if (!_enabled && !_counted && Allowed && _preferences.PicturesAnswered && _runner is null && !_starting) CountStored();
         if (_enabled && _runner is null && !_starting) Begin();
         else if (!_enabled && _runner is not null) Stop();
         _status = _enabled && _runner is not null ? _runner.Status : _status.Phase == BackgroundPicturesPhase.Off ? _status : _status with { Phase = BackgroundPicturesPhase.Off };
@@ -116,6 +126,25 @@ public partial class VCardPictureFeed : Node
         // The question: once, when the main menu stands and nothing else asks.
         if (Allowed && !_preferences.PicturesAnswered && _canAsk()) { _quiet += delta; if (_quiet >= 1.2) { _quiet = 0; _ask(); } }
         else _quiet = 0;
+    }
+
+    /// <summary>With the loading switched off: how many pictures there are, once, so that the menu can say it and offer the switch.</summary>
+    private void CountStored()
+    {
+        _counted = true;
+        var root = CardImageLoader.CaptureRootPreparation();
+        _ = Task.Run(() =>
+        {
+            try
+            {
+                var store = new CardImageStore(root(), VCardOffer.GameId); store.Load();
+                var plan = VCardPicturePlan.Build(VCardPictureCatalogue());
+                var stored = plan.Select(store.Find).OfType<CardImage>().Where(image => File.Exists(image.Path)).ToList();
+                var counted = new BackgroundPicturesStatus(BackgroundPicturesPhase.Off, stored.Count, plan.Count, stored.Sum(image => image.Size));
+                Callable.From(() => { if (_runner is null) _status = counted; }).CallDeferred();
+            }
+            catch (Exception ex) when (ex is IOException or UnauthorizedAccessException) { /* Nothing to say about a folder that cannot be read. */ }
+        });
     }
 
     private void Begin()

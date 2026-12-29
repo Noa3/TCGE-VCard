@@ -112,6 +112,7 @@ public partial class MatchScreen
         var ordered = _pendingFlips.OrderBy(flip => RevealRank(view, flip.Id)).ToArray();
         _pendingFlips.Clear();
         LastRevealOrder = ordered.Select(flip => flip.Id).ToArray();
+        if (!_world.ReducedMotion) _soundsTurning.UnionWith(LastRevealOrder);
         // The Active VTuber's turning up is an entrance of its own; the others stand on their edge until it is over.
         var entering = ordered.Count(flip => EntersWithShow(view, flip.Id));
         if (entering > 0)
@@ -174,5 +175,7 @@ public partial class MatchScreen
             actor.SetCombatPose(new Transform3D(new Basis(Vector3.Back, angle), new Vector3(0, .45f * Mathf.Sin(t * Mathf.Pi) + .3f * (1 - t), 0)));
         }), 0f, 1f, .42f).SetTrans(Tween.TransitionType.Cubic).SetEase(Tween.EaseType.Out);
         tween.Parallel().TweenCallback(Callable.From(() => { if (IsInstanceValid(this)) RevealOnStage(id); })).SetDelay(.2f);
+        // The recorded card touches the table an eighth of a second into its sound, this one a quarter of a second into its fall.
+        tween.Parallel().TweenCallback(Callable.From(() => { if (IsInstanceValid(this)) SoundTurning(id); })).SetDelay(.12f);
     }
 }

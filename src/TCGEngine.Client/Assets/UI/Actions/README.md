@@ -26,6 +26,7 @@ These original geometric SVG drawings were authored for TCGEngine's shared UI. N
 | `history.svg`, `chat.svg` | Table mode corner buttons: event history and the folded duel chat |
 | `start.svg` | Main action of a menu: quick match, hosting, starting a lesson |
 | `donate.svg` | Entry menu: opens the project's donation page in the browser |
+| `voice.svg`, `voice-off.svg`, `repeat.svg` | Lesson panel: reading aloud on, off, and the current page once more |
 | `learn.svg`, `host.svg`, `online.svg`, `quit.svg`, `back.svg` | Entry menu: lessons, hosting, connecting, quitting, returning |
 
 Editable source: plain SVG,24×24 viewBox,48×48 import size,white1.8-unit rounded strokes,transparent background,no script/external resource/filter/embedded raster/text. Godot's ordinary SVG importer generates local textures; retain the SVGs and their normal `.import` metadata for export. Do not bundle the `.godot/imported` cache as source. The runtime helper uses `res://Assets/UI/Actions/*.svg`, not an OS filesystem path, so the normal resource export owns them. No runtime download, new dependency or quality setting is needed.

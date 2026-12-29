@@ -73,7 +73,7 @@ Snap、Lock、Passive、Echo。カードの効果をつなげて、たった一�
 
 ## ビルドとテスト
 
-.NET 10 SDK と .NET 8 ランタイムが必要です（ライブラリのターゲットは `net8.0`）。ゲーム本体は .NET 版の Godot 4.8 で開きます。`src/TCGEngine.Client/project.godot` をインポートし、ビルドして実行してください。
+.NET 10 SDK と .NET 8 ランタイムが必要です（ライブラリのターゲットは `net8.0`）。ゲーム本体は .NET 版の [GodotN 4.9](https://github.com/Noa3/Godot-Noa) で開きます。`src/TCGEngine.Client/project.godot` をインポートし、ビルドして実行してください。
 
 ```bash
 dotnet build TCGE-VCard.slnx

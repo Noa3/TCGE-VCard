@@ -21,6 +21,7 @@ public sealed partial class WebSocketSession : ISessionSink
     private readonly WebSocket _socket;
     private readonly LobbyRegistry _registry;
     private readonly SemaphoreSlim _sendGate = new(1, 1);
+    private readonly KnownCardsSender _knownCards = new();
     private readonly CancellationTokenSource _closing = new();
 
     // <b>Account sign-in is not wired up in this server, and these say so.</b>
@@ -113,6 +114,21 @@ public sealed partial class WebSocketSession : ISessionSink
     }
 
     private Session? _session;
+    /// <summary>The client sends heartbeats, so silence means that it is gone.</summary>
+    private bool _beating;
+
+    /// <summary>The room whose seat token is on its way to the client.</summary>
+    private string? _tokenUnderway;
+
+    /// <summary>Something came from the client after its new seat token went out, so the line stood: the token before it is worth nothing any more.</summary>
+    private void ConfirmReturnToken()
+    {
+        if (_tokenUnderway is not { } room || _session is not { } session) return;
+        _tokenUnderway = null; _registry.ForgetSpentToken(session, room);
+    }
+
+    /// <summary>Ends a connection whose player came back on another one.</summary>
+    internal void Abandon() => _socket.Abort();
 
     public string? LobbyId => _session?.LobbyId;
 
@@ -127,16 +143,16 @@ public sealed partial class WebSocketSession : ISessionSink
         if (_socket.State != WebSocketState.Open)
             return;
 
-        var json = WireProtocol.Serialize(message);
-        var bytes = Encoding.UTF8.GetBytes(json);
-
         // One writer at a time. Two concurrent sends on a WebSocket interleave and corrupt the
         // frame, which would look to the client like random data rather than like a bug.
         await _sendGate.WaitAsync(_closing.Token).ConfigureAwait(false);
         try
         {
-            await _socket.SendAsync(bytes, WebSocketMessageType.Text, true, _closing.Token)
-                .ConfigureAwait(false);
+            // Shrunk inside the gate: what may be left out depends on what went out before, in the order of the wire.
+            var bytes = Encoding.UTF8.GetBytes(WireProtocol.Serialize(message is ViewMessage view ? _knownCards.Shrink(view) : message));
+            var flags = WebSocketMessageFlags.EndOfMessage;
+            if (WireTransport.CarriesSecret(message)) flags |= WebSocketMessageFlags.DisableCompression;
+            await _socket.SendAsync(bytes.AsMemory(), WebSocketMessageType.Text, flags, _closing.Token).ConfigureAwait(false);
         }
         catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or ObjectDisposedException)
         {
@@ -166,6 +182,8 @@ public sealed partial class WebSocketSession : ISessionSink
             // after the client has said hello.
             var buffer = new byte[16 * 1024];
             using var accumulated = new MemoryStream();
+            // Runs from the first heartbeat on; every message winds it up again.
+            using var silence = new Timer(_ => _socket.Abort());
 
             while (_socket.State == WebSocketState.Open && !linked.Token.IsCancellationRequested)
             {
@@ -178,6 +196,7 @@ public sealed partial class WebSocketSession : ISessionSink
 
                     if (received.MessageType == WebSocketMessageType.Close)
                     {
+                        ConfirmReturnToken();
                         await CloseAsync("Bye.").ConfigureAwait(false);
                         return;
                     }
@@ -196,7 +215,9 @@ public sealed partial class WebSocketSession : ISessionSink
                 while (!received.EndOfMessage);
 
                 var text = Encoding.UTF8.GetString(accumulated.ToArray());
+                ConfirmReturnToken();
                 await HandleAsync(text).ConfigureAwait(false);
+                if (_beating) silence.Change(HeartbeatMessage.SilenceLimit, Timeout.InfiniteTimeSpan);
             }
         }
         catch (OperationCanceledException)
@@ -230,6 +251,8 @@ public sealed partial class WebSocketSession : ISessionSink
             await Reject(null, "The message could not be parsed as JSON.").ConfigureAwait(false);
             return;
         }
+
+        if (message is HeartbeatMessage) { _beating = true; return; }
 
         if (message is null)
         {
@@ -303,6 +326,28 @@ public sealed partial class WebSocketSession : ISessionSink
                 // merely reserved is not taken: the list of names in use is a separate endpoint, so
                 // a client can say "already in use" as the player types rather than after a round
                 // trip.
+                if (hello.Protocol != WireTransport.Version)
+                {
+                    await Reject(message.RequestId, hello.Protocol < WireTransport.Version
+                        ? "Your game is older than this server. Update the game to play here."
+                        : "Your game is newer than this server. The server has to be updated first.").ConfigureAwait(false);
+                    break;
+                }
+
+                // Somebody who lost the connection comes back to the match. The seat's token is the proof, so neither the name nor an
+                // account ticket is asked for again, and a dead connection that still holds the seat is let go of.
+                if (!string.IsNullOrEmpty(hello.RejoinToken))
+                {
+                    if (!_registry.TryClaimReturn(hello.ReturnLobbyId, hello.RejoinToken, out var seatName, out var seatAccount)
+                        || (seatAccount is not null && !_secureTransport))
+                    {
+                        await Reject(message.RequestId, "The match you want to return to no longer exists.").ConfigureAwait(false);
+                        break;
+                    }
+                    await WelcomeAsync(message.RequestId, seatName, seatAccount).ConfigureAwait(false);
+                    break;
+                }
+
                 var name = (hello.DisplayName ?? string.Empty).Trim();
 
                 if (name.Length == 0)
@@ -371,46 +416,7 @@ public sealed partial class WebSocketSession : ISessionSink
                     name = belegtesKonto;
                 }
 
-                _session = _registry.CreateSession(name, konto);
-                _session.Sink = this;
-                _session.LobbyId = null;
-
-
-                await SendAsync(new WelcomeMessage
-                {
-                    RequestId = message.RequestId,
-                    SessionId = _session.Id,
-                    DisplayName = _session.DisplayName,
-                    AuthenticatedAccount = konto,
-                    ReplayToken = _replayTransport ? _session.ReplayToken : null,
-                    ServerVersion = ServerInfo.Version,
-                    // Die Flatlist bleibt fuer Clients, die nur das Standardspiel spielen, und enthaelt
-                    // deshalb genau dessen Decks. Eine Liste mit den Decks aller Spiele wuerde
-                    // einem solchen Client Formate anbieten, die er nicht spielen kann.
-                    AvailableDecks = _registry.AvailableDecksFor(_session!).ToList(),
-
-                    // Die Decks aller Spiele, nach Spiel getrennt. Eine flache Liste kann nicht
-                    // sagen, welcher Deck zu welchem Format gehoert - und ein Client eines Spiels, der
-                    // die Decks eines anderen sieht, waehlt eines davon und bekommt eine Fehlermeldung.
-                    // ToArray(), nicht ToList(): Dictionary<string, List<string>> ist keine
-                    // IReadOnlyDictionary<string, IReadOnlyList<string>>. Die Kopie ist einmalig und
-                    // die Nachricht geht in den Serialisierer - hier wird nichts mehr geaendert.
-                    AvailableDecksByGame = _registry.Spiele.AlleGames()
-                        .ToDictionary(
-                            g => g.Id,
-                            g => _registry.AvailableDecksFor(_session!, g.Id),
-                            StringComparer.Ordinal),
-                    SupportsCardBacks = true,
-
-                    // Die Formate aller angemeldeten Spiele, nicht nur des ersten. Der Client baut sein
-                    // Menue aus dieser Liste, also entscheidet sie, was spielbar ist - und ein
-                    // Server mit zwei Spielen, der nur die Formate des einen nennt, bietet das andere
-                    // nicht an: nicht schlecht und nicht hinter einem Schalter, gar nicht.
-                    AvailableGameFormats = _registry.Spiele.AlleGames()
-                        .SelectMany(g => g.Formats)
-                        .Distinct(StringComparer.OrdinalIgnoreCase)
-                        .ToList(),
-                }).ConfigureAwait(false);
+                await WelcomeAsync(message.RequestId, name, konto).ConfigureAwait(false);
                 break;
             }
 
@@ -503,6 +509,7 @@ public sealed partial class WebSocketSession : ISessionSink
                     LobbyId = holen.LobbyId,
                     RejoinToken = token,
                 }).ConfigureAwait(false);
+                _tokenUnderway = holen.LobbyId;
                 break;
             }
 
@@ -589,6 +596,7 @@ public sealed partial class WebSocketSession : ISessionSink
                     Cards = geladen.CardsRegistered,
                     Unresolved = geladen.Unresolved,
                     FinishesNotKept = geladen.FinishesNotKept,
+                    PrintingsReplaced = geladen.PrintingsReplaced,
                     // Die Liste mitschicken: AvailableDecks kommt sonst nur im Willkommen,
                     // und ein Spieler saehe sein frisch importiertes Deck erst nach einer
                     // neuen Verbindung. Gemessen, nicht vermutet.
@@ -955,6 +963,50 @@ public sealed partial class WebSocketSession : ISessionSink
                 await Reject(message.RequestId, $"Unknown message type '{message.GetType().Name}'.").ConfigureAwait(false);
                 break;
         }
+    }
+
+    /// <summary>Opens the session and tells the client who it is and what this server offers.</summary>
+    private async Task WelcomeAsync(string requestId, string name, string? konto)
+    {
+        _session = _registry.CreateSession(name, konto);
+        _session.Sink = this;
+        _session.LobbyId = null;
+
+        await SendAsync(new WelcomeMessage
+        {
+            RequestId = requestId,
+            SessionId = _session.Id,
+            DisplayName = _session.DisplayName,
+            AuthenticatedAccount = konto,
+            ReplayToken = _replayTransport ? _session.ReplayToken : null,
+            ServerVersion = ServerInfo.Version,
+            // Die Flatlist bleibt fuer Clients, die nur das Standardspiel spielen, und enthaelt
+            // deshalb genau dessen Decks. Eine Liste mit den Decks aller Spiele wuerde
+            // einem solchen Client Formate anbieten, die er nicht spielen kann.
+            AvailableDecks = _registry.AvailableDecksFor(_session!).ToList(),
+
+            // Die Decks aller Spiele, nach Spiel getrennt. Eine flache Liste kann nicht
+            // sagen, welcher Deck zu welchem Format gehoert - und ein Client eines Spiels, der
+            // die Decks eines anderen sieht, waehlt eines davon und bekommt eine Fehlermeldung.
+            // ToArray(), nicht ToList(): Dictionary<string, List<string>> ist keine
+            // IReadOnlyDictionary<string, IReadOnlyList<string>>. Die Kopie ist einmalig und
+            // die Nachricht geht in den Serialisierer - hier wird nichts mehr geaendert.
+            AvailableDecksByGame = _registry.Spiele.AlleGames()
+                .ToDictionary(
+                    g => g.Id,
+                    g => _registry.AvailableDecksFor(_session!, g.Id),
+                    StringComparer.Ordinal),
+            SupportsCardBacks = true,
+
+            // Die Formate aller angemeldeten Spiele, nicht nur des ersten. Der Client baut sein
+            // Menue aus dieser Liste, also entscheidet sie, was spielbar ist - und ein
+            // Server mit zwei Spielen, der nur die Formate des einen nennt, bietet das andere
+            // nicht an: nicht schlecht und nicht hinter einem Schalter, gar nicht.
+            AvailableGameFormats = _registry.Spiele.AlleGames()
+                .SelectMany(g => g.Formats)
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .ToList(),
+        }).ConfigureAwait(false);
     }
 
     private static PlayerId RoomSeatPlayerId(MatchRoom room, string sessionId)

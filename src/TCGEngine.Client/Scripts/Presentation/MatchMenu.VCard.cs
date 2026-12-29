@@ -61,36 +61,39 @@ public partial class PictureStateLabel : Label
     public override void _Ready() => SetProcess(true);
 }
 
-/// <summary>The quiet line of the main menu while the pictures load: "Card pictures 214 / 549" over a thin bar.</summary>
+/// <summary>
+/// The quiet button of the main menu while pictures are missing: "Card pictures 214 / 990" over a thin bar, and why nothing moves when
+/// the loading waits or is switched off. It opens <see cref="VCardPicturesPanel"/>.
+/// </summary>
+/// <remarks>It never asks for more width than its place in the row has: the words are cut, not the menu widened.</remarks>
 public partial class PictureProgressLine : Button
 {
-    private readonly ProgressBar _bar = new() { ShowPercentage = false, MouseFilter = MouseFilterEnum.Ignore, CustomMinimumSize = new Vector2(0, 3) };
+    private readonly ProgressBar _bar = VCardPicturesPanel.Bar(3);
     private BackgroundPicturesStatus? _shown;
 
     public PictureProgressLine()
     {
         Name = "PicturesProgress"; Visible = false; FocusMode = FocusModeEnum.All; AutoTranslateMode = AutoTranslateModeEnum.Disabled;
-        CustomMinimumSize = new Vector2(0, 34); TooltipText = "pictures.bar.tooltip";
+        CustomMinimumSize = new Vector2(0, 42); SizeFlagsHorizontal = SizeFlags.ExpandFill; TooltipText = "pictures.bar.tooltip";
+        ClipText = true; TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
+        MouseDefaultCursorShape = CursorShape.PointingHand;
         FrontendStyle.StyleQuiet(this); FrontendStyle.OnPicture(this);
         AddThemeFontSizeOverride("font_size", 14);
         _bar.SetAnchorsAndOffsetsPreset(LayoutPreset.BottomWide);
-        _bar.OffsetTop = -4; _bar.OffsetLeft = 10; _bar.OffsetRight = -10; _bar.OffsetBottom = -2;
-        var back = new StyleBoxFlat { BgColor = new Color(MatchStyle.Muted, .25f) }; var fill = new StyleBoxFlat { BgColor = MatchStyle.Gold };
-        _bar.AddThemeStyleboxOverride("background", back); _bar.AddThemeStyleboxOverride("fill", fill);
+        _bar.OffsetTop = -5; _bar.OffsetLeft = 8; _bar.OffsetRight = -8; _bar.OffsetBottom = -2;
         AddChild(_bar);
     }
+
+    public override void _Notification(int what) { if (what == NotificationTranslationChanged) _shown = null; }
 
     public override void _Process(double delta)
     {
         var status = VCardPictureFeed.Status;
         if (status == _shown) return;
         _shown = status;
-        var working = status.Phase is BackgroundPicturesPhase.Working or BackgroundPicturesPhase.WaitingForWifi
-            or BackgroundPicturesPhase.NoConnection or BackgroundPicturesPhase.DiskFull;
-        Visible = working && status.Total > 0 && status.Have < status.Total;
+        Visible = status.Missing > 0 && status.Phase != BackgroundPicturesPhase.AllThere;
         if (!Visible) return;
-        Text = UiLocalization.Text("pictures.bar", status.Have, status.Total);
-        _bar.MaxValue = status.Total; _bar.Value = status.Have;
-        _bar.Modulate = status.Phase == BackgroundPicturesPhase.Working ? Colors.White : new Color(1, 1, 1, .45f);
+        Text = UiLocalization.Text(status.BarKey, status.Have, status.Total);
+        VCardPicturesPanel.Fill(_bar, status);
     }
 }

@@ -95,7 +95,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1283"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1297"
       ]
     },
     {
@@ -107,7 +107,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1270"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1284"
       ]
     },
     {
@@ -165,7 +165,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1149"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1163"
       ]
     },
     {
@@ -684,7 +684,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:369"
+        "src/TCGEngine.Core/Actions.cs:373"
       ]
     },
     {
@@ -698,7 +698,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:382"
+        "src/TCGEngine.Core/Actions.cs:386"
       ]
     },
     {
@@ -712,7 +712,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:369"
+        "src/TCGEngine.Core/Actions.cs:373"
       ]
     },
     {
@@ -769,7 +769,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:431"
+        "src/TCGEngine.Core/Actions.cs:435"
       ]
     },
     {
@@ -783,7 +783,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:318"
+        "src/TCGEngine.Core/Actions.cs:322"
       ]
     },
     {
@@ -794,7 +794,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:431"
+        "src/TCGEngine.Core/Actions.cs:435"
       ]
     },
     {
@@ -959,7 +959,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1182"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1196"
       ]
     },
     {
@@ -1082,7 +1082,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:394"
+        "src/TCGEngine.Core/Actions.cs:398"
       ]
     },
     {
@@ -1104,7 +1104,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:530"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:544"
       ]
     },
     {
@@ -1116,7 +1116,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1336"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1350"
       ]
     },
     {
@@ -1235,7 +1235,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:331"
+        "src/TCGEngine.Core/Actions.cs:335"
       ]
     },
     {
@@ -1293,7 +1293,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1352"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1366"
       ]
     },
     {
@@ -1411,7 +1411,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1336"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1350"
       ]
     },
     {
@@ -1796,7 +1796,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1186"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1200"
       ]
     },
     {
@@ -1855,7 +1855,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1179"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1193"
       ]
     },
     {
@@ -1867,7 +1867,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1172"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1186"
       ]
     },
     {
@@ -1879,7 +1879,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:688"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:691"
       ]
     },
     {
@@ -2117,7 +2117,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:656"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:659"
       ]
     },
     {
@@ -2143,18 +2143,6 @@
       "count": 1,
       "sources": [
         "src/TCGEngine.Core/Actions.cs:114"
-      ]
-    },
-    {
-      "template": "Play {0}",
-      "kinds": [
-        "action",
-        "option"
-      ],
-      "language": "en",
-      "count": 1,
-      "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Board.cs:239"
       ]
     },
     {
@@ -2339,7 +2327,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1221"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1235"
       ]
     },
     {
@@ -2351,7 +2339,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1210"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1224"
       ]
     },
     {
@@ -2363,7 +2351,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1250"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1264"
       ]
     },
     {
@@ -2375,7 +2363,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1203"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1217"
       ]
     },
     {
@@ -2423,7 +2411,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1193"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1207"
       ]
     },
     {
@@ -2435,7 +2423,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1157"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1171"
       ]
     },
     {
@@ -2447,7 +2435,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:690"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:693"
       ]
     },
     {
@@ -2459,7 +2447,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:692"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:695"
       ]
     },
     {
@@ -2471,7 +2459,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:694"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:697"
       ]
     },
     {
@@ -2485,7 +2473,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1258"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1272"
       ]
     },
     {
@@ -2497,7 +2485,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1291"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1305"
       ]
     },
     {
@@ -2925,7 +2913,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:721"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:726"
       ]
     },
     {
@@ -3304,6 +3292,17 @@
       ]
     },
     {
+      "template": "The match you want to return to no longer exists.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
       "template": "The message could not be parsed as JSON.",
       "kinds": [
         "refusal"
@@ -3369,7 +3368,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:342"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:345"
       ]
     },
     {
@@ -3749,7 +3748,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:715"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:720"
       ]
     },
     {
@@ -3870,7 +3869,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:924"
+        "src/TCGEngine.Core/Actions.cs:936"
       ]
     },
     {
@@ -4074,7 +4073,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:686"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:689"
       ]
     },
     {
@@ -4086,7 +4085,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1176"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1190"
       ]
     },
     {
@@ -4126,7 +4125,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:678"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:681"
       ]
     },
     {
@@ -4138,7 +4137,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:677"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:680"
       ]
     },
     {
@@ -4382,6 +4381,28 @@
       ]
     },
     {
+      "template": "Your game is newer than this server. The server has to be updated first.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
+      "template": "Your game is older than this server. Update the game to play here.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
+      ]
+    },
+    {
       "template": "Your opponent holds priority in the Queue; only they may act now (4.6.5.1).",
       "kinds": [
         "refusal"
@@ -4390,7 +4411,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:670"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:673"
       ]
     },
     {
@@ -4697,7 +4718,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1243"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1257"
       ]
     },
     {
@@ -4712,7 +4733,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1237"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1251"
       ]
     },
     {
@@ -4848,7 +4869,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:394"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:397"
       ]
     },
     {
@@ -4864,7 +4885,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:635"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:638"
       ]
     },
     {
@@ -4880,7 +4901,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:384"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:387"
       ]
     },
     {
@@ -5181,7 +5202,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:538"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:541"
       ]
     },
     {
@@ -5519,7 +5540,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Decks/DeckBuilder.cs:400"
+        "src/TCGEngine.Core/Decks/DeckBuilder.cs:403"
       ]
     },
     {
@@ -5534,7 +5555,7 @@
       "count": 2,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.cs:505",
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:529"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:532"
       ]
     },
     {
@@ -5578,7 +5599,7 @@
       "count": 2,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Cards3.cs:542",
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:512"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:515"
       ]
     },
     {
@@ -5823,7 +5844,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:1262"
+        "src/TCGEngine.Core/Actions.cs:1274"
       ]
     },
     {
@@ -5881,7 +5902,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:562"
+        "src/TCGEngine.Games.VCard/VCardRules.Timing.cs:565"
       ]
     },
     {
@@ -5895,7 +5916,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Core/Actions.cs:1239"
+        "src/TCGEngine.Core/Actions.cs:1251"
       ]
     },
     {

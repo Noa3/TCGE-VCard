@@ -63,6 +63,17 @@ public interface IDeckSource
     /// that a set is called what the cards call it, and nothing else.
     /// </remarks>
     IReadOnlyCollection<string> SetNamesFor(string setCode) => Array.Empty<string>();
+
+    /// <summary>
+    /// The printing played for one a deck file names and this source does not list, or null when a missing printing is a missing card.
+    /// </summary>
+    /// <remarks>
+    /// Only a game in which every printing of a name is the same card to the rules may answer; the default is that a
+    /// printing is a card of its own. The caller tells the player which lines this happened to.
+    /// </remarks>
+    /// <param name="name">The card's name as the file writes it.</param>
+    /// <param name="sameSet">A printing of that name in the set the file names, or null.</param>
+    CardDefinition? StandInFor(string name, CardDefinition? sameSet) => null;
 }
 
 /// <summary>

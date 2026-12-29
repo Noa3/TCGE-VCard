@@ -44,6 +44,11 @@ public sealed class CardRegistry
         }
     }
 
+    /// <summary>The permanents by position, without an enumerator: hot callers (hidden-card inspection runs per card per viewer) loop over these.</summary>
+    public int PermanentCount => Permanents().Places.Length;
+
+    public CardInstance PermanentAt(int position) { var index = Permanents(); return index.All[index.Places[position]]; }
+
     private PermanentIndex Permanents()
     {
         if (_permanents is { } known && known.Version == _version && !_shared) return known;

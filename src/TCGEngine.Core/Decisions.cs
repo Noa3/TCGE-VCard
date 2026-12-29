@@ -80,7 +80,16 @@ public sealed record DecisionOption(
     CardInstanceId? Card = null,
     int Amount = 0,
     bool Enabled = true,
-    string? Group = null);
+    string? Group = null)
+{
+    /// <summary>Catalogue key of the option's text when the sender has one; the received English label stays the fallback.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? LabelKey { get; init; }
+
+    /// <summary>The values <see cref="LabelKey"/> is filled with, as received.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? LabelArgs { get; init; }
+}
 
 /// <summary>
 /// A pending decision. Created by the server, sent to exactly one player, and blocks the match

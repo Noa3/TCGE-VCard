@@ -28,6 +28,19 @@ public sealed record BackgroundPicturesStatus(BackgroundPicturesPhase Phase, int
 {
     public static BackgroundPicturesStatus Off { get; } = new(BackgroundPicturesPhase.Off, 0, 0, 0);
 
+    /// <summary>Pictures the source offers that are not stored yet.</summary>
+    public int Missing => Math.Max(0, Total - Have);
+
+    /// <summary>The catalogue key of the main menu's short line; its arguments are always Have and Total. A loading that stands still says why.</summary>
+    public string BarKey => Phase switch
+    {
+        BackgroundPicturesPhase.WaitingForWifi => "pictures.bar.wifi",
+        BackgroundPicturesPhase.NoConnection => "pictures.bar.offline",
+        BackgroundPicturesPhase.DiskFull => "pictures.bar.disk",
+        BackgroundPicturesPhase.Off => "pictures.bar.off",
+        _ => "pictures.bar",
+    };
+
     /// <summary>The catalogue key of the one line that tells the state, and its arguments (Have, Total, megabytes).</summary>
     public (string Key, object[] Arguments) Line()
     {
@@ -68,11 +81,18 @@ public static class CardPicturePlan
 }
 
 /// <summary>When the background loading gives up for a while after failures, and when it tries again.</summary>
-public sealed class PictureBackoff(int failuresInARow, TimeSpan retryAfter, Func<DateTime>? now = null)
+/// <param name="failuresInARow">So many failures in a row end a run of tries.</param>
+/// <param name="retryAfter">The longest wait for the next run.</param>
+/// <param name="firstRetry">
+/// The first wait; each further one is twice as long, up to <paramref name="retryAfter"/>. A phone that wakes up has no network for some
+/// seconds, and the full wait for that looked like a loading that had stopped for good.
+/// </param>
+public sealed class PictureBackoff(int failuresInARow, TimeSpan retryAfter, Func<DateTime>? now = null, TimeSpan? firstRetry = null)
 {
     private readonly Func<DateTime> _now = now ?? (() => DateTime.UtcNow);
     private int _failures;
     private DateTime _until = DateTime.MinValue;
+    private TimeSpan _wait = firstRetry ?? retryAfter;
 
     /// <summary>Whether the loading is waiting for its next try.</summary>
     public bool Waiting => _now() < _until;
@@ -80,13 +100,17 @@ public sealed class PictureBackoff(int failuresInARow, TimeSpan retryAfter, Func
     /// <summary>Failures since the last success.</summary>
     public int Failures => _failures;
 
-    public void Succeeded() { _failures = 0; _until = DateTime.MinValue; }
+    public void Succeeded() { _wait = firstRetry ?? retryAfter; Reset(); }
+
+    /// <summary>Tries again now: the network came back, or the player asked for it.</summary>
+    public void Reset() { _failures = 0; _until = DateTime.MinValue; }
 
     /// <summary>Counts a failure; true when this one ended the run of tries.</summary>
     public bool Failed()
     {
         if (++_failures < failuresInARow) return false;
-        _until = _now() + retryAfter;
+        _until = _now() + _wait;
+        _wait = _wait * 2 < retryAfter ? _wait * 2 : retryAfter;
         _failures = 0;
         return true;
     }
@@ -109,6 +133,8 @@ public sealed class BackgroundPictureOptions
     public TimeSpan MatchPause { get; init; } = TimeSpan.FromSeconds(6);
     public TimeSpan Poll { get; init; } = TimeSpan.FromMilliseconds(500);
     public TimeSpan RetryAfter { get; init; } = TimeSpan.FromMinutes(5);
+    /// <summary>The wait after the first run of failures; it doubles up to <see cref="RetryAfter"/>.</summary>
+    public TimeSpan FirstRetry { get; init; } = TimeSpan.FromSeconds(15);
     public int FailuresInARow { get; init; } = 3;
     public Func<DateTime> Now { get; init; } = () => DateTime.UtcNow;
 }
@@ -140,6 +166,7 @@ public sealed class BackgroundPictureRunner : IDisposable
     private long _bytes;
     private BackgroundPicturesPhase _phase = BackgroundPicturesPhase.Working;
     private bool _wasHeld;
+    private volatile bool _retryNow;
 
     public BackgroundPictureRunner(CardImageStore store, ICardImageProvider provider, IReadOnlyList<CardImageKey> plan,
         BackgroundPictureOptions? options = null)
@@ -150,7 +177,7 @@ public sealed class BackgroundPictureRunner : IDisposable
         _store = store;
         _options = options ?? new BackgroundPictureOptions();
         _downloader = new CardImageDownloader(store, provider);
-        _backoff = new PictureBackoff(_options.FailuresInARow, _options.RetryAfter, _options.Now);
+        _backoff = new PictureBackoff(_options.FailuresInARow, _options.RetryAfter, _options.Now, _options.FirstRetry);
         foreach (var line in ReadMissing()) _notOffered.Add(line);
         foreach (var key in plan)
         {
@@ -187,6 +214,9 @@ public sealed class BackgroundPictureRunner : IDisposable
     /// <summary>Starts the worker; nothing is requested when nothing is missing.</summary>
     public void Start() => _worker ??= Task.Run(WorkAsync);
 
+    /// <summary>Ends a wait after failures; the worker asks again within its next poll.</summary>
+    public void RetryNow() => _retryNow = true;
+
     /// <summary>Moves a picture that is looked at now to the front, or queues it when the plan did not name it.</summary>
     public bool Promote(CardImageKey key)
     {
@@ -218,6 +248,7 @@ public sealed class BackgroundPictureRunner : IDisposable
                     if (!held) Resync();
                 }
                 if (held || !_options.Enabled()) { Set(BackgroundPicturesPhase.Working, quiet: true); await Task.Delay(_options.Poll, token).ConfigureAwait(false); continue; }
+                if (_retryNow) { _retryNow = false; _backoff.Reset(); }
                 if (_backoff.Waiting) { await Task.Delay(_options.Poll, token).ConfigureAwait(false); continue; }
                 if (_options.Metered() && !_options.AllowMetered())
                 {

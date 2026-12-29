@@ -23,6 +23,10 @@ import sys
 import websockets
 
 
+# WireTransport.Version of src/TCGEngine.Protocol/Protocol.Transport.cs: the server takes no other.
+PROTOCOL = 2
+
+
 class Client:
     def __init__(self, name: str, url: str, rng: random.Random):
         self.name, self.url, self.rng = name, url, rng
@@ -143,7 +147,7 @@ async def main() -> int:
     async with websockets.connect(url, max_size=None) as wa, websockets.connect(url, max_size=None) as wb:
         a.ws, b.ws = wa, wb
         for c in (a, b):
-            await c.send("Hello", displayName=c.name)
+            await c.send("Hello", displayName=c.name, protocol=PROTOCOL)
             welcome = await c.until("Welcome")
             c.decks = (welcome.get("availableDecksByGame") or {}).get(args.game) or welcome.get("availableDecks") or []
             print(f"{c.name}: welcome, server {welcome.get('serverVersion')}, decks by game "
@@ -179,7 +183,7 @@ async def bot_match(url: str, args, a: Client) -> int:
     """The host alone: a room of two seats, the server's bot in seat 1 with the second deck, played to the result."""
     async with websockets.connect(url, max_size=None) as wa:
         a.ws = wa
-        await a.send("Hello", displayName=a.name)
+        await a.send("Hello", displayName=a.name, protocol=PROTOCOL)
         welcome = await a.until("Welcome")
         decks = (welcome.get("availableDecksByGame") or {}).get(args.game) or welcome.get("availableDecks") or []
         print(f"{a.name}: welcome, server {welcome.get('serverVersion')}, decks {decks}")

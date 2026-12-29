@@ -281,6 +281,11 @@ public partial class App
 
         var text = deckId.Length > 0
             ? UiLocalization.Text("deck_import.success", name, deckId)
+                // Printings the catalogue does not list: the same cards, dealt in another printing.
+                + (m.PrintingsReplaced.Count > 0
+                    ? " " + UiLocalization.Text("deck_import.printings_replaced", m.PrintingsReplaced.Count, string.Join(", ", m.PrintingsReplaced.Take(3)))
+                        + (m.PrintingsReplaced.Count > 3 ? " …" : string.Empty)
+                    : string.Empty)
                 // A foil or etched mark of a printing not made in that finish: the deck is there, those copies are ordinary.
                 + (m.FinishesNotKept.Count > 0
                     ? " " + UiLocalization.Text("deck_import.finishes_not_kept", m.FinishesNotKept.Count, string.Join(", ", m.FinishesNotKept.Take(3)))

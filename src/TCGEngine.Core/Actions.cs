@@ -270,6 +270,10 @@ public sealed record DeclareAttackersAction : GameAction
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<EnlistTap>? EnlistTaps { get; init; }
 
+    /// <summary>Attackers exerted as they are declared (CR 701.43): each is one of <see cref="Attackers"/>.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<CardInstanceId>? Exerted { get; init; }
+
     /// <summary>Optional disjoint attack bands, expressed as subsets of <see cref="Attackers"/>.</summary>
     [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
     public IReadOnlyList<IReadOnlyList<CardInstanceId>>? AttackBands { get; init; }
@@ -453,6 +457,14 @@ public sealed record LegalAction(GameAction Action, string Label, string? CardNa
 {
     /// <summary>Optional module-provided decorative symbol. Never action authority or executable data.</summary>
     public string? DisplaySymbol { get; init; }
+
+    /// <summary>Catalogue key of the caption when the sender has one; the received English label stays the fallback.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public string? LabelKey { get; init; }
+
+    /// <summary>The values <see cref="LabelKey"/> is filled with, as received.</summary>
+    [System.Text.Json.Serialization.JsonIgnore(Condition = System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+    public IReadOnlyList<string>? LabelArgs { get; init; }
 
     /// <summary>Optional module-owned caption semantics. Missing or unknown hints retain the supplied label.</summary>
     public ActionPresentationHint? PresentationHint { get; init; }

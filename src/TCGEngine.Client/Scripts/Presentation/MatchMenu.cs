@@ -22,6 +22,7 @@ public partial class MatchMenu : Control
     private Vector2I _oldSize, _oldPosition;
     private Label? _countdown;
     private AudioStreamPlayer _testSound = null!;
+    private const string TestSound = "res://Assets/Audio/vcard/arrival.wav";
     public event Action<bool>? OpenChanged;
     public event Action? ConcedeRequested;
     public event Action<ClientPreferences>? PreferencesChanged;
@@ -228,15 +229,24 @@ public partial class MatchMenu : Control
             window.ItemSelected += i => { if (CanUse(window)) resolution.Disabled = i == 1; };
             Row(settings, "match.menu.resolution", resolution);
             Button(settings, "ApplyDisplay", "match.menu.test_display", () => TestDisplay(window.Selected == 1, sizes[resolution.Selected]));
-            var top = Toggle("AlwaysOnTop", _preferences.AlwaysOnTop); Row(settings, "match.menu.always_top", top);
-            top.Toggled += value => Update(top, p => p with { AlwaysOnTop = value });
+            // Wayland leaves the order of windows to the desktop: a switch there would do nothing.
+            if (DisplayServer.GetName() != "Wayland")
+            {
+                var top = Toggle("AlwaysOnTop", _preferences.AlwaysOnTop); Row(settings, "match.menu.always_top", top);
+                top.Toggled += value => Update(top, p => p with { AlwaysOnTop = value });
+            }
             var notifications = Toggle("TurnNotifications", _preferences.TurnNotifications); Row(settings, "match.menu.notifications", notifications);
             notifications.Toggled += value => Update(notifications, p => p with { TurnNotifications = value });
         }
         var chatIdle = new SpinBox { Name = "ChatIdleSeconds", MinValue = 5, MaxValue = 120, Step = 5, Value = _preferences.ChatIdleSeconds };
         Row(settings, "match.menu.chat_delay", chatIdle);
         chatIdle.ValueChanged += value => Update(chatIdle, p => p with { ChatIdleSeconds = (int)value });
-        var chatTransparency = new SpinBox { Name = "ChatIdleTransparencyPercent", MinValue = 0, MaxValue = 95, Step = 1, Value = _preferences.ChatIdleTransparencyPercent, Suffix = "%" };
+        var chatTransparency = new SpinBox { Name = "ChatIdleTransparencyPercent", MinValue = 0, MaxValue = 95, Step = 1, Value = _preferences.ChatIdleTransparencyPercent };
+#if GODOT4_9_OR_GREATER
+        chatTransparency.Format = "%d%%";
+#else // the Mac package is made with Godot 4.8
+        chatTransparency.Suffix = "%";
+#endif
         Row(settings, "match.menu.chat_opacity", chatTransparency);
         chatTransparency.TooltipText = "match.menu.chat_help";
         chatTransparency.ValueChanged += value => Update(chatTransparency, p => p with { ChatIdleTransparencyPercent = (int)value });
@@ -245,8 +255,8 @@ public partial class MatchMenu : Control
             var vsync = Toggle("Vsync", _preferences.Vsync); Row(settings,"VSync", vsync);
             vsync.Toggled += value => Update(vsync, p => p with { Vsync = value });
         }
-        var fps = Select("FpsLimit", "60", "120", "144", "240", "match.menu.unlimited");
-        var caps = new[] { 60,120,144,240,0 }; fps.Select(Array.IndexOf(caps, _preferences.Fps)); Row(settings,"match.menu.fps",fps);
+        var fps = Select("FpsLimit", "match.menu.fps_display", "60", "120", "144", "240", "match.menu.unlimited");
+        var caps = new[] { ClientPreferences.FpsOfDisplay,60,120,144,240,0 }; fps.Select(Array.IndexOf(caps, _preferences.Fps)); Row(settings,"match.menu.fps",fps);
         fps.ItemSelected += i => { if (i >= 0 && i < caps.Length) Update(fps, p => p with { Fps = caps[i] }); };
     }
 
@@ -254,7 +264,7 @@ public partial class MatchMenu : Control
     {
         var quality = _qualityChoice = Select("MenuQuality", "settings.visual.quality.0", "settings.visual.quality.1", "settings.visual.quality.2", "settings.visual.quality.3"); quality.Select(_preferences.Quality); Row(settings,"match.menu.quality", quality);
         quality.ItemSelected += i => { if (i is >= 0 and <= 3) Update(quality, p => p with { Quality = (int)i }); };
-        // An edition whose game brings its own table (VCard's stage) has no table design to choose.
+        // An edition whose game brings its own table has no table design to choose.
         if (UiLook.Edition?.DefaultTable is null)
         {
             // Retain just the captions, not every alternative scene and its textures, in the menu.
@@ -340,7 +350,7 @@ public partial class MatchMenu : Control
     private static CheckButton Toggle(string name, bool value) => new() { Name = name, ButtonPressed = value, CustomMinimumSize = new Vector2(230, DeviceUi.IsMobile ? 48 : 36) };
     /// <summary>Rows of the visual settings that only one game's table has (its figures over the cards).</summary>
     partial void AddGameVisualRows(VBoxContainer settings);
-    /// <summary>Rows of the visual settings about the card pictures (VCard only).</summary>
+    /// <summary>Rows of the visual settings about the card pictures, where the edition loads them in the background.</summary>
     partial void AddPictureRows(VBoxContainer settings);
 
     private static void Row(VBoxContainer parent, string text, Control control) => Row(parent, MatchStyle.Label(text,14,MatchStyle.Muted), control);
@@ -410,13 +420,9 @@ public partial class MatchMenu : Control
     }
     private void PlayTestSound()
     {
-        const int rate = 22050; var data = new byte[rate / 5 * 2];
-        for (var i = 0; i < data.Length / 2; i++)
-        {
-            var sample = (short)(Math.Sin(i * 2 * Math.PI * 440 / rate) * 6000 * Math.Sin(Math.PI * i / (data.Length / 2)));
-            data[2*i] = (byte)sample; data[2*i+1] = (byte)(sample >> 8);
-        }
-        _testSound.Stream = new AudioStreamWav { Format = AudioStreamWav.FormatEnum.Format16Bits, MixRate = rate, Data = data };
+        // A sound of the match at the level it has there: a tone made for the test would say nothing about the match.
+        _testSound.Stream ??= ResourceLoader.Load<AudioStream>(TestSound);
+        _testSound.VolumeDb = MatchAudio.VoiceLevel(_preferences.EffectsVolume);
         _testSound.Play();
     }
     private void Layout()

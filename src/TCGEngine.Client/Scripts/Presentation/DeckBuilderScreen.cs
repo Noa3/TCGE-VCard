@@ -604,6 +604,8 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
             // both arrangements say so.
             if (replacement.FinishesNotKept.Count > 0)
                 note = UiLocalization.Text("deck_dialect.finishes", replacement.FinishesNotKept.Count);
+            if (replacement.PrintingsReplaced.Count > 0)
+                note = UiLocalization.Text("deck_dialect.other_printings", replacement.PrintingsReplaced.Count) + (note is null ? string.Empty : " " + note);
         }
         catch (Exception ex) when (ex is InvalidDataException or ArgumentException or OverflowException)
         {

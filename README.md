@@ -73,7 +73,7 @@ Matches, lessons, deck workshop and replays: pick one and play.
 
 ## Build and test
 
-Requires the .NET 10 SDK and the .NET 8 runtime (the libraries target `net8.0`). The game itself opens in Godot 4.8 with .NET: import `src/TCGEngine.Client/project.godot`, build and run.
+Requires the .NET 10 SDK and the .NET 8 runtime (the libraries target `net8.0`). The game itself opens in [GodotN 4.9](https://github.com/Noa3/Godot-Noa) with .NET: import `src/TCGEngine.Client/project.godot`, build and run.
 
 ```bash
 dotnet build TCGE-VCard.slnx

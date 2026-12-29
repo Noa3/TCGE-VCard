@@ -26,6 +26,8 @@ public partial class VCardShowLayer : Control
     private const string Folder = "res://Scenes/Match/VCardShow/";
     private const float ArriveAt = .22f, HeroAt = .95f, FallAt = 1.70f, LandAt = 1.92f, EntranceEnds = 2.65f;
     private const float MeetAt = .95f, ResultAt = 1.12f, DuelEnds = 2.75f;
+    /// <summary>How long the swing lasts: the loudest moment of <c>attack.wav</c> lies there and runs into the blow.</summary>
+    public const float SwingSeconds = .35f;
 
     /// <summary>How long one entrance lasts when nobody ends it.</summary>
     public const float EntranceSeconds = EntranceEnds;
@@ -35,12 +37,13 @@ public partial class VCardShowLayer : Control
     /// <param name="Place">A point of the table as this layer sees it.</param>
     /// <param name="Landed">The card touches its spot: the stage answers.</param>
     /// <param name="Met">Both cards of a combat meet.</param>
+    /// <param name="Swung">Both cards draw back to strike, <see cref="SwingSeconds"/> before they meet.</param>
     public sealed record Table(Camera3D Camera, Node3D World, Func<CardInstanceId, CardActor3D?> Actor, Func<Vector3, Vector2> Place,
-        Action<VCardEntrance> Landed, Action<VCardDuel> Met);
+        Action<VCardEntrance> Landed, Action<VCardDuel> Met, Action<VCardDuel>? Swung = null);
 
     private abstract record Act;
     private sealed record Enter(VCardEntrance Who) : Act { public bool Landed; public bool Begun; }
-    private sealed record Fight(VCardDuel Who) : Act { public bool Met; public bool Begun; }
+    private sealed record Fight(VCardDuel Who) : Act { public bool Swung; public bool Met; public bool Begun; }
 
     private Table _table = null!;
     private readonly Queue<Act> _acts = new();
@@ -277,6 +280,7 @@ public partial class VCardShowLayer : Control
         var t = _age; var who = act.Who;
         if (!act.Begun) { act.Begun = true; DuelsShown++; Dress(who); }
         var picture = _duel!;
+        if (t >= MeetAt - SwingSeconds && !act.Swung) { act.Swung = true; if (t < MeetAt) _table.Swung?.Invoke(who); }
         if (t >= MeetAt && !act.Met) { act.Met = true; _table.Met(who); }
         var leave = Part(t, DuelEnds - .28f, DuelEnds);
         picture.Modulate = new Color(1, 1, 1, Part(t, 0, .16f) * (1 - leave));

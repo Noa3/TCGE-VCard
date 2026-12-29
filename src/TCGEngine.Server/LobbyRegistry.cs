@@ -403,6 +403,7 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
 
         {
 
+            raum.KeepAccount(sessionId, session.AccountName);
             raum.Leave(sessionId);
 
             session.LobbyId = null;
@@ -458,6 +459,28 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
     /// </para>
 
     /// </remarks>
+
+    /// <summary>
+    /// Who the seat belongs to that somebody wants back after a lost connection. A connection that still holds the seat is dead or a second
+    /// copy of the same player, because only the player has the token: it is ended, and the seat is held for this one.
+    /// </summary>
+    internal bool TryClaimReturn(string? lobbyId, string token, out string name, out string? account)
+    {
+        name = string.Empty;
+        account = null;
+        if (string.IsNullOrEmpty(lobbyId) || !_rooms.TryGetValue(lobbyId, out var room)) return false;
+        if (room.SessionWithToken(token) is { } holder)
+        {
+            if (_sessions.TryGetValue(holder, out var old) && old.Sink is WebSocketSession socket) socket.Abandon();
+            RemoveSession(holder);
+        }
+        return room.TryReadHeldSeat(token, out name, out account);
+    }
+
+    internal void ForgetSpentToken(Session session, string lobbyId)
+    {
+        if (_rooms.TryGetValue(lobbyId, out var room)) room.ForgetSpentToken(session.Id);
+    }
 
     public bool IsNameFree(string name, string? exceptSessionId = null)
 

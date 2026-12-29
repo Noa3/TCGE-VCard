@@ -27,8 +27,14 @@ public sealed record ClientPreferences
     public float MusicVolume { get; init; } = .45f;
     public float AmbienceVolume { get; init; } = .5f;
     public bool Muted { get; init; }
+    /// <summary>Whether a lesson that has a recorded voice is read aloud; switched on the lesson's own panel.</summary>
+    public bool LessonVoice { get; init; } = true;
     public bool Vsync { get; init; } = true;
-    public int Fps { get; init; } = 120;
+    /// <summary>As many frames as the display shows (<see cref="Fps"/>).</summary>
+    public const int FpsOfDisplay = -1;
+    /// <summary>The highest frame rate: a number, 0 for no limit, or <see cref="FpsOfDisplay"/>.</summary>
+    /// <remarks>A number the display's rate cannot be divided by is shown unevenly: 144 frames on 165 refreshes hold every seventh picture twice as long.</remarks>
+    public int Fps { get; init; } = FpsOfDisplay;
     public bool AlwaysOnTop { get; init; }
     public bool TurnNotifications { get; init; } = true;
     public int ChatIdleSeconds { get; init; } = 15;
@@ -98,8 +104,8 @@ public sealed record ClientPreferences
             PicturesOnMobileData = Bool("pictures_on_mobile_data", false),
             PreviewTextSize = Math.Clamp(Int("preview_text_size", 16), 14, 28),
             EffectsVolume = float.IsFinite(effectsLevel) ? Math.Clamp(effectsLevel, 0, 1) : .7f,
-            Volume = float.IsFinite(level) ? Math.Clamp(level, 0, 1) : .75f, Muted = Bool("muted", false),
-            Vsync = Bool("vsync", true), Fps = Int("fps", 120) is 0 or 60 or 120 or 144 or 240 ? Int("fps",120) : 120,
+            Volume = float.IsFinite(level) ? Math.Clamp(level, 0, 1) : .75f, Muted = Bool("muted", false), LessonVoice = Bool("lesson_voice", true),
+            Vsync = Bool("vsync", true), Fps = FpsFrom(Int("fps", FpsOfDisplay), Bool("fps_of_display", false), Bool("vsync", true)),
             ChatIdleSeconds = Math.Clamp(Int("chat_idle_seconds", 15), 5, 120),
             ChatIdleTransparencyPercent = Math.Clamp(Int("chat_idle_transparency", 88), 0, 95),
             AlwaysOnTop = Bool("always_on_top", false), TurnNotifications = Bool("turn_notifications", true),
@@ -125,8 +131,8 @@ public sealed record ClientPreferences
         config.SetValue("device", "pictures_on_mobile_data", PicturesOnMobileData);
         config.SetValue("device", "effects_volume", EffectsVolume);
         config.SetValue("device","music_volume",MusicVolume);config.SetValue("device","ambience_volume",AmbienceVolume);
-        config.SetValue("device", "volume", Volume); config.SetValue("device", "muted", Muted);
-        config.SetValue("device", "vsync", Vsync); config.SetValue("device", "fps", Fps);
+        config.SetValue("device", "volume", Volume); config.SetValue("device", "muted", Muted); config.SetValue("device", "lesson_voice", LessonVoice);
+        config.SetValue("device", "vsync", Vsync); config.SetValue("device", "fps", Fps); config.SetValue("device", "fps_of_display", true);
         config.SetValue("device", "chat_idle_seconds", ChatIdleSeconds);
         config.SetValue("device", "chat_idle_transparency", Math.Clamp(ChatIdleTransparencyPercent, 0, 95));
         config.SetValue("device", "always_on_top", AlwaysOnTop);
@@ -141,6 +147,21 @@ public sealed record ClientPreferences
     /// <summary>The device options were set or changed; for what plays or shows outside a match.</summary>
     public static event Action<ClientPreferences>? Applied;
 
+    /// <summary>
+    /// The saved limit. Until the display's own rate could be chosen, 120 stood in every file, and 144 and 240 were the way to ask for a
+    /// fast display's rate; with VSync all three are read as that. <paramref name="known"/> marks a file written since then.
+    /// </summary>
+    internal static int FpsFrom(int saved, bool known, bool vsync) => saved switch
+    {
+        120 or 144 or 240 when !known && vsync => FpsOfDisplay,
+        0 or 60 or 120 or 144 or 240 => saved,
+        _ => FpsOfDisplay,
+    };
+
+    /// <summary>The engine's own limit for a setting. With VSync the display itself sets the pace: a second clock beside it would only disturb it.</summary>
+    internal static int FrameCap(int fps, bool vsync, float refreshRate) =>
+        fps != FpsOfDisplay ? fps : vsync ? 0 : refreshRate > 1 ? (int)MathF.Round(refreshRate) : 120;
+
     public void ApplyDevice(bool includeWindow = false)
     {
         Applied?.Invoke(this);
@@ -149,7 +170,7 @@ public sealed record ClientPreferences
         AudioServer.SetBusVolumeDb(0, Mathf.LinearToDb(Math.Max(.0001f, Volume)));
         AudioServer.SetBusMute(0, Muted || Volume <= 0);
         DisplayServer.WindowSetVsyncMode(Vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
-        Engine.MaxFps = Fps;
+        Engine.MaxFps = FrameCap(Fps, Vsync, DisplayServer.ScreenGetRefreshRate());
         DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.AlwaysOnTop, AlwaysOnTop);
         if (!includeWindow) return;
         if (Fullscreen) DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);

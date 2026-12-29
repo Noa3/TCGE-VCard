@@ -193,6 +193,17 @@ public sealed record HelloMessage : ClientMessage
     /// account-only rules to whoever happened to guess a name.
     /// </remarks>
     public string? AccountTicket { get; init; }
+
+    /// <summary>What the sender speaks (<see cref="WireTransport.Version"/>); written by the converter, 0 from a build that does not know it.</summary>
+    public int Protocol { get; init; }
+
+    /// <summary>
+    /// The match this connection comes back to, with the token of the seat in <see cref="RejoinToken"/>. The token proves the seat, so the
+    /// server lets go of a dead connection that still holds it and gives this one the seat's name. <see cref="RejoinLobbyMessage"/> follows.
+    /// </summary>
+    public string? ReturnLobbyId { get; init; }
+
+    public string? RejoinToken { get; init; }
 }
 
 /// <summary>First message from the server: the session id the client must present from now on.</summary>
@@ -224,6 +235,9 @@ public sealed partial record WelcomeMessage : ServerMessage
     public bool SupportsCardBacks { get; init; }
 
     public string ServerVersion { get; init; } = string.Empty;
+
+    /// <summary>What the server speaks (<see cref="WireTransport.Version"/>); written by the converter, 0 from an older server.</summary>
+    public int Protocol { get; init; }
     /// <summary>
     /// Every deck the server offers, flat.
     /// </summary>
@@ -523,7 +537,6 @@ public sealed record RejoinTokenIssuedMessage : ServerMessage
     /// <summary>The message as text, with every credential it carries redacted.</summary>
     public override string ToString() => Redact.Render(this);
 
-    public string RequestId { get; init; } = string.Empty;
     public string LobbyId { get; init; } = string.Empty;
     public string RejoinToken { get; init; } = string.Empty;
 }
@@ -626,6 +639,12 @@ public sealed record DeckImportedMessage : ServerMessage
     /// server that does not say.
     /// </summary>
     public IReadOnlyList<string> FinishesNotKept { get; init; } = Array.Empty<string>();
+
+    /// <summary>
+    /// Card lines of an imported deck whose printing the server does not list, as the file writes them: another printing of
+    /// the same card is dealt, and the player is told. Empty from a server that does not say.
+    /// </summary>
+    public IReadOnlyList<string> PrintingsReplaced { get; init; } = Array.Empty<string>();
 
     /// <summary>The message that made this import fail, or empty when it worked.</summary>
     public string Error { get; init; } = string.Empty;
@@ -840,6 +859,12 @@ public sealed record ViewMessage : ServerMessage
     /// synthesize a view for itself.
     /// </summary>
     public PlayerView? View { get; init; }
+
+    /// <summary>
+    /// The view's card list was left out because it is the one of the view before (<see cref="KnownCardsSender"/>). The connection puts it
+    /// back before anybody sees the message.
+    /// </summary>
+    public bool KnownCardsUnchanged { get; init; }
 
     /// <summary>
     /// How long the reader has left on this turn, or -1 when the room has no limit.

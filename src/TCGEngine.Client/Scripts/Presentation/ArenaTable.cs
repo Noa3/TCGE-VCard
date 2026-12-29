@@ -36,38 +36,9 @@ public partial class ArenaTable : Node3D
 
     public override void _Ready()
     {
-        if (Modules is null && ResourceLoader.Exists(ModulesScene))
-        {
-            var modules = GD.Load<PackedScene>(ModulesScene).Instantiate<SharedPlayerModules>();
-            modules.Name = "SharedPlayerModules";
-            AddChild(modules);
-        }
-        _natureInset = GetNode<Node3D>("SharedNatureInset");
-        _ruinGarden = GetNode<SharedRuinGarden>("SharedRuinGarden");
-        _natureMeshes = _natureInset.FindChildren("*", "MeshInstance3D", true, false).Cast<MeshInstance3D>().ToArray();
-        var mesh = GetNode<MeshInstance3D>("Surface");
-        _surface = (ShaderMaterial)mesh.Mesh.SurfaceGetMaterial(0).Duplicate();
-        mesh.MaterialOverride = _surface;
-        var surround = GetNode<MeshInstance3D>("StoneSurround");
-        _surround = (ShaderMaterial)surround.Mesh.SurfaceGetMaterial(0).Duplicate();
-        surround.MaterialOverride = _surround;
         var world = GetNode<WorldEnvironment>("WorldEnvironment");
         _environment = (Godot.Environment)world.Environment.Duplicate();
         world.Environment = _environment;
-        foreach (var name in new[] { "LeftRail", "RightRail", "NearSeal", "FarSeal" })
-            GetNode<Node3D>(name).Visible = false;
-        var canal = GetNode("Dressing").FindChild("Water", true, false) as MeshInstance3D
-            ?? throw new InvalidOperationException("Arena dressing is missing its Water mesh");
-        _water = new ShaderMaterial { Shader = GD.Load<Shader>("res://Shaders/confluence-water.gdshader") };
-        canal.MaterialOverride = _water;
-        canal.CastShadow = GeometryInstance3D.ShadowCastingSetting.Off;
-        InitializeBankCuts();
-        InitializeTidalInset();
-        InitializeEmberInset();
-        InitializeSwampInset();
-        InitializeSunlitInset();
-        InitializeLandforms();
-        InitializeMoorRelief();
         GetViewport().SizeChanged += UpdateTableResolution;
         GetWindow().SizeChanged += UpdateTableResolution;
         SetQuality(1, false);
@@ -81,25 +52,9 @@ public partial class ArenaTable : Node3D
         var shared = seats is >= 3 and <= 6;
         _tableSides = shared ? seats : 0;
         _sharedPresentation = shared;
-        _surround.SetShaderParameter("table_radius", shared ? TableGeometry.Radius(seats) : 13.8f);
-        Modules?.Configure(seats);
-        GetNode<Node3D>("SharedCentre").Visible = shared;
-        UpdateNaturePresentation();
-        foreach (var name in new[] { "Base", "Surface", "Dressing" }) GetNode<Node3D>(name).Visible = !shared && !_vcardVisible;
-        var surround = GetNode<MeshInstance3D>("StoneSurround");
-        GetNode<SharedRuinGarden>("SharedRuinGarden").SetSeats(seats, surround.Position.Y);
-        surround.Visible = !_duelVisible && !_vcardVisible;
-        var floor = (PlaneMesh)surround.Mesh;
-        var extent = shared ? Math.Max(Math.Max(floor.Size.X, floor.Size.Y), TableGeometry.Radius(seats) * 4) : 0;
-        surround.Scale = shared ? new Vector3(extent / floor.Size.X, 1, extent / floor.Size.Y) : Vector3.One;
-        var polygon = GetNode<PolygonTable>("PolygonTable");
-        polygon.Visible = shared;
-        if (shared) polygon.Configure(seats, _surface, _water);
-        _water.SetShaderParameter("authored_canal", !shared);
-        _surface.SetShaderParameter("world_extent", shared ? Vector2.One * TableGeometry.Radius(seats) : new Vector2(11, 7));
-        _surface.SetShaderParameter("shared_field", shared
-            ? new Vector3(TableGeometry.FieldHalfWidth(seats, 0), MathF.Tan(MathF.PI / seats), TableGeometry.BattlefieldDepth / 2)
-            : Vector3.Zero);
+        _seats = seats;
+        if (shared) EnsureStone();
+        if (_stone) ConfigureStoneSeats();
         DressEditionTable();
     }
 
@@ -107,13 +62,16 @@ public partial class ArenaTable : Node3D
     public void Apply(PlayerView view)
     {
         var seats = TableLayout.IsShared(view) ? TableLayout.Seats(view) : Array.Empty<TableSeat>();
-        SetCouncilSeats(seats);
+        if (_stone) SetCouncilSeats(seats);
         var palette = EnvironmentInfluence.ForControllers(view, view.Players.Select(p => p.Id).Append(view.Viewer), out var publicCards);
-        ApplyLivingFields(view, seats, palette, publicCards);
-        ApplyMoorBanks(view, palette);
-        SetEmberInfluence(palette);
         _sectorCount = seats.Count;
-        _surface.SetShaderParameter("seat_count", _sectorCount);
+        if (_stone)
+        {
+            ApplyLivingFields(view, seats, palette, publicCards);
+            ApplyMoorBanks(view, palette);
+            SetEmberInfluence(palette);
+            _surface.SetShaderParameter("seat_count", _sectorCount);
+        }
         var inputPlayer = PlayerHudPresentation.PublicInputPlayer(view);
         for (var i = 0; i < 6; i++)
         {
@@ -124,7 +82,7 @@ public partial class ArenaTable : Node3D
         _nearPriority = inputPlayer == view.Viewer;
         var acting = view.Players.FirstOrDefault(p => PlayerHudPresentation.SeatHasInput(view, p));
         float side = acting is null ? 0f : acting.Id == view.Viewer ? 1f : -1f;
-        _surface.SetShaderParameter("acting_side", view.Outcome is null && view.Players.Count == 2 ? side : 0f);
+        if (_stone) _surface.SetShaderParameter("acting_side", view.Outcome is null && view.Players.Count == 2 ? side : 0f);
         _duelStage?.SetState(ReducedMotion, Quality, _nearPriority);
         _vcardStage?.SetState(ReducedMotion, Quality, _nearPriority);
         _nearTarget = palette[view.Viewer];
@@ -140,27 +98,32 @@ public partial class ArenaTable : Node3D
     {
         GraphicsPreset = Math.Clamp(quality, 0, 3);
         Quality = Math.Min(GraphicsPreset, 2); ReducedMotion = reducedMotion;
-        SetLivingVisibility();
-        AdvanceMoorRing(0);
-        RefreshLandformVisibility();
-        RefreshMoorRelief();
-        _surround.SetShaderParameter("normal_strength", Quality == 0 ? 0f : .6f);
-        UpdateNaturePresentation();
+        if (_stone)
+        {
+            SetLivingVisibility();
+            AdvanceMoorRing(0);
+            RefreshLandformVisibility();
+            RefreshMoorRelief();
+            _surround.SetShaderParameter("normal_strength", Quality == 0 ? 0f : .6f);
+            UpdateNaturePresentation();
+            foreach (var material in new[] { _surface, _water })
+            {
+                material.SetShaderParameter("motion", reducedMotion || Quality == 0 ? 0f : 1f);
+                material.SetShaderParameter("detail", Quality == 0 ? 0f : 1f);
+            }
+        }
         _duelStage?.SetState(ReducedMotion, Quality, _nearPriority); SetOwnDuelTableState();
         _vcardStage?.SetState(ReducedMotion, Quality, _nearPriority);
         GetNode<DirectionalLight3D>("KeyLight").ShadowEnabled = Quality > 0;
         ConfigureRendering();
         UpdateDuelStoneLighting();
-        _surface.SetShaderParameter("motion", reducedMotion || Quality == 0 ? 0f : 1f);
-        _surface.SetShaderParameter("detail", Quality == 0 ? 0f : 1f);
-        _water.SetShaderParameter("motion", reducedMotion || Quality == 0 ? 0f : 1f);
-        _water.SetShaderParameter("detail", Quality == 0 ? 0f : 1f);
         DressEditionTable();
     }
 
     public override void _Process(double delta)
     {
         AnimateLamps((float)delta);
+        if (!_stone) return;
         AdvanceMoorRing(delta);
         var a = ReducedMotion ? 1f : 1 - Mathf.Exp(-(float)delta * 1.2f);
         UpdateEmberHeat(a, delta);

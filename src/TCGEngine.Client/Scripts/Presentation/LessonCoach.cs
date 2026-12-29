@@ -22,7 +22,9 @@ public sealed class LessonCoach
         Panel.ZIndex = 210;
         WindowDrag.Attach(Panel, by => { Panel.Position += by; Moved?.Invoke(); });
         var column = FrontendStyle.Column(10); Panel.AddChild(column);
-        Progress = MatchStyle.Label("", 14, MatchStyle.Mint); Progress.Name = prefix + "Progress"; column.AddChild(Progress);
+        Progress = MatchStyle.Label("", 14, MatchStyle.Mint); Progress.Name = prefix + "Progress";
+        Head = FrontendStyle.Row(6); column.AddChild(Head); Head.AddChild(Progress);
+        Progress.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill; Progress.VerticalAlignment = VerticalAlignment.Center;
         Title = MatchStyle.Label("", 24, MatchStyle.Gold); Title.Name = prefix + "Title"; column.AddChild(Title);
         Body = MatchStyle.Label("", 17); Body.Name = prefix + "Body";
         Body.AutowrapMode = TextServer.AutowrapMode.WordSmart; Body.CustomMinimumSize = new Vector2(400, 0); column.AddChild(Body);
@@ -59,6 +61,26 @@ public sealed class LessonCoach
     public Label Body { get; }
     public Label Rule { get; }
     public Label Hint { get; }
+
+    /// <summary>The first row: the step counter, and small symbols at its right end.</summary>
+    public HBoxContainer Head { get; }
+
+    /// <summary>A small button in the first row that shows only a symbol; its tooltip names it.</summary>
+    public Button AddSymbol(UiActionGlyph glyph, string helpKey, string name)
+    {
+        var button = FrontendStyle.Action(""); button.Name = _prefix + name;
+        FrontendStyle.StyleQuiet(button); button.CustomMinimumSize = new Vector2(50, 42);
+        button.IconAlignment = HorizontalAlignment.Center;
+        SetSymbol(button, glyph, helpKey);
+        Head.AddChild(button);
+        return button;
+    }
+
+    /// <summary>Changes what a symbol of the first row shows and means.</summary>
+    public static void SetSymbol(Button button, UiActionGlyph glyph, string helpKey)
+    {
+        UiActionGlyphs.Apply(button, glyph, 28); button.TooltipText = helpKey; button.AccessibilityName = helpKey;
+    }
 
     /// <summary>The row of the page's buttons (Back, Next, Restart ...).</summary>
     public HBoxContainer Buttons { get; }

@@ -321,6 +321,9 @@ public sealed partial class DeckBuilder
     /// </summary>
     public List<string> FinishesNotKept { get; } = new();
 
+    /// <summary>Card lines of the files read into this deck whose printing is not listed; another printing of the same card stands in.</summary>
+    public List<string> PrintingsReplaced { get; } = new();
+
     /// <summary>How many cards the deck holds, counting copies.</summary>
     public int Size => _cards.Values.Sum();
 
@@ -701,8 +704,10 @@ public sealed partial class DeckBuilder
             Ask(named.Id, parsed.LeaderFinish, DeckList.LeaderHeader + " " + parsed.Leader, 1);
         foreach (var eintrag in parsed.Cards)
         {
+            var standIn = false;
             var selected = eintrag.SetCode is not null || eintrag.CollectorNumber is not null
-                ? (printings ??= new DeckPrintingLookup(builder._source.All, builder._source.SetNamesFor)).Find(eintrag.Name, eintrag.SetCode, eintrag.CollectorNumber) : builder.FindCard(eintrag.Name);
+                ? (printings ??= new DeckPrintingLookup(builder._source.All, builder._source.SetNamesFor))
+                    .FindOrStandIn(eintrag.Name, eintrag.SetCode, eintrag.CollectorNumber, builder._source.StandInFor, out standIn) : builder.FindCard(eintrag.Name);
             if (selected is null)
             {
                 builder.Unresolved.Add(eintrag.SetCode is not null || eintrag.CollectorNumber is not null
@@ -730,14 +735,16 @@ public sealed partial class DeckBuilder
                 {
                     Name = eintrag.Name.Equals(selected.Id, StringComparison.Ordinal) ? selected.Id : selected.Name,
                     SetCode = selected.SetCode,
-                    CollectorNumber = eintrag.CollectorNumber ?? (selected.CollectorNumber.Length > 0 ? selected.CollectorNumber : null),
+                    CollectorNumber = (standIn ? null : eintrag.CollectorNumber) ?? (selected.CollectorNumber.Length > 0 ? selected.CollectorNumber : null),
                 };
             }
             else if (eintrag.Name.Equals(selected.Id, StringComparison.OrdinalIgnoreCase)
                 && builder._source.Find(selected.Name)?.Id != selected.Id)
                 builder._printingSelections[selected.Id] = eintrag with { Name = selected.Id };
-            Ask(selected.Id, eintrag.Finish, eintrag.Name + (eintrag.SetCode is null ? string.Empty : $" ({eintrag.SetCode})")
-                + (eintrag.CollectorNumber is null ? string.Empty : $" {eintrag.CollectorNumber}"), eintrag.Count);
+            var asWritten = eintrag.Name + (eintrag.SetCode is null ? string.Empty : $" ({eintrag.SetCode})")
+                + (eintrag.CollectorNumber is null ? string.Empty : $" {eintrag.CollectorNumber}");
+            if (standIn) builder.PrintingsReplaced.Add(asWritten);
+            Ask(selected.Id, eintrag.Finish, asWritten, eintrag.Count);
             // The header and the card list may name the same card, and the leader belongs inside the deck's size, so it
             // stands in both. Counted once, not twice: SetLeader already put one copy into the deck.
             if (parsed.Leader is { } k

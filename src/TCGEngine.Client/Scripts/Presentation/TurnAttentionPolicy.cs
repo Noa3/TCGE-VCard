@@ -14,10 +14,13 @@ public static class TurnAttentionPolicy
             || now.TurnNumber < before.TurnNumber || before.Outcome is not null
             || before.CardDamage?.Epoch != now.CardDamage?.Epoch
             || !now.Players.Any(p => p.Id == now.Viewer && !p.HasLost)) return false;
-        var newTurn = now.ActivePlayer == now.Viewer
-            && (before.ActivePlayer != now.Viewer || before.TurnNumber != now.TurnNumber);
+        var newTurn = OwnTurnBegins(before, now);
         var newDecision = now.PendingDecisions.Any(d => !before.PendingDecisions.Any(old => old.Id == d.Id));
         var newPriority = now.PriorityPlayer == now.Viewer && before.PriorityPlayer != now.Viewer;
         return newTurn || newDecision || newPriority;
     }
+
+    /// <summary>The viewer's own turn begins with this view.</summary>
+    public static bool OwnTurnBegins(PlayerView? before, PlayerView now) => before is not null && now.ActivePlayer == now.Viewer
+        && (before.ActivePlayer != now.Viewer || before.TurnNumber != now.TurnNumber);
 }

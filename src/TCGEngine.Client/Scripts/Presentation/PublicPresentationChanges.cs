@@ -44,8 +44,11 @@ public static class PublicPresentationChanges
             previous.GetValueOrDefault(id) && current.GetValueOrDefault(id) && oldDetails.Contains(id) && details.Contains(id);
         var oldCombat = TableConnections.FromView(before).ToHashSet();
         bool PublicNow(TableEndpoint endpoint) => endpoint.Card is not { } id || current.GetValueOrDefault(id) && details.Contains(id);
+        // An attacked face-down card is a public place, not a public card: it counts when it lay there face-down before as well.
+        static bool FaceDown(Dictionary<CardInstanceId, bool> board, TableLink link) =>
+            link.Kind == TableLinkKind.Attack && link.To.Card is { } id && board.TryGetValue(id, out var revealed) && !revealed;
         var combat = TableConnections.FromView(now).Where(l => l.Kind is TableLinkKind.Attack or TableLinkKind.Block &&
-            PublicNow(l.From) && PublicNow(l.To)).ToArray();
+            PublicNow(l.From) && (PublicNow(l.To) || FaceDown(current, l))).ToArray();
         var stack = before.Stack.Select(s => s.Id).ToHashSet();
         var oldPiles = PublicPileMembers(before);
         var piles = PublicPileMembers(now);
@@ -67,7 +70,8 @@ public static class PublicPresentationChanges
             DisclosedPublicPiles = piles.Where(pair => pair.Value.Count > 0).Select(pair => pair.Key).ToArray(),
             PublicPileArrivals = piles.Where(pair => pair.Value.Any(id => !oldPiles.TryGetValue(pair.Key, out var old) || !old.Contains(id)))
                 .Select(pair => pair.Key).ToArray(),
-            StartedCombat = combat.Where(l => !oldCombat.Contains(l) && ContinuouslyPublic(l.From) && ContinuouslyPublic(l.To)).ToArray()
+            StartedCombat = combat.Where(l => !oldCombat.Contains(l) && ContinuouslyPublic(l.From)
+                && (ContinuouslyPublic(l.To) || FaceDown(previous, l) && FaceDown(current, l))).ToArray()
         };
     }
 

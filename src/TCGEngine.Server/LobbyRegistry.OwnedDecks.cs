@@ -168,6 +168,7 @@ public sealed partial class LobbyRegistry
             error is null ? Array.Empty<string>() : new[] { error })
         {
             FinishesNotKept = deck.FinishesNotKept,
+            PrintingsReplaced = deck.PrintingsReplaced,
         };
     }
 

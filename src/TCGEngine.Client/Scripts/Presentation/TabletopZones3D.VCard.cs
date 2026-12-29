@@ -13,8 +13,8 @@ namespace TCGEngine.Client.Presentation;
 /// <remarks>
 /// Only the presentation changes: the pile keeps its node, its stack, its face actor and its caption with the count
 /// (<c>MatchScreen.Zones</c>), so everything that reads a pile reads a VCard pile the same way. The meter shows the
-/// public count, nothing else. The stone pedestal other tables use is hidden on a VCard table, not removed, so a pile
-/// that outlives a change of table shows the right stand. A player's own published card back still wins on the deck.
+/// public count, nothing else. The stone pedestal other tables use is not read for a VCard table; a pile that outlives a
+/// change of table shows the right stand. A player's own published card back still wins on the deck.
 /// </remarks>
 public partial class TabletopZones3D
 {
@@ -32,7 +32,6 @@ public partial class TabletopZones3D
     {
         var vcard = presentation == MatchPresentationProfile.VCard;
         var stand = pile.GetNodeOrNull<Node3D>(VCardStandName);
-        if (pile.GetNodeOrNull<Node3D>("ObsidianPedestal") is { } pedestal) pedestal.Visible = !vcard;
         // The Library's pad was hidden for its pedestal already; the other piles' pads give way to the tray.
         if (zone.Id.Kind != ZoneKind.Library) pile.GetNode<Node3D>("Pad").Visible = !vcard;
         if (!vcard) { if (stand is not null) stand.Visible = false; return; }

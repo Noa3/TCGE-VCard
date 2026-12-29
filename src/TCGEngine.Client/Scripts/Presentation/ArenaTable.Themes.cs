@@ -9,7 +9,8 @@ public partial class ArenaTable
 {
     // Keep the established 0..2 content budgets. Ultra changes lighting, not interaction or information density.
     public int GraphicsPreset { get; private set; } = 1;
-    public Color TableAccent => _theme?.Accent ?? new Color("b4dda9");
+    /// <summary>The colour of the sparks on the table. A stage has no cloth and no theme: its sparks are always mint.</summary>
+    public Color TableAccent => _vcardVisible ? new Color("a4ffd1") : _theme?.Accent ?? new Color("b4dda9");
     private TableTheme? _theme;
     private bool TailoredDuel => _theme?.Inlay is not null && _confluencePresentation && !_sharedPresentation;
     internal bool PileDockEnabled => TailoredDuel && !_duelVisible && !_vcardVisible;
@@ -28,6 +29,7 @@ public partial class ArenaTable
         if (_theme == theme) return;
         _theme = theme;
         DressTable();
+        if (!_stone) return;
         SetLivingVisibility();
         RefreshLandformVisibility();
         RefreshMoorRelief();
@@ -53,12 +55,15 @@ public partial class ArenaTable
         if (_installed != key)
         {
             _installed = key;
-            BindTextile(_surface, theme);
+            if (_stone) BindTextile(_surface, theme);
             if (_duelVisible && _duelStage?.GetNode<MeshInstance3D>("Surface").MaterialOverride is ShaderMaterial deck)
                 BindTextile(deck, theme);
             // A game's own table or stage is a set of its own: no cloth, no inlay, no lanterns of the player's table shine through it.
-            _surround.SetShaderParameter("surround_exposure", theme.Inlay is null ? 1f : .29f);
-            _surface.SetShaderParameter("pile_dock", PileDockEnabled);
+            if (_stone)
+            {
+                _surround.SetShaderParameter("surround_exposure", theme.Inlay is null ? 1f : .29f);
+                _surface.SetShaderParameter("pile_dock", PileDockEnabled);
+            }
             ReplaceHardware(theme);
         }
         var bespoke = theme.Inlay is not null && !OwnStage;

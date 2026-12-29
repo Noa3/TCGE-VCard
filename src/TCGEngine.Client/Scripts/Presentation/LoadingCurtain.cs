@@ -31,6 +31,9 @@ public partial class LoadingCurtain : CanvasLayer
 
     public bool Active { get; private set; }
 
+    /// <summary>What is being prepared is a table with music of its own: the menus' song fades out while the curtain is up.</summary>
+    public bool LeadsToTable { get; private set; }
+
     /// <summary>Milliseconds from <see cref="Show"/> to the end of the first frame that drew it; -1 before that. For measurements.</summary>
     public long FirstDrawMs { get; private set; } = -1;
 
@@ -54,6 +57,7 @@ public partial class LoadingCurtain : CanvasLayer
     public void Show(string messageKey)
     {
         if (Active) return;
+        LeadsToTable = messageKey is "curtain.lesson" or "curtain.table";
         Active = true; Visible = true; TimesShown++; _age = 0; FirstDrawMs = -1; _shownMs = Time.GetTicksMsec();
         if (!_pictured)
         {
@@ -66,6 +70,9 @@ public partial class LoadingCurtain : CanvasLayer
         // Moving is the sign of life; a player who asked for stillness gets a bar that only fills as the work reports.
         _bar.Indeterminate = !UiMotion.Reduced; _bar.Value = 0;
         SetProcess(true); Fit();
+        // Shown again before a frame was drawn (always so without a display), it still waits for the first one.
+        if (_awaitsFrame) return;
+        _awaitsFrame = true;
         RenderingServer.Singleton.Connect(RenderingServer.SignalName.FramePostDraw, Callable.From(OnDrawn), (uint)GodotObject.ConnectFlags.OneShot);
     }
 
@@ -81,7 +88,8 @@ public partial class LoadingCurtain : CanvasLayer
 
     public void SetMessage(string key) { if (Active) _message.Text = UiLocalization.Text(key); }
 
-    private void OnDrawn() { if (Active && FirstDrawMs < 0) FirstDrawMs = (long)(Time.GetTicksMsec() - _shownMs); }
+    private bool _awaitsFrame;
+    private void OnDrawn() { _awaitsFrame = false; if (Active && FirstDrawMs < 0) FirstDrawMs = (long)(Time.GetTicksMsec() - _shownMs); }
 
     public override void _Process(double delta)
     {

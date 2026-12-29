@@ -71,7 +71,8 @@ public sealed class ProtocolMessageConverter : JsonConverterFactory
 
             foreach (var property in payload.EnumerateObject())
             {
-                if (property.NameEquals("$type") || property.NameEquals("type"))
+                if (property.NameEquals("$type") || property.NameEquals("type")
+                    || ((value is HelloMessage or WelcomeMessage) && property.NameEquals("protocol")))
                     continue;
 
                 if ((value is SetCardBackMessage && property.NameEquals("rgb"))
@@ -86,6 +87,8 @@ public sealed class ProtocolMessageConverter : JsonConverterFactory
                 else property.WriteTo(writer);
             }
 
+            // Whoever says hello or welcome speaks this build's version; a caller cannot forget it.
+            if (value is HelloMessage or WelcomeMessage) writer.WriteNumber("protocol", WireTransport.Version);
             writer.WriteString("$type", DiscriminatorFor(value));
             writer.WriteEndObject();
         }

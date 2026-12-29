@@ -73,7 +73,7 @@ Partidas, lecciones, taller de mazos y repeticiones: elige y juega.
 
 ## Compilar y probar
 
-Requiere el SDK de .NET 10 y el runtime de .NET 8 (las bibliotecas usan `net8.0`). El juego se abre en Godot 4.8 con .NET: importa `src/TCGEngine.Client/project.godot`, compílalo y ejecútalo.
+Requiere el SDK de .NET 10 y el runtime de .NET 8 (las bibliotecas usan `net8.0`). El juego se abre en [GodotN 4.9](https://github.com/Noa3/Godot-Noa) con .NET: importa `src/TCGEngine.Client/project.godot`, compílalo y ejecútalo.
 
 ```bash
 dotnet build TCGE-VCard.slnx

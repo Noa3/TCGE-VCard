@@ -90,7 +90,11 @@ public partial class MatchSoundscape : Node
         preferences.Muted||!float.IsFinite(preferences.Volume)||preferences.Volume<=0?0:Level(preferences.MusicVolume,.45f)*MusicLevel;
     public void SetActive(bool active){_active=active;Reconcile();}
     public void Suppress(){_suppressed=true;Reconcile();}
-    public void SetMenuOpen(bool open){_duckTarget=open?.55f:1;Reconcile();}
+    private bool _menuOpen,_spoken;
+    public void SetMenuOpen(bool open){_menuOpen=open;Duck();}
+    /// <summary>Somebody speaks (a lesson is read aloud): the music steps back under the words.</summary>
+    public void SetVoiceOver(bool speaks){_spoken=speaks;Duck();}
+    private void Duck(){_duckTarget=_menuOpen?.55f:_spoken?.5f:1;Reconcile();}
     public void SetPreferences(ClientPreferences preferences)
     {
         _music=Level(preferences.MusicVolume,.45f);_ambience=Level(preferences.AmbienceVolume,.5f);

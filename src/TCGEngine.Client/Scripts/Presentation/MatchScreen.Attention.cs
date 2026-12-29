@@ -8,34 +8,43 @@ namespace TCGEngine.Client.Presentation;
 
 public partial class MatchScreen
 {
+    private const string AttentionSound = "res://Assets/Audio/Shared/turn.wav";
     private bool _attentionAudioSuppressed;
-    private AudioStreamWav? _attentionStream;
+    private AudioStream? _attentionStream;
 
+    /// <summary>Whether the player has this window in front of them; replaced in checks.</summary>
+    internal Func<bool>? TableIsWatched { get; set; }
+
+    /// <summary>
+    /// Calls the player: the task bar when the window is not in front, and a sound when the own turn begins. A question or
+    /// priority is on the screen anyway, so it is only heard by somebody who is looking at another window.
+    /// </summary>
     internal void NotifyOwnTurn(PlayerView? previous, PlayerView current, ClientPreferences preferences)
     {
         // A recording's turns are history, not a call to act.
         if (_replayMode || !preferences.TurnNotifications || !TurnAttentionPolicy.ShouldNotify(previous, current)) return;
         var windowId = GetWindow().GetWindowId();
-        if (!DisplayServer.WindowIsFocused(windowId)) DisplayServer.WindowRequestAttention(windowId);
+        var watched = TableIsWatched?.Invoke() ?? DisplayServer.WindowIsFocused(windowId);
+        if (!watched) DisplayServer.WindowRequestAttention(windowId);
+        if (watched && !TurnAttentionPolicy.OwnTurnBegins(previous, current)) return;
         if (_attentionAudioSuppressed || preferences.Muted || preferences.Volume <= 0 || preferences.EffectsVolume <= 0) return;
+        // The turn is announced when the last combat has been shown, and called out together with that.
+        if (VCardShowPlaying) { AfterVCardShow(() => { if (IsInsideTree() && _view is { Outcome: null } now && now.ActivePlayer == now.Viewer) PlayAttention(preferences); }); return; }
+        PlayAttention(preferences);
+    }
+
+    private void PlayAttention(ClientPreferences preferences)
+    {
+        if (_attentionAudioSuppressed) return;
         var player = GetNode<AudioStreamPlayer>("TurnAttentionSound");
         if (player.Stream is null)
         {
-            const int rate = 22050;
-            var data = new byte[rate / 3 * 2];
-            for (var i = 0; i < data.Length / 2; i++)
-            {
-                var t = (double)i / rate;
-                var frequency = t < .15 ? 660 : 880;
-                var envelope = Math.Sin(Math.PI * i / (data.Length / 2));
-                var sample = (short)(Math.Sin(t * 2 * Math.PI * frequency) * 5000 * envelope);
-                data[2 * i] = (byte)sample; data[2 * i + 1] = (byte)(sample >> 8);
-            }
             _attentionStream?.Dispose();
-            _attentionStream = new AudioStreamWav { Format = AudioStreamWav.FormatEnum.Format16Bits, MixRate = rate, Data = data };
+            // This screen's own copy: another match may still be using the cached one when this one disposes of it.
+            _attentionStream = ResourceLoader.Load<AudioStream>(AttentionSound, cacheMode: ResourceLoader.CacheMode.Ignore);
             player.Stream = _attentionStream;
         }
-        player.VolumeDb = Mathf.LinearToDb(Math.Clamp(preferences.EffectsVolume, .0001f, 1));
+        player.VolumeDb = MatchAudio.VoiceLevel(preferences.EffectsVolume);
         player.Play();
     }
 

@@ -11,7 +11,8 @@ public partial class TabletopZones3D : Node3D
 {
     private readonly Dictionary<ZoneId, Node3D> _piles = new();
     private readonly Dictionary<ZoneKind, StandardMaterial3D> _materials = new();
-    private PackedScene _card = null!, _deck = null!;
+    private PackedScene _card = null!;
+    private PackedScene? _deck;
     private BoxMesh _pad = null!, _stack = null!;
     private ShaderMaterial _edges = null!;
     private PlaneMesh _pocket = null!;
@@ -52,13 +53,25 @@ public partial class TabletopZones3D : Node3D
     public override void _Ready()
     {
         _card = GD.Load<PackedScene>("res://Scenes/Match/CardActor3D.tscn");
-        _deck = GD.Load<PackedScene>("res://Assets/Environment/Stone/obsidian-deck.glb");
         _pad = new BoxMesh { Size = Vector3.One };
         _lining = new ShaderMaterial { Shader = GD.Load<Shader>("res://Shaders/pile-pocket.gdshader") };
         _pocket = new PlaneMesh { Size = new Vector2(1.63f, 2.11f), Material = _lining };
         _stack = new BoxMesh { Size = new Vector3(1.3f, 1, 1.82f) };
         _edges = new ShaderMaterial { Shader = GD.Load<Shader>("res://Shaders/card-stack-edges.gdshader") };
         SetProcess(false);
+    }
+
+    /// <summary>Stands a deck on its obsidian pedestal or takes it away. The model is read when the first table shows it: a stage never does.</summary>
+    private void ShowPedestal(Node3D pile, bool shown)
+    {
+        var pedestal = pile.GetNodeOrNull<Node3D>("ObsidianPedestal");
+        if (pedestal is null && shown)
+        {
+            _deck ??= GD.Load<PackedScene>("res://Assets/Environment/Stone/obsidian-deck.glb");
+            pedestal = _deck.Instantiate<Node3D>(); pedestal.Name = "ObsidianPedestal";
+            pile.AddChild(pedestal);
+        }
+        if (pedestal is not null) pedestal.Visible = shown;
     }
 
     public void Apply(IReadOnlyList<TabletopZone> zones, IReadOnlyDictionary<CardInstanceId, CardView> known,
@@ -89,11 +102,7 @@ public partial class TabletopZones3D : Node3D
                     ZoneKind.Graveyard => 1f, ZoneKind.Exile => 2f, ZoneKind.CommandZone => 3f, _ => 0f
                 });
                 var pad = new Node3D { Name = "Pad" }; pile.AddChild(pad);
-                if (zone.Id.Kind == ZoneKind.Library)
-                {
-                    var pedestal = _deck.Instantiate<Node3D>(); pedestal.Name = "ObsidianPedestal";
-                    pile.AddChild(pedestal); pad.Visible = false;
-                }
+                if (zone.Id.Kind == ZoneKind.Library) pad.Visible = false;
                 foreach (var sign in new[] { -1, 1 })
                 {
                     pad.AddChild(new MeshInstance3D { Mesh = _pad, MaterialOverride = material,
@@ -113,9 +122,10 @@ public partial class TabletopZones3D : Node3D
             if (HideStands)
             {
                 pile.GetNode<Node3D>("Pad").Visible = pile.GetNode<Node3D>("Pocket").Visible = false;
-                if (pile.GetNodeOrNull<Node3D>("ObsidianPedestal") is { } pedestal) pedestal.Visible = false;
+                ShowPedestal(pile, false);
                 support = -.03f;
             }
+            else if (zone.Id.Kind == ZoneKind.Library) ShowPedestal(pile, presentation is not { IsStage: true });
             var stack = pile.GetNode<MeshInstance3D>("Stack"); stack.Visible = zone.Count > 0;
             stack.SetInstanceShaderParameter("layer_count", (float)TabletopPileAppearance.Layers(zone.Count));
             stack.Scale = new Vector3(1, height, 1); stack.Position = new Vector3(0, height / 2 + support, 0);

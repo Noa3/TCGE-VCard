@@ -21,10 +21,8 @@ namespace TCGEngine.Client.Net;
 /// first field that changed shape. Referencing the assembly makes that a build error instead.
 /// </para>
 /// <para>
-/// <b>Reconnect is not implemented and is not pretended.</b> <see cref="State"/> says
-/// <c>Disconnected</c> and the UI shows that; nothing retries behind the caller's back, because a
-/// client that silently re-subscribes to a match it no longer understands the state of is worse
-/// than one that says it is offline.
+/// <b>One object is one connection.</b> <see cref="State"/> says <c>Disconnected</c> when it ends and nothing here retries.
+/// Coming back to a running match is <see cref="MatchReturn"/>, which opens a new one with the seat's token.
 /// </para>
 /// </remarks>
 public sealed class ServerConnection : IDisposable
@@ -41,6 +39,9 @@ public sealed class ServerConnection : IDisposable
     private ClientWebSocket? _socket;
     private System.Net.Http.HttpMessageInvoker? _handshake;
     private CancellationTokenSource? _cts;
+    private KnownCardsReceiver _knownCards = new();
+    private bool _overNetwork;
+    private Timer? _heartbeat;
     private Task? _pump;
 
     /// <summary>Where we are connected, or tried to connect.</summary>
@@ -93,6 +94,15 @@ public sealed class ServerConnection : IDisposable
 
         _cts = CancellationTokenSource.CreateLinkedTokenSource(cancellationToken);
         _socket = new ClientWebSocket();
+        _knownCards = new KnownCardsReceiver(); _overNetwork = !new Uri(address).IsLoopback;
+        if (_overNetwork)
+        {
+            _socket.Options.DangerousDeflateOptions = new WebSocketDeflateOptions();
+#if NET9_0_OR_GREATER
+            // A line that died without a word (a phone that changed its network) is noticed after half a minute at most.
+            _socket.Options.KeepAliveInterval = TimeSpan.FromSeconds(10); _socket.Options.KeepAliveTimeout = TimeSpan.FromSeconds(15);
+#endif
+        }
         // Hello may carry a one-use account proof: a redirect must never choose its recipient.
         _handshake=new System.Net.Http.HttpMessageInvoker(new System.Net.Http.SocketsHttpHandler
         {AllowAutoRedirect=false,UseCookies=false,PooledConnectionLifetime=TimeSpan.Zero});
@@ -153,10 +163,13 @@ public sealed class ServerConnection : IDisposable
                 if (parsed is null)
                     continue;
 
+                parsed = _knownCards.Restore(parsed);
+
                 if (parsed is WelcomeMessage session && ReferenceEquals(socket, _socket) && !token.IsCancellationRequested)
                 {
                     SessionId = session.SessionId;
                     _replayToken = session.ReplayToken;
+                    if (_overNetwork) _heartbeat = new Timer(_ => Beat(), null, HeartbeatMessage.Every, HeartbeatMessage.Every);
                 }
 
                 // Handed to the main thread. Touching a scene tree from a background task is the
@@ -207,9 +220,19 @@ public sealed class ServerConnection : IDisposable
         {
             if (!ReferenceEquals(socket, _socket) || socket.State != WebSocketState.Open)
                 throw new InvalidOperationException("Connection changed before the message could be sent.");
-            await socket.SendAsync(bytes, WebSocketMessageType.Text, true, deadline.Token).ConfigureAwait(false);
+            var flags = WebSocketMessageFlags.EndOfMessage;
+            if (WireTransport.CarriesSecret(message)) flags |= WebSocketMessageFlags.DisableCompression;
+            await socket.SendAsync(bytes.AsMemory(), WebSocketMessageType.Text, flags, deadline.Token).ConfigureAwait(false);
         }
         finally { _sendGate.Release(); }
+    }
+
+    /// <summary>Says that this end is alive. Also worth doing right after the app woke up: on a dead line it brings the error at once.</summary>
+    public async void Beat()
+    {
+        try { if (_overNetwork && IsConnected) await SendAsync(new HeartbeatMessage()).ConfigureAwait(false); }
+        catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or InvalidOperationException or ObjectDisposedException or IOException)
+        { /* The pump reports the end of the connection. */ }
     }
 
     /// <summary>Notify the server through a bounded WebSocket close handshake, never a concession.</summary>
@@ -237,6 +260,7 @@ public sealed class ServerConnection : IDisposable
     public void Dispose()
     {
         _replayToken = null;
+        _heartbeat?.Dispose(); _heartbeat = null;
         _cts?.Cancel();
 
         try

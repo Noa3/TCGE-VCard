@@ -6,7 +6,7 @@
   <PropertyGroup>
     <!--
       Shared target framework of the non-Godot projects. The Godot client overrides it in its own
-      project file (Godot 4.8 ships GodotSharp for net10.0); the server, rules and test libraries stay
+      project file (GodotN 4.9 ships GodotSharp for net10.0); the server, rules and test libraries stay
       on net8.0 and are referenced by the net10.0 application.
     -->
     <TargetFramework>net8.0</TargetFramework>

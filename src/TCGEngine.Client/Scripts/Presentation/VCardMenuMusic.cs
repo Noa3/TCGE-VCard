@@ -7,7 +7,8 @@ namespace TCGEngine.Client.Presentation;
 
 /// <summary>
 /// The song of the VCard edition's menus. It plays through the entry menu, the lobby and the deck workshop, steps back
-/// when a table is shown, which has its own music, and goes on where it was when the player returns.
+/// as soon as a table is being opened, which has its own music, and goes on where it was when the player returns.
+/// The table's music waits until this song is nearly silent (<see cref="Heard"/>): two songs at once are only noise.
 /// </summary>
 public partial class VCardMenuMusic : Node
 {
@@ -19,6 +20,10 @@ public partial class VCardMenuMusic : Node
     private float _part;
     private double _resume;
     private bool _missing;
+    private static VCardMenuMusic? _current;
+
+    /// <summary>How much of the song is still to be heard, 0 to 1; 0 when there is none.</summary>
+    public static float Heard => _current is { } song && IsInstanceValid(song) && song._player.Playing ? song._part : 0;
 
     /// <summary>0 while a table is shown, 1 in the menus; between them while it fades.</summary>
     public float Part => _part;
@@ -26,7 +31,7 @@ public partial class VCardMenuMusic : Node
 
     public override void _Ready()
     {
-        AddChild(_player); ProcessMode = ProcessModeEnum.Always;
+        _current = this; AddChild(_player); ProcessMode = ProcessModeEnum.Always;
         _volume = MatchSoundscape.PartyVolume(ClientPreferences.Load());
         ClientPreferences.Applied += Apply;
     }
@@ -35,9 +40,9 @@ public partial class VCardMenuMusic : Node
 
     public override void _Process(double delta)
     {
-        var wanted = _volume > 0 && !MatchScreen.AnyShown;
-        // A frame that took long (a table being built) must not swallow the fade.
-        _part = Mathf.MoveToward(_part, wanted ? 1 : 0, (float)(Math.Min(delta, .05) / (wanted ? FadeIn : FadeOut)));
+        var wanted = _volume > 0 && !MatchScreen.AnyShown && LoadingCurtain.Current is not { Active: true, LeadsToTable: true };
+        // A frame that took long (a table being built) must not swallow the fade; many slow ones must not draw it out either.
+        _part = Mathf.MoveToward(_part, wanted ? 1 : 0, (float)(Math.Min(delta, .15) / (wanted ? FadeIn : FadeOut)));
         if (_part <= 0 || _volume <= 0)
         {
             if (!_player.Playing) return;
@@ -63,6 +68,7 @@ public partial class VCardMenuMusic : Node
 
     public override void _ExitTree()
     {
+        if (ReferenceEquals(_current, this)) _current = null;
         ClientPreferences.Applied -= Apply;
         _player.Stop(); _player.Stream = null;
     }

@@ -31,5 +31,6 @@ public partial class TableTheme : Resource
         .Order(StringComparer.Ordinal).ToArray();
     public static IReadOnlyList<string> Ids { get; } = Files.Select(file => file[..^5]).ToArray();
     public static string Resolve(string id) => Ids.Contains(id) ? id : DefaultId;
-    public static TableTheme Read(string id) => GD.Load<TableTheme>(Folder + Resolve(id) + ".tres");
+    /// <summary>An edition that plays on a stage of its own carries no table designs: its table wears nothing.</summary>
+    public static TableTheme Read(string id) => Ids.Count == 0 ? new TableTheme() : GD.Load<TableTheme>(Folder + Resolve(id) + ".tres");
 }

@@ -78,7 +78,13 @@ public partial class VCardPartyMusic : Node
     private readonly PartyConductor _conductor = new(Score);
     private readonly Dictionary<PartyCue, AudioStreamOggVorbis> _stings = new();
     private bool _begun, _missing, _moving;
-    private float _volume;
+    private float _volume, _asked;
+    /// <summary>The menus' song has to be this quiet before a table's music begins, how long that takes to rise, and the longest wait.</summary>
+    private const float NearlySilent = .15f;
+    private const double RiseSeconds = 1.4, LongestWait = 4;
+    private bool _waits;
+    private float _entry = 1;
+    private double _waited;
     private double _latency;
     private ulong _last, _latencyAsked;
     private PartyLevel _logged;
@@ -128,6 +134,7 @@ public partial class VCardPartyMusic : Node
         foreach (var deck in _decks) AddChild(deck.Player);
         AddChild(_sting);
         _last = Time.GetTicksUsec();
+        if (VCardMenuMusic.Heard > NearlySilent) { _waits = true; _entry = 0; }
     }
 
     /// <summary>
@@ -156,10 +163,32 @@ public partial class VCardPartyMusic : Node
     internal void SkipSilently(double beats) { if (ActiveCount == 0) _clock.Tick(beats * Score.SecondsPerBeat); }
 
     /// <summary>The music's volume after every setting (0 to 1); at 0 the voices stop at once and the clock runs on.</summary>
-    public void SetVolume(float volume)
+    public void SetVolume(float volume) { _asked = volume; Blend(); }
+
+    /// <summary>How far the music has come in after the menus' song, 0 to 1; 1 from the start when none was playing.</summary>
+    public float Entry => _entry;
+
+    private void Blend()
     {
+        var volume = _asked * _entry * _entry;
         if (volume == _volume) return;
         _volume = volume; Reconcile();
+    }
+
+    /// <summary>Lets the menus' song fade out first and then comes in softly. The clock and the show run on meanwhile, the files are read.</summary>
+    private void Enter(double seconds)
+    {
+        if (_entry >= 1) return;
+        if (_waits)
+        {
+            _waited += seconds;
+            if (_asked > 0) Prepared(_deck, _programme.Song);
+            if (VCardMenuMusic.Heard > NearlySilent && _waited < LongestWait) return;
+            _waits = false; _entry = .05f; Blend();
+            Log(_clock.Mixed / Score.SecondsPerBeat, $"comes in after the menu's song, now at {VCardMenuMusic.Heard:0.00}, {_waited:0.00} s after the table");
+        }
+        if (_asked > 0 && !_deck.Player.Playing) return; // its files are still being read
+        _entry = Math.Min(1, _entry + (float)(Math.Min(seconds, .1) / RiseSeconds)); Blend();
     }
 
     private void Reconcile()
@@ -238,6 +267,7 @@ public partial class VCardPartyMusic : Node
     {
         var now = Time.GetTicksUsec(); var seconds = (now - _last) / 1e6; _last = now;
         if (!_begun) return;
+        Enter(seconds);
         if (_heard.Player.Playing)
         {
             AskLatency(false);

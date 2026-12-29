@@ -658,9 +658,10 @@ public sealed partial class MatchRoom
 
 
 
-            // Consumed only here, on the way in. Burning it on a failed attempt would let anybody
-            // with a guess lock a player out of their own game; keeping it after a successful one
-            // would let a leaked token be replayed for as long as the seat exists.
+            // Consumed only here, on the way in: burning it on a failed attempt would let anybody with a guess lock a player out of
+            // their own game. It opens nothing here any more. Only the return after a lost connection still takes it, until the
+            // player has the next one: the answer that would have told the player about this return can be lost on its way.
+            sitz.SpentToken = rejoinToken;
             sitz.RejoinToken = null;
             // Only the proven seat that held the host role may rebind its administrative identity.
             // A display name or the numeric first seat is not authority to become host.
@@ -747,7 +748,7 @@ public sealed partial class MatchRoom
 
             sitz.HeldForDisconnect = false;
             sitz.DisconnectedAt = null;
-            sitz.RejoinToken = null;
+            sitz.RejoinToken = sitz.SpentToken = null;
             if (_heldHostSeat == sitz.Index) _heldHostSeat = null;
             sitz.DisplayName = string.Empty;
             sitz.ClearGameChoices();
@@ -2480,7 +2481,7 @@ public sealed partial class MatchRoom
                 seat.Connected = false;
                 seat.HeldForDisconnect = false;
                 seat.DisconnectedAt = null;
-                seat.RejoinToken = null;
+                seat.RejoinToken = seat.SpentToken = null;
             }
 
             foreach (var seat in _seats.Where(s => s.IsBot))

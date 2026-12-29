@@ -23,7 +23,7 @@ namespace TCGEngine.Client;
 /// <c>--vcard-skip</c> as well each of them is ended by a click that does nothing else.
 /// </para>
 /// <para>
-/// Usage: <c>--vcard-lesson-check [--vcard-lesson=1|2|3] [--motion [--vcard-skip]] [--vcard-keyboard] [--vcard-interrupt] [--vcard-language=en] [--vcard-shots=&lt;dir&gt;]</c>. Questions the cards
+/// Usage: <c>--vcard-lesson-check [--vcard-lesson=1|2|3] [--motion [--vcard-skip]] [--vcard-keyboard] [--vcard-interrupt] [--vcard-voice --lesson-voice] [--vcard-language=en] [--vcard-shots=&lt;dir&gt;]</c>. Questions the cards
 /// ask (a coin's target, a discard, a spot to Burn) are answered on the table by clicks and the main button. No server, no network.
 /// </para>
 /// </remarks>
@@ -59,10 +59,11 @@ public partial class VCardLessonCheck : Node
             AddChild(_lesson);
             await WatchShows();
             await Frames(30);
-            if (arguments.Contains("--vcard-interrupt")) await Interrupt();
+            if (arguments.Contains("--vcard-voice")) await ReadAloud();
+            else if (arguments.Contains("--vcard-interrupt")) await Interrupt();
             else await PlayThrough();
             if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");
-            GD.Print($"VCARD_LESSON: PASS {_assertions} assertions; {(arguments.Contains("--vcard-interrupt") ? "language change, skip, free play, restart and leave" : "the lesson played to its last step")} by pointer input through the veil, on the real rules and the real table; no server");
+            GD.Print($"VCARD_LESSON: PASS {_assertions} assertions; {(arguments.Contains("--vcard-voice") ? "read aloud, switched off and on, repeated" : arguments.Contains("--vcard-interrupt") ? "language change, skip, free play, restart and leave" : "the lesson played to its last step")} by pointer input through the veil, on the real rules and the real table; no server");
             GetTree().Quit(0);
         }
         catch (Exception error)

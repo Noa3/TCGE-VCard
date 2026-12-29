@@ -12,23 +12,23 @@ internal static class DeckMatchup
     /// <param name="otherPicture">The same for the opponent's choice.</param>
     /// <returns>The row, and what to call after an entry was selected in code: that raises no signal.</returns>
     public static (Control View, Action Refresh) Build(string ownTitle, OptionButton own, Func<int, string> ownPicture,
-        string otherTitle, OptionButton other, Func<int, string> otherPicture)
+        string otherTitle, OptionButton other, Func<int, string> otherPicture, float pictureHeight = 176)
     {
         var row = FrontendStyle.Row(14);
-        var (left, refreshLeft) = Side(ownTitle, own, ownPicture); row.AddChild(left);
+        var (left, refreshLeft) = Side(ownTitle, own, ownPicture, pictureHeight); row.AddChild(left);
         var versus = FrontendStyle.Text("VS", 30, FrontendStyle.Brass); FrontendStyle.Inscribe(versus, 700);
         versus.AutoTranslateMode = Node.AutoTranslateModeEnum.Disabled;
         versus.SizeFlagsVertical = Control.SizeFlags.ShrinkCenter;
         row.AddChild(versus);
-        var (right, refreshRight) = Side(otherTitle, other, otherPicture); row.AddChild(right);
+        var (right, refreshRight) = Side(otherTitle, other, otherPicture, pictureHeight); row.AddChild(right);
         return (row, () => { refreshLeft(); refreshRight(); });
     }
 
-    private static (Control, Action) Side(string title, OptionButton choice, Func<int, string> pictureOf)
+    private static (Control, Action) Side(string title, OptionButton choice, Func<int, string> pictureOf, float pictureHeight)
     {
         var column = FrontendStyle.Column(8); column.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         column.SizeFlagsStretchRatio = 1;
-        var frame = new Control { CustomMinimumSize = new Vector2(0, 176), ClipContents = true, MouseFilter = Control.MouseFilterEnum.Pass,
+        var frame = new Control { CustomMinimumSize = new Vector2(0, pictureHeight), ClipContents = true, MouseFilter = Control.MouseFilterEnum.Pass,
             MouseDefaultCursorShape = Control.CursorShape.PointingHand };
         column.AddChild(frame);
         var picture = FrontendStyle.Picture(pictureOf(Math.Max(0, choice.Selected)));

@@ -41,6 +41,11 @@ void fragment() {
     ALBEDO = mix(base, base * (0.4 + tint * 1.6), body_tint);
     ROUGHNESS = 0.9;
     float rim = pow(1.0 - clamp(dot(normalize(NORMAL), normalize(VIEW)), 0.0, 1.0), 3.0);
+    // A big face that glows softly (a sunshade, a cloud) keeps its form: lit from above and one side, darker where it turns
+    // away. Seen from the player's camera it was one flat patch of colour. Only a lamp or a neon tube shines evenly.
+    vec3 lamp = (VIEW_MATRIX * vec4(normalize(vec3(-0.55, 0.60, 0.40)), 0.0)).xyz;
+    float form = 0.07 + 0.60 * pow(clamp(dot(normalize(NORMAL), lamp) * 0.5 + 0.5, 0.0, 1.0), 4.0);
+    form = mix(form, 1.0, smoothstep(0.45, 0.8, glow));
     float pulse = 0.85 + 0.15 * sin(TIME * motion * 1.7 + COLOR.g * 11.0);
-    EMISSION = (light * glow * glow_energy * pulse + tint * (0.04 + 0.9 * rim) * (0.35 + 0.65 * body.r)) * world_level() * world_to_a.a;
+    EMISSION = (light * glow * glow_energy * form * pulse + tint * (0.04 + 0.9 * rim) * (0.35 + 0.65 * body.r)) * world_level() * world_to_a.a;
 }

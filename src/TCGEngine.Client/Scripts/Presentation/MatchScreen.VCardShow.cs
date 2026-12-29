@@ -43,7 +43,8 @@ public partial class MatchScreen
         AddChild(_show); MoveChild(_show, _turnSplash.GetIndex() + 1);
         _show.Connect(new VCardShowLayer.Table(_camera, _world,
             id => _cards.TryGetValue(id, out var actor) && IsInstanceValid(actor) && !actor.IsQueuedForDeletion() && actor.IsInsideTree() ? actor : null,
-            point => _camera.UnprojectPosition(point) + GetNode<Control>("Arena").Position, LandEntrance, MeetInCombat));
+            point => _camera.UnprojectPosition(point) + GetNode<Control>("Arena").Position, LandEntrance, MeetInCombat,
+            _ => { if (IsInsideTree()) _audio.PlayNow(new(MatchSoundKind.Attack)); }));
         _show.Finished += AfterEntrances;
         return _show;
     }
@@ -59,7 +60,13 @@ public partial class MatchScreen
 
     private void QueueMoments(PlayerView? previous, PlayerView view, bool reconnected)
     {
-        if (!VCardShowEnabled || previous is not null && reconnected) { _show?.Finish(); return; }
+        if (!VCardShowEnabled || previous is not null && reconnected)
+        {
+            _show?.Finish();
+            // Without the picture of a combat its blow is heard with the view.
+            if (!reconnected && VCardMoments.Duel(previous, view) is not null) _audio.PlayNow(new(MatchSoundKind.Block));
+            return;
+        }
         var duel = VCardMoments.Duel(previous, view);
         var entrances = VCardMoments.Entrances(previous, view).Where(entrance => _cards.ContainsKey(entrance.Card)).ToArray();
         if (duel is null && entrances.Length == 0) return;
@@ -95,6 +102,7 @@ public partial class MatchScreen
     {
         if (!IsInsideTree()) return;
         _audio.PlayNow(new(MatchSoundKind.Block));
+        ReleaseParty();
         if (_world.VCardStage is not { } stage) return;
         if (duel.Winner >= 0) stage.Cheer(true);
         if (duel.Winner <= 0) stage.Cheer(false);

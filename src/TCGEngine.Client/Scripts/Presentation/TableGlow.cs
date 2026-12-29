@@ -93,7 +93,9 @@ public partial class TableGlow : Control
     public static void DrawLoop(CanvasItem canvas, Vector2[] loop, GlowState state, float pulse, float weight = 1)
     {
         if (state == GlowState.None) return;
-        if (state != GlowState.Actionable) weight = 1;
+        // A target is an answer to an open question: it glows as strongly as a lit zone.
+        if (state == GlowState.Target) weight = Math.Max(weight, 1.7f);
+        else if (state != GlowState.Actionable) weight = 1;
         var color = ColorOf(state);
         // Hover brackets are deliberately distinct from actionability. A target gets the
         // same shape plus its warm halo, so it is identifiable without colour alone.

@@ -45,6 +45,52 @@ public partial class CardActor3D : Node3D
     public bool IsRevealed => _face.Revealed;
     public Vector2 Footprint => new(_body.Size.X, _body.Size.Z);
     public CardView? PresentedCard => _lastCard;
+
+    /// <summary>
+    /// A face-down card its owner may read: the table shows its back, a small sign on the back says so, and the reading
+    /// view opens it. Null for any card the viewer may not read, and everywhere the table does not ask for it.
+    /// </summary>
+    public CardView? OwnerReadable => AllowOwnerRead && !_lastRevealed && _ownerCandidate is { Name.Length: > 0 } ? _ownerCandidate : null;
+    private CardView? _ownerCandidate;
+    private bool _allowOwnerRead;
+    private MeshInstance3D? _ownerSign;
+    public bool AllowOwnerRead { get => _allowOwnerRead; set { if (_allowOwnerRead == value) return; _allowOwnerRead = value; RefreshOwnerSign(); } }
+
+    private Label3D? _counterBadge;
+
+    /// <summary>On a duel table a card that carries counters shows their number on its face, a small gold figure with a dark edge.</summary>
+    private void RefreshCounterBadge()
+    {
+        var total = AllowOwnerRead && _lastRevealed && _lastCard is { Counters.Count: > 0 } card ? card.Counters.Sum(counter => counter.Amount) : 0;
+        if (total <= 0 || _pose is null) { if (_counterBadge is not null) _counterBadge.Visible = false; return; }
+        if (_counterBadge is null)
+        {
+            _counterBadge = new Label3D { Name = "CounterBadge", FontSize = 64, PixelSize = .0034f, OutlineSize = 22, Modulate = new Color(1f, .86f, .42f), OutlineModulate = new Color(.06f, .04f, .03f),
+                NoDepthTest = false, RotationDegrees = new Vector3(-90, 0, 0), HorizontalAlignment = HorizontalAlignment.Center, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+            _counterBadge.Position = new Vector3(Footprint.X * .30f, FaceGeometry.Position.Y + .03f, Footprint.Y * .34f);
+            _pose.AddChild(_counterBadge);
+        }
+        _counterBadge.Text = "×" + total.ToString(System.Globalization.CultureInfo.InvariantCulture);
+        _counterBadge.Visible = true;
+    }
+
+    private void RefreshOwnerSign()
+    {
+        RefreshCounterBadge();
+        var wanted = OwnerReadable is not null && _pose is not null;
+        if (!wanted) { if (_ownerSign is not null) _ownerSign.Visible = false; return; }
+        if (_ownerSign is null)
+        {
+            var radius = Math.Max(.05f, Footprint.X * .075f);
+            var gold = new StandardMaterial3D { AlbedoColor = new Color(.93f, .76f, .27f), EmissionEnabled = true, Emission = new Color(.8f, .58f, .12f), EmissionEnergyMultiplier = .7f, Roughness = .35f };
+            var dark = new StandardMaterial3D { AlbedoColor = new Color(.08f, .06f, .05f), Roughness = .6f };
+            _ownerSign = new MeshInstance3D { Name = "OwnerReadSign", Mesh = new CylinderMesh { TopRadius = radius, BottomRadius = radius, Height = .008f, RadialSegments = 28, Rings = 1 }, MaterialOverride = gold, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
+            _ownerSign.AddChild(new MeshInstance3D { Mesh = new CylinderMesh { TopRadius = radius * .42f, BottomRadius = radius * .42f, Height = .009f, RadialSegments = 20, Rings = 1 }, MaterialOverride = dark, Position = new Vector3(0, .002f, 0), CastShadow = GeometryInstance3D.ShadowCastingSetting.Off });
+            _ownerSign.Position = new Vector3(Footprint.X / 2 - radius * 1.7f, FaceGeometry.Position.Y + .012f, -Footprint.Y / 2 + radius * 1.7f);
+            _pose.AddChild(_ownerSign);
+        }
+        _ownerSign.Visible = true;
+    }
     private const float HitSurfaceHeight = .08f;
     internal Vector3 LandingCenter => GetParent<Node3D>().ToGlobal(_destination + Vector3.Up * HitSurfaceHeight);
     public Vector3 VisibleFaceCenter => _pose.ToGlobal(new Vector3(0, HitSurfaceHeight, 0));
@@ -95,6 +141,8 @@ public partial class CardActor3D : Node3D
         var sameAppearance = _lastRevealed == revealed && CardAppearance.Same(_lastCard, visibleCard);
         // Geometry/controller metadata must stay current even when no face pixels changed.
         _lastCard = visibleCard; _lastRevealed = revealed;
+        _ownerCandidate = reference.Revealed ? null : card;
+        RefreshOwnerSign();
         BindFaceTexture();
         if (sameAppearance)
         {

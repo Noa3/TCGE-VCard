@@ -97,8 +97,6 @@ public partial class MatchScreen
         // The opponent's panel starts at the upper edge (no header stands there), clear of the World platform below it.
         var panel = GetNode<Control>("Opponent");
         if (_tableMode && panel.OffsetTop > StagePanelTop) { panel.OffsetBottom -= panel.OffsetTop - StagePanelTop; panel.OffsetTop = StagePanelTop; }
-        var arena = GetNode<Control>("Arena");
-        arena.OffsetBottom = 0; arena.OffsetRight = 0;
         GetNode<Control>("BoardInput").OffsetBottom = -(230 - VCardHandDrop); // spots reach down between the resting cards
         _camera.Position = VCardEye;
         _camera.LookAt(VCardAim, Vector3.Up);

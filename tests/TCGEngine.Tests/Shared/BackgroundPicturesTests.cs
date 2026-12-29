@@ -34,7 +34,7 @@ public sealed class BackgroundPicturesTests : IDisposable
         Pause = TimeSpan.FromMilliseconds(1), MatchPause = TimeSpan.FromMilliseconds(1), Poll = TimeSpan.FromMilliseconds(5),
     };
 
-    private CardImageStore Store() { var s = new CardImageStore(_root, "vcard"); s.Load(); return s; }
+    private CardImageStore Store() { var s = new CardImageStore(_root, "demo"); s.Load(); return s; }
 
     private static async Task Until(Func<bool> done, int seconds = 10)
     {
@@ -80,7 +80,7 @@ public sealed class BackgroundPicturesTests : IDisposable
         runner.Start();
         await Until(() => runner.Status.Have >= 3);
         runner.Dispose();
-        Assert.Empty(Directory.EnumerateFiles(Path.Combine(_root, "vcard"), "*.partial"));
+        Assert.Empty(Directory.EnumerateFiles(Path.Combine(_root, "demo"), "*.partial"));
         var stored = Store().Count;
         Assert.InRange(stored, 3, 8);
         var second = new Provider(_ => Fetch());
@@ -130,6 +130,47 @@ public sealed class BackgroundPicturesTests : IDisposable
         now += TimeSpan.FromMinutes(6);
         await Until(() => runner.Status.Have == 5);
     }
+
+    [Fact]
+    public void The_first_wait_is_short_and_every_further_one_twice_as_long_up_to_the_limit()
+    {
+        var now = DateTime.UtcNow;
+        var backoff = new PictureBackoff(2, TimeSpan.FromSeconds(60), () => now, TimeSpan.FromSeconds(15));
+        foreach (var seconds in new[] { 15, 30, 60, 60 })
+        {
+            Assert.False(backoff.Failed()); Assert.True(backoff.Failed());
+            now += TimeSpan.FromSeconds(seconds - 1); Assert.True(backoff.Waiting);
+            now += TimeSpan.FromSeconds(1); Assert.False(backoff.Waiting);
+        }
+        backoff.Succeeded(); backoff.Failed(); backoff.Failed();
+        now += TimeSpan.FromSeconds(15); Assert.False(backoff.Waiting);
+    }
+
+    [Fact]
+    public async Task Asked_to_it_goes_on_at_once_instead_of_waiting_for_the_retry_time()
+    {
+        var now = DateTime.UtcNow;
+        var offline = true;
+        var provider = new Provider(_ => offline ? throw new HttpRequestException("down") : Fetch());
+        var options = new BackgroundPictureOptions { Pause = TimeSpan.FromMilliseconds(1), Poll = TimeSpan.FromMilliseconds(5), Now = () => now };
+        using var runner = new BackgroundPictureRunner(Store(), provider, Enumerable.Range(1, 5).Select(Key).ToArray(), options);
+        runner.Start();
+        await Until(() => runner.Status.Phase == BackgroundPicturesPhase.NoConnection);
+        offline = false;
+        await Task.Delay(100);
+        Assert.Equal(0, runner.Status.Have); // the clock stands still: only the request below ends the wait
+        runner.RetryNow();
+        await Until(() => runner.Status.Have == 5);
+    }
+
+    [Theory]
+    [InlineData(BackgroundPicturesPhase.Working, "pictures.bar")]
+    [InlineData(BackgroundPicturesPhase.WaitingForWifi, "pictures.bar.wifi")]
+    [InlineData(BackgroundPicturesPhase.NoConnection, "pictures.bar.offline")]
+    [InlineData(BackgroundPicturesPhase.DiskFull, "pictures.bar.disk")]
+    [InlineData(BackgroundPicturesPhase.Off, "pictures.bar.off")]
+    public void The_menus_line_says_why_nothing_moves(BackgroundPicturesPhase phase, string key) =>
+        Assert.Equal(key, new BackgroundPicturesStatus(phase, 182, 990, 0).BarKey);
 
     [Fact]
     public async Task Metered_network_waits_unless_mobile_data_is_allowed()

@@ -72,6 +72,7 @@ public partial class MatchScreen
     partial void ApplyOwnDuelZones(PlayerView view);
     partial void ApplyOwnDuelEvents(PlayerView? previous, PlayerView view, PublicPresentationDelta changes);
     partial void DressOwnDuelCard(CardActor3D actor, DuelFieldSlot slot);
+    partial void TurnOwnDuelCard(CardRefView reference, CardView? known, DuelFieldSlot slot, ref bool sideways);
     partial void StyleOwnDuelCaption(DuelFieldSlot slot, Label label);
     partial void PlaceOwnPileCaption(TabletopZone pile, Button button, Control area);
     partial void PlaceOwnDuelCaption(DuelFieldSlot slot, Label label, Control area);
@@ -203,8 +204,11 @@ public partial class MatchScreen
                 _known.TryGetValue(reference.Id, out var card); ShowStageCard(actor, reference, card);
                 if (OwnDuelTable) DressOwnDuelCard(actor, slot);
                 actor.Scale = Vector3.One * slot.CardScale;
+                // A card the rules lay sideways (a duel's Defense Position) turns like a tapped one; ReducedMotion turns it at once.
+                var sideways = reference.IsTapped;
+                _known.TryGetValue(reference.Id, out var seen); TurnOwnDuelCard(reference, seen, slot, ref sideways);
                 actor.MoveTo(new Vector3(place.X, height, place.Y),
-                    slot.Yaw + (reference.IsTapped ? -Mathf.Pi / 2 : 0), first || _world.ReducedMotion);
+                    slot.Yaw + (sideways ? -Mathf.Pi / 2 : 0), first || _world.ReducedMotion);
                 actor.SetHighlight(actionable.Contains(reference.Id), false, false);
             }
         }

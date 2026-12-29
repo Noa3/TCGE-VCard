@@ -73,7 +73,7 @@ Snap、Lock、Passive 和 Echo：串联卡牌效果，一步逆转战局。
 
 ## 构建与测试
 
-需要 .NET 10 SDK 和 .NET 8 运行时（各个库的目标框架为 `net8.0`）。游戏本体用 .NET 版 Godot 4.8 打开：导入 `src/TCGEngine.Client/project.godot`，然后构建并运行。
+需要 .NET 10 SDK 和 .NET 8 运行时（各个库的目标框架为 `net8.0`）。游戏本体用 .NET 版 [GodotN 4.9](https://github.com/Noa3/Godot-Noa) 打开：导入 `src/TCGEngine.Client/project.godot`，然后构建并运行。
 
 ```bash
 dotnet build TCGE-VCard.slnx

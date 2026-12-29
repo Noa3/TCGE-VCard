@@ -51,6 +51,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
     private bool _boardPreview;
     private Vector2? _pointer;
     private ulong _routedEscapeEvent;
+    private CardInstanceId? _quietHover;
     private Vector2 Pointer => _pointer ?? GetLocalMousePosition();
     private int _page;
     private double _remaining = -1;
@@ -158,7 +159,6 @@ public partial class MatchScreen : Control, ICardArtworkContext
         var damagePositions = _cards.Where(c => c.Value.IsRevealed && previousDisclosed is not null && previousDisclosed.Contains(c.Key)).ToDictionary(c=>c.Key,c=>c.Value.ToGlobal(c.Value.CombatPose.Origin));
         // Submitted choices are not unanswered intent: a refreshed offer must not re-arm them.
         var retainedOptions = ActionSelection.OpeningDecisionOptions(previous, view, _sending ? Array.Empty<string>() : _selectedOptions);
-        NotifyOwnTurn(previous, view, _preferences);
         var manaFocus = CaptureManaAllocationSnapshotFocus();
         var keepPileSubmission = ApplyBlockerPileView(previous, view);
         // A new packet is not an acknowledgement while it still asks exactly the same question.
@@ -226,7 +226,6 @@ public partial class MatchScreen : Control, ICardArtworkContext
         _tabletopZones.ApplyPileEvents(changes);
         RefreshSpiritFigures();
         _combatMotion.Apply(changes, _cards, _presentation, CombatEndpoint);
-        _audio.Apply(view, changes, _presentation);
         _soundscape.SetActive(view.Outcome is null);
         ApplyVCardParty(previous, view, baselinePending);
         _damage.Apply(view, changes.IsBaseline, damagePositions, _presentation);
@@ -240,8 +239,11 @@ public partial class MatchScreen : Control, ICardArtworkContext
         CueTableLens(previous is null, changes);
         ReadStageLandings(previous, view, changes.IsBaseline);
         QueueVCardShow(previous, view, baselinePending);
+        ReadArrivals(changes);
         ApplyCardTravel(previous, view, changes.IsBaseline);
+        PlayCardSounds(view, changes);
         LandUncarriedCards();
+        NotifyOwnTurn(previous, view, _preferences);
         ApplyOwnDuelEvents(previous, view, changes);
         PublicPresentationApplied?.Invoke(previous, view, changes);
     }
@@ -1059,7 +1061,13 @@ public partial class MatchScreen : Control, ICardArtworkContext
             Cancel(); GetViewport().SetInputAsHandled(); return;
         }
         if (@event is not InputEventMouseButton { Pressed: true, ButtonIndex: MouseButton.Left }) return;
-        if (PickBoard() is { } id) ChooseCard(id);
+        if (PickBoard() is { } id)
+        {
+            // A click that plays or attacks closes the reading panel and keeps it closed until the pointer is over another card:
+            // it would otherwise lie over half the field the player is acting on.
+            if (OwnDuelTable) { _quietHover = id; if (_boardPreview && !PreviewPinned) Preview(null); }
+            ChooseCard(id);
+        }
         // A status question is answered on a board spot, which may be empty.
         else if (!ChooseStageChoiceSpotAtPointer() && !ChooseVCardSpotAtPointer()) DismissTableRing();
     }
@@ -1172,6 +1180,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         // An open shelf is what the player reads now; a peek at the table behind it would lie on top of its faces. A hand card
         // carried over the table stays the card being read: the cards under it would take its place and, on a phone, keep it.
         var hover = PreviewPinned ? _hovered : _seatPanDragging || _hand.HasActiveGesture || CardShelf is { Folded: false } ? null : PickBoard();
+        if (hover.HasValue && _quietHover.HasValue && hover != _quietHover) _quietHover = null;
         if (hover != _hovered)
         {
             if (_hovered is { } old && _cards.TryGetValue(old, out var previous)) previous.SetHovered(false);
@@ -1179,7 +1188,9 @@ public partial class MatchScreen : Control, ICardArtworkContext
             if (hover.HasValue && _cards.TryGetValue(hover.Value, out var current))
             {
                 current.SetHovered(!_world.ReducedMotion);
-                if (current.IsRevealed) Preview(current.PresentedCard);
+                if (hover == _quietHover) { }
+                else if (current.IsRevealed) Preview(current.PresentedCard);
+                else if (current.OwnerReadable is { } ownCard) Preview(ownCard);
                 else if (!PreviewInspection(current.CardId) && !PreviewOwnFaceDown(current.CardId)) Preview(null);
                 _boardPreview = _previewPanel.Visible;
                 _previewPin.Visible = _boardPreview && !TouchReading;

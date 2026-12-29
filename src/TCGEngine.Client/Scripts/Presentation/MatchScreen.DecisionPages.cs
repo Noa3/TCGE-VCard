@@ -158,12 +158,20 @@ public partial class MatchScreen
         if (text.Length > 0) _primary.Text = UiLocalization.Text(decision is null ? "match.decision.confirm" : DecisionPrimaryKey(decision));
     }
 
-    private bool OneClickAnswer(DecisionView decision) => _tableMode && ActionSelection.AnswersAtOnce(decision);
+    private bool OneClickAnswer(DecisionView decision) => _tableMode && (ActionSelection.AnswersAtOnce(decision) || ZoneAnswer(decision) || TargetAnswer(decision));
+
+    /// <summary>A question whose every option is a zone of a duel table: one click on a lit zone is the whole answer.</summary>
+    private bool ZoneAnswer(DecisionView decision) =>
+        false;
+
+    /// <summary>One target to choose among cards on the duel table (an attack target): the click on the card is the whole answer.</summary>
+    private bool TargetAnswer(DecisionView decision) =>
+        false;
 
     /// <summary>What the main button says to a question: a game's own words, the hint of a one-click question, or "confirm".</summary>
     private string DecisionPrimaryKey(DecisionView decision) =>
         VCardDecisionPrimaryKey(decision) ??
-        (OneClickAnswer(decision) && _selectedOptions.Count == 0 ? "match.decision.yes_no" : "match.decision.confirm");
+        (OneClickAnswer(decision) && _selectedOptions.Count == 0 ? (ZoneAnswer(decision) ? "match.decision.zone" : TargetAnswer(decision) ? "match.decision.target" : "match.decision.yes_no") : "match.decision.confirm");
 
     private string DecisionProgressText(DecisionView decision)
     {

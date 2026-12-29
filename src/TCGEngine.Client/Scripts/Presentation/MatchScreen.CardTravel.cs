@@ -52,12 +52,14 @@ public partial class MatchScreen
             // On the stack list and in a pile the card becomes a row or the top of the pile: it dissolves into it.
             var dissolve = to.Place is TravelPlace.Stack or TravelPlace.Library || to.Place == TravelPlace.Hand && to.Zone.Owner != view.Viewer;
             Hold(to, true);
+            if (to.Place == TravelPlace.Board && to.Card is { } sounding && _arrivals.Contains(sounding)) _soundsInFlight.Add(sounding);
             if (to.Card is { } carried && _stageLandings.ContainsKey(carried)) _landingsInFlight.Add(carried);
             _flights.Launch(new CardFlightLayer.Flight(card, travel.FaceUpAtStart, travel.FaceUpAtEnd, seen,
                 () => PlaceRect(origin), () => PlaceRect(to),
                 delay, _presentation == MatchPresentationProfile.Speed ? .26f : .36f, dissolve, () =>
                 {
                     Hold(to, false);
+                    if (to.Card is { } touching) SoundLanding(touching);
                     if (to.Card is { } landed) LandOnStage(landed); // MatchScreen.VCardFloor: the ring starts as it touches the table
                 }));
         }

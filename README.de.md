@@ -73,7 +73,7 @@ Partien, Lektionen, Deckwerkstatt und Wiederholungen: aussuchen und losspielen.
 
 ## Bauen und testen
 
-Benötigt das .NET 10 SDK und die .NET 8 Runtime (die Bibliotheken zielen auf `net8.0`). Das Spiel selbst öffnest du in Godot 4.8 mit .NET: `src/TCGEngine.Client/project.godot` importieren, bauen und starten.
+Benötigt das .NET 10 SDK und die .NET 8 Runtime (die Bibliotheken zielen auf `net8.0`). Das Spiel selbst öffnest du in [GodotN 4.9](https://github.com/Noa3/Godot-Noa) mit .NET: `src/TCGEngine.Client/project.godot` importieren, bauen und starten.
 
 ```bash
 dotnet build TCGE-VCard.slnx

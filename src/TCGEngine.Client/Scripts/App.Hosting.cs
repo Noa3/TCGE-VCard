@@ -72,6 +72,9 @@ public partial class App
         };
     }
 
+    /// <summary>An edition with a separate rules program may host its rooms on it; it sets <paramref name="handled"/> when it did.</summary>
+    partial void HostOnRulesProgram(bool allowNetwork, ref bool handled);
+
     private void ShowHostChoices()
     {
         if (_hostStarting) return;
@@ -111,6 +114,9 @@ public partial class App
             var botStrength = strength.Selected;
             if (botStrength < 0 || botStrength >= HostedBotStrengths.Length) return;
             var allowNetwork = network.ButtonPressed;
+            var onProgram = false;
+            HostOnRulesProgram(allowNetwork, ref onProgram);
+            if (onProgram) { Close(); return; }
             var options = HostOptions(allowNetwork) with { BotDifficulty = HostedBotStrengths[botStrength] };
             (QuickStartMemory.Load() with { BotStrength = HostedBotStrengths[botStrength] }).Save();
             _hostStarting = true;
@@ -168,13 +174,17 @@ public partial class App
         close.CustomMinimumSize = new Vector2(0, 46);
         close.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         actions.AddChild(close);
-        void Close()
-        {
-            if (ReferenceEquals(_hostAddressWindow, window)) _hostAddressWindow = null;
-            window.Hide(); window.QueueFree();
-        }
         close.Pressed += Close; window.CloseRequested += Close;
         window.PopupCentered(new Vector2I(660, 400));
         if (copy.Disabled) close.GrabFocus(); else choice.GrabFocus();
+        void Close() { if (ReferenceEquals(_hostAddressWindow, window)) CloseHostAddress(); }
+    }
+
+    /// <summary>Puts the address window away; it is exclusive, so a match that starts behind it could not be played.</summary>
+    private void CloseHostAddress()
+    {
+        if (_hostAddressWindow is not { } window) return;
+        _hostAddressWindow = null;
+        if (IsInstanceValid(window)) { window.Hide(); window.QueueFree(); }
     }
 }

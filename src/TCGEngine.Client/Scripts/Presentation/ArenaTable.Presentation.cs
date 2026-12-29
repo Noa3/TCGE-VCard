@@ -35,7 +35,7 @@ public partial class ArenaTable
         bool duel = _confluencePresentation && !_sharedPresentation;
         if (_stoneLightState == (duel, Quality)) return;
         _stoneLightState = (duel, Quality);
-        GetNode<Node3D>("CourtStoneLips").Visible = duel;
+        if (_stone) GetNode<Node3D>("CourtStoneLips").Visible = duel;
         // Sky is a reflection source only. Do not wash the slate with a second ambient light.
         _environment.ReflectedLightSource = duel && Quality > 0 ? Godot.Environment.ReflectionSource.Sky : Godot.Environment.ReflectionSource.Bg;
         _environment.SsrEnabled = ForwardPlus && duel && Quality == 2;
@@ -46,11 +46,12 @@ public partial class ArenaTable
         key.ShadowNormalBias = duel ? .40f : original.Normal;
         key.ShadowBias = duel ? .032f : original.Bias;
         key.LightAngularDistance = duel && Quality == 2 ? .42f : original.Angle;
-        _water.SetShaderParameter("courtyard_water",duel);
+        if (_stone) _water.SetShaderParameter("courtyard_water",duel);
     }
 
     private void UpdateNaturePresentation()
     {
+        if (!_stone) return;
         UpdateCouncilVisibility();
         Modules?.SetNatureTrim(Quality, _confluencePresentation);
         GetNode<SharedRuinGarden>("SharedRuinGarden").SetPresentation(Quality, _confluencePresentation, ReducedMotion);
@@ -67,15 +68,20 @@ public partial class ArenaTable
     {
         _confluencePresentation = false;
         _sharedPresentation = shared;
-        SetLivingVisibility();
-        if ((!_confluencePresentation || shared) && _moorViewer.HasValue) ResetMoorBanks();
-        _surface.SetShaderParameter("field_stone_enabled", _confluencePresentation && shared);
-        _surface.SetShaderParameter("honed_duel_court", _confluencePresentation && !shared);
-        UpdateNaturePresentation();
+        if (shared || !(profile.IsStage && !_vcardStageMissing || profile.IsDuel)) EnsureStone();
+        if (_stone)
+        {
+            SetLivingVisibility();
+            if ((!_confluencePresentation || shared) && _moorViewer.HasValue) ResetMoorBanks();
+            _surface.SetShaderParameter("field_stone_enabled", _confluencePresentation && shared);
+            _surface.SetShaderParameter("honed_duel_court", _confluencePresentation && !shared);
+            UpdateNaturePresentation();
+        }
         _duelVisible = profile.IsDuel && !shared;
         var own = false; ShowOwnDuelTable(_duelVisible, ref own); OwnDuelTable = own;
         var arena = _duelVisible && !own;
-        GetNode<DuelCornerModules>("DuelCorners").Configure(profile, arena);
+        if (arena) EnsureStone(); // the plain duel arena stands between the stone corners
+        if (_stone) GetNode<DuelCornerModules>("DuelCorners").Configure(profile, arena);
         if (arena)
         {
             if (_duelStage is null) { _duelStage = new DuelArena3D { Name = "DuelStage" }; AddChild(_duelStage); }
@@ -99,12 +105,16 @@ public partial class ArenaTable
                 GD.PushError($"{error.Message} {error.FileName} - the match goes on without the stage.");
                 _vcardStageMissing = true; _vcardVisible = false;
                 RemoveChild(_vcardStage); _vcardStage.QueueFree(); _vcardStage = null;
+                EnsureStone();
             }
         }
         if (_vcardStage is not null) _vcardStage.Visible = _vcardVisible;
         var ownStage = _duelVisible || _vcardVisible;
-        foreach (var name in new[] { "Base", "Surface", "Dressing" }) GetNode<Node3D>(name).Visible = !shared && !ownStage;
-        GetNode<Node3D>("StoneSurround").Visible = !ownStage;
+        if (_stone)
+        {
+            foreach (var name in new[] { "Base", "Surface", "Dressing" }) GetNode<Node3D>(name).Visible = !shared && !ownStage;
+            GetNode<Node3D>("StoneSurround").Visible = !ownStage;
+        }
         var sanctumDuel = _confluencePresentation && !shared;
         _environment.AmbientLightEnergy = _vcardVisible ? .34f : _duelVisible ? .38f : sanctumDuel ? .52f : .65f;
         _environment.BackgroundColor = new Color(_vcardVisible ? "040c16" : _duelVisible ? "0c1120" : "070b11");

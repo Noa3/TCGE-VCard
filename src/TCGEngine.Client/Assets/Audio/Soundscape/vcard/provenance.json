@@ -1,5 +1,5 @@
 {
-  "provenance": "The songs, the card being laid down and the build-up before a combat were generated on the author's computer. No recording, melody, name or voice of a real artist was given to a model. The other sounds are made of the recordings listed under recordings, which their authors have dedicated to the public domain.",
+  "provenance": "The songs, the card sounds and the build-up before a combat were generated on the author's computer. No recording, melody, name or voice of a real artist was given to a model. The people who cheer, groan and clap and the ice in a combat are the recordings listed under recordings, which their authors have dedicated to the public domain.",
   "songs_model": {
     "name": "ACE Music v1 Flash",
     "by": "TimeDomain, Inc.",
@@ -13,78 +13,6 @@
     "licence": "Apache-2.0"
   },
   "recordings": [
-    {
-      "file": "draw.wav",
-      "title": "Card draw (Cardsounds.zip: draw.wav)",
-      "author": "HaelDB",
-      "source": "https://opengameart.org/content/card-game-sounds",
-      "licence": "CC0-1.0",
-      "sha256": "55e3d04cdaacde727ccc9bf177ff2ab3ab68eca1408c4d74479db75f72bc306c"
-    },
-    {
-      "file": "place-1.ogg",
-      "title": "card-place-1 (Casino Audio)",
-      "author": "Kenney",
-      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
-      "licence": "CC0-1.0",
-      "sha256": "d8f26c33a665dcbdcc6f632f6050bc9dd548feb0d4942d4547615926d3926810"
-    },
-    {
-      "file": "place-2.ogg",
-      "title": "card-place-2 (Casino Audio)",
-      "author": "Kenney",
-      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
-      "licence": "CC0-1.0",
-      "sha256": "903d5050718595e87864dd755643b476ab1a5533080dcc2dddc72570d33ba9f8"
-    },
-    {
-      "file": "place-3.ogg",
-      "title": "card-place-3 (Casino Audio)",
-      "author": "Kenney",
-      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
-      "licence": "CC0-1.0",
-      "sha256": "1d988631a6e5201ed1bb0d728f2e43a3ec79401258426858793598044ac95841"
-    },
-    {
-      "file": "slide-4.ogg",
-      "title": "card-slide-4 (Casino Audio)",
-      "author": "Kenney",
-      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
-      "licence": "CC0-1.0",
-      "sha256": "b9c82bcdbe6b7d00a06e2546bd2683a9ab082ca5fd090a42882f33eddd925b7f"
-    },
-    {
-      "file": "slide-5.ogg",
-      "title": "card-slide-5 (Casino Audio)",
-      "author": "Kenney",
-      "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
-      "licence": "CC0-1.0",
-      "sha256": "8638ab0c17f029aded0e27a4f9b9bb9f8c621b19a6e9975e855cb40ea63e2201"
-    },
-    {
-      "file": "punch-3.wav",
-      "title": "qubodupPunch03",
-      "author": "qubodup",
-      "source": "https://opengameart.org/content/punch",
-      "licence": "CC0-1.0",
-      "sha256": "57a10e0daf549c61f4ff7799bba089f6ade9c8c0de718f63749a6406f27de48d"
-    },
-    {
-      "file": "slam-2.ogg",
-      "title": "slam_02 (100 CC0 SFX)",
-      "author": "rubberduck",
-      "source": "https://opengameart.org/content/100-cc0-sfx",
-      "licence": "CC0-1.0",
-      "sha256": "a81f7be947b01821b9170df068f0dd4af63fb8ee695b4043cfaf1a31fcf5c929"
-    },
-    {
-      "file": "slam-5.ogg",
-      "title": "slam_05 (100 CC0 SFX)",
-      "author": "rubberduck",
-      "source": "https://opengameart.org/content/100-cc0-sfx",
-      "licence": "CC0-1.0",
-      "sha256": "3b796f84c86ee1c2607841831345804f27f1af2537cd1fbefa37d568208e1a1d"
-    },
     {
       "file": "earth-2.wav",
       "title": "Earth Spell Impact 2 (Druid Spell Impacts)",
@@ -152,7 +80,7 @@
   ],
   "tools": "VCardParty (not part of this edition)",
   "stems": "htdemucs_ft (MIT); what the separation missed is kept in the music stem, so all stems together are the song",
-  "listened_by": "The author chose the first four songs (as takes of 96 seconds), the menu's song, all card sounds and the four stings from samples; the long versions, the six newer songs and the build-up have only been measured",
+  "listened_by": "The author chose the first four songs (as takes of 96 seconds), the menu's song, the card being laid down (arrival) and the four stings from samples; the other card sounds were rebuilt after it on 28 December 2026 and, like the long versions, the six newer songs and the build-up, have only been measured",
   "songs": {
     "french-house": {
       "model": "ACE Music v1 Flash (int8)",
@@ -550,6 +478,11 @@
       "bytes": 2114606,
       "seconds": 92.204
     },
+    "Shared/turn.wav": {
+      "sha256": "6c31db4d3a46ed9120bafd2d0fbb4fc52a838fbe0e3d0c721bbe4944fe7d34eb",
+      "bytes": 212080,
+      "seconds": 1.202
+    },
     "Soundscape/vcard/brass-house/bass.ogg": {
       "sha256": "4cd73e096c47170bac1dc57401b99c288763d6620555aa9a86ab64ffb0b3d56a",
       "bytes": 2276522,
@@ -691,13 +624,13 @@
       "seconds": 371.566
     },
     "Soundscape/vcard/point-lost.ogg": {
-      "sha256": "aac9284cc1519fa42a1b61db1b84b0455f4464b42ede4ce9c10aa8fbd7afec6b",
-      "bytes": 34632,
+      "sha256": "c04778e3ff82b93c874348b14ebd92abaad1510f15bd6fc31dcaee0391bd8e69",
+      "bytes": 34216,
       "seconds": 3.87
     },
     "Soundscape/vcard/point-won.ogg": {
-      "sha256": "2ffc9a4471dea56859d45cabd9491f10921a07a9cda1f7618a6fa8b4b5e2e6f5",
-      "bytes": 70878,
+      "sha256": "a0e06797bb7eca52b16cac0fa150c8061f8f4c2201633b351fa579bf33672a82",
+      "bytes": 71362,
       "seconds": 4.354
     },
     "Soundscape/vcard/riser.ogg": {
@@ -740,35 +673,45 @@
       "bytes": 170168,
       "seconds": 0.964
     },
+    "vcard/attack-2.wav": {
+      "sha256": "eb99a4ce081d884f76bf9e8ae39b8e51f1995eeb54b8b1d15140a8853ec4eb13",
+      "bytes": 96452,
+      "seconds": 0.547
+    },
     "vcard/attack.wav": {
-      "sha256": "3a40d0d9634a6fe6c61d4f229c848ee34808af50684329f021170422ebacb60f",
-      "bytes": 83796,
-      "seconds": 0.475
+      "sha256": "100654dc56ab5bcf3f2d44a5a6a9bf653fdc24e601fdcf9e589d06200fecd1c5",
+      "bytes": 98352,
+      "seconds": 0.557
+    },
+    "vcard/block-2.wav": {
+      "sha256": "2ee503374b72331dbb45a4c4310493a2e146ad1deb0ff2cdbae381f76a35bfee",
+      "bytes": 191160,
+      "seconds": 1.083
     },
     "vcard/block.wav": {
-      "sha256": "0ec642b0c39f714e3b627c62da3bb5d1ba99fe18b27ebb89f40b7a4f34d26322",
-      "bytes": 157972,
-      "seconds": 0.895
+      "sha256": "26f8526396aca461dfea55635f98d89dda69c4f6ba90e19e19dd23c1df8b8094",
+      "bytes": 189052,
+      "seconds": 1.071
     },
     "vcard/reveal-2.wav": {
-      "sha256": "58dd43df5d4d02d7f0fb8c2f0e3ee78d4e0e95e6aaec37b2422f524171db8966",
-      "bytes": 157340,
-      "seconds": 0.892
+      "sha256": "a30cd1956cb27570eaa795e4ba6b0bd0980a150d647a2c55ba4f195c9175e5be",
+      "bytes": 143584,
+      "seconds": 0.814
     },
     "vcard/reveal.wav": {
-      "sha256": "f8cb59361db73ee8481d63a94b5d13791cf801eb91128b26d996973d8ecfa27b",
-      "bytes": 146164,
-      "seconds": 0.828
+      "sha256": "89b7b1835db9ce37f315434f37aefff75b6cc1f78faa6e18e13f1d22f213561e",
+      "bytes": 141152,
+      "seconds": 0.8
     },
     "vcard/stack-2.wav": {
-      "sha256": "0b0e4196380f86e214a747cbac9b3ce8d371e0a9106e7058e1bb8f865c95ddf6",
-      "bytes": 194084,
-      "seconds": 1.1
+      "sha256": "e92000da6320d259f751c36d7f0c2f30a8a287966ba951de967f3efdf054bd5c",
+      "bytes": 198268,
+      "seconds": 1.124
     },
     "vcard/stack.wav": {
-      "sha256": "b76c8b4296236f8d773f684f3e2a84dc7f2cee0f0352ea15ab597b59f8516e90",
-      "bytes": 187900,
-      "seconds": 1.065
+      "sha256": "0d83234fcdfea2af2b8b870d94d2c01da8db29c610515992586f520f5452918a",
+      "bytes": 198268,
+      "seconds": 1.124
     }
   },
   "long_versions": "The beginning of a take of 96 seconds is kept, token by token, up to kept_seconds; the model goes on from there to seven minutes, with the song's own seed plus the number in continued_with."

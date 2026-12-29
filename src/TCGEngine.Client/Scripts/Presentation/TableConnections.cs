@@ -55,8 +55,9 @@ public static class TableConnections
             foreach (var card in view.AllKnownCards)
             {
                 if (!board.TryGetValue(card.Id, out var reference) || !reference.Revealed || !reference.IsAttacking) continue;
-                if (card.AttackedCard is { } target && board.TryGetValue(target, out var targetRef) && targetRef.Revealed
-                    && view.AllKnownCards.Any(known => known.Id == target))
+                // A face-down target is a place both seats see, known to its owner or to nobody; an open one must be known.
+                if (card.AttackedCard is { } target && board.TryGetValue(target, out var targetRef)
+                    && (!targetRef.Revealed || view.AllKnownCards.Any(known => known.Id == target)))
                     Add(new(Card: card.Id), new(Card: target), TableLinkKind.Attack);
                 else if (card.AttackedCard is null && card.DefendingPlayer is { } defender)
                     Add(new(Card: card.Id), new(Player: defender), TableLinkKind.Attack);

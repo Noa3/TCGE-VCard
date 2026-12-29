@@ -678,6 +678,7 @@ public partial class App : Control
         login.HostRequested += ShowHostServer;
         login.QuickVCardRequested += ShowQuickVCardSetup;
         login.OptionsRequested += OpenMainMenuOptions;
+        login.PictureLoadingRequested += OpenPictureLoading;
         login.DeckBuilderRequested += () => _ = _curtain.RunSync("curtain.workshop", ShowDeckBuilder);
         login.ReplaysRequested += () => _ = _curtain.RunSync("curtain.replays", ShowReplayBrowser);
         login.QuitRequested += OnClientCloseRequested;
@@ -2980,6 +2981,7 @@ public partial class App
 
 
         var hadMatch = _model.Game is { Outcome:null } && _model.MatchOver is null && _model.MySeat >= 0;
+        if (hadMatch && TryReturnToMatch()) return;
 
 
 
@@ -3196,6 +3198,8 @@ public partial class App
 
 
                 {RejectEntry(Localization.UiLocalization.Text("connect.identity_not_confirmed"));break;}
+                if(w.Protocol!=WireTransport.Version)
+                {RejectEntry(Localization.UiLocalization.Text(w.Protocol<WireTransport.Version?"connect.server_older":"connect.server_newer"));break;}
 
 
 
@@ -3646,7 +3650,7 @@ public partial class App
 
 
                 ShowTable();
-                RetireMatchGameplayAfterView();
+                RetireMatchGameplayAfterView(); SettleAfterReturn();
                 HolRueckkehrToken();
 
 
@@ -4887,6 +4891,8 @@ public partial class App
         {
             await _curtain.Drawn();
             await ScenePreload.LoadAsync(this, "res://Scenes/Match/MatchScreen.tscn", _curtain.SetProgress);
+            foreach (var scene in ArenaTable.ScenesFor(MatchPresentationProfile.For(_model.Room.GameId, _model.Room.GameFormat)))
+                await ScenePreload.LoadAsync(this, scene, _curtain.SetProgress);
             if (_tableState != 1 || !IsInsideTree()) return;
             _tableState = 2; ShowTable();
         }
@@ -4963,6 +4969,7 @@ public partial class App
 
 
         {
+            CloseHostAddress();
             // The table's 3D stage is built in one piece on this thread: the curtain is drawn first, and the progress panel of a
             // hosted start goes away in the same frame, so the player never sees a gap between them.
             if (_tableState == 0)

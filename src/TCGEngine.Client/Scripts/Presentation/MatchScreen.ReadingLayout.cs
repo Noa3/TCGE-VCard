@@ -83,10 +83,11 @@ public partial class MatchScreen
     }
 
     private readonly Dictionary<(string Text, string Help, float Available, float Others), TouchFit> _touchFits = [];
-    // A VCard effect is a sentence or two and has to be read at a glance: a wider column and larger type than a rules text.
-    private bool ReadsVCard => _artworkGameId == "vcard";
-    private float TouchDetails => ReadsVCard ? 470 : 390;
-    private int TouchText => ReadsVCard ? 28 : 23;
+    // Effects of a sentence or two have to be read at a glance: a wider column and larger type than a rules text.
+    private bool ShortEffects =>
+        _artworkGameId == "vcard";
+    private float TouchDetails => ShortEffects ? 470 : 390;
+    private int TouchText => ShortEffects ? 28 : 23;
     private const int TouchHeading = 28, TouchSmallestText = 17, TouchSmallestHelp = 15;
 
     /// <summary>

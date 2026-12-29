@@ -13,6 +13,9 @@ public partial class LoginScreen
     /// <summary>The player asked for the device options (visuals, sound, display) outside a match.</summary>
     public event Action? OptionsRequested;
 
+    /// <summary>The player asked for the window about the card pictures: how far they are, and the switch.</summary>
+    public event Action? PictureLoadingRequested;
+
     private void BuildVCardMenu()
     {
         _menu = FrontendStyle.Column(12); _menu.MouseFilter = MouseFilterEnum.Ignore; AddChild(_menu);
@@ -42,11 +45,6 @@ public partial class LoginScreen
         replays.TooltipText = "frontend.menu.replays_help"; others.AddChild(replays);
         replays.Pressed += () => { if (Ready(replays)) ReplaysRequested?.Invoke(); };
         _menu.AddChild(Spring());
-        if (VCardPictureFeed.Allowed)
-        {
-            var progress = new PictureProgressLine(); _menu.AddChild(progress);
-            progress.Pressed += () => OptionsRequested?.Invoke();
-        }
         var settings = FrontendStyle.Row(12); _menu.AddChild(settings);
         var language = Localization.UiLocalization.LanguageChoice();
         FrontendStyle.StyleField(language);
@@ -61,7 +59,13 @@ public partial class LoginScreen
         // Two short rows: one row of all of them is wider than the menu and would pull the pictures above along with it.
         settings = FrontendStyle.Row(12); _menu.AddChild(settings);
         var donate = DonateButton(); FrontendStyle.OnPicture(donate); settings.AddChild(donate);
-        settings.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
+        // In the row's free middle, not in a row of its own: on a phone that one pushed the last row off the screen.
+        var middle = new MarginContainer { SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore }; settings.AddChild(middle);
+        if (VCardPictureFeed.Allowed)
+        {
+            var progress = new PictureProgressLine(); middle.AddChild(progress);
+            progress.Pressed += () => { if (Ready(progress)) PictureLoadingRequested?.Invoke(); };
+        }
         // Which release this is: a report about a fault needs it. The full client names no version and shows none.
         var release = ProjectSettings.GetSetting("application/config/version", "").AsString();
         if (release.Length > 0)

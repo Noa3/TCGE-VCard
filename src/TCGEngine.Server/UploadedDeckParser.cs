@@ -49,6 +49,9 @@ public sealed partial record ParsedDeckUpload(
 
     /// <summary>The lines whose foil or etched mark the copies do not get, as the editor lists them; said to the uploader.</summary>
     public IReadOnlyList<string> FinishesNotKept { get; init; } = Array.Empty<string>();
+
+    /// <summary>The lines whose printing the catalogue does not list, as the file writes them; another printing of the same card is dealt.</summary>
+    public IReadOnlyList<string> PrintingsReplaced { get; init; } = Array.Empty<string>();
 }
 
 /// <summary>
@@ -185,6 +188,7 @@ public static partial class UploadedDeckParser
 
         var lookup = new Lookup(source);
         var cardIds = new List<string>((int)total);
+        var replaced = new List<string>();
         var asked = new Dictionary<string, List<(string Finish, int Count, string Line)>>(StringComparer.Ordinal);
         void Ask(string id, string finish, int count, string line)
         {
@@ -194,7 +198,7 @@ public static partial class UploadedDeckParser
 
         foreach (var entry in parsed.Cards)
         {
-            if (!lookup.TryResolve(entry, out var id))
+            if (!lookup.TryResolve(entry, out var id, out var standIn))
             {
                 error =
                     VCardRefusal(source, entry) ??
@@ -206,6 +210,9 @@ public static partial class UploadedDeckParser
 
             for (var i = 0; i < entry.Count; i++)
                 cardIds.Add(id!);
+            if (standIn)
+                replaced.Add(entry.Name + (entry.SetCode is null ? string.Empty : $" ({entry.SetCode})")
+                    + (entry.CollectorNumber is null ? string.Empty : $" {entry.CollectorNumber}"));
             // The printing as the catalogue names it, not as the reader lowered the line's set.
             Ask(id!, entry.Finish, entry.Count, entry.SetCode is null && entry.CollectorNumber is null ? entry.Name
                 : lookup.Definition(id!) is { } printed ? $"{printed.Name} ({printed.SetCode}) {printed.CollectorNumber}".TrimEnd()
@@ -261,6 +268,7 @@ public static partial class UploadedDeckParser
             Finishes = finishes,
             MixedFinishes = mixed,
             FinishesNotKept = notKept,
+            PrintingsReplaced = replaced,
         };
         return true;
     }
@@ -301,18 +309,19 @@ public static partial class UploadedDeckParser
 
         public CardDefinition? Definition(string id) => _byId.GetValueOrDefault(id);
 
-        public bool TryResolve(DeckFormats.Entry entry, out string? id)
+        public bool TryResolve(DeckFormats.Entry entry, out string? id, out bool standIn)
         {
+            standIn = false;
             if (entry.SetCode is null && entry.CollectorNumber is null)
                 return TryResolve(entry.Name, out id);
 
-            id = _printings.Find(entry.Name, entry.SetCode, entry.CollectorNumber)?.Id;
+            id = _printings.FindOrStandIn(entry.Name, entry.SetCode, entry.CollectorNumber, _source.StandInFor, out standIn)?.Id;
             return id is not null;
         }
 
         public bool LeaderPrintingConflicts(string leaderId, IEnumerable<DeckFormats.Entry> entries) =>
             _printings.ConflictsWithLeader(leaderId,
-                entries.Select(entry => TryResolve(entry, out var id) && id is not null ? _byId[id] : null));
+                entries.Select(entry => TryResolve(entry, out var id, out _) && id is not null ? _byId[id] : null));
 
         public bool TryResolve(string printed, out string? id)
         {

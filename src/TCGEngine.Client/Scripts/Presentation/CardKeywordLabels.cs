@@ -19,7 +19,7 @@ public static class CardKeywordLabels
             if (others.Length > 0) lines.Add(text("match.inspection.current_keywords", new object[] { others }));
             return string.Join("\n", lines);
         }
-        return text("match.inspection.current_keywords", new object[] { Names(card, text) });
+        return text("match.inspection.current_keywords", new object[] { string.Join(" · ", OtherNames(card, text, true)) });
     }
 
     /// <summary>
@@ -51,9 +51,9 @@ public static class CardKeywordLabels
     }
 
 
-    private static IEnumerable<string> OtherNames(CardView card, Func<string, object[], string> text)
+    private static IEnumerable<string> OtherNames(CardView card, Func<string, object[], string> text, bool withPosition = false)
     {
-        var names = card.Keywords.Where(keyword => !VCardEffectPresentation.IsVCardKey(keyword) && !IsUnlabelled(keyword))
+        var names = card.Keywords.Where(keyword => !VCardEffectPresentation.IsVCardKey(keyword) && !IsUnlabelled(keyword, withPosition))
             .Select(keyword => keyword switch
         {
             "flying" => text("match.keyword.flying", Array.Empty<object>()),
@@ -72,6 +72,6 @@ public static class CardKeywordLabels
     }
 
     /// <summary>A keyword a game sets for its own bookkeeping, never shown as a label.</summary>
-    private static bool IsUnlabelled(string keyword) =>
+    private static bool IsUnlabelled(string keyword, bool withPosition = false) =>
         false;
 }

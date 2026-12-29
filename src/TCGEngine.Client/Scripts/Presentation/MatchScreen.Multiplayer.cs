@@ -51,15 +51,8 @@ public partial class MatchScreen
         GetNode<Control>("Opponent").Visible = !shared;
         GetNode<Control>("Seats").Visible = shared;
         if (!shared) { Empty(GetNode("Seats")); _seatPanels.Clear(); _seatAnchors.Clear(); }
-        var arena = GetNode<Control>("Arena");
-        arena.OffsetTop = shared ? 54 : 0;
-        // The hand is a transparent overlay, not a separate black-backed UI strip.
-        // BoardInput retains the reserved play region; rendering continues underneath.
-        arena.OffsetBottom = shared || HasDuelOverlay ? 0 : -70;
         var input = GetNode<Control>("BoardInput");
         input.OffsetRight = HasDuelOverlay ? -266f : -316f;
-        arena.OffsetRight = HasPriorityOverlay ? 0 : input.OffsetRight;
-
         GetNode<Control>("Rail").OffsetLeft = input.OffsetRight + 10f;
         input.OffsetTop = shared ? 54 : 72;
         input.OffsetBottom = -290;
@@ -81,6 +74,15 @@ public partial class MatchScreen
         }
         _world.SetSharedTable(shared ? view.Players.Count : 0);
         ConfigurePresentation(view);
+        // The hand is a transparent overlay, not a separate black-backed UI strip.
+        // BoardInput retains the reserved play region; rendering continues underneath.
+        // This runs for every view: the area goes to its final size in one step. Each size in between would make the renderer
+        // throw away and build again every buffer of the table, the indirect light included, in the middle of a move.
+        var arena = GetNode<Control>("Arena");
+        var ownPicture = HasStageOverlay || OwnDuelTable;
+        arena.OffsetTop = shared ? 54 : 0;
+        arena.OffsetBottom = shared || HasDuelOverlay || ownPicture ? 0 : -70;
+        arena.OffsetRight = HasPriorityOverlay || ownPicture ? 0 : input.OffsetRight;
         if (_fieldLayout is not null)
         {
             _camera.Position = new Vector3(0, 18.5f, 8);

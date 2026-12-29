@@ -13,6 +13,9 @@ public partial class LoginScreen : Control
 
     /// <summary>The quick-match tiles of the games that put one at the top of the menu, before the shared ones.</summary>
     partial void AddGameTiles();
+    /// <summary>The tile of the game with a duel table, below the others.</summary>
+    partial void AddDuelTile();
+    private const int GameTileHeight = 156, GameTileTitle = 42, WorkshopTileHeight = 100;
     /// <summary>Disables or enables what <see cref="AddGameTiles"/> added, with the rest of the menu.</summary>
     partial void SetGameTilesBusy(bool busy);
     public event Action<string,string,bool>? ConnectRequested;
@@ -171,6 +174,8 @@ public partial class LoginScreen : Control
         _side.MinimumSizeChanged+=()=>CallDeferred(nameof(Reflow));
         SetAccountMode(false);Reflow(); SetProcess(false);
     }
+    private Control? _tagline;
+
     /// <summary>What a player can do from here, as pictures of where it leads; none of it needs a server.</summary>
     private void BuildMenu()
     {
@@ -178,17 +183,18 @@ public partial class LoginScreen : Control
         var mark = FrontendStyle.Text("TCGENGINE", 20, FrontendStyle.Brass);
         FrontendStyle.Inscribe(mark, 700, 7); _menu.AddChild(mark);
         var heading = FrontendStyle.Heading("login.tagline_heading", 50, true);
-        heading.AddThemeConstantOverride("line_spacing", -6); _menu.AddChild(heading);
+        heading.AddThemeConstantOverride("line_spacing", -6); _menu.AddChild(heading); _tagline = heading;
         _menu.AddChild(new Control { SizeFlagsVertical = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore });
 
         AddGameTiles();
         // Every game gets the same tile: none of them is the other's side dish.
-        _quickVCard = new MenuTile("QuickVCardMatch", "vcard/tile-quick", "frontend.menu.vcard", "frontend.menu.vcard_help", 42)
-            { CustomMinimumSize = new Vector2(0, 156), TooltipText = "quick_vcard.help" };
+        _quickVCard = new MenuTile("QuickVCardMatch", "vcard/tile-quick", "frontend.menu.vcard", "frontend.menu.vcard_help", GameTileTitle)
+            { CustomMinimumSize = new Vector2(0, GameTileHeight), TooltipText = "quick_vcard.help" };
         _menu.AddChild(_quickVCard);
         _quickVCard.Pressed += () => { if (Ready(_quickVCard)) QuickVCardRequested?.Invoke(); };
+        AddDuelTile();
         var workshop = new MenuTile("OpenDeckWorkshop", "tile-decks", "frontend.menu.decks", "frontend.menu.decks_help", 26)
-            { CustomMinimumSize = new Vector2(0, 100) };
+            { CustomMinimumSize = new Vector2(0, WorkshopTileHeight) };
         _menu.AddChild(workshop);
         workshop.Pressed += () => DeckBuilderRequested?.Invoke();
 
@@ -400,6 +406,8 @@ public partial class LoginScreen : Control
         // The design height is 900; a wider window only shows more of the picture.
         var edge = Size.X >= 980 ? 72 : 20;
         var width = Mathf.Min(Size.X - edge * 2, 640);
+        // On a low screen (a phone on its side) the tagline gives way, so that language and quit stay on it.
+        if (_tagline is not null) _tagline.Visible = Size.Y >= 880;
         _menu.Position = new Vector2(edge, 40);
         _menu.Size = new Vector2(width, Mathf.Max(0, Size.Y - 80));
         // Beside the menu where there is room for both; over it on a narrow window.

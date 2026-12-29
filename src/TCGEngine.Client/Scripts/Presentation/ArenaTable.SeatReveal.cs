@@ -43,6 +43,7 @@ public partial class ArenaTable
 
     public void SetStoneSockets(Vector4[] sockets,Vector2 heights,Vector3 eye)
     {
+        if (!_stone) return;
         var state=(sockets[0],sockets[1],heights,eye);
         if (_revealState==state) return;
         _revealState=state;

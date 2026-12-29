@@ -517,7 +517,11 @@ public sealed class HostedServer
             return;
         }
 
-        using var socket = await context.WebSockets.AcceptWebSocketAsync();
+        using var socket = await context.WebSockets.AcceptWebSocketAsync(new Microsoft.AspNetCore.Http.WebSocketAcceptContext
+        {
+            // Views shrink to a tenth. On the own device there is no line to spare, only the work.
+            DangerousEnableCompression = context.Connection.RemoteIpAddress is not { } peer || !IPAddress.IsLoopback(peer),
+        });
         var registry = context.RequestServices.GetRequiredService<LobbyRegistry>();
 
         // The connection's lifetime is the request's lifetime plus a grace period, so a client that

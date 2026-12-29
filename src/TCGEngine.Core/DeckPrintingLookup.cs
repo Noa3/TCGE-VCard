@@ -3,7 +3,10 @@
 
 namespace TCGEngine.Core;
 
-/// <summary>Resolves explicit printing requests within one game's available definitions, without fallback.</summary>
+/// <summary>
+/// Resolves explicit printing requests within one game's available definitions. <see cref="Find"/> has no fallback; a game whose
+/// printings of a card are one card to its rules gives another printing through <see cref="FindOrStandIn"/>.
+/// </summary>
 public sealed class DeckPrintingLookup
 {
     private readonly Dictionary<string, CardDefinition> _byId = new(StringComparer.Ordinal);
@@ -51,6 +54,35 @@ public sealed class DeckPrintingLookup
         var names = _setNamesFor?.Invoke(setCode);
         return names is null || names.Count == 0 ? null
             : Single(candidates, collectorNumber, candidate => names.Contains(candidate.SetCode, StringComparer.OrdinalIgnoreCase));
+    }
+
+    /// <summary>
+    /// The printing asked for, or the one the game plays in its place when the catalogue lists the card but not that printing.
+    /// </summary>
+    /// <param name="standInFor">
+    /// The game's answer (<see cref="IDeckSource.StandInFor"/>) for the card's name and, where there is one, a printing of the set asked for.
+    /// </param>
+    /// <param name="standIn">Whether another printing than the one asked for is returned; the player is told.</param>
+    public CardDefinition? FindOrStandIn(string nameOrId, string? setCode, string? collectorNumber,
+        Func<string, CardDefinition?, CardDefinition?> standInFor, out bool standIn)
+    {
+        ArgumentNullException.ThrowIfNull(standInFor);
+        standIn = false;
+        if (Find(nameOrId, setCode, collectorNumber) is { } exact) return exact;
+        // An id names one printing and nothing else.
+        if (setCode is null && collectorNumber is null || _byId.ContainsKey(nameOrId.Trim())) return null;
+        var other = standInFor(nameOrId.Trim(), setCode is null ? null : FirstOfSet(nameOrId.Trim(), setCode));
+        if (other is null || !_byId.ContainsKey(other.Id)) return null;
+        standIn = true;
+        return other;
+    }
+
+    private CardDefinition? FirstOfSet(string name, string setCode)
+    {
+        if (!_byName.TryGetValue(name, out var printings)) return null;
+        var names = _setNamesFor?.Invoke(setCode);
+        return printings.FirstOrDefault(printing => printing.SetCode.Equals(setCode, StringComparison.OrdinalIgnoreCase))
+            ?? printings.FirstOrDefault(printing => names?.Contains(printing.SetCode, StringComparer.OrdinalIgnoreCase) == true);
     }
 
     private static CardDefinition? Single(IReadOnlyList<CardDefinition> candidates, string? collectorNumber, Func<CardDefinition, bool> inSet)

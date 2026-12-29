@@ -19,6 +19,7 @@ public partial class MatchAudio : Node
     private readonly Dictionary<MatchSoundKind, AudioStream[]> _streams = new();
     private readonly Dictionary<MatchSoundKind, int> _turn = new();
     private const int LargestVariant = 4;
+    internal const string StudioFolder = "res://Assets/Audio/Studio/";
     private readonly Dictionary<MatchSoundKind, ulong> _next = new();
     private readonly HashSet<MatchSoundKind> _missing = new();
     private string _bank = "neutral";
@@ -29,7 +30,11 @@ public partial class MatchAudio : Node
     private int _warmIndex;
     public int ActiveCount => _voices.Count(v => v.Player.Playing);
     public int TotalStarted { get; private set; }
+    /// <summary>Every sound the moment it starts, for checks.</summary>
+    internal event Action<MatchSoundCue>? Heard;
     public const int VoiceLimit = 4;
+    /// <summary>Milliseconds between two sounds of a kind: cards that land together sound like one.</summary>
+    private const ulong Apart = 180;
     public string Bank => _bank;
 
     public override void _Ready()
@@ -59,17 +64,20 @@ public partial class MatchAudio : Node
     {
         _level = float.IsFinite(preferences.EffectsVolume) ? Math.Clamp(preferences.EffectsVolume, 0, 1) : .7f;
         _muted = preferences.Muted || !float.IsFinite(preferences.Volume) || preferences.Volume <= 0 || _level <= 0;
-        foreach (var voice in _voices) voice.Player.VolumeDb = -12 + Mathf.LinearToDb(Math.Max(.0001f, _level));
+        foreach (var voice in _voices) voice.Player.VolumeDb = VoiceLevel(_level);
         if (_muted) Stop();
         ScheduleWarmup();
     }
+    /// <summary>The volume of every single sound of a match at an effects setting (0 to 1), so none stands out of the others.</summary>
+    public static float VoiceLevel(float effects) => -12 + Mathf.LinearToDb(Math.Clamp(effects, .0001f, 1));
     public void Suppress() { _suppressed = true; Stop(); ScheduleWarmup(); }
     public void Stop()
     {
         foreach (var voice in _voices) voice.Player.Stop();
         _next.Clear();
     }
-    public void Apply(PlayerView view, PublicPresentationDelta delta, MatchPresentationProfile profile)
+    /// <param name="withPicture">True for a cue whose moment the picture brings later, through <see cref="PlayNow"/>.</param>
+    public void Apply(PlayerView view, PublicPresentationDelta delta, MatchPresentationProfile profile, Func<MatchSoundCue, bool>? withPicture = null)
     {
         SetProfile(profile);
         foreach (var voice in _voices)
@@ -79,7 +87,7 @@ public partial class MatchAudio : Node
         var now = Time.GetTicksMsec();
         foreach (var cue in MatchSoundCues.Select(delta))
         {
-            if (!MatchSoundCues.StillPublic(cue, view) || now < _next.GetValueOrDefault(cue.Kind)) continue;
+            if (withPicture?.Invoke(cue) == true || !MatchSoundCues.StillPublic(cue, view) || now < _next.GetValueOrDefault(cue.Kind)) continue;
             var voice = _voices.FirstOrDefault(v => !v.Player.Playing);
             // A confirmed block or attack can displace a cosmetic cue, never the reverse.
             if (voice is null && cue.Kind is (MatchSoundKind.Block or MatchSoundKind.Attack))
@@ -95,15 +103,18 @@ public partial class MatchAudio : Node
                 cue.Kind is MatchSoundKind.Arrival or MatchSoundKind.Reveal
                 ? 0.98f + System.Random.Shared.NextSingle() * 0.04f : 1f;
             voice.Player.Play();
-            _next[cue.Kind] = now + 180; TotalStarted++;
+            _next[cue.Kind] = now + Apart; TotalStarted++; Heard?.Invoke(cue);
         }
     }
     /// <summary>A sound whose moment the picture decides, not the view that brought it.</summary>
     public void PlayNow(MatchSoundCue cue)
     {
-        if (_muted || _suppressed || _voices.FirstOrDefault(v => !v.Player.Playing) is not { } voice || Stream(cue.Kind) is not { } stream) return;
+        var now = Time.GetTicksMsec();
+        if (_muted || _suppressed || now < _next.GetValueOrDefault(cue.Kind)) return;
+        if (_voices.FirstOrDefault(v => !v.Player.Playing) is not { } voice || Stream(cue.Kind) is not { } stream) return;
+        _next[cue.Kind] = now + Apart;
         voice.Cue = cue; voice.Player.Stream = stream; voice.Player.PitchScale = 1; voice.Player.Play();
-        TotalStarted++;
+        TotalStarted++; Heard?.Invoke(cue);
     }
 
     private AudioStream? Stream(MatchSoundKind kind)
@@ -118,7 +129,11 @@ public partial class MatchAudio : Node
     {
         if (_streams.TryGetValue(kind, out var streams)) return streams;
         if (_missing.Contains(kind)) return null;
-        var path = $"res://Assets/Audio/{_bank}/{kind.ToString().ToLowerInvariant()}.wav";
+        var file = $"{_bank}/{kind.ToString().ToLowerInvariant()}.wav";
+        // Sounds from a studio's library may be played by the game but not handed out as files: a build that has them
+        // prefers them, the repository's own sounds stand in everywhere else.
+        var path = StudioFolder + file;
+        if (!ResourceLoader.Exists(path)) path = "res://Assets/Audio/" + file;
         if (!ResourceLoader.Exists(path))
         {
             _missing.Add(kind); GD.PushWarning("Missing presentation audio: " + path); return null;
