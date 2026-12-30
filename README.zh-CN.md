@@ -6,6 +6,8 @@
 
 让你喜爱的 VTuber 登场！VTuber 集换式卡牌游戏 VCard 登陆 PC 和 Android：人机对战、好友对决、可玩的教程、卡组工坊以及动态全息卡牌。
 
+**在浏览器中游玩:** https://noa3.github.io/TCGE-VCard/play/ – 无需安装，即可在此进行教程和对战机器人。在线对战、3D舞台和卡组工坊仅在应用中提供。
+
 [![观看预告片](docs/screenshots/zh-Hans/presentation.webp)](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)
 
 **[观看预告片](https://noa3.github.io/TCGE-VCard/zh-Hans/#video)**

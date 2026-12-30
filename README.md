@@ -6,6 +6,8 @@
 
 Play your favorite VTubers to the field! The VTuber trading card game VCard for PC and Android: matches against the bot or with friends, playable lessons, a deck workshop and animated holo cards.
 
+**Play in your browser:** https://noa3.github.io/TCGE-VCard/play/ – Lessons and matches against the bot, right here, no install. Online play, the 3D stage and the deck workshop are only in the app.
+
 [![Watch the trailer](docs/screenshots/en/presentation.webp)](https://noa3.github.io/TCGE-VCard/#video)
 
 **[Watch the trailer](https://noa3.github.io/TCGE-VCard/#video)**
