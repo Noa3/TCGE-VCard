@@ -19,6 +19,24 @@ public sealed class MatchTests(ITestOutputHelper output)
                 yield return [format, seed, VCardStarterDecks.Starters[seed % 4], VCardStarterDecks.Starters[(seed + 2) % 4]];
     }
 
+    [Theory]
+    [InlineData("en", "Player ", "You ")]
+    [InlineData("de", "Spieler ", "Du ")]
+    public void TheLogSpeaksOfThePlayerByNameAndNeverByNumber(string locale, string named, string wrong)
+    {
+        var lines = new HashSet<string>(StringComparer.Ordinal); State? last = null;
+        foreach (var seed in new[] { 1, 2, 3, 4 })
+        {
+            var session = new WebSession(); session.Boot(locale);
+            var start = session.Start(new StartRequest { Deck = VCardStarterDecks.Starters[seed % 4], FoeDeck = VCardStarterDecks.Starters[(seed + 1) % 4], Format = VCardFormat.All[0].Name, Level = "normal", Seed = seed });
+            last = Autoplay.Run(session, start, seed, state => lines.UnionWith(state.Log));
+        }
+        Assert.Contains(lines, line => line.StartsWith(named, StringComparison.Ordinal));
+        Assert.Contains(lines, line => line.EndsWith(locale == "de" ? ": Kopf." : ": heads.", StringComparison.Ordinal));
+        Assert.DoesNotContain(lines, line => line.StartsWith(wrong, StringComparison.Ordinal) || line.Contains(".: ", StringComparison.Ordinal) || Regex.IsMatch(line, @"\bP\d\b"));
+        Assert.Equal(wrong.Trim(), last!.You.Name);
+    }
+
     [Theory, MemberData(nameof(Matches))]
     public void ABotMatchRunsToItsEndAndNoStateHoldsWhatTheSeatMayNotKnow(string format, int seed, string deck, string foe)
     {

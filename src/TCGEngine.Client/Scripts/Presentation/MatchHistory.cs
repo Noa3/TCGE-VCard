@@ -221,7 +221,7 @@ public sealed class MatchHistory
         else if (LogStart(now) > 0)
             Add(MatchHistoryKind.Notice, Of("match.history.entry.log_limited.title"), Of("match.history.entry.log_limited.detail", LogStart(now)));
         foreach (var message in now.Log.Skip(logStart).TakeLast(Capacity))
-            Add(MatchHistoryKind.Server, Of("match.history.entry.server.title"), ServerText(message));
+            Add(MatchHistoryKind.Server, Of("match.history.entry.server.title"), ServerText(LogLines.Readable(now, message)));
         return number != _number || WasReset;
     }
 

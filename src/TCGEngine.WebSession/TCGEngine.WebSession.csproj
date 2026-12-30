@@ -21,6 +21,7 @@
   <ItemGroup>
     <Compile Include="../TCGEngine.Client/Localization/UiCatalogue.cs" Link="Linked/UiCatalogue.cs" />
     <Compile Include="../TCGEngine.Client/Localization/ServerTextCatalogue.cs" Link="Linked/ServerTextCatalogue.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/LogLines.cs" Link="Linked/LogLines.cs" />
     <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardCardText.cs" Link="Linked/VCardCardText.cs" />
     <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardEffectPresentation.cs" Link="Linked/VCardEffectPresentation.cs" />
     <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardElements.cs" Link="Linked/VCardElements.cs" />

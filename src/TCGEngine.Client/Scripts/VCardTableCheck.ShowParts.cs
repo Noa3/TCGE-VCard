@@ -109,12 +109,14 @@ public partial class VCardTableCheck
         }
         // Time stands still for the pictures: the audience and the flames move on otherwise, and their pixels count as cards.
         var pace = Engine.TimeScale; Engine.TimeScale = 0;
+        // Without the glow: a flame at a card's corner shines a few steps of 255 over it, which is light and nothing drawn on the card.
+        var surroundings = Camera.GetWorld3D().Environment ?? Camera.Environment; var glow = surroundings.GlowEnabled; surroundings.GlowEnabled = false;
         await Picture(false); using var with = await Picture(false); using var without = await Picture(true); using var again = await Picture(true);
         using var bare = await Picture(true, noCards: true);
         foreach (var card in cards) card.Visible = true;
         stage.StatusLightsHidden = true;
         using var unlit = await Picture(false);
-        stage.StatusLightsHidden = false; stage.StatusesHidden = false; Engine.TimeScale = pace;
+        stage.StatusLightsHidden = false; stage.StatusesHidden = false; Engine.TimeScale = pace; surroundings.GlowEnabled = glow;
         int w = with.GetWidth(), h = with.GetHeight();
         // Only the printed faces: a card's soft shadow vanishes with it as well, and the flames on the floor belong into it.
         var onFace = new bool[w * h];

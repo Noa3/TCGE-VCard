@@ -43,7 +43,7 @@ public sealed class Game
         {
             _lesson = VCardLessons.ById(request.Lesson) ?? throw new ArgumentException("unknown lesson", nameof(request));
             Seed = _lesson.Seed;
-            _engine = new MatchEngine(_lesson.CreateMatchConfig(T.You, T.Text("lesson.vcard.sparring")), _lesson.CreateRules(catalogue), _lesson.Decks, seed: _lesson.Seed);
+            _engine = new MatchEngine(_lesson.CreateMatchConfig(T.Player, T.Text("lesson.vcard.sparring")), _lesson.CreateRules(catalogue), _lesson.Decks, seed: _lesson.Seed);
             _session = new VCardTutorialSession(_you, _foe, _lesson.Steps);
             _bot = new VCardBot(seed: 11);
             if (retry) GoToPuzzle();
@@ -63,7 +63,7 @@ public sealed class Game
             if (request.Assist) options[VCardRules.OpeningHandAssistKey] = "true";
             var config = new MatchConfig
             {
-                Players = [new PlayerConfig { DisplayName = T.You, DeckListId = "seat0" }, new PlayerConfig { DisplayName = T.Bot, DeckListId = "seat1" }],
+                Players = [new PlayerConfig { DisplayName = T.Player, DeckListId = "seat0" }, new PlayerConfig { DisplayName = T.Bot, DeckListId = "seat1" }],
                 Options = options, RulesVersion = VCardRules.Version,
             };
             _engine = new MatchEngine(config, new VCardRules(catalogue, decks), decks, seed: Seed);
@@ -394,7 +394,7 @@ public sealed class Game
         var (who, move) = Turn();
         var evs = events ?? EventReader.Read(_last, p, T);
         if (events is null) _last = p; else if (events.Count == 0 && _last is null) _last = p;
-        var youName = view.Players.First(x => x.Id == _you).DisplayName; var foeName = view.Players.First(x => x.Id == _foe).DisplayName;
+        var youName = T.You; var foeName = view.Players.First(x => x.Id == _foe).DisplayName;
         var turnsToWin = _engine.Rules is VCardRules ? PointsToWin() : 0;
         var window = VCardResponseWindow.Read(view, "vcard") is not null;
         return new State
@@ -404,7 +404,7 @@ public sealed class Game
             YourTurn = view.ActivePlayer == _you, Window = window, PointsToWin = turnsToWin,
             You = p.SeatOf(_you, youName, true), Foe = p.SeatOf(_foe, foeName, false), World = p.World(), Queue = p.Queue(),
             Actions = list, Ask = p.AskOf(decisions.FirstOrDefault()), Events = evs,
-            Log = view.Log.TakeLast(60).Select(T.Server).ToList(),
+            Log = view.Log.TakeLast(60).Select(line => T.Server(LogLines.Readable(view, line))).ToList(),
             Over = OverOf(view), Lesson = _lesson is null ? null : LessonOf(view, who, decisions.FirstOrDefault()),
         };
     }

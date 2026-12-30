@@ -45,5 +45,7 @@ public sealed class Texts(string locale)
     };
 
     public string You => Text("lesson.vcard.you");
+    /// <summary>The player in the match log, whose sentences speak of him like of anybody else ("Player wins the coin flip").</summary>
+    public string Player => Locale switch { "de" => "Spieler", "es" => "Jugador", "ja" => "プレイヤー", "zh_CN" => "玩家", _ => "Player" };
     public string Bot => Locale switch { "de" => "Bot", "es" => "Bot", "ja" => "ボット", "zh_CN" => "机器人", _ => "Bot" };
 }
