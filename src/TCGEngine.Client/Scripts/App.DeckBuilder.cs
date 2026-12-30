@@ -77,6 +77,8 @@ public partial class App
     {
         var formats = new List<DeckWorkshopFormat>();
         formats.AddRange(VCardWorkshopFormats());
+        // The look of one game alone (the edition, or a check that asks for it) offers that game's formats only.
+        if (UiLook.VCardOnly) formats.RemoveAll(format => format.GameId != VCardOffer.GameId);
         return formats.ToArray();
     }
 
@@ -186,9 +188,10 @@ public partial class App
             return UiLocalization.Text("deck_workshop.upload_busy");
         if (_connection is null || !_connection.IsConnected || string.IsNullOrWhiteSpace(_model.Room.LobbyId))
             return UiLocalization.Text("deck_workshop.offline_edit_hint");
+        // A deck built for a format that takes the same decks as the room's is a deck for the room (its format line is set on the way in).
         if (_deckBuilder is not null && GodotObject.IsInstanceValid(_deckBuilder)
             && (!string.Equals(_deckBuilder.ArtworkGameId, _model.Room.GameId, StringComparison.OrdinalIgnoreCase)
-                || !string.Equals(_deckBuilder.CurrentFormatName, _model.Room.GameFormat, StringComparison.OrdinalIgnoreCase)))
+                || !DeckRulesKeys.Share(_deckBuilder.CurrentFormatName, _model.Room.GameFormat)))
             return UiLocalization.Text("deck_workshop.draft_format_mismatch");
         return null;
     }

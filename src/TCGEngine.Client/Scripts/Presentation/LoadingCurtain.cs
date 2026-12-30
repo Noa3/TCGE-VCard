@@ -58,7 +58,7 @@ public partial class LoadingCurtain : CanvasLayer
     {
         if (Active) return;
         LeadsToTable = messageKey is "curtain.lesson" or "curtain.table";
-        Active = true; Visible = true; TimesShown++; _age = 0; FirstDrawMs = -1; _shownMs = Time.GetTicksMsec();
+        Active = true; Visible = true; TimesShown++; _age = 0; _reached = -1; FirstDrawMs = -1; _shownMs = Time.GetTicksMsec();
         if (!_pictured)
         {
             // The same dark ground as the menus, out of focus; a missing picture leaves the plain night.
@@ -84,7 +84,18 @@ public partial class LoadingCurtain : CanvasLayer
         center.Scale = Vector2.One * DeviceUi.OverTable(window);
     }
 
-    public void SetProgress(float fraction) { if (UiMotion.Reduced) _bar.Value = Mathf.Clamp(fraction, 0, 1) * 100; }
+    /// <summary>How far the work is. <paramref name="counted"/>: it knows its number of steps, so the bar fills instead of running to and fro.</summary>
+    public void SetProgress(float fraction) => SetProgress(fraction, false);
+
+    public void SetProgress(float fraction, bool counted)
+    {
+        // Work that gets on is not stuck, however slow the device is.
+        if (fraction > _reached) { _reached = fraction; _age = Math.Min(_age, SlowAfter); }
+        if (counted && _bar.Indeterminate) _bar.Indeterminate = false;
+        if (counted || UiMotion.Reduced) _bar.Value = Mathf.Clamp(fraction, 0, 1) * 100;
+    }
+
+    private float _reached;
 
     public void SetMessage(string key) { if (Active) _message.Text = UiLocalization.Text(key); }
 
@@ -109,12 +120,23 @@ public partial class LoadingCurtain : CanvasLayer
     /// <summary>Takes the curtain away after the new screen has drawn a few frames (immediately when the player asked for stillness).</summary>
     public async void Release(int frames = 3)
     {
-        if (!Active) return;
+        if (!Active || _releasing) return;
+        _releasing = true;
+        try
+        {
+            _reached = -1;
+            await TableReveal.Play(this);
+        }
+        catch (Exception exception) { GD.PushWarning($"table: {exception}"); }
+        finally { _releasing = false; }
+        if (!Active || !IsInsideTree()) return;
         for (var i = 0; i < frames && IsInsideTree(); i++) await ToSignal(GetTree(), SceneTree.SignalName.ProcessFrame);
         if (!Active || !IsInsideTree()) return;
         if (UiMotion.Enabled) { var tween = CreateTween(); tween.TweenProperty(_root, "modulate:a", 0f, .16f); await ToSignal(tween, Tween.SignalName.Finished); }
         Hide_();
     }
+
+    private bool _releasing;
 
     private void Hide_() { Active = false; Visible = false; SetProcess(false); }
 

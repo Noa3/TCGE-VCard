@@ -5,6 +5,7 @@
     <ProjectReference Include="$(MSBuildThisFileDirectory)../../../../src/TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />
   </ItemGroup>
   <ItemGroup>
+    <None Include="$(MSBuildThisFileDirectory)../../VCard/Fixtures/*.json" Link="Fixtures/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

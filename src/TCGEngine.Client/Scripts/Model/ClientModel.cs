@@ -294,6 +294,9 @@ public sealed partial class ClientModel
 
     public IReadOnlyList<string> AvailableGameFormats { get; private set; } = Array.Empty<string>();
 
+    /// <summary>The table sizes the server offers per game; empty for a server that does not say.</summary>
+    public IReadOnlyList<GameTableLimits> TableLimits { get; private set; } = Array.Empty<GameTableLimits>();
+
     /// <summary>How the connected server seats bots (<see cref="BotSeatModes"/>); an old server that does not say means <see cref="BotSeatModes.Any"/>.</summary>
     public string BotSeatMode { get; private set; } = BotSeatModes.Any;
 
@@ -806,6 +809,7 @@ public sealed partial class ClientModel
 
 
         SupportsCardBacks = message.SupportsCardBacks;
+        SupportsBotSpeed = message.SupportsBotSpeed;
 
 
 
@@ -830,6 +834,7 @@ public sealed partial class ClientModel
 
 
         AvailableGameFormats = message.AvailableGameFormats;
+        TableLimits = message.TableLimits ?? Array.Empty<GameTableLimits>();
 
         BotSeatMode = message.BotSeats is BotSeatModes.Reserved or BotSeatModes.None ? message.BotSeats : BotSeatModes.Any;
 
@@ -1140,6 +1145,7 @@ public sealed partial class ClientModel
 
 
         SupportsCardBacks = false;
+        SupportsBotSpeed = false;
 
         BotSeatMode = BotSeatModes.Any;
 

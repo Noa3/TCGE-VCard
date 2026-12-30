@@ -23,6 +23,7 @@ public sealed class GespeicherteAnmeldung
                 Adresse = config.GetValue("login", "address", "").AsString(),
                 AutoVerbinden = config.GetValue("login", "auto", false).AsBool(),
                 Account = config.GetValue("login", "account", false).AsBool() };
+            if (ConnectTargets.IsOwnServerLeftover(saved.Adresse, saved.Name, saved.Account)) return new();
             // The name stays; the official server is offered and not dialled, because nobody has agreed to that one yet.
             return ConnectTargets.IsFormerDefault(saved.Adresse, config.GetValue("login", "beside_official", false).AsBool(), saved.Account, OfficialServer.Current is not null)
                 ? new() { Name = saved.Name } : saved;
@@ -43,7 +44,7 @@ public sealed class GespeicherteAnmeldung
         config.SetValue("login", "auto", remember);
         config.SetValue("login", "account", remember && account);
         if (OfficialServer.Current is not null) config.SetValue("login", "beside_official", true);
-        var error = config.Save(SettingsPath);
+        var error = config.SaveWhole(SettingsPath);
         if (error != Error.Ok) GD.PushWarning("Login preferences could not be saved: " + error);
         return error == Error.Ok && removed;
     }

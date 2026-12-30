@@ -268,6 +268,7 @@ public sealed partial class VCardRules : IGameRules
         // The score system is bound to the format that setup just resolved, because the format is
         // what decides how many points win (2.1.0.1).
         _scoreSystem = new VCardScoreSystem(_format);
+        var opaqueIds = OptionIsTrue(config, OpaqueCardIdsKey);
 
         // ---------------------------------------------------------------- zones
         foreach (var player in state.Players)
@@ -345,10 +346,26 @@ public sealed partial class VCardRules : IGameRules
             // A lesson's stacked deck is dealt in list order - the first entry is the first card drawn - so the
             // tutorial can promise the cards its steps ask for (see StackedLibraryKey). Every other match shuffles.
             var stacked = _stackedLibraries;
+
+            // Instance ids used to follow the deck list, so a face-down card's id named its list position and a
+            // published list named the card. With the option the same block of ids is handed out in a dealt order.
+            // Recordings without the option keep the list order, because their actions name those ids.
+            var ids = deck.Select(_ => state.NextCardInstanceId()).ToArray();
+            if (opaqueIds && !stacked)
+            {
+                var dealt = rng.Fork("card-ids");
+                for (var i = ids.Length - 1; i > 0; i--)
+                {
+                    var j = dealt.NextInt(i + 1);
+                    (ids[i], ids[j]) = (ids[j], ids[i]);
+                }
+            }
+
+            var next = 0;
             foreach (var definitionId in stacked ? Enumerable.Reverse(deck) : deck)
             {
                 var card = new CardInstance(
-                    new CardInstanceId(state.NextCardInstanceId()),
+                    new CardInstanceId(ids[next++]),
                     definitionId,
                     library,
                     player.Id,
@@ -493,8 +510,21 @@ public sealed partial class VCardRules : IGameRules
         ZoneKind.Library => false,
         ZoneKind.Hand => card.Zone.Owner == viewer,
         ZoneKind.ActiveSpot or ZoneKind.Backstage when card.IsFaceDown => card.Owner == viewer,
+        ZoneKind.OutsideTheGame or ZoneKind.AttachedSupport => card.Zone.Owner == viewer || !LiesUnderFaceDown(state, card),
         _ => true,
     };
+
+    /// <summary>
+    /// Whether a card of an evolution stack or an attachment zone lies under a face-down VTuber: what lies under a card is known
+    /// as that card is, so nothing under a face-down one is told to the other seat. Such a card cannot lie there by the rules
+    /// today; the view must still not be the place that would show it if a later rule put it there.
+    /// </summary>
+    private static bool LiesUnderFaceDown(MatchState state, CardInstance card)
+    {
+        if (card.Zone.Owner is not { } owner) return false;
+        var spot = card.Zone.Slot == ActiveSpotSlot ? ActiveSpot(owner) : BackstageSlot(owner, card.Zone.Slot - 1);
+        return state.TryGetZone(spot, out var zone) && zone.Order.Any(id => state.Cards.Get(id).IsFaceDown);
+    }
 
     /// <inheritdoc />
     /// <remarks>

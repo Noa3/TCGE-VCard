@@ -190,6 +190,9 @@ public partial class CardActor3D : Node3D
     /// <summary>Tells the face that its body lies a quarter turn clockwise, see <see cref="CardFace.Turned"/>.</summary>
     public void SetTurned(bool turned) => _face.Turned = turned;
 
+    /// <summary>Tells the face how many cards lie under it, for the sign on the table (<see cref="CardFace.UnderCount"/>).</summary>
+    public void SetUnder(int count) => _face.UnderCount = count;
+
     private float _surfaceDensity = 1;
 
     /// <summary>

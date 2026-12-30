@@ -10,6 +10,9 @@ namespace TCGEngine.Client.Presentation;
 public partial class LobbyScreen
 {
     private Control _mulliganField = null!;
+    private Control _arrangementField = null!, _gameField = null!, _seatsField = null!, _clockRow = null!, _passwordField = null!;
+    private Label _footerNote = null!;
+    private Button _browseDecks = null!;
     private void RefreshMulliganChoice()
     {
         var mulligans = false;
@@ -17,6 +20,7 @@ public partial class LobbyScreen
         _mulligan.Disabled = !mulligans || _pending is not null;
         RefreshBotSeatsChoice();
         ShowSeatingNotice();
+        RefreshTableShape();
     }
     private void BuildForm()
     {
@@ -29,8 +33,8 @@ public partial class LobbyScreen
         _roomName=FrontendStyle.Input("CreateRoomName","lobby.form.room_name_placeholder"); fields.AddChild(FrontendStyle.Field("lobby.form.room_name_label",_roomName));
         _format=FrontendStyle.Choice("CreateArrangement");
         foreach(var value in new[] { LobbyFormat.Duel,LobbyFormat.TwoVersusTwo,LobbyFormat.FreeForAll }.Concat(LobbyFormat.All.Skip(3))) { _format.AddItem(value); _format.SetItemMetadata(_format.ItemCount-1,value); }
-        fields.AddChild(FrontendStyle.Field("lobby.form.arrangement_label",_format));
-        _game=FrontendStyle.Choice("CreateGameFormat"); fields.AddChild(FrontendStyle.Field("lobby.form.game_format_label",_game));
+        _arrangementField=FrontendStyle.Field("lobby.form.arrangement_label",_format); fields.AddChild(_arrangementField);
+        _game=FrontendStyle.Choice("CreateGameFormat"); _gameField=FrontendStyle.Field("lobby.form.game_format_label",_game); fields.AddChild(_gameField);
         _mulligan=FrontendStyle.Choice("CreateMulliganRule");
         foreach(var id in new[] { "auto", "london", "vancouver", "paris", "none" })
         { _mulligan.AddItem(id); _mulligan.SetItemMetadata(_mulligan.ItemCount-1,id); }
@@ -42,7 +46,7 @@ public partial class LobbyScreen
         BuildOpeningHandAssistField(fields);
         var row=FrontendStyle.Row(); fields.AddChild(row);
         _seats=FrontendStyle.Choice("CreateSeats"); for(var i=2;i<=6;i++) { _seats.AddItem(UiLocalization.Text("lobby.form.seats_option",i)); _seats.SetItemMetadata(_seats.ItemCount-1,i); }
-        var seats=FrontendStyle.Field("lobby.form.seats_label",_seats); seats.SizeFlagsHorizontal=SizeFlags.ExpandFill; row.AddChild(seats);
+        var seats=FrontendStyle.Field("lobby.form.seats_label",_seats); seats.SizeFlagsHorizontal=SizeFlags.ExpandFill; row.AddChild(seats); _seatsField=seats; _clockRow=row;
         // A game's seat options follow the seat count and the arrangement chosen here.
         _clock=FrontendStyle.Choice("CreateTurnLimit");
         foreach(var (text,seconds) in new[] { (UiLocalization.Text("lobby.form.clock_none"),0),(UiLocalization.Text("lobby.form.clock_minutes",2),120),(UiLocalization.Text("lobby.form.clock_minutes",5),300),(UiLocalization.Text("lobby.form.clock_minutes",10),600) })
@@ -50,8 +54,8 @@ public partial class LobbyScreen
         var clock=FrontendStyle.Field("lobby.form.clock_label",_clock); clock.SizeFlagsHorizontal=SizeFlags.ExpandFill; row.AddChild(clock);
         BuildBotSeatsField(fields);
         _private=FrontendStyle.Toggle("CreatePrivate","lobby.form.private_toggle"); _private.TooltipText="lobby.form.private_help"; fields.AddChild(_private);
-        _password=FrontendStyle.Input("CreateRoomPassword","lobby.form.password_placeholder",true); fields.AddChild(FrontendStyle.Field("lobby.form.password_label",_password));
-        fields.AddChild(FrontendStyle.Text("lobby.form.footer_note",14,MatchStyle.Muted,true));
+        _password=FrontendStyle.Input("CreateRoomPassword","lobby.form.password_placeholder",true); _passwordField=FrontendStyle.Field("lobby.form.password_label",_password); fields.AddChild(_passwordField);
+        _footerNote=FrontendStyle.Text("lobby.form.footer_note",14,MatchStyle.Muted,true); fields.AddChild(_footerNote);
         InitializeRoomPreferences(fields);
         foreach (var choice in new[] { _game, _filter, _format })
             choice.ItemSelected += _ => RefreshFormatTooltips();
@@ -62,7 +66,8 @@ public partial class LobbyScreen
         _create.Pressed+=CreateRoom;
         column.AddChild(new HSeparator());
         _decks=FrontendStyle.Text("lobby.decks.loading",14,MatchStyle.Muted,true); _decks.Name="DeckMetadataStatus"; column.AddChild(_decks);
-        var decks=FrontendStyle.Action("lobby.decks.browse"); decks.Name="BrowseDecks"; column.AddChild(decks);
+        var decks=FrontendStyle.Action("lobby.decks.browse"); decks.Name="BrowseDecks"; column.AddChild(decks); _browseDecks=decks;
+        RememberFoldableOptions(fields);
         // Die Replays sind das andere Ende von "eine Partie gespeichert": der Server
         // haelt sie, und ohne diesen Knopf kann niemand sie finden. Neben den Decks, weil
         // beides dasselbe ist - Dinge, die der Server hat und der Spieler ansehen will.
@@ -72,7 +77,7 @@ public partial class LobbyScreen
         // The way out is the last button of the column and the only red one.
         var menu=FrontendStyle.Action("connect.return.leave"); menu.Name="MainMenu"; FrontendStyle.StyleDanger(menu);
         UiActionGlyphs.Apply(menu,UiActionGlyph.Back); column.AddChild(menu);
-        menu.Pressed+=()=>{ if (CanUseLobbyButton(menu)) MainMenuRequested?.Invoke(); };
+        menu.Pressed+=()=>{ if (CanUseLobbyButton(menu)) MainMenuRequested?.Invoke(); }; BackKey.Leaves(menu);
     }
     private void CreateRoom()
     {

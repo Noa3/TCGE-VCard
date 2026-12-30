@@ -234,6 +234,10 @@ public sealed partial record WelcomeMessage : ServerMessage
     /// </remarks>
     public bool SupportsCardBacks { get; init; }
 
+    /// <summary>Whether bots of this server play at a pace a person may switch to the quick one (<see cref="SetBotSpeedMessage"/>).</summary>
+    /// <remarks>False from an older server and from one whose bots play as fast as they can: the client then only shortens what it shows.</remarks>
+    public bool SupportsBotSpeed { get; init; }
+
     public string ServerVersion { get; init; } = string.Empty;
 
     /// <summary>What the server speaks (<see cref="WireTransport.Version"/>); written by the converter, 0 from an older server.</summary>
@@ -283,7 +287,25 @@ public sealed partial record WelcomeMessage : ServerMessage
     /// </para>
     /// </remarks>
     public string BotSeats { get; init; } = BotSeatModes.Any;
+
+    /// <summary>
+    /// The table sizes each game this server starts offers: how many people play it and whether it has teams.
+    /// </summary>
+    /// <remarks>
+    /// A client that knows a game plays exactly two people without teams can leave the seating out of its create
+    /// form. The default is empty because a server from before this field never sent one, and a client then shows
+    /// every seating choice, as it always did.
+    /// </remarks>
+    public IReadOnlyList<GameTableLimits> TableLimits { get; init; } = Array.Empty<GameTableLimits>();
 }
+
+/// <summary>How many people play one game, and which of its formats this is about.</summary>
+/// <param name="GameId">The id the game's module registered.</param>
+/// <param name="Formats">The names of the game's formats, as <see cref="WelcomeMessage.AvailableGameFormats"/> lists them.</param>
+/// <param name="MinPlayers">The fewest people at a table.</param>
+/// <param name="MaxPlayers">The most people at a table.</param>
+/// <param name="TeamsAllowed">Whether the game has team seating.</param>
+public sealed record GameTableLimits(string GameId, IReadOnlyList<string> Formats, int MinPlayers, int MaxPlayers, bool TeamsAllowed);
 
 // ----------------------------------------------------------------- lobby
 
@@ -756,6 +778,18 @@ public sealed record ConcedeMessage : ClientMessage
     public string Reason { get; init; } = string.Empty;
 }
 
+/// <summary>
+/// The person at a table of bots picks the quick pace for them, or the calm one. Accepted from a seated person only, and only when
+/// every other seat is a bot; the server's own bounds stay.
+/// </summary>
+public sealed record SetBotSpeedMessage : ClientMessage
+{
+    /// <summary>The message as text, with every credential it carries redacted.</summary>
+    public override string ToString() => Redact.Render(this);
+
+    public bool Fast { get; init; }
+}
+
 /// <summary>Asks for the full current view, e.g. after a reconnect.</summary>
 public sealed record RequestViewMessage : ClientMessage
 {
@@ -1191,6 +1225,9 @@ public sealed partial record SeatView
 
     public string? SessionId { get; init; }
     public string DisplayName { get; init; } = string.Empty;
+
+    /// <summary>One of <see cref="ChatRoles"/> for a player who holds a role, else null (not sent).</summary>
+    public string? Role { get; init; }
     public bool IsBot { get; init; }
     public bool Occupied { get; init; }
     public string DeckId { get; init; } = string.Empty;

@@ -36,6 +36,11 @@
     <!-- An edition without another game's deck-text module carries the records the deck import passes on. -->
   </ItemGroup>
 
+  <!-- The list of blocked words ships inside the program and is also a readable file beside the source. -->
+  <ItemGroup>
+    <EmbeddedResource Include="blocked-words.txt" LogicalName="blocked-words.txt" />
+  </ItemGroup>
+
   <ItemGroup>
     <InternalsVisibleTo Include="TCGEngine.Tests" />
   </ItemGroup>

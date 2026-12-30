@@ -3,6 +3,7 @@
 
 using Godot;
 using TCGEngine.Client.Net;
+using TCGEngine.Client.Presentation;
 using TCGEngine.Server;
 
 namespace TCGEngine.Client;
@@ -36,6 +37,17 @@ public partial class App
         if (_connection is not null) await _connection.DisconnectAsync();
         await CleanupHostingAsync();
         if (IsInsideTree()) GetTree().Quit();
+    }
+
+    /// <summary>
+    /// The system's Back. Left to itself the engine ends the app at once, wherever the player is: a match against the bot and an
+    /// unsaved deck went without a question. Here it takes one step back, and only the start screen ends the app.
+    /// </summary>
+    internal void GoBack()
+    {
+        // Behind the loading screen the old screen is being replaced; there is nothing to go back to yet.
+        if (_closing || _curtain.Active || BackKey.Step(GetTree())) return;
+        if (_loginScreen is { } start && IsInstanceValid(start) && start.IsVisibleInTree()) OnClientCloseRequested();
     }
 
     private void ForgetFinishedTicket()

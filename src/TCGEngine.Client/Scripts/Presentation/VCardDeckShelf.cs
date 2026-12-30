@@ -84,14 +84,7 @@ public static class VCardDeckShelf
     }
 
     /// <summary>The deck text for a room of this format: the same cards under the room's format name.</summary>
-    public static string ForFormat(string text, string formatName)
-    {
-        ArgumentNullException.ThrowIfNull(text);
-        ArgumentException.ThrowIfNullOrWhiteSpace(formatName);
-        var line = new Regex("^FORMAT:[^\\r\\n]*", RegexOptions.IgnoreCase | RegexOptions.Multiline | RegexOptions.CultureInvariant);
-        return line.IsMatch(text) ? line.Replace(text, "FORMAT: " + formatName, 1)
-            : new StringBuilder().Append("FORMAT: ").Append(formatName).Append('\n').Append(text).ToString();
-    }
+    public static string ForFormat(string text, string formatName) => DeckFormatLine.With(text, formatName);
 
     /// <summary>The menu picture of a deck, by the Element most of its cards have.</summary>
     public static string Picture(VCardOwnDeck deck) => (deck.Elements.Count > 0 ? deck.Elements[0].ToLowerInvariant() : "") switch

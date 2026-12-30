@@ -95,7 +95,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1297"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1327"
       ]
     },
     {
@@ -107,7 +107,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1284"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1314"
       ]
     },
     {
@@ -165,7 +165,21 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1163"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1193"
+      ]
+    },
+    {
+      "template": "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [
+        "MaxGuestDeckChars"
+      ],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.GuestUploads.cs:36"
       ]
     },
     {
@@ -224,7 +238,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:144"
+        "src/TCGEngine.Server/AccountStore.cs:150"
       ]
     },
     {
@@ -247,7 +261,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:152"
+        "src/TCGEngine.Server/AccountStore.cs:166"
       ]
     },
     {
@@ -352,7 +366,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:249"
+        "src/TCGEngine.Server/UserDeckStore.cs:266"
       ]
     },
     {
@@ -726,7 +740,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:262"
+        "src/TCGEngine.Server/UserDeckStore.cs:279"
       ]
     },
     {
@@ -808,7 +822,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:320"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:327"
       ]
     },
     {
@@ -820,7 +834,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:300"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:307"
       ]
     },
     {
@@ -832,7 +846,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:319"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:326"
       ]
     },
     {
@@ -844,7 +858,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:262"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:269"
       ]
     },
     {
@@ -959,7 +973,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1196"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1226"
       ]
     },
     {
@@ -971,8 +985,8 @@
       "language": "en",
       "count": 3,
       "sources": [
-        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:48",
-        "src/TCGEngine.Server/MatchRoom.Chat.cs:27",
+        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:52",
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:30",
         "src/TCGEngine.Server/WebSocketSession.cs"
       ]
     },
@@ -985,7 +999,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/ChatChannel.cs:85"
+        "src/TCGEngine.Server/ChatChannel.cs:87"
       ]
     },
     {
@@ -995,9 +1009,10 @@
       ],
       "language": "en",
       "arguments": [],
-      "count": 1,
+      "count": 2,
       "sources": [
-        "src/TCGEngine.Server/ChatChannel.cs:81"
+        "src/TCGEngine.Server/ChatChannel.cs:78",
+        "src/TCGEngine.Server/ChatChannel.cs:83"
       ]
     },
     {
@@ -1009,7 +1024,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:51"
+        "src/TCGEngine.Server/LobbyRegistry.Chat.cs:55"
       ]
     },
     {
@@ -1021,7 +1036,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/ChatChannel.cs:77"
+        "src/TCGEngine.Server/ChatChannel.cs:74"
       ]
     },
     {
@@ -1045,7 +1060,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:535"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:542"
       ]
     },
     {
@@ -1104,7 +1119,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:544"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:574"
       ]
     },
     {
@@ -1116,7 +1131,7 @@
       "language": "en",
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1350"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1380"
       ]
     },
     {
@@ -1293,7 +1308,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1366"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1396"
       ]
     },
     {
@@ -1411,7 +1426,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1350"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1380"
       ]
     },
     {
@@ -1423,7 +1438,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/ChatChannel.cs:75"
+        "src/TCGEngine.Server/ChatChannel.cs:72"
       ]
     },
     {
@@ -1528,13 +1543,12 @@
         "option"
       ],
       "language": "en",
-      "count": 5,
+      "count": 4,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:769",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1146",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1729",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730"
       ]
     },
     {
@@ -1796,7 +1810,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1200"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1230"
       ]
     },
     {
@@ -1831,7 +1845,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/MatchRoom.Chat.cs:91"
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:94"
       ]
     },
     {
@@ -1855,7 +1869,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1193"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1223"
       ]
     },
     {
@@ -1867,7 +1881,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1186"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1216"
       ]
     },
     {
@@ -2146,6 +2160,18 @@
       ]
     },
     {
+      "template": "Play {0}",
+      "kinds": [
+        "action",
+        "option"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Games.VCard/VCardRules.Board.cs:239"
+      ]
+    },
+    {
       "template": "Play {0} onto Backstage Spot {1}",
       "kinds": [
         "action"
@@ -2327,7 +2353,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1235"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1265"
       ]
     },
     {
@@ -2339,7 +2365,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1224"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1254"
       ]
     },
     {
@@ -2351,7 +2377,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1264"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1294"
       ]
     },
     {
@@ -2363,7 +2389,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1217"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1247"
       ]
     },
     {
@@ -2411,7 +2437,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1207"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1237"
       ]
     },
     {
@@ -2423,7 +2449,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1171"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1201"
       ]
     },
     {
@@ -2473,7 +2499,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1272"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1302"
       ]
     },
     {
@@ -2485,7 +2511,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1305"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1335"
       ]
     },
     {
@@ -2698,7 +2724,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/MatchRoom.Chat.cs:97"
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:100"
       ]
     },
     {
@@ -2806,6 +2832,30 @@
       ]
     },
     {
+      "template": "That message is not allowed.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:93"
+      ]
+    },
+    {
+      "template": "That message is not allowed. Another one suspends your chat for 60 minutes.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/ChatChannel.cs:94"
+      ]
+    },
+    {
       "template": "That name is already registered.",
       "kinds": [
         "server"
@@ -2814,7 +2864,18 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:160"
+        "src/TCGEngine.Server/AccountStore.cs:181"
+      ]
+    },
+    {
+      "template": "That name is not allowed.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs"
       ]
     },
     {
@@ -2925,7 +2986,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:181"
+        "src/TCGEngine.Server/AccountStore.cs:198"
       ]
     },
     {
@@ -2937,7 +2998,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/AccountStore.cs:138"
+        "src/TCGEngine.Server/AccountStore.cs:144"
       ]
     },
     {
@@ -3031,8 +3092,8 @@
       "arguments": [],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:411",
-        "src/TCGEngine.Server/UserDeckStore.cs:439"
+        "src/TCGEngine.Server/UserDeckStore.cs:428",
+        "src/TCGEngine.Server/UserDeckStore.cs:456"
       ]
     },
     {
@@ -3044,9 +3105,9 @@
       "arguments": [],
       "count": 3,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:211",
-        "src/TCGEngine.Server/UserDeckStore.cs:217",
-        "src/TCGEngine.Server/UserDeckStore.cs:274"
+        "src/TCGEngine.Server/UserDeckStore.cs:228",
+        "src/TCGEngine.Server/UserDeckStore.cs:234",
+        "src/TCGEngine.Server/UserDeckStore.cs:291"
       ]
     },
     {
@@ -3093,7 +3154,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:424"
+        "src/TCGEngine.Server/UserDeckStore.cs:441"
       ]
     },
     {
@@ -3105,7 +3166,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/UserDeckStore.cs:223"
+        "src/TCGEngine.Server/UserDeckStore.cs:240"
       ]
     },
     {
@@ -3341,8 +3402,9 @@
         "refusal"
       ],
       "language": "en",
-      "count": 1,
+      "count": 2,
       "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs",
         "src/TCGEngine.Server/WebSocketSession.cs"
       ]
     },
@@ -3369,6 +3431,18 @@
       "count": 1,
       "sources": [
         "src/TCGEngine.Core/Decks/DeckBuilder.cs:345"
+      ]
+    },
+    {
+      "template": "The pace of the bots is for a table of one person against bots.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.BotPace.cs:31"
       ]
     },
     {
@@ -3465,6 +3539,18 @@
       "count": 1,
       "sources": [
         "src/TCGEngine.Server/LobbyRegistry.Replays.cs:45"
+      ]
+    },
+    {
+      "template": "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.",
+      "kinds": [
+        "refusal"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/LobbyRegistry.GuestUploads.cs:38"
       ]
     },
     {
@@ -3733,7 +3819,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Server/MatchRoom.Chat.cs:105"
+        "src/TCGEngine.Server/MatchRoom.Chat.cs:108"
       ]
     },
     {
@@ -4096,7 +4182,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1190"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1220"
       ]
     },
     {
@@ -4168,13 +4254,12 @@
         "option"
       ],
       "language": "en",
-      "count": 5,
+      "count": 4,
       "sources": [
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:769",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1146",
         "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1729",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730",
-        "src/TCGEngine.Games.VCard/VCardRules.Effects.Final7.cs:50"
+        "src/TCGEngine.Games.VCard/VCardRules.Effects.Choices5.cs:1730"
       ]
     },
     {
@@ -4229,8 +4314,9 @@
         "refusal"
       ],
       "language": "en",
-      "count": 3,
+      "count": 4,
       "sources": [
+        "src/TCGEngine.Server/WebSocketSession.cs",
         "src/TCGEngine.Server/WebSocketSession.cs",
         "src/TCGEngine.Server/WebSocketSession.cs",
         "src/TCGEngine.Server/WebSocketSession.cs"
@@ -4325,6 +4411,18 @@
       ]
     },
     {
+      "template": "You do not sit at this table.",
+      "kinds": [
+        "server"
+      ],
+      "language": "en",
+      "arguments": [],
+      "count": 1,
+      "sources": [
+        "src/TCGEngine.Server/MatchRoom.BotPace.cs:29"
+      ]
+    },
+    {
       "template": "Your Active Spot (empty)",
       "kinds": [
         "option"
@@ -4359,7 +4457,7 @@
       "arguments": [],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:484"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:491"
       ]
     },
     {
@@ -4729,7 +4827,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1257"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1287"
       ]
     },
     {
@@ -4744,7 +4842,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.cs:1251"
+        "src/TCGEngine.Games.VCard/VCardRules.cs:1281"
       ]
     },
     {
@@ -5481,7 +5579,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:103"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:110"
       ]
     },
     {
@@ -5495,7 +5593,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:245"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:252"
       ]
     },
     {
@@ -5509,8 +5607,8 @@
       ],
       "count": 2,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:160",
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:181"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:167",
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:188"
       ]
     },
     {
@@ -5869,7 +5967,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:267"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:274"
       ]
     },
     {
@@ -5883,7 +5981,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:325"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:332"
       ]
     },
     {
@@ -5898,7 +5996,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:327"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:334"
       ]
     },
     {
@@ -6231,7 +6329,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:194"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:201"
       ]
     },
     {
@@ -6328,7 +6426,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:405"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:412"
       ]
     },
     {
@@ -6344,7 +6442,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:407"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:414"
       ]
     },
     {
@@ -6469,7 +6567,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:187"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:194"
       ]
     },
     {
@@ -6715,7 +6813,7 @@
       ],
       "count": 1,
       "sources": [
-        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:112"
+        "src/TCGEngine.Games.VCard/VCardRules.Setup.cs:119"
       ]
     },
     {

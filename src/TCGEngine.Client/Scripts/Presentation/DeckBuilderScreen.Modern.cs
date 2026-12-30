@@ -84,7 +84,7 @@ public partial class DeckBuilderScreen
         _workshopTitle.AutowrapMode = TextServer.AutowrapMode.Off;
         // The explanation stays one hover away instead of standing above every deck.
         _workshopHint.Visible = false;
-        _workshopTitle.TooltipText = "deck_workshop.hint";
+        _workshopTitle.TooltipText = OneRuleSet ? "deck_workshop.hint_one_deck" : "deck_workshop.hint";
         _workshopTitle.MouseFilter = MouseFilterEnum.Stop;
         _workshopHeading!.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
 
@@ -211,6 +211,7 @@ public partial class DeckBuilderScreen
         var side = BuildInspectorSide(); column.AddChild(side); column.MoveChild(side, 5);
         var finish = BuildFinishChoice(); column.AddChild(finish); column.MoveChild(finish, 6);
         var level = BuildInspectorLevel(); column.AddChild(level); column.MoveChild(level, 7);
+        var view = BuildCardViewButton(); column.AddChild(view); column.MoveChild(view, 2);
         return column;
     }
 
@@ -426,6 +427,7 @@ public partial class DeckBuilderScreen
     {
         if (_inspectorCount is null || _inspectAdd is null || _inspectRemove is null) return;
         RefreshInspectorSide();
+        RefreshCardViewButton();
         if (_catalogueInspectedDefinition is not { } card)
         {
             _inspectorCount.Text = "";

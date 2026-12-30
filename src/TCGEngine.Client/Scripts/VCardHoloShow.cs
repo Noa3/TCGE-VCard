@@ -41,7 +41,7 @@ public partial class VCardHoloShow : Node
         try
         {
             UiLocalization.Initialize("en");
-            new ClientPreferences { VCardHolo = VCardHoloLooks.Full, Quality = 2, Vsync = false, Fps = 0 }.ApplyDevice();
+            new ClientPreferences { VCardHolo = VCardHoloLooks.Full, Quality = 3, Vsync = false, Fps = 0 }.ApplyDevice();
             Build();
             await Frames(120);
             if (_faces.Any(face => !face.HasCachedImage || face.HoloLight is null)) throw new InvalidOperationException("A card has no stored picture or no light.");

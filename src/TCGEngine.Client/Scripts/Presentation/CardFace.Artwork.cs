@@ -18,7 +18,18 @@ public partial class CardFace
     private (string Game, CardImageKey Key)? _acquireRequest;
     private bool _waitingForArtworkSlot;
     internal event Action? SurfaceChanged;
-    internal Texture2D? CachedImage => Revealed && Card is not null ? _artworkEntry?.Texture : null;
+    private CardArtworkCache.Entry? _detailEntry;
+    private bool _detailed;
+    private ulong _nextDetail;
+
+    /// <summary>
+    /// This face shows one card large: it takes the detailed print (<see cref="CardArtworkCache"/>) while it is drawn with more
+    /// lines than the usual one has. On a surface of its own (the viewer's) it always does.
+    /// </summary>
+    internal bool Detailed { get => _detailed; set { if (_detailed == value) return; _detailed = value; SyncDetail(); } }
+    internal bool ShowsDetail => CachedImage is not null && ReferenceEquals(CachedImage, _detailEntry?.Texture);
+
+    internal Texture2D? CachedImage => Revealed && Card is not null ? _detailEntry?.Texture ?? _artworkEntry?.Texture : null;
     internal bool HasCachedImage => CachedImage is not null;
     internal string ArtworkCredit => "";
 
@@ -72,7 +83,7 @@ public partial class CardFace
             SetArtworkSlotWaiting(false);
         }
         if (_artworkEntry is not null && _artworkEntry.Game == game && _artworkEntry.Key == key.Value
-            && _artworkCache is { IsAvailable: true }) return;
+            && _artworkCache is { IsAvailable: true }) { SyncDetail(); return; }
         ReleaseArtwork();
         if (!IsInsideTree() || Time.GetTicksMsec() < _nextAcquire) return;
         _artworkCache = CardArtworkCache.For(GetTree());
@@ -80,6 +91,33 @@ public partial class CardFace
         SetArtworkSlotWaiting(_artworkEntry is null);
         _nextAcquire = _artworkEntry is null ? Time.GetTicksMsec() + 1000 : 0;
         QueueRedraw(); SurfaceChanged?.Invoke();
+    }
+
+    // Asked for once the usual print is there: a card without a picture has no detailed one either.
+    private void SyncDetail()
+    {
+        var wanted = _detailed && _artworkEntry is { Texture: { } usual } && _artworkCache is { IsAvailable: true } && NeedsDetail(usual);
+        if (_detailEntry is { } held && (!wanted || held.Invalidated || held.Game != _artworkEntry!.Game || held.Key != _artworkEntry.Key)) ReleaseDetail();
+        if (!wanted || _detailEntry is not null || Time.GetTicksMsec() < _nextDetail) return;
+        _detailEntry = _artworkCache!.AcquireDetail(this, _artworkEntry!.Game, _artworkEntry.Key);
+        _nextDetail = _detailEntry is null ? Time.GetTicksMsec() + 1000 : 0;
+        if (_detailEntry?.Texture is not null) { SyncFoil(); QueueRedraw(); SurfaceChanged?.Invoke(); }
+    }
+
+    private bool NeedsDetail(Texture2D usual)
+    {
+        if (GetViewport() is SubViewport) return true;
+        var lines = RenderSize.Y * GetGlobalTransform().Scale.Y * DeviceUi.DisplayScale(this);
+        // Given back a little later than taken, so a card that grows and shrinks does not change its print all the time.
+        return lines > usual.GetHeight() * (_detailEntry is null ? 1.02f : .85f);
+    }
+
+    private void ReleaseDetail()
+    {
+        if (_detailEntry is null) return;
+        if (_artworkCache is not null && GodotObject.IsInstanceValid(_artworkCache)) _artworkCache.Release(this, _detailEntry);
+        var shown = _detailEntry.Texture is not null; _detailEntry = null;
+        if (shown) { SyncFoil(); QueueRedraw(); SurfaceChanged?.Invoke(); }
     }
 
     private void SetArtworkSlotWaiting(bool waiting)
@@ -91,13 +129,14 @@ public partial class CardFace
 
     internal void OnArtworkChanged(CardArtworkCache.Entry entry)
     {
-        if (!ReferenceEquals(entry, _artworkEntry) || !Revealed || Card is null) return;
+        if (!ReferenceEquals(entry, _artworkEntry) && !ReferenceEquals(entry, _detailEntry) || !Revealed || Card is null) return;
         SyncFoil();
         QueueRedraw(); SurfaceChanged?.Invoke();
     }
 
     private void ReleaseArtwork()
     {
+        ReleaseDetail();
         if (_artworkEntry is null) return;
         if (_artworkCache is not null && GodotObject.IsInstanceValid(_artworkCache))
             _artworkCache.Release(this, _artworkEntry);

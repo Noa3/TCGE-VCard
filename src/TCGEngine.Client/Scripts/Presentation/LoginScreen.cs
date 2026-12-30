@@ -80,6 +80,11 @@ public partial class LoginScreen : Control
     private Button _openOnline = null!, _closeOnline = null!;
     private Control _registration = null!;
     private Texture2D? _art;
+    // The parts of the online window a game's own tidy-up (TidyOnlineForGame) arranges again.
+    private VBoxContainer _fields = null!;
+    private Control _modes = null!, _nameField = null!;
+    private HFlowContainer _actions = null!;
+    private Label _rememberNote = null!;
     private bool _busy;
     private ulong _deadline;
 
@@ -116,10 +121,10 @@ public partial class LoginScreen : Control
         _closeOnline = FrontendStyle.Action(""); _closeOnline.Name = "CloseOnline"; _closeOnline.CustomMinimumSize = new Vector2(42, 42);
         FrontendStyle.StyleQuiet(_closeOnline); UiActionGlyphs.Apply(_closeOnline, UiActionGlyph.Close);
         _closeOnline.TooltipText = "common.close"; title.AddChild(_closeOnline);
-        _closeOnline.Pressed += CloseOnline;
+        _closeOnline.Pressed += CloseOnline; BackKey.Leaves(_closeOnline);
         var scroll=FrontendStyle.Scroll("LoginFields"); contents.AddChild(scroll);
-        var fields=FrontendStyle.Column(10); fields.SizeFlagsHorizontal=SizeFlags.ExpandFill; scroll.AddChild(fields);
-        var modes=FrontendStyle.Row(6);fields.AddChild(modes);
+        var fields=FrontendStyle.Column(10); fields.SizeFlagsHorizontal=SizeFlags.ExpandFill; scroll.AddChild(fields); _fields=fields;
+        var modes=FrontendStyle.Row(6);fields.AddChild(modes); _modes=modes;
         _guestModeButton=FrontendStyle.Action("login.mode_guest");_guestModeButton.Name="GuestMode";
         _accountModeButton=FrontendStyle.Action("login.mode_account");_accountModeButton.Name="AccountMode";
         foreach(var button in new[]{_guestModeButton,_accountModeButton}){button.ToggleMode=true;button.SizeFlagsHorizontal=SizeFlags.ExpandFill;modes.AddChild(button);}
@@ -142,11 +147,11 @@ public partial class LoginScreen : Control
         // A typed address wins over the picker: the choice moves to "custom" instead of fighting the player.
         _address.TextChanged+=_=>{ UpdateTransport(); if (!_applyingPreset) ApplyPreset(Net.ConnectTargets.CustomId); };
         ApplyPreset(Net.ConnectTargets.Default.Id);
-        _name=FrontendStyle.Input("DisplayName",Localization.UiLocalization.Text("login.name_placeholder_guest"));var nameField=FrontendStyle.Field("login.field_name",_name);fields.AddChild(nameField);_nameTitle=nameField.GetChild<Label>(0);
+        _name=FrontendStyle.Input("DisplayName",Localization.UiLocalization.Text("login.name_placeholder_guest"));var nameField=FrontendStyle.Field("login.field_name",_name);fields.AddChild(nameField);_nameTitle=nameField.GetChild<Label>(0); _nameField=nameField;
         _accountFields=FrontendStyle.Column(8);fields.AddChild(_accountFields);
         _loginPassword=FrontendStyle.Input("AccountPassword",Localization.UiLocalization.Text("login.password_placeholder"),true);_loginPassword.MaxLength=1024;
         _accountFields.AddChild(FrontendStyle.Field("login.field_password",_loginPassword));
-        _accountFields.AddChild(FrontendStyle.Text("login.remember_password_note",14,MatchStyle.Muted,true));
+        _rememberNote=FrontendStyle.Text("login.remember_password_note",14,MatchStyle.Muted,true); _accountFields.AddChild(_rememberNote);
         _transport=FrontendStyle.Text("",14,MatchStyle.Gold,true);_transport.Name="AccountTransport";_accountFields.AddChild(_transport);
         _loginPassword.TextSubmitted+=_=>SubmitConnect();
         _remember=FrontendStyle.Toggle("RememberConnection","login.remember_guest"); fields.AddChild(_remember);
@@ -157,8 +162,8 @@ public partial class LoginScreen : Control
         _password=FrontendStyle.Input("RegistrationPassword",Localization.UiLocalization.Text("login.registration_password_placeholder"),true); _registration.AddChild(_password);
         _register=FrontendStyle.Action("login.create_account_button");_register.Name="RegisterAccount"; _registration.AddChild(_register);
         _register.Pressed+=SubmitRegistration;
-        _registrationToggle.Pressed+=() => { if (_busy) return;var show=!_registration.Visible;SetAccountMode(true);_registration.Visible=show;_accountFields.Visible=!show;_registrationToggle.Text=show?"login.back_to_login":"login.create_account_toggle";_connect.Disabled=show;if(show)_password.GrabFocus(); };
-        var actions=new HFlowContainer(); actions.AddThemeConstantOverride("h_separation", 6); contents.AddChild(actions);
+        _registrationToggle.Pressed+=ToggleRegistration;
+        var actions=new HFlowContainer(); actions.AddThemeConstantOverride("h_separation", 6); contents.AddChild(actions); _actions=actions;
         _connect=FrontendStyle.Action("login.connect_guest", true); _connect.Name="ConnectServer";_connect.SizeFlagsHorizontal=SizeFlags.ExpandFill; actions.AddChild(_connect);
         UiActionGlyphs.Apply(_connect, UiActionGlyph.Online);
         _cancel=FrontendStyle.Action("login.cancel_button");_cancel.Name="CancelLogin";_cancel.Visible=false;actions.AddChild(_cancel);
@@ -174,6 +179,25 @@ public partial class LoginScreen : Control
         _menu.MinimumSizeChanged+=()=>CallDeferred(nameof(Reflow));
         _side.MinimumSizeChanged+=()=>CallDeferred(nameof(Reflow));
         SetAccountMode(false);Reflow(); SetProcess(false);
+        TidyOnlineForGame();
+    }
+
+    /// <summary>A game with its own idea of the online window arranges the controls above again (names and events stay).</summary>
+    partial void TidyOnlineForGame();
+    /// <summary>Called after anything that changes what the online window shows, so a game's arrangement follows.</summary>
+    partial void RefreshGameOnline();
+    /// <summary>Sizes the scrolling part of the window after a layout pass.</summary>
+    partial void FitOnline();
+    /// <summary>A game may put a refusal beside its field instead of in the notice under the window; it sets <paramref name="handled"/>.</summary>
+    partial void PlaceNotice(string text, bool error, ref bool handled);
+    /// <summary>Whether registration reads the password from the sign-in field (a window with one password field only).</summary>
+    private bool _onePassword;
+
+    private void ToggleRegistration()
+    {
+        if (_busy) return;
+        var show=!_registration.Visible;SetAccountMode(true);_registration.Visible=show;_accountFields.Visible=!show;_registrationToggle.Text=show?"login.back_to_login":"login.create_account_toggle";_connect.Disabled=show;if(show)(_onePassword?_loginPassword:_password).GrabFocus();
+        RefreshGameOnline();
     }
     private Control? _tagline;
 
@@ -325,12 +349,14 @@ public partial class LoginScreen : Control
         _registrationToggle.Text="login.create_account_toggle";_connect.Disabled=false;_connect.Text=account?"login.connect_account":"login.connect_guest";
         _footer.Text=account?"login.footer_account":"login.footer_guest";
         _name.PlaceholderText=Localization.UiLocalization.Text(account?"login.account_name_placeholder":"login.name_placeholder_guest");_nameTitle.Text=account?"login.name_title_account":"login.field_name";UpdateTransport();
+        RefreshGameOnline();
     }
     private void UpdateTransport()
     {
         if(_transport is null)return;
         try{Net.AccountClient.Endpoint(_address.Text,"login");_transport.Text="login.transport_tls";}
         catch(Net.AccountRequestException){_transport.Text="login.transport_requires_tls";}
+        RefreshGameOnline();
     }
     private void CancelAttempt(string message)
     {
@@ -362,7 +388,7 @@ public partial class LoginScreen : Control
     private void SubmitConnect()
     {
         if (_busy || !ValidateAddress()) return;
-        if(_registration.Visible)return;
+        if(_registration.Visible){ if(_onePassword) SubmitRegistration(); return; }
         if (!ValidateServerName()) return;
         if(_accountMode)
         {
@@ -378,8 +404,9 @@ public partial class LoginScreen : Control
         if (_busy || !ValidateAddress()) return;
         try{Net.AccountClient.Endpoint(_address.Text,"accounts");}
         catch(Net.AccountRequestException ex){ShowNotice(ex.Message,true);_address.GrabFocus();return;}
-        if (string.IsNullOrWhiteSpace(_password.Text)) { ShowNotice("login.registration_password_required",true); return; }
-        var password=_password.Text; _password.Text="";
+        var field=_onePassword?_loginPassword:_password;
+        if (string.IsNullOrWhiteSpace(field.Text)) { ShowNotice("login.registration_password_required",true); return; }
+        var password=field.Text; field.Text="";
         SetBusy(true,"login.busy_sending_registration"); RegisterRequested?.Invoke(_address.Text,_name.Text,password);
     }
     public void SetBusy(bool busy,string message="")
@@ -395,10 +422,13 @@ public partial class LoginScreen : Control
         _closeOnline.Disabled=busy;
         if (busy) OpenOnline(focus: false);
         _connect.Text=busy?"login.busy_generic":_accountMode?"login.connect_account":"login.connect_guest";
+        RefreshGameOnline();
         if (message.Length>0) ShowNotice(message,false);
     }
     public void ShowNotice(string text,bool error)
     {
+        var handled=false; PlaceNotice(text,error,ref handled);
+        if (handled) { _noticeBox.Visible=false; return; }
         _notice.Text=text; _notice.AddThemeColorOverride("font_color",error?MatchStyle.Danger:MatchStyle.Text);
         FrontendStyle.SkinPill(_noticeBox, error?MatchStyle.Danger:FrontendStyle.Brass); _noticeBox.Visible=text.Length>0;
     }
@@ -418,6 +448,7 @@ public partial class LoginScreen : Control
         var side = Mathf.Min(Size.X - edge * 2, 520);
         _side.Position = new Vector2(Size.X - edge - side, 40);
         _side.Size = new Vector2(side, Mathf.Max(0, Size.Y - 80));
+        FitOnline();
     }
     public override void _ExitTree()
     {

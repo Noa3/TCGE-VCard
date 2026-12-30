@@ -13,6 +13,7 @@
   "A bounded card-back request ID is required.": "Eine begrenzte Anfrage-ID für die Kartenrückseite ist erforderlich.",
   "A card back must contain exactly the fixed RGB8 pixel payload.": "Eine Kartenrückseite muss genau die festgelegten RGB8-Pixeldaten enthalten.",
   "A card effect is still resolving; its question must be answered first.": "Ein Karteneffekt wird noch abgehandelt; zuerst muss seine Frage beantwortet werden.",
+  "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.": "Eine Deckliste eines Gastes darf höchstens {0} Zeichen haben. Melde dich an, um größere Listen zu behalten.",
   "A die can have {0} sides.": "Ein Würfel kann {0} Seiten haben.",
   "A display name is required.": "Ein Anzeigename ist erforderlich.",
   "A game needs between 2 and 6 seats; {0} asks for {1}.": "Ein Spiel braucht 2 bis 6 Plätze; {0} verlangt {1}.",
@@ -174,6 +175,7 @@
   "Pass": "Passen",
   "Pass priority": "Priorität abgeben",
   "Play card {0}": "Karte {0} spielen",
+  "Play {0}": "{0} ausspielen",
   "Play {0} onto Backstage Spot {1}": "{0} auf Backstage {1} ausspielen",
   "Play {0}, discarding {1}": "{0} ausspielen und {1} abwerfen",
   "Player presence changed. Choose again using the current table state.": "Die Anwesenheit der Spieler hat sich geändert. Wähle erneut anhand des aktuellen Tischzustands.",
@@ -226,7 +228,11 @@
   "That deck is not available for a bot seat.": "Dieses Deck ist für einen Bot-Platz nicht verfügbar.",
   "That deck is not yours to assign.": "Dieses Deck darfst du nicht zuweisen.",
   "That deck is not yours to choose.": "Dieses Deck darfst du nicht wählen.",
+  "That message is not allowed.": "Diese Nachricht ist nicht erlaubt.",
+  "That message is not allowed. Another one suspends your chat for 60 minutes.": "Diese Nachricht ist nicht erlaubt. Eine weitere sperrt deinen Chat für 60 Minuten.",
+  "That name is not allowed.": "Dieser Name ist nicht erlaubt.",
   "The match you want to return to no longer exists.": "Die Partie, in die du zurück willst, gibt es nicht mehr.",
+  "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.": "Der Server nimmt gerade keine weiteren Decks von Gästen an. Melde dich an, um deine Decks zu behalten, oder versuche es später noch einmal.",
   "Your game is older than this server. Update the game to play here.": "Dein Spiel ist älter als dieser Server. Aktualisiere das Spiel, um hier zu spielen.",
   "Your game is newer than this server. The server has to be updated first.": "Dein Spiel ist neuer als dieser Server. Der Server muss zuerst aktualisiert werden.",
   "That game no longer exists.": "Diese Partie gibt es nicht mehr.",
@@ -577,5 +583,7 @@
   "{0}: you may take a Support of a subtype {1} did not search for from your deck.": "{0}: Du darfst einen Support aus deinem Deck nehmen, dessen Untertyp {1} nicht gesucht hat.",
   "{0}: {1} and {2} swap their status effects.": "{0}: {1} und {2} tauschen ihre Statuseffekte.",
   "{0}: {1} gets {2} PL.": "{0}: {1} erhält {2} PL.",
-  "{0}: {1} returns {2} to their deck.": "{0}: {1} legt {2} ins eigene Deck zurück."
+  "{0}: {1} returns {2} to their deck.": "{0}: {1} legt {2} ins eigene Deck zurück.",
+  "You do not sit at this table.": "Du sitzt nicht an diesem Tisch.",
+  "The pace of the bots is for a table of one person against bots.": "Das Tempo der Bots lässt sich nur an einem Tisch ändern, an dem du allein gegen Bots spielst."
 }

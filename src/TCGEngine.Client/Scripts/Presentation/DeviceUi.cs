@@ -54,6 +54,19 @@ public static class DeviceUi
         if (_menus is not null) Callable.From(Scale).CallDeferred();
     }
 
+    /// <summary>Display pixels per unit of a control's canvas: its window's stretching, and that of the windows it lies in.</summary>
+    internal static float DisplayScale(Node node)
+    {
+        var scale = 1f;
+        for (var window = node.GetWindow(); window is not null;)
+        {
+            scale *= window.Size.Y / Math.Max(1f, window.GetVisibleRect().Size.Y);
+            var around = window.IsEmbedded() ? window.GetParent()?.GetWindow() : null;
+            window = around == window ? null : around;
+        }
+        return scale;
+    }
+
     private static void Scale()
     {
         if (_menus is null || !GodotObject.IsInstanceValid(_menus)) return;

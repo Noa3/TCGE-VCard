@@ -264,6 +264,8 @@ public partial class MatchMenu : Control
     {
         var quality = _qualityChoice = Select("MenuQuality", "settings.visual.quality.0", "settings.visual.quality.1", "settings.visual.quality.2", "settings.visual.quality.3"); quality.Select(_preferences.Quality); Row(settings,"match.menu.quality", quality);
         quality.ItemSelected += i => { if (i is >= 0 and <= 3) Update(quality, p => p with { Quality = (int)i }); };
+        var advanced = Button(settings, "AdvancedGraphics", "match.menu.graphics.open", AdvancedGraphics);
+        advanced.TooltipText = "match.menu.graphics.help";
         // An edition whose game brings its own table has no table design to choose.
         if (UiLook.Edition?.DefaultTable is null)
         {
@@ -428,7 +430,7 @@ public partial class MatchMenu : Control
     private void Layout()
     {
         if (_panel is null) return;
-        var tall = _page is "options" or "controls";
+        var tall = _page is "options" or "controls" or "graphics";
         var scale = OutsideMatch ? 1 : DeviceUi.MenuScale(GetWindow()); var room = Size / scale;
         _stand.Scale = Vector2.One * scale; _stand.Size = room;
         _panel.Size = new Vector2(Math.Min(tall ? 660 : 460, room.X - 32), tall ? Math.Min(650, room.Y - 32) : 0);
@@ -451,14 +453,20 @@ public partial class MatchMenu : Control
         if (_countdown is not null && IsInstanceValid(_countdown)) _countdown.Text = UiLocalization.Text("match.menu.countdown", (int)Math.Ceiling(_displayRemaining));
         if (_displayRemaining <= 0) { RevertDisplay(); Options(Category.Device); }
     }
+    /// <summary>Escape and the system's Back: from a page to the menu's first one, from there out of the menu.</summary>
+    internal void StepBack()
+    {
+        if (_page == "display") { RevertDisplay(); Options(Category.Device); }
+        else if (_page == "graphics") Options(Category.Visual);
+        else if (_page == "home" || _page == "controls" && _controlsDirect || OutsideMatch && _page == "options") Close(); else Home();
+    }
+
     public override void _Input(InputEvent @event)
     {
         if (!IsInsideTree() || IsQueuedForDeletion() || !IsVisibleInTree()) return;
         if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.Escape })
         {
-            if (_page == "display") { RevertDisplay(); Options(Category.Device); }
-            else if (_page == "home" || _page == "controls" && _controlsDirect || OutsideMatch && _page == "options") Close(); else Home();
-            GetViewport().SetInputAsHandled();
+            StepBack(); GetViewport().SetInputAsHandled();
         }
         else if (@event is InputEventKey { Pressed: true, Echo: false, Keycode: Key.F1 })
         {

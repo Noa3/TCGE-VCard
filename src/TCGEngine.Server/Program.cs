@@ -136,6 +136,8 @@ public sealed class HostedServer
             args.Add(options.BotDifficulty.ToString());
         }
 
+        if (options.AllowClientSeed) args.Add("--allow-client-seed");
+
         var usual = new ServerOptions();
         void Number(string name, int value, int standard)
         {
@@ -151,6 +153,8 @@ public sealed class HostedServer
         Number("--guest-deck-hours", options.GuestDeckHours, usual.GuestDeckHours);
         if (options.CertificateFile is { } certificateFile) { args.Add("--certificate"); args.Add(certificateFile); }
         if (options.CertificateKeyFile is { } keyFile) { args.Add("--certificate-key"); args.Add(keyFile); }
+        if (options.BlockedWordsFile is { } wordsFile) { args.Add("--blocked-words"); args.Add(wordsFile); }
+        foreach (var operatorName in options.Operators) { args.Add("--operator"); args.Add(operatorName); }
 
         if (options.BotPace > TimeSpan.Zero)
         {
@@ -234,15 +238,10 @@ public sealed class HostedServer
     // can never be created against a card pool that is not fully loaded. A pool that is half-imported
     // would fail at the first deck, in the middle of a game, with no useful message.
     var options = ServerOptions.FromArgs(args);
+    CertificateFiles? certificateFiles = null;
     if (certificate is null && options.CertificateFile is { } certificateFile)
     {
-        try
-        {
-            using var pem = System.Security.Cryptography.X509Certificates.X509Certificate2.CreateFromPemFile(certificateFile, options.CertificateKeyFile);
-            // A key straight from a PEM file is not one every platform's TLS can use; through PKCS #12 it is.
-            certificate = new System.Security.Cryptography.X509Certificates.X509Certificate2(
-                pem.Export(System.Security.Cryptography.X509Certificates.X509ContentType.Pkcs12));
-        }
+        try { certificateFiles = new CertificateFiles(certificateFile, options.CertificateKeyFile, Console.WriteLine); }
         catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or System.Security.Cryptography.CryptographicException)
         {
             // Never without TLS instead: whoever names a certificate wants no plain connection.
@@ -250,6 +249,17 @@ public sealed class HostedServer
             return 1;
         }
     }
+    if (options.BlockedWordsFile is { } wordsFile)
+    {
+        try { new WordListFiles(wordsFile, Console.WriteLine).Install(); Console.WriteLine($"  blocked words: {wordsFile} (read again when it changes)"); }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or FormatException or ArgumentException)
+        {
+            // Not started with a list the operator did not get: the file is what makes his words count, and a typo is found at once.
+            Console.Error.WriteLine($"The list of blocked words could not be read, so the server was not started: {(ex is FormatException ? ex.Message : ex.GetType().Name)}");
+            return 1;
+        }
+    }
+    var tls = certificate is not null || certificateFiles is not null;
 
 
     // The games this server offers. Every game is a module that registers itself;
@@ -328,7 +338,8 @@ public sealed class HostedServer
     }
 
     builder.Services.AddSingleton(sp => new AccountStore(
-        File.Exists(options.AccountFile) || !File.Exists(alterKontosPfad) ? options.AccountFile : alterKontosPfad));
+        File.Exists(options.AccountFile) || !File.Exists(alterKontosPfad) ? options.AccountFile : alterKontosPfad)
+    { Operators = options.Operators });
 
     // Die angemeldeten Spiele als Singleton. Das ist der Punkt, an dem ein Spiel vom Quelltext in
     // einen laufenden Server kommt: alles darunter sieht nur noch die Registry.
@@ -345,7 +356,7 @@ public sealed class HostedServer
         sp.GetRequiredService<SpielRegistry>(),
         // Das Deckverzeichnis: der Produktionsserver ist damit immer im strikten Modus. Ein Server
         // ohne Verzeichnis gaebe jedem Sitz ein Standarddeck - genau das, was hier nicht passieren soll.
-        options.DeckDirectory) { BotPace = options.BotPace, MaxRooms = options.MaxRooms });
+        options.DeckDirectory, allowClientSeed: options.AllowClientSeed) { BotPace = options.BotPace, MaxRooms = options.MaxRooms, Operators = options.Operators });
 
     builder.Services.AddCors(o => o.AddDefaultPolicy(p => p
         .WithOrigins(options.AllowedOrigins.ToArray())
@@ -362,7 +373,12 @@ public sealed class HostedServer
         if (options.MaxConnections > 0) k.Limits.MaxConcurrentConnections = options.MaxConnections + 64;
         k.Listen(options.Host, options.Port, listener =>
         {
-            if (certificate is not null) listener.UseHttps(certificate);
+            if (certificateFiles is { } files)
+                listener.UseHttps(new Microsoft.AspNetCore.Server.Kestrel.Https.TlsHandshakeCallbackOptions
+                {
+                    OnConnection = _ => ValueTask.FromResult(new System.Net.Security.SslServerAuthenticationOptions { ServerCertificateContext = files.Current }),
+                });
+            else if (certificate is not null) listener.UseHttps(certificate);
         });
     });
     var gate = new ConnectionGate(options.MaxConnections, options.MaxConnectionsPerAddress);
@@ -442,7 +458,8 @@ public sealed class HostedServer
             return Results.BadRequest(new { error = "No body." });
 
         if (!store.TryCreate(anfrage.Name ?? string.Empty, anfrage.Password ?? string.Empty, out var fehler))
-            return Results.BadRequest(new { error = fehler });
+            // "code" lets a client word the one refusal a player can fix by choosing another name; an older one reads the status.
+            return Results.BadRequest(new { error = fehler, code = fehler == ChatChannel.NameNotAllowed ? "name_not_allowed" : null });
 
         return Results.Json(new { name = (anfrage.Name ?? string.Empty).Trim() });
     });
@@ -586,8 +603,8 @@ public sealed class HostedServer
         await session.RunAsync(timeout.Token);
     });
 
-    var wsScheme = certificate is null ? "ws" : "wss";
-    var httpScheme = certificate is null ? "http" : "https";
+    var wsScheme = tls ? "wss" : "ws";
+    var httpScheme = tls ? "https" : "http";
     app.Logger.LogInformation(
         ServerEdition.ServerName + " {Version} listening on {Scheme}://{Host}:{Port}/ws",
         ServerEdition.Release,
@@ -785,9 +802,15 @@ public sealed record ServerOptions
     public IReadOnlyList<string> AllowedOrigins { get; init; } =
         new[] { "http://localhost", "http://127.0.0.1" };
 
-    /// <summary>The server's own TLS certificate and its key as PEM files; without them it speaks plain HTTP.</summary>
+    /// <summary>The server's own TLS certificate and its key as PEM files (<see cref="CertificateFiles"/>); without them it speaks plain HTTP.</summary>
     public string? CertificateFile { get; init; }
     public string? CertificateKeyFile { get; init; }
+
+    /// <summary>The operator's own additions and exceptions to the shipped word list (<see cref="WordListFiles"/>); read again when it changes.</summary>
+    public string? BlockedWordsFile { get; init; }
+
+    /// <summary>Account names whose signed-in sessions show as the server's operator. Never given by a name alone.</summary>
+    public IReadOnlyList<string> Operators { get; init; } = Array.Empty<string>();
 
     /// <summary>Bounds for a server anybody can reach (<see cref="ConnectionGate"/>, <see cref="MessageAllowance"/>); 0 is none.</summary>
     public int MaxConnections { get; init; }
@@ -800,6 +823,12 @@ public sealed record ServerOptions
 
     /// <summary>Stored decks of guests are deleted after this many hours; 0 keeps them.</summary>
     public int GuestDeckHours { get; init; }
+
+    /// <summary>
+    /// Honour a match seed that a client sends and show it in room views. For tests and local tools only:
+    /// with a known seed anybody can work out the hidden cards of a match.
+    /// </summary>
+    public bool AllowClientSeed { get; init; }
 
     public static ServerOptions FromArgs(string[] args)
     {
@@ -864,6 +893,14 @@ public sealed record ServerOptions
                     options = options with { CertificateKeyFile = args[++i] };
                     break;
 
+                case "--blocked-words" when i + 1 < args.Length:
+                    options = options with { BlockedWordsFile = args[++i] };
+                    break;
+
+                case "--operator" when i + 1 < args.Length:
+                    options = options with { Operators = options.Operators.Append(args[++i].Trim()).Where(n => n.Length > 0).ToList() };
+                    break;
+
                 case "--max-connections" when i + 1 < args.Length:
                     options = options with { MaxConnections = Count(args[++i]) };
                     break;
@@ -882,6 +919,10 @@ public sealed record ServerOptions
 
                 case "--hello-seconds" when i + 1 < args.Length:
                     options = options with { HelloSeconds = Math.Max(1, Count(args[++i])) };
+                    break;
+
+                case "--allow-client-seed":
+                    options = options with { AllowClientSeed = true };
                     break;
 
                 case "--guest-deck-hours" when i + 1 < args.Length:
@@ -916,7 +957,8 @@ public sealed record ServerOptions
                           --allow-origin <origin>    Extra browser origin allowed to connect
 
                         For a server on the internet (0 or left out: no limit):
-                          --certificate <file.pem>   TLS certificate; players then connect with wss://
+                          --certificate <file.pem>   TLS certificate with its intermediates (fullchain.pem); players then
+                                                     connect with wss://. Renewed files are taken up while the server runs
                           --certificate-key <file>   Its private key
                           --max-connections <n>      Players at a time
                           --max-connections-per-address <n>
@@ -924,6 +966,15 @@ public sealed record ServerOptions
                           --messages-per-second <n>  Per player; faster ones are slowed down
                           --hello-seconds <n>        Drop connections that never say who they are (default 30)
                           --guest-deck-hours <n>     Delete the stored decks of guests after this time
+
+                        Names and words (insults and slurs are always held back by the list that ships with the server):
+                          --blocked-words <file>     Your own additions and exceptions, same format as the shipped list
+                                                     (blocked-words.txt: sections [block] [mask] [name] [reserved] [allow], one
+                                                     word per line). Read again within a minute of a change, no restart; a
+                                                     broken file leaves the last good list in use and is logged once
+                          --operator <account>       This account, signed in, shows in gold with a badge in chat, the lobby list
+                                                     and rooms. Repeat for more. Nobody else can take or imitate the name; create
+                                                     the account first
 
                         Endpoints:
                           ws://host:port/ws          the game

@@ -353,6 +353,9 @@ public static class FrontendStyle
     {
         var veil = new ColorRect { Name = window.Name + "Veil", Color = new Color(UiLook.Now.Veil + "b8"), MouseFilter = Control.MouseFilterEnum.Stop };
         behind.AddChild(veil); veil.SetAnchorsAndOffsetsPreset(Control.LayoutPreset.FullRect);
+        // A window that fails while it is being filled never shows; its veil then has nothing to lie behind and must not lock the screen.
+        veil.Visible = window.Visible;
+        window.VisibilityChanged += () => { if (GodotObject.IsInstanceValid(veil)) veil.Visible = window.Visible; };
         // However the window goes away, the veil must not outlive it and lock the screen underneath.
         window.TreeExiting += () => { if (GodotObject.IsInstanceValid(veil) && !veil.IsQueuedForDeletion()) veil.QueueFree(); };
     }

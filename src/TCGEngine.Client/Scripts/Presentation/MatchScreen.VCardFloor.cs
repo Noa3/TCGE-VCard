@@ -36,7 +36,7 @@ public partial class MatchScreen
 
     private void PointAtStage()
     {
-        if (_world.VCardStage is { } stage) stage.PointAt(PointerOnStage());
+        if (_world.VCardStage is { } stage) stage.PointAt(PointerOnStage(), _pointerIsTouch);
     }
 
     /// <summary>The point of the table under the pointer (x across, y towards the viewer), or null when it is not on the table.</summary>
@@ -69,7 +69,9 @@ public partial class MatchScreen
         foreach (var landing in VCardStageLandings.Between(previous, view, baseline)) _stageLandings[landing.Card] = landing;
         var (near, far) = VCardStageCues.Combat(previous, view);
         if (near || far) stage.Clash();
-        if (VCardStageLandings.Point(previous, view, baseline) is { } scored) stage.Point(scored == view.Viewer, afterClash: near || far);
+        // A combat's wave runs with its blow (VCardStage3D.Strike): sent now, it would tell who wins before the cards have met.
+        var held = (near || far) && stage.HoldsCombat;
+        if (!held && VCardStageLandings.Point(previous, view, baseline) is { } scored) stage.Point(scored == view.Viewer, afterClash: near || far);
     }
 
     /// <summary>A card that no flight carries has landed already.</summary>

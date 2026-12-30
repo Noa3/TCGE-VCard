@@ -1,7 +1,6 @@
 // Author: Noa3. Copyright (c) 2026 Noa3. SPDX-License-Identifier: LicenseRef-TCGE-1.0 (see LICENSE.md)
 // No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
 
-using System.Globalization;
 using Godot;
 using TCGEngine.Client.Localization;
 using TCGEngine.Core;
@@ -72,11 +71,6 @@ public partial class DeckBuilderScreen
 
     private bool LibraryOffered => Modern && Library is not null;
     private bool LibraryDialogOpen => _libraryDialog is { } window && GodotObject.IsInstanceValid(window) && !window.IsQueuedForDeletion();
-
-    private static CultureInfo UiCulture() => CultureInfo.GetCultureInfo(UiCatalogue.NormalizeLocale(TranslationServer.GetLocale()) switch
-    {
-        "de" => "de-DE", "ja" => "ja-JP", "zh_CN" => "zh-CN", "es" => "es-ES", _ => "en-US",
-    });
 
     // ---------------------------------------------------------------- footer
 
@@ -338,6 +332,10 @@ public partial class DeckBuilderScreen
         return AvailableFormats.FirstOrDefault(format => string.Equals(format.FormatName, entry.FormatName, StringComparison.OrdinalIgnoreCase));
     }
 
+    /// <summary>Whether every format of this entry's game takes the same decks.</summary>
+    private bool FormatsSameRules(DeckWorkshopFormat format) =>
+        DeckRulesKeys.AllShare(AvailableFormats.Where(f => f.GameId == format.GameId).Select(f => f.FormatName));
+
     private IDeckSource? LibrarySource(DeckWorkshopFormat format)
     {
         var key = format.GameId + "/" + format.FormatName;
@@ -368,7 +366,7 @@ public partial class DeckBuilderScreen
             return;
         }
         var room = RoomContext?.Invoke();
-        var culture = UiCulture();
+        var locale = UiCatalogue.NormalizeLocale(TranslationServer.GetLocale());
         var window = _libraryDialog!;
         var number = 0;
         foreach (var entry in entries)
@@ -383,13 +381,14 @@ public partial class DeckBuilderScreen
             var stated = StatesFormat(entry);
             if (!stated && entry.Problem is null) parts.Add(UiLocalization.Text("deck_library.row.no_format"));
             // A format is named in the player's language where the catalogue has its name.
+            // Where the formats take the same decks, a deck belongs to the game and says no match length.
             else if (stated && format is not null)
-                parts.Add($"{format.GameName} · {FormatCaption(format)}");
+                parts.Add(FormatsSameRules(format) ? format.GameName : $"{format.GameName} · {FormatCaption(format)}");
             else if (stated) parts.Add(entry.FormatName);
             if (entry.Problem is null) parts.Add(UiLocalization.Text("deck_library.row.cards", entry.Cards));
-            parts.Add(UiLocalization.Text("deck_library.row.changed", entry.ModifiedUtc.ToLocalTime().ToString("d", culture)));
+            parts.Add(UiLocalization.Text("deck_library.row.changed", UiFormats.Date(entry.ModifiedUtc.ToLocalTime(), locale)));
             if (stated && room is { } here && format is not null && string.Equals(here.GameId, format.GameId, StringComparison.OrdinalIgnoreCase)
-                && string.Equals(here.FormatName, format.FormatName, StringComparison.OrdinalIgnoreCase))
+                && (string.Equals(here.FormatName, format.FormatName, StringComparison.OrdinalIgnoreCase) || FormatsSameRules(format) && DeckRulesKeys.Share(here.FormatName, format.FormatName)))
                 parts.Add(UiLocalization.Text("deck_library.row.room"));
             var meta = FrontendStyle.Text(string.Join(" · ", parts), 14, FrontendStyle.Sage); meta.Name = "Meta";
             var status = FrontendStyle.Text(UiLocalization.Text("deck_library.row.checking"), 14, MatchStyle.Muted); status.Name = "Status";
@@ -487,9 +486,11 @@ public partial class DeckBuilderScreen
         }
         CloseLibrary();
         var key = format.GameId + "/" + format.FormatName;
-        if (key != ContextKey) SwitchDraft(format.GameId, format.FormatName);
+        // A deck of a format built by the same rules opens in the open draft's format, unless a draft of its own waits under it.
+        var covered = format.GameId == (ArtworkGameId ?? DefaultGame) && DeckRulesKeys.Share(format.FormatName, _source.FormatName) && !_drafts.ContainsKey(key) && OneRuleSet;
+        if (key != ContextKey && !covered) SwitchDraft(format.GameId, format.FormatName);
         // A refused switch leaves the open draft alone; loading into it would be the wrong format.
-        if (key != ContextKey) return;
+        if (key != ContextKey && !covered) return;
         // The file name, not the path: on Android the path is a document URI.
         LoadDeckCandidate(text, entry.FileName ?? entry.Path, markAsSaved: true, libraryPath: entry.Path);
     }

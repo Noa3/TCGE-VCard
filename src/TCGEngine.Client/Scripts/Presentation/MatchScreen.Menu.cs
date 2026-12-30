@@ -28,6 +28,7 @@ public partial class MatchScreen
         UiActionGlyphs.Apply(_menuButton, UiActionGlyph.Menu);
         var rail = GetNode<VBoxContainer>("Rail/Content"); rail.AddChild(_menuButton);
         _menuButton.Pressed += OpenMenu;
+        BackKey.Leaves(_menuButton); BackKey.Leaves(_menu);
         CreatePresence();
         // Keep the current game state first unless the server is waiting for a player.
         rail.MoveChild(rail.GetNode<Control>("Turn"), 0);
@@ -52,7 +53,7 @@ public partial class MatchScreen
             if (!value.TurnNotifications || value.Muted || value.Volume <= 0 || value.EffectsVolume <= 0)
                 GetNode<AudioStreamPlayer>("TurnAttentionSound").Stop();
             if (value.TableStyle != _preferences.TableStyle) ApplyTableStyle(value);
-            _preferences = value; _audio.SetPreferences(value);_soundscape.SetPreferences(value); OnQualitySelected(value.Quality); OnMotionToggled(value.ReducedMotion);
+            _preferences = value; _audio.SetPreferences(value);_soundscape.SetPreferences(value); _world.Graphics = value.Graphics; OnQualitySelected(value.Quality); OnMotionToggled(value.ReducedMotion);
             if (_tablePreferenceBound) TableMode = !value.ClassicActionList;
         };
         _menu.CardModeChanged += value => OnCardDisplaySelected((int)value);
@@ -64,7 +65,7 @@ public partial class MatchScreen
             _menu.SetCardBackSaveResult(CardBackVisibility.Save(show));
         };
         ApplyTableStyle(_preferences);
-        OnQualitySelected(_preferences.Quality); OnMotionToggled(_preferences.ReducedMotion);
+        _world.Graphics = _preferences.Graphics; OnQualitySelected(_preferences.Quality); OnMotionToggled(_preferences.ReducedMotion);
         _preferences.ApplyDevice(); _audio.SetPreferences(_preferences);_soundscape.SetPreferences(_preferences);
     }
 

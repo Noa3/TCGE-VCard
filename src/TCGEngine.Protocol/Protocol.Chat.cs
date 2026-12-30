@@ -43,6 +43,16 @@ public static class ChatKinds
     public const string Info = "info";
 }
 
+/// <summary>
+/// What a person is on this server, as the server knows it. Sent only for a role somebody holds; a client that does not know the
+/// field shows a plain name, which is what it always did.
+/// </summary>
+public static class ChatRoles
+{
+    /// <summary>Signed in as one of the accounts the server was started with <c>--operator</c> for. A name alone never gives it.</summary>
+    public const string Operator = "operator";
+}
+
 /// <summary>One line of a room's transcript.</summary>
 /// <param name="Sequence">The room's own ordering number.</param>
 /// <param name="SenderName">Who said it; <c>System</c> for a server line.</param>
@@ -58,6 +68,9 @@ public sealed record ChatEntry(long Sequence, string SenderName, string Text, Da
 
     /// <summary>A bridged server's turn stamp on a table's chat, such as <c>T3</c>, or null.</summary>
     public string? Turn { get; init; }
+
+    /// <summary>One of <see cref="ChatRoles"/> for a sender who holds a role, else null (not sent).</summary>
+    public string? Role { get; init; }
 
     public override string ToString() => "ChatEntry { payload redacted }";
 }
@@ -86,6 +99,9 @@ public sealed record ListLobbyUsersMessage : ClientMessage
 public sealed record LobbyUsersMessage : ServerMessage
 {
     public IReadOnlyList<string> Users { get; init; } = Array.Empty<string>();
+
+    /// <summary>The names in <see cref="Users"/> that belong to the server's operators; null when there are none (not sent).</summary>
+    public IReadOnlyList<string>? Operators { get; init; }
 
     /// <summary>
     /// Whether the server understands a whisper (<c>/w name text</c>).

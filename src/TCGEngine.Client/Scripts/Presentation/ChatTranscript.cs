@@ -54,6 +54,18 @@ public static partial class ChatTranscript
     }
 
     /// <summary>
+    /// The sender's name when the line is an operator's own talk (role from the server, an ordinary talk line), else null. The
+    /// badge is added by the caller from this alone, so no text a player writes can produce it.
+    /// </summary>
+    public static string? OperatorHead(ChatEntry entry) =>
+        OperatorColour.IsOperator(entry.Role) && entry.Kind == ChatKinds.Talk && entry.SenderName != SystemSender
+            && Line(entry).StartsWith(entry.SenderName, StringComparison.Ordinal) ? entry.SenderName : null;
+
+    /// <summary>The plain text of one line with the operator's badge in front of the name.</summary>
+    public static string Marked(ChatEntry entry, string badge) =>
+        OperatorHead(entry) is { } head ? OperatorColour.Marked(head, badge) + Line(entry)[head.Length..] : Line(entry);
+
+    /// <summary>
     /// Whether a typed line asks how to throw (<c>/help</c>, <c>/?</c>). The chat answers it in place with the server's
     /// own help sentence (<see cref="TableRolls.Help"/>) instead of posting it to everybody: the server's command grammar
     /// does not know <c>/help</c>, so sent it would be an ordinary message.

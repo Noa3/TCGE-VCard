@@ -42,6 +42,7 @@ public partial class ArenaTable : Node3D
         GetViewport().SizeChanged += UpdateTableResolution;
         GetWindow().SizeChanged += UpdateTableResolution;
         SetQuality(1, false);
+        TableReveal.Built(this);
     }
 
     // An edition's own table body (its game's Table folder); called after every change of the shared table's dressing.
@@ -94,6 +95,9 @@ public partial class ArenaTable : Node3D
         DressEditionTable();
     }
 
+    /// <summary>What the player set apart from the graphics level; <see cref="SetQuality"/> applies it.</summary>
+    public GraphicsOptions Graphics { get; set; } = new();
+
     public void SetQuality(int quality, bool reducedMotion)
     {
         GraphicsPreset = Math.Clamp(quality, 0, 3);
@@ -114,7 +118,8 @@ public partial class ArenaTable : Node3D
         }
         _duelStage?.SetState(ReducedMotion, Quality, _nearPriority); SetOwnDuelTableState();
         _vcardStage?.SetState(ReducedMotion, Quality, _nearPriority);
-        GetNode<DirectionalLight3D>("KeyLight").ShadowEnabled = Quality > 0;
+        GetNode<DirectionalLight3D>("KeyLight").ShadowEnabled = GraphicsOptions.Choose(Graphics.Shadows, Quality > 0);
+        ApplyShadowDetail(Graphics.Shadows);
         ConfigureRendering();
         UpdateDuelStoneLighting();
         DressEditionTable();

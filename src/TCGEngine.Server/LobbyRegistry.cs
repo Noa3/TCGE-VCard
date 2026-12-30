@@ -39,9 +39,10 @@ public sealed partial class Session
 
     public Session(string id, string displayName) : this(id, displayName, null, new ChatModeration()) { }
 
-    internal Session(string id, string displayName, string? accountName, ChatModeration moderation)
+    internal Session(string id, string displayName, string? accountName, ChatModeration moderation, bool isOperator = false)
 
     {
+        IsOperator = isOperator;
 
         Id = id;
         AccountName = accountName;
@@ -56,6 +57,12 @@ public sealed partial class Session
     public ChatQuota ChatQuota { get; } = new();
     public ChatQuota ChatRequestQuota { get; } = new(12, 1);
     public ChatModeration Moderation { get; }
+
+    /// <summary>
+    /// Whether this session signed in as one of the operator accounts. Decided once, when the session is made, from the account the
+    /// server itself verified; no later message or name can change it.
+    /// </summary>
+    public bool IsOperator { get; }
 
     public string Id { get; }
 
@@ -181,13 +188,19 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
         // S4: production never lets a client pick the Limited event seed (it would defeat the hidden-pack
         // guarantee - a host who sends a seed could compute every seat's packs and pools offline). Off by
         // default; a test that needs fixed, reproducible packs across a run passes true explicitly.
-        bool allowClientLimitedEventSeed = false)
+        bool allowClientLimitedEventSeed = false,
+
+        // A seed chosen by a client lets that client deal itself the other players' hidden cards, so the
+        // wire ignores it. Tests and local tools that need a fixed deal switch it on explicitly.
+        bool allowClientSeed = false)
 
     {
 
         ArgumentOutOfRangeException.ThrowIfNegative(replayLimit);
 
-        AllowClientLimitedEventSeed = allowClientLimitedEventSeed;
+        AllowClientLimitedEventSeed = allowClientLimitedEventSeed || allowClientSeed;
+
+        AllowClientSeed = allowClientSeed;
 
 
 
@@ -262,6 +275,12 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
     /// own default); a client who could set the seed could compute every seat's packs and pools offline.
     /// </summary>
     internal bool AllowClientLimitedEventSeed { get; }
+
+    /// <summary>
+    /// Whether a match seed sent by a client is honoured, and whether room views carry the seed. Off on a
+    /// real server: whoever knows the seed can work out every hidden card.
+    /// </summary>
+    internal bool AllowClientSeed { get; }
 
 
 
@@ -340,7 +359,10 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
         // Account keys come only from server-verified authentication, never display names.
         var moderation = authenticatedAccount is null ? new ChatModeration()
             : _accountModeration.GetOrAdd(authenticatedAccount, _ => new ChatModeration());
-        var session = new Session(id, name, authenticatedAccount, moderation);
+        var isOperator = IsOperatorAccount(authenticatedAccount);
+        // A name that is refused today (an account made before the list, one that looks like an operator's) is shown as "Player".
+        if (TextPolicy.Active.Judge(name, Operators, ownerMayUseOwnName: isOperator) != NameVerdict.Ok) name = "Player";
+        var session = new Session(id, name, authenticatedAccount, moderation, isOperator);
 
         _sessions[id] = session;
 
@@ -399,6 +421,8 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
         if (!_sessions.TryRemove(sessionId, out var session))
 
             return;
+
+        NoteGuestGone(session);
 
 
 
@@ -484,6 +508,19 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
     {
         if (_rooms.TryGetValue(lobbyId, out var room)) room.ForgetSpentToken(session.Id);
     }
+
+    /// <summary>The account names the server was started with <c>--operator</c> for. Empty: nobody is an operator.</summary>
+    public IReadOnlyList<string> Operators { get; init; } = Array.Empty<string>();
+
+    /// <summary>Whether the account (as the server verified it) is an operator's.</summary>
+    public bool IsOperatorAccount(string? account) =>
+        account is not null && Operators.Any(op => string.Equals(op.Trim(), account.Trim(), StringComparison.OrdinalIgnoreCase));
+
+    /// <summary>Whether a guest or a new account may take this name (it is not blocked, poses as staff, or looks like an operator's).</summary>
+    public bool IsOperatorName(string name) =>
+        Operators.Any(op => string.Equals(op.Trim(), (name ?? string.Empty).Trim(), StringComparison.OrdinalIgnoreCase));
+
+    public bool IsNameAllowed(string name) => TextPolicy.Active.Judge(name, Operators) == NameVerdict.Ok;
 
     public bool IsNameFree(string name, string? exceptSessionId = null)
 
@@ -1123,6 +1160,8 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
         {
             BotPace = BotPace,
 
+            ShowSeed = AllowClientSeed,
+
             // Die Regel und der Formatvorbehalt kommen aus derselben Quelle: wenn kein Spiel das
 
             // Format anbietet, gibt es keine Regeln, und beide Fehler sind derselbe Sachverhalt.
@@ -1156,7 +1195,10 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
             UploadedDeckLookup = id => UploadedCards(spielId ?? ServerEdition.DefaultGameId, id),
             UploadedDeckFinishes = id => UploadedFinishes(spielId ?? ServerEdition.DefaultGameId, id),
             UploadedDeckMixedFinishes = id => UploadedMixedFinishes(spielId ?? ServerEdition.DefaultGameId, id),
-            UploadedDeckNameLookup = id => UploadedName(spielId ?? ServerEdition.DefaultGameId, id),
+            // Other players read this label; a blocked word in it is shown as a plain "Deck" instead.
+            UploadedDeckNameLookup = id => UploadedName(spielId ?? ServerEdition.DefaultGameId, id) is { } deckName
+                ? ChatChannel.PublicName(deckName, "Deck") : null,
+            IsOperatorSession = sessionId => _sessions.TryGetValue(sessionId, out var holder) && holder.IsOperator,
             CanReadDeckDiagnostic = (sessionId, deckId) => _sessions.TryGetValue(sessionId, out var member)
                 && OwnsDeck(member, deckId),
 
@@ -2479,6 +2521,8 @@ public sealed partial class LobbyRegistry : IAsyncDisposable
             // dropped mid-lobby. Without it those are exactly the ghosts a player clicks on.
 
             VerwaisteRaeumeSchliessen();
+
+            SweepGuestUploads();
 
             // Limited events (LobbyRegistry.Limited.cs): bot picks and decks, pick limits, their match rooms -
             // whose starts this pass hands to the thread pool (LobbyRegistry.LimitedStarts.cs, finding N4).

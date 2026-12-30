@@ -5,8 +5,11 @@
     <Project Path="src/TCGEngine.Bots/TCGEngine.Bots.csproj" />
     <Project Path="src/TCGEngine.Protocol/TCGEngine.Protocol.csproj" />
     <Project Path="src/TCGEngine.Server/TCGEngine.Server.csproj" />
+    <Project Path="src/TCGEngine.WebSession/TCGEngine.WebSession.csproj" />
+    <Project Path="src/TCGEngine.Web/TCGEngine.Web.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/TCGEngine.Tests/TCGEngine.Tests.csproj" />
+    <Project Path="tests/TCGEngine.Web.Tests/TCGEngine.Web.Tests.csproj" />
   </Folder>
 </Solution>

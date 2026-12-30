@@ -108,6 +108,7 @@ public partial class App
     // A phone that comes back from another app: the line may be dead without anybody having noticed.
     public override void _Notification(int what)
     {
+        if (what == NotificationWMGoBackRequest) GoBack();
         if (what != NotificationApplicationResumed) return;
         _returnPause?.Cancel(); _connection?.Beat();
     }

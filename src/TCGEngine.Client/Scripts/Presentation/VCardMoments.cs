@@ -24,6 +24,12 @@ public sealed record VCardDuel(CardView Near, string NearOwner, CardView Far, st
     public bool ByBackstage => NearLevel == FarLevel && Winner != 0;
 }
 
+/// <summary>The end of a match as the viewer sees it.</summary>
+/// <param name="Winner">+1 the viewer, -1 the opponent, 0 a draw.</param>
+/// <param name="ByCombat">A combat's point ended it; otherwise a concession, a lost connection or a timeout did.</param>
+/// <param name="WinnerName">The winning seat's display name, empty after a draw.</param>
+public sealed record VCardFinale(int Winner, bool ByCombat, string WinnerName);
+
 /// <summary>
 /// Reads out of the received views which moments of a match deserve a show: a VTuber's entrance and a combat.
 /// </summary>
@@ -61,6 +67,40 @@ public static class VCardMoments
         // Something inside the Turn End changed a level after the last view: no picture is better than one that says 9 beats 10.
         if (mine.Power != theirs.Power && Math.Sign(mine.Power - theirs.Power) != winner) return null;
         return new(mine, me.DisplayName, theirs, them.DisplayName, winner);
+    }
+
+    /// <summary>
+    /// The sides that need only one more point to win, while the match runs: near the viewer, far the opponent. A format
+    /// whose first point wins (goal 1) has no match point to tell: every point is the last one there.
+    /// </summary>
+    public static (bool Near, bool Far) MatchPoint(PlayerView view, int? goal)
+    {
+        if (goal is not > 1 || view.Outcome is not null and not MatchOutcome.InProgress) return (false, false);
+        var me = view.Players.FirstOrDefault(player => player.Id == view.Viewer);
+        var them = view.Players.FirstOrDefault(player => player.Id != view.Viewer);
+        bool At(PlayerViewEntry? player) => player is { ScoreIsPublic: true } && player.Score == goal - 1;
+        return (At(me), At(them));
+    }
+
+    /// <summary>The sides that stand at match point with this view and did not with the one before; none for a first view.</summary>
+    public static (bool Near, bool Far) MatchPointReached(PlayerView? before, PlayerView now, int? goal)
+    {
+        if (before is null || before.Viewer != now.Viewer || now.TurnNumber < before.TurnNumber) return (false, false);
+        var (wasNear, wasFar) = MatchPoint(before, goal); var (near, far) = MatchPoint(now, goal);
+        return (near && !wasNear, far && !wasFar);
+    }
+
+    /// <summary>
+    /// The end of the match, with the view that brings it: who won as the viewer sees it and whether a combat decided it (or a
+    /// concession, a lost connection, a timeout). Null for a first view or a rejoin of a finished match.
+    /// </summary>
+    public static VCardFinale? Finale(PlayerView? before, PlayerView now)
+    {
+        if (before is null || before.Viewer != now.Viewer || before.Outcome is not (null or MatchOutcome.InProgress)
+            || now.Outcome is null or MatchOutcome.InProgress) return null;
+        var winner = VCardStageCues.WinnerSide(now);
+        var name = winner == 0 ? "" : now.Players.FirstOrDefault(player => winner > 0 == (player.Id == now.Viewer))?.DisplayName ?? "";
+        return new(winner, VCardStageCues.Combat(before, now) != (false, false), name);
     }
 
     /// <summary>The face-up Active VTuber of a seat as the viewer sees it, or null.</summary>

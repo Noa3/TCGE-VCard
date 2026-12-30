@@ -90,7 +90,7 @@ public partial class MatchHistoryPanel : Control
         if (IsOpen) return;
         Show(); Layout(); SetProcessInput(true); if (_dirty || _rows.GetChildCount() == 0) Render();
         UiMotion.Reveal(GetNode<Control>("Panel"));
-        OpenChanged?.Invoke(true); GetNode<Button>("Panel/Body/Header/Close").GrabFocus();
+        OpenChanged?.Invoke(true); var close = GetNode<Button>("Panel/Body/Header/Close"); BackKey.Leaves(close, BackKey.Dialog); close.GrabFocus();
     }
     public void Close()
     {

@@ -32,6 +32,6 @@ public static class CardDisplaySettings
         // Do not overwrite an existing unreadable file (or unrelated future preference keys).
         if (error != Error.Ok && error != Error.FileNotFound) return error;
         config.SetValue("cards", "battlefield_mode", mode == CardDisplayMode.Full ? "full" : "compact");
-        return config.Save(target);
+        return config.SaveWhole(target);
     }
 }

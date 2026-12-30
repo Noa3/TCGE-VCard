@@ -58,6 +58,8 @@ public partial class VCardStage3D
             if (_flashNear > 0 || _flashFar > 0 || _cheerNear > 0 || _cheerFar > 0) { _flashNear = _flashFar = _cheerNear = _cheerFar = 0; ApplyFlash(); }
             StillBeat(); StillAnswers();
         }
+        PrepareWater();
+        RestyleSigns();
         UpdateProcess();
     }
 
@@ -71,6 +73,7 @@ public partial class VCardStage3D
         var before = _cueView;
         _cueView = view;
         _turnKnown = true;
+        ApplyStatuses(before, view);
         ApplyTurn(VCardStageCues.NearTurn(view));
         var opponent = view.Players.FirstOrDefault(player => player.Id != view.Viewer)?.Id;
         var near = VCardStageCues.BackstageTaken(view, view.Viewer);
@@ -83,7 +86,8 @@ public partial class VCardStage3D
         if (flashNear || flashFar)
         {
             CombatMoments++; LastCombatMoment = (flashNear, flashFar);
-            if (!_reduced && _quality > 0)
+            // A combat the show fights out lights the winner's stage at the blow (Strike), not with the view.
+            if (!_reduced && _quality > 0 && !HoldsCombat)
             {
                 if (flashNear) _flashNear = _cheerNear = 1;
                 if (flashFar) _flashFar = _cheerFar = 1;
@@ -149,6 +153,7 @@ public partial class VCardStage3D
         FadeFlash((float)delta);
         FollowBeat(delta);
         ShowAnswers((float)delta);
+        ShowSigns((float)delta);
     }
 
     /// <summary>Half a second at full light, then about a second and a half to nothing; the audience goes on a little longer.</summary>

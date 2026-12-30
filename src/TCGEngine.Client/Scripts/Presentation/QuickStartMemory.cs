@@ -115,7 +115,7 @@ public sealed partial record QuickStartMemory
         config.SetValue(Section, "vcard_bot_own_deck", VCardBotOwnDeck);
         config.SetValue(Section, "vcard_opening_hand_assist", VCardOpeningHandAssist);
         config.SetValue(Section, "bot_strength", BotStrength.ToString());
-        var saved = config.Save(ClientPreferences.Path);
+        var saved = config.SaveWhole(ClientPreferences.Path);
         if (saved != Error.Ok) GD.PushWarning("Quick-start choices could not be saved: " + saved);
     }
 

@@ -81,6 +81,16 @@ public static partial class ConnectTargets
     public static bool IsFormerDefault(string address, bool besideOfficial, bool account, bool official) =>
         official && !besideOfficial && !account && string.Equals(address.Trim(), TcgEngineAddress, StringComparison.OrdinalIgnoreCase);
 
+    /// <summary>The name of the person who starts a server of his own and has not saved one.</summary>
+    public const string OwnServerGuest = "Host";
+
+    /// <summary>
+    /// Whether a saved login is what starting a server of one's own left behind: up to 2.1 that took the place of the saved
+    /// login, and every later start dialled the server that was long gone.
+    /// </summary>
+    public static bool IsOwnServerLeftover(string address, string name, bool account) =>
+        !account && name == OwnServerGuest && Uri.TryCreate(address.Trim(), UriKind.Absolute, out var saved) && saved.IsLoopback;
+
     /// <summary>The choices of a build with or without an official server.</summary>
     public static ConnectTarget[] Build(bool official)
     {

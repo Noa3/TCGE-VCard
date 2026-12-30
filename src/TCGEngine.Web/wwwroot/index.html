@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; img-src 'self' data: https://cdn.gamersupps.gg https://gamersupps.s3.us-east-2.amazonaws.com; connect-src 'self'; worker-src 'self'; font-src 'self'; manifest-src 'self'; media-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#060a14">
+<meta name="description" content="Play the VCard card game in your browser: three lessons and matches against the bot. An unofficial fan project.">
+<title>TCGE VCard – play in the browser</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="icon" href="img/icon-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="img/icon-192.png">
+<link rel="preload" href="fonts/Oxanium.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="css/app.css">
+<link rel="modulepreload" href="js/main.js">
+<script type="module" src="js/main.js"></script>
+<script nomodule src="js/legacy.js"></script>
+</head>
+<body>
+<a class="skip" href="#menu-main" data-t="skip">Skip to the menu</a>
+
+<!-- START -->
+<main id="menu" class="screen menu" aria-labelledby="menu-title">
+  <div class="menu-backdrop" aria-hidden="true"></div>
+  <header class="menu-head">
+    <h1 id="menu-title" class="logo"><img src="img/name-plate.svg" alt="TCGE VCard" width="723" height="240"></h1>
+    <p class="tagline" data-t="menu.tagline">The VTuber card game, right in your browser.</p>
+  </header>
+
+  <div id="menu-main" class="menu-grid">
+    <section class="panel play" aria-labelledby="play-h">
+      <h2 id="play-h" data-t="menu.play">Play against the bot</h2>
+      <div id="continue-box" class="continue" hidden>
+        <button id="continue" class="btn big quiet progress" type="button"><span class="btn-label" data-t="menu.continue">Continue match</span><span class="btn-sub" id="continue-sub"></span><span class="bar" aria-hidden="true"></span></button>
+      </div>
+      <fieldset class="decks">
+        <legend data-t="menu.deck">Your deck</legend>
+        <div id="deck-tiles" class="deck-tiles"></div>
+      </fieldset>
+      <div class="choices">
+        <fieldset class="seg" id="format-seg">
+          <legend data-t="menu.length">Match length</legend>
+        </fieldset>
+        <fieldset class="seg" id="level-seg">
+          <legend data-t="menu.level">Bot</legend>
+        </fieldset>
+      </div>
+      <button id="start" class="btn big primary progress" type="button"><img class="ico" src="img/act/play.svg" alt=""><span class="btn-label" data-t="menu.start">Start match</span><span class="btn-sub" id="start-sub"></span><span class="bar" aria-hidden="true"></span></button>
+    </section>
+
+    <section class="panel learn" aria-labelledby="learn-h">
+      <h2 id="learn-h" data-t="menu.learn">Learn the game</h2>
+      <p class="muted" data-t="menu.learn_text">Three short lessons, ten minutes in all.</p>
+      <ol id="lesson-tiles" class="lesson-tiles"></ol>
+    </section>
+
+    <aside class="panel app" aria-labelledby="app-h">
+      <h2 id="app-h" data-t="menu.app">The app has more</h2>
+      <p data-t="menu.app_text">Get the app for the 3D stage, online play against people and the deck workshop.</p>
+      <a class="btn quiet" href="../#download" data-t="menu.app_link">Downloads</a>
+    </aside>
+  </div>
+
+  <footer class="menu-foot">
+    <label class="lang"><span class="sr-only" data-t="menu.language">Language</span>
+      <select id="lang-select">
+        <option value="en">English</option><option value="de">Deutsch</option><option value="es">Español</option><option value="ja">日本語</option><option value="zh_CN">简体中文</option>
+      </select>
+    </label>
+    <button id="open-settings" class="btn quiet small" type="button"><img class="ico" src="img/act/set.svg" alt=""><span data-t="menu.settings">Settings</span></button>
+    <button id="open-credits" class="btn quiet small" type="button"><span data-t="menu.credits">Credits and licence</span></button>
+    <p class="fan" data-t="menu.fan">VCard and its cards belong to their publisher and artists; this is a fan project.</p>
+  </footer>
+</main>
+
+<!-- TABLE -->
+<main id="table" class="screen table" hidden aria-label="Table" data-t-aria="table.name">
+  <div id="board" class="board">
+    <div class="zone z-fbk" data-fit="4"></div>
+    <div class="zone z-fa" data-fit="1"></div>
+    <div class="zone z-fr"></div>
+    <div class="zone z-wo" data-fit="1"></div>
+    <div class="zone z-ce"><div id="banner" class="banner"><span id="banner-phase" class="phase"></span><span id="banner-line" class="line"></span></div></div>
+    <div class="zone z-qu" data-place="queue"></div>
+    <div class="zone z-ya" data-fit="1"></div>
+    <div class="zone z-yr"></div>
+    <div class="zone z-ybk" data-fit="4"></div>
+    <div class="zone z-hand" data-place="you:hand"></div>
+  </div>
+
+  <aside id="side" class="side">
+    <div id="score" class="score"></div>
+    <section id="coach" class="coach panel" hidden aria-live="polite"></section>
+    <section id="reader" class="reader" aria-label="Card" data-t-aria="table.reader"></section>
+    <section id="ask" class="ask panel" hidden role="dialog" aria-modal="false" aria-labelledby="ask-title"></section>
+    <div class="mainbar">
+      <button id="log-btn" class="btn round" type="button" data-place="log" aria-label="Last moves" data-t-aria="table.log"><img src="img/act/history.svg" alt=""></button>
+      <button id="main" class="btn main primary" type="button" data-place="main-button"><span class="btn-label"></span></button>
+      <button id="menu-btn" class="btn round" type="button" aria-label="Match menu" data-t-aria="table.menu"><img src="img/act/menu.svg" alt=""></button>
+    </div>
+  </aside>
+
+  <div id="respond" class="respond" hidden><span data-t="table.respond">Your response?</span></div>
+  <div id="show" class="show" hidden></div>
+  <div id="sheet" class="sheet" hidden role="dialog" aria-modal="true" aria-label="Card" data-t-aria="table.reader"></div>
+  <div id="drawer" class="drawer" hidden role="dialog" aria-modal="true" aria-labelledby="drawer-h"></div>
+  <div id="fx" class="fx" aria-hidden="true"></div>
+</main>
+
+<!-- UNSUPPORTED -->
+<main id="unsupported" class="screen sorry" hidden>
+  <div class="panel">
+    <img src="img/name-plate.svg" alt="TCGE VCard" width="361" height="120">
+    <h1 data-t="sorry.title">This browser is too old for the game</h1>
+    <p data-t="sorry.text">The browser version needs a current Chrome, Edge, Firefox or Safari (iOS 16.4 or newer). The app runs on Windows, Linux, macOS and Android.</p>
+    <a class="btn primary" href="../#download" data-t="sorry.link">Get the app</a>
+  </div>
+</main>
+
+<dialog id="settings" class="dlg" aria-labelledby="settings-h">
+  <form method="dialog" class="dlg-body">
+    <h2 id="settings-h" data-t="set.title">Settings</h2>
+    <fieldset class="set-group">
+      <legend data-t="set.pictures">Card pictures</legend>
+      <p class="muted" data-t="set.pictures_text">The page draws every card itself. With your consent it loads the publisher's card pictures straight from their servers (cdn.gamersupps.gg and gamersupps.s3.us-east-2.amazonaws.com). You can take this back at any time.</p>
+      <label class="radio"><input type="radio" name="pictures" value="off"><span data-t="set.pictures_off">Drawn faces only</span></label>
+      <label class="radio"><input type="radio" name="pictures" value="on"><span data-t="set.pictures_on">Load the publisher's pictures</span></label>
+    </fieldset>
+    <fieldset class="set-group">
+      <legend data-t="set.speed">Bot speed</legend>
+      <label class="radio"><input type="radio" name="speed" value="calm"><span data-t="set.calm">Calm</span></label>
+      <label class="radio"><input type="radio" name="speed" value="normal"><span data-t="set.normal">Normal</span></label>
+      <label class="radio"><input type="radio" name="speed" value="fast"><span data-t="set.fast">Fast</span></label>
+    </fieldset>
+    <fieldset class="set-group">
+      <legend data-t="set.motion">Movement</legend>
+      <label class="radio"><input type="radio" name="motion" value="auto"><span data-t="set.motion_auto">As the device says</span></label>
+      <label class="radio"><input type="radio" name="motion" value="reduce"><span data-t="set.motion_reduce">Reduced movement</span></label>
+    </fieldset>
+    <fieldset class="set-group">
+      <legend data-t="set.text">Text size</legend>
+      <label class="radio"><input type="radio" name="text" value="100"><span>100 %</span></label>
+      <label class="radio"><input type="radio" name="text" value="125"><span>125 %</span></label>
+      <label class="radio"><input type="radio" name="text" value="150"><span>150 %</span></label>
+      <label class="radio"><input type="radio" name="text" value="200"><span>200 %</span></label>
+    </fieldset>
+    <div class="dlg-actions"><button class="btn primary" value="close" data-t="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="credits" class="dlg" aria-labelledby="credits-h">
+  <form method="dialog" class="dlg-body">
+    <h2 id="credits-h" data-t="cred.title">Credits and licence</h2>
+    <p data-t="menu.fan">VCard and its cards belong to their publisher and artists; this is a fan project.</p>
+    <p data-t="cred.pictures">No card picture is part of this page. Until you agree to load them from the publisher, every card is shown with its own drawn face.</p>
+    <p data-t="cred.made">The stage pictures, the icon and the name plate were made for this project. The font is Oxanium under the SIL Open Font License 1.1.</p>
+    <p data-t="cred.engine">The rules run in your browser with .NET (MIT). The page stores only your settings, your lesson progress and a running match on this device: no cookies, no analytics.</p>
+    <p><a href="fonts/Oxanium-OFL.txt" data-t="cred.font_licence">Font licence</a> · <a href="../" data-t="cred.project">Project page</a></p>
+    <div class="dlg-actions"><button class="btn primary" value="close" data-t="close">Close</button></div>
+  </form>
+</dialog>
+
+<dialog id="confirm" class="dlg small" aria-labelledby="confirm-h">
+  <form method="dialog" class="dlg-body">
+    <h2 id="confirm-h"></h2>
+    <p id="confirm-text"></p>
+    <div class="dlg-actions"><button class="btn quiet" value="no" id="confirm-no"></button><button class="btn primary" value="yes" id="confirm-yes"></button></div>
+  </form>
+</dialog>
+
+<dialog id="failure" class="dlg small" aria-labelledby="failure-h">
+  <form method="dialog" class="dlg-body">
+    <h2 id="failure-h" data-t="fail.title">Something went wrong</h2>
+    <p id="failure-text"></p>
+    <div class="dlg-actions"><button class="btn quiet" value="menu" data-t="fail.menu">To the menu</button><button class="btn primary" value="retry" data-t="fail.retry">Try again</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<div id="live" class="sr-only" aria-live="polite"></div>
+<noscript><p class="noscript">The game needs JavaScript. The app runs without a browser: <a href="../#download">downloads</a>.</p></noscript>
+</body>
+</html>

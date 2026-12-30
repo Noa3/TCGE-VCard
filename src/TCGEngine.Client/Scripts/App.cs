@@ -355,7 +355,7 @@ public partial class App : Control
 
 
 
-        GetTree().AutoAcceptQuit = false;
+        GetTree().AutoAcceptQuit = false; GetTree().QuitOnGoBack = false;
 
 
 
@@ -516,6 +516,7 @@ public partial class App : Control
         _screen = new Control { SizeFlagsVertical = SizeFlags.ExpandFill }; root.AddChild(_screen);
         _transition = new ScreenTransition { Shown = () => _screen.GetChildCount() > 0 ? _screen.GetChild(0).GetType() : null }; AddChild(_transition);
         _curtain = GD.Load<PackedScene>("res://Scenes/Frontend/LoadingCurtain.tscn").Instantiate<LoadingCurtain>(); AddChild(_curtain);
+        if (PipelineLog.Wanted) AddChild(new PipelineLog { Name = "PipelineLog" });
         // Quietly, some seconds after the menu is up: the first lesson then finds catalogue and table scene loaded. Never in a scripted run.
         if (UiLook.VCardOnly && !IsVisualCheck) GetTree().CreateTimer(6).Timeout += () => VCardLessonScreen.Warm(this);
         if (UiLook.VCardOnly && !IsVisualCheck) AddChild(new VCardMenuMusic { Name = "MenuMusic" });
@@ -624,6 +625,9 @@ public partial class App : Control
 
 
 
+    /// <summary>A saved connection is taken up by itself once, when the program starts: the menu after a lesson or a match stays a menu.</summary>
+    private bool _autoConnectTried;
+
     private void ShowConnect(bool allowAutoConnect = true)
 
 
@@ -634,6 +638,7 @@ public partial class App : Control
 
 
 
+        allowAutoConnect &= !_autoConnectTried; _autoConnectTried = true;
         CancelEntryAttempt();Clear();
 
 
@@ -704,7 +709,7 @@ public partial class App : Control
 
 
 
-        { login.SetBusy(true,"Gespeicherte Verbindung wird aufgebaut …"); _ = VerbindenAsync(saved.Adresse,saved.Name,true); }
+        { login.SetBusy(true,"login.busy_connecting"); _ = VerbindenAsync(saved.Adresse,saved.Name,true); }
 
 
 
@@ -843,7 +848,7 @@ public partial class App : Control
         UiActionGlyphs.Apply(zurueck, UiActionGlyph.Back);
         zurueck.SizeFlagsHorizontal = SizeFlags.ShrinkBegin;
         karte.AddChild(zurueck);
-        zurueck.Pressed += () => ShowConnect();
+        zurueck.Pressed += () => ShowConnect(); BackKey.Leaves(zurueck);
         _status.Text = Localization.UiLocalization.Text("frontend.lessons.status_picker");
 
 
@@ -1061,7 +1066,7 @@ public partial class App : Control
 
             SetHostProgress("hosting.progress.connecting");
             if (initializeMatch is null)
-                await VerbindenAsync($"ws://127.0.0.1:{_server.Port}/ws", "Host", true);
+                await VerbindenAsync($"ws://127.0.0.1:{_server.Port}/ws", OwnServerName(), merken: null);
             else
                 await ConnectAsync($"ws://127.0.0.1:{_server.Port}/ws",
                     ClientEdition.DefaultPlayerName + " " + NewId()[..4], ephemeral: true);
@@ -2527,7 +2532,11 @@ public partial class App
 
 
 
-    private async Task VerbindenAsync(string adresse, string name, bool merken)
+    /// <summary>The name somebody plays under on a server of his own: the saved one, if there is one.</summary>
+    private static string OwnServerName() => GespeicherteAnmeldung.Laden().Name is { Length: > 0 } saved ? saved : ConnectTargets.OwnServerGuest;
+
+    /// <param name="merken">Whether the connection is the saved one from now on; null leaves the saved one alone, as a server of one's own has to.</param>
+    private async Task VerbindenAsync(string adresse, string name, bool? merken)
 
 
 
@@ -2552,7 +2561,7 @@ public partial class App
 
 
 
-        if (!IsVisualCheck) new GespeicherteAnmeldung().Speichern(bereinigt, adresse, merken);
+        if (!IsVisualCheck && merken is { } remember) new GespeicherteAnmeldung().Speichern(bereinigt, adresse, remember);
 
 
 
@@ -3777,13 +3786,15 @@ public partial class App
 
 
             case ErrorMessage e:
+                var said = e.Reason;
                 e = e with { Reason = Localization.ServerTextLocalization.Localize(e.Reason) };
                 if (_chatPanel is not null && IsInstanceValid(_chatPanel) && _chatPanel.Reject(e.RequestId, e.Reason)) break;
 
 
 
 
-                if(_helloRequestId is not null && e.RequestId==_helloRequestId){RejectEntry(e.Reason);break;}
+                // The window sorts a refusal by the server's own words, which a translation no longer has.
+                if(_helloRequestId is not null && e.RequestId==_helloRequestId){RejectEntry(LoginIssue.FieldOf(said)==LoginIssueField.General?e.Reason:said);break;}
 
 
 
@@ -5012,6 +5023,9 @@ public partial class App
 
 
                 { RequestId=NewId(), LobbyId=_model.Room.LobbyId, Revision=revision, Wait=wait });
+            // Against a server that cannot change its bots' pace the button only shortens what the screen shows.
+            _matchScreen.BotSpeedOffered = _model.SupportsBotSpeed;
+            _matchScreen.BotSpeedChanged += fast => { if (_model.SupportsBotSpeed) _ = SendAsync(new SetBotSpeedMessage { RequestId = NewId(), Fast = fast }); };
 
 
 

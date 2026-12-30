@@ -150,7 +150,7 @@ public partial class RoomScreen : Control
         var actionBar = FrontendStyle.Surface(10); page.AddChild(actionBar);
         var footer = FrontendStyle.Row(12); actionBar.AddChild(footer);
         _leave = Button("room.leave", "LeaveRoom"); footer.AddChild(_leave);
-        _leave.Pressed += () => Submit(new LeaveLobbyMessage());
+        _leave.Pressed += () => Submit(new LeaveLobbyMessage()); BackKey.Leaves(_leave);
         footer.AddChild(new Control { SizeFlagsHorizontal = SizeFlags.ExpandFill });
         _join = Button("room.seat.join", "JoinRoomSeat", true); footer.AddChild(_join);
         _join.Pressed += () => { if (IsInsideTree() && CanEditSetup && Mine is null && _room.Seats.Any(PersonFits)) TakeSeatRequested?.Invoke(); };
@@ -160,6 +160,8 @@ public partial class RoomScreen : Control
         _start.Pressed += () => Submit(new StartMatchMessage { LobbyId = _room.LobbyId });
         Resized += Relayout; _seats.Resized += Relayout; Relayout(); SetProcess(false);
     }
+
+    private bool OneArrangement => _model is not null && TableShape.OneArrangement(TableShape.Of(_model.TableLimits, _room.GameFormat));
 
     public void Apply(ClientModel model, string responseId = "")
     {
@@ -180,7 +182,8 @@ public partial class RoomScreen : Control
         _picture.Texture = FrontendStyle.MenuArt(FrontendStyle.GamePicture(_room.GameId, _room.GameFormat));
         var format = _room.GameFormat.Length == 0 ? "constructed" : _room.GameFormat;
         var formatLabel = FormatLabels.LabelKey(format) is { } labelKey ? UiLocalization.Text(labelKey) : format;
-        _meta.Text = UiLocalization.Text("room.meta.summary", formatLabel, _room.Seats.Count)
+        _eyebrow.Visible = !UiLook.VCardOnly;
+        _meta.Text = (OneArrangement ? UiLocalization.Text("room.meta.summary_plain", formatLabel) : UiLocalization.Text("room.meta.summary", formatLabel, _room.Seats.Count))
             + "   ·   " + (_room.Private ? UiLocalization.Text("room.meta.private") : UiLocalization.Text("room.meta.public"))
             + (_room.RequiresPassword ? "   ·   " + UiLocalization.Text("room.meta.password_protected") : "")
             + (_room.Teams ? "   ·   " + UiLocalization.Text("room.meta.teams") : "");
@@ -195,7 +198,7 @@ public partial class RoomScreen : Control
         RefreshMulliganFeedback();
         RefreshOpeningHandAssistFeedback();
         if (changedRoom || _pending.Count == 0 && _notice.Modulate == Colors.White)
-            _notice.Text = Mine is null ? UiLocalization.Text("room.notice.spectating")
+            _notice.Text = Mine is null ? UiLocalization.Text("room.notice.not_seated")
                 : !HasAssignedDecks ? UiLocalization.Text("room.decks.assign_help")
                 : StartReady ? (Host ? UiLocalization.Text("room.notice.ready_host") : UiLocalization.Text("room.notice.ready_guest"))
                 : Mine.Ready ? UiLocalization.Text("room.notice.ready_waiting") : UiLocalization.Text("room.notice.deck_ready_prompt");
@@ -229,8 +232,8 @@ public partial class RoomScreen : Control
             _deck.SetItemText(i, name);
             _offeredDecks[i] = (offered[i], name);
         }
-        for (var i = 0; i < _cards.Count; i++) _cards[i].Apply(_room.Seats[i], _model.SessionId, _room.HostSessionId, BeforeMatch, _offeredDecks,
-            FrontendStyle.GamePicture(_room.GameId, _room.GameFormat));
+        for (var i = 0; i < _cards.Count; i++) { _cards[i].PlayerWords = OneArrangement; _cards[i].Apply(_room.Seats[i], _model.SessionId, _room.HostSessionId, BeforeMatch, _offeredDecks,
+            FrontendStyle.GamePicture(_room.GameId, _room.GameFormat)); }
         RefreshActions(); Relayout();
         DealBotDeck();
     }
@@ -401,6 +404,9 @@ public partial class RoomScreen : Control
         }
         public void SetSetupLocked(bool locked) { _import.Disabled = locked; _botDeckChoice.Disabled = locked; _remove.Disabled = locked; }
 
+        /// <summary>A table of one fixed arrangement counts people, not seats.</summary>
+        public bool PlayerWords { get; set; }
+
         public void Apply(SeatView seat, string session, string host, bool beforeMatch, (string Id, string Name)[] offeredDecks, string picture)
         {
             _picture.Texture = FrontendStyle.MenuArt(seat.Occupied ? picture : "menu-ground");
@@ -423,12 +429,14 @@ public partial class RoomScreen : Control
             var mine = session.Length > 0 && seat.SessionId == session && seat.Occupied;
             // A free seat the server keeps for a bot (a bridged server's computer seat) says so: it is not an open seat for a person.
             var botVacancy = !seat.Occupied && seat.BotSeat;
-            Name = $"Seat{seat.Index}"; _seat.Text = UiLocalization.Text("room.seat.label", seat.Index + 1);
+            Name = $"Seat{seat.Index}"; _seat.Text = UiLocalization.Text(PlayerWords ? "room.player.label" : "room.seat.label", seat.Index + 1);
             _role.Text = (mine ? UiLocalization.Text("room.role.you") : "")
                 + (seat.Occupied && seat.SessionId == host ? (mine ? " · " + UiLocalization.Text("room.role.host") : UiLocalization.Text("room.role.host"))
                     : seat.IsBot || botVacancy ? UiLocalization.Text("room.role.bot") : "");
             _player.Text = seat.Occupied ? seat.DisplayName : botVacancy ? UiLocalization.Text("room.seat.bot_vacant")
-                : UiLocalization.Text("room.seat.vacant"); _player.TooltipText = _player.Text;
+                : UiLocalization.Text("room.seat.vacant");
+            if (seat.Occupied) OperatorLook.Name(_player, seat.DisplayName, OperatorColour.IsOperator(seat.Role));
+            _player.TooltipText = _player.Text;
             _deckName.Text = seat.Occupied ? string.IsNullOrWhiteSpace(seat.DeckId) ? UiLocalization.Text("room.deck.none_assigned")
                 : !string.IsNullOrWhiteSpace(seat.DeckName) ? seat.DeckName
                 : VCardDeckLabels.Key(seat.DeckId) is { } starter ? UiLocalization.Text(starter) : seat.DeckId

@@ -218,7 +218,7 @@ public partial class ReplayBrowser : PanelContainer
 
         var schliessen = FrontendStyle.Action("common.close");
         UiActionGlyphs.Apply(schliessen, UiActionGlyph.Close);
-        schliessen.Pressed += () => Geschlossen?.Invoke();
+        schliessen.Pressed += () => Geschlossen?.Invoke(); BackKey.Leaves(schliessen);
         knoepfe.AddChild(schliessen);
 
         spalte.AddChild(knoepfe);

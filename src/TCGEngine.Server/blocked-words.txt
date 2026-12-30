@@ -1,0 +1,345 @@
+# Words and names the server does not let through. One entry per line, plain text: nothing here is a pattern.
+#
+# Sections (a line in square brackets starts one):
+#   [block]     Slurs, Nazi slogans, calls to kill oneself. A chat message that holds one is not delivered at all, the
+#               sender is told so, and it counts as a strike (three strikes: 60 minutes without chat).
+#   [mask]      Ordinary insults and swearing. They are replaced by *** and the message goes on.
+#   [name]      Refused in names only (a person's name that stands for hatred); fine in a sentence.
+#   [reserved]  Words that make a name look like staff. Refused as a name, as one of its words, or with only digits or "x"
+#               around it. Fine in a sentence.
+#   [allow]     (in your own file) Words you let through although this list holds them. Never used here.
+#
+# An entry is matched whole, so "class" never hits "ass". A * at the end lets the word go on ("fuck*" holds fucking), a * at the
+# start lets it begin earlier. Spaces inside an entry stand for "a space or nothing". Upper or lower case, accents, full-width
+# letters, look-alike Cyrillic or Greek letters, 0 1 3 4 5 7 @ $ ! | for letters, separators (f.u.c.k) and repeated letters
+# (fuuuck) are seen through: write the plain word once. Hiragana and katakana count as the same.
+# Chinese, Japanese: matched inside text, because those scripts have no spaces. Keep their entries long enough
+# not to sit inside ordinary words.
+
+[block]
+# --- English
+nigger*
+nigga
+niggas
+niggaz
+sandnigger*
+spic
+spics
+kike
+kikes
+kyke
+gook
+gooks
+wetback*
+towelhead*
+raghead*
+beaner
+beaners
+paki
+pakis
+jap
+japs
+darkie
+darkies
+faggot*
+fag
+fags
+tranny
+trannies
+shemale
+porch monkey
+jungle bunny
+slant eye
+heil hitler
+sieg heil
+white power
+gas the jews
+kill all jews
+kill all blacks
+kys
+kill yourself
+kill your self
+kill urself
+go kill yourself
+hang yourself
+slit your wrists
+neck yourself
+i hope you die
+hope you get cancer
+# --- Deutsch
+neger*
+kanake*
+kanacke*
+untermensch*
+judensau
+judenschwein
+drecksjude
+scheissjude
+juden raus
+auslaender raus
+ausländer raus
+schwuchtel*
+bring dich um
+töte dich
+erhäng dich
+geh sterben
+geh doch sterben
+such dir einen strick
+such dir nen strick
+nimm dir einen strick
+nimm dir nen strick
+# --- Español
+sudaca*
+negro de mierda
+puto negro
+moro de mierda
+indio de mierda
+gitano de mierda
+judio de mierda
+maricon*
+marica
+maricas
+joto
+matate
+suicidate
+muerete
+que te mueras
+ojala te mueras
+# --- 日本語
+ニガー
+ジャップ
+黒ん坊
+クロンボ
+支那人
+死ね
+氏ね
+死んでください
+自殺しろ
+首を吊れ
+首吊れ
+殺すぞ
+# --- 中文
+黑鬼
+小日本
+日本鬼子
+高丽棒子
+支那猪
+你去死
+去死吧
+自杀吧
+去自杀
+你怎么不去死
+死全家
+全家死光
+杀你全家
+你妈死了
+
+[mask]
+# --- English
+fuck*
+motherfuck*
+shit
+shits
+shitty
+shitter
+shithead*
+shitting
+shitshow
+shitstorm
+bullshit*
+asshole*
+arsehole*
+ass
+bitch*
+bastard*
+cunt*
+dickhead*
+cocksucker*
+pussy
+slut*
+whore*
+twat
+wanker*
+douche*
+jerk off
+blowjob*
+handjob*
+cumshot*
+piss
+pissed
+pissing
+stfu
+idiot
+idiots
+moron
+morons
+retard
+retards
+retarded
+spastic
+mongoloid
+dyke
+dykes
+chink
+chinks
+kraut
+krauts
+redskin
+squaw
+rape
+raped
+rapes
+rapist*
+# --- Deutsch
+fick
+ficken
+fickt
+gefickt
+ficker
+fickfresse
+scheiss*
+scheiß*
+arsch
+arschloch*
+arschgeige
+hure
+huren
+hurensohn*
+wichser*
+wixer
+fotze*
+votze
+schlampe*
+miststück*
+mistkerl*
+drecksau
+vollidiot*
+idiot*
+depp*
+trottel*
+spast
+spasti
+spastiker*
+penner
+bastard*
+fresse
+verpiss*
+verrecke*
+verrecken
+zigeuner*
+tunte
+# --- Español
+puta
+puto
+putas
+putos
+mierda*
+joder
+jodete
+jodido
+cabron*
+cabrona
+pendejo*
+pendeja
+gilipollas
+gilipolla
+culo
+verga
+chinga*
+imbecil*
+idiota*
+estupido*
+zorra
+conchetumare
+conchesumadre
+hijueputa
+machorra
+# --- 日本語
+クソ野郎
+クソが
+クソガキ
+バカ野郎
+ばかやろう
+アホ野郎
+アホか
+キモい
+うざい
+ちんこ
+まんこ
+ブス
+キチガイ
+カス野郎
+くたばれ
+# --- 中文
+他妈的
+他媽的
+妈的
+媽的
+操你妈
+操你媽
+肏你
+草泥马
+傻逼
+傻b
+煞笔
+傻屄
+你妈逼
+妈逼
+婊子
+贱人
+贱货
+賤貨
+混蛋
+王八蛋
+狗屎
+屌
+屌丝
+脑残
+腦殘
+白痴
+智障
+滚蛋
+干你娘
+
+[name]
+hitler
+himmler
+goebbels
+goering
+eichmann
+mengele
+heydrich
+nazi
+nazis
+neonazi
+kkk
+
+[reserved]
+admin
+administrator
+administrador
+moderator
+moderador
+mod
+sysop
+staff
+support
+system
+sistema
+operator
+operador
+betreiber
+official
+管理员
+管理員
+管理者
+管理人
+运营
+運営
+運營
+系统
+系統
+システム
+オペレーター
+版主
+客服

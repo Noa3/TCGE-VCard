@@ -38,12 +38,24 @@ public partial class VCardShowLayer : Control
     /// <param name="Landed">The card touches its spot: the stage answers.</param>
     /// <param name="Met">Both cards of a combat meet.</param>
     /// <param name="Swung">Both cards draw back to strike, <see cref="SwingSeconds"/> before they meet.</param>
+    /// <param name="Badge">The seat badge of a side (true the viewer's), which takes the point the show brings.</param>
+    /// <param name="Stage">The live-stage set, which answers the blow and darkens for the finale; null at any other table.</param>
+    /// <param name="PointLanded">The point reaches the winner's badge (true the viewer's).</param>
     public sealed record Table(Camera3D Camera, Node3D World, Func<CardInstanceId, CardActor3D?> Actor, Func<Vector3, Vector2> Place,
-        Action<VCardEntrance> Landed, Action<VCardDuel> Met, Action<VCardDuel>? Swung = null);
+        Action<VCardEntrance> Landed, Action<VCardDuel> Met, Action<VCardDuel>? Swung = null,
+        Func<bool, VCardSeatBadge?>? Badge = null, Func<VCardStage3D?>? Stage = null, Action<bool>? PointLanded = null);
 
     private abstract record Act;
     private sealed record Enter(VCardEntrance Who) : Act { public bool Landed; public bool Begun; }
-    private sealed record Fight(VCardDuel Who) : Act { public bool Swung; public bool Met; public bool Begun; }
+    /// <param name="Last">The combat ends the match: its finale follows the blow.</param>
+    /// <param name="MatchPoint">The sides this point brings to match point.</param>
+    /// <param name="Still">Reduced motion: one still picture, no blow, no flight.</param>
+    private sealed record Fight(VCardDuel Who, VCardFinale? Last, (bool Near, bool Far) MatchPoint, bool Still) : Act
+    {
+        public bool Swung; public bool Met; public bool Begun; public bool Held; public bool Landed; public bool Burst; public bool Called;
+    }
+    /// <summary>The end of a match without a combat (a concession, a lost connection), or after one with reduced motion.</summary>
+    private sealed record Ending(VCardFinale Who, bool Still) : Act { public bool Begun; }
 
     private Table _table = null!;
     private readonly Queue<Act> _acts = new();
@@ -59,7 +71,11 @@ public partial class VCardShowLayer : Control
     public bool Playing => _now is not null || _acts.Count > 0;
 
     /// <summary>The entrance or combat shown now, and what was shown so far, for checks.</summary>
-    public string Showing => _now switch { Enter enter => "entrance:" + enter.Who.Name, Fight => "duel", _ => "" };
+    public string Showing => _now switch
+    {
+        Enter enter => "entrance:" + enter.Who.Name, Fight { Last: not null } fight when _age >= FinaleFrom(fight) => "finale", Fight => "duel",
+        Ending => "finale", _ => ""
+    };
     public int EntrancesShown { get; private set; }
     public int DuelsShown { get; private set; }
     public int Skipped { get; private set; }
@@ -85,7 +101,24 @@ public partial class VCardShowLayer : Control
         Queue(new Enter(entrance));
     }
 
-    public void Play(VCardDuel duel) => Queue(new Fight(duel));
+    public void Play(VCardDuel duel) => Play(duel, null, default, false);
+
+    /// <summary>
+    /// Queues a combat. The point it gives is held back in the winner's badge until the show brings it there; a last point
+    /// (<paramref name="last"/>) gets the finale, <paramref name="still"/> the reduced-motion picture.
+    /// </summary>
+    public void Play(VCardDuel duel, VCardFinale? last, (bool Near, bool Far) matchPoint, bool still)
+    {
+        var fight = new Fight(duel, last, matchPoint, still);
+        if (!still && duel.Winner != 0) fight.Held = _table.Badge?.Invoke(duel.Winner > 0)?.HoldPoint() == true;
+        Queue(fight);
+    }
+
+    /// <summary>Queues the end of a match that no combat decided.</summary>
+    public void Play(VCardFinale finale, bool still) => Queue(new Ending(finale, still));
+
+    /// <summary>Queues the match-point call alone (reduced motion keeps it as a still band).</summary>
+    public void Play((bool Near, bool Far) matchPoint, string near, string far, bool still) => Queue(new Call(matchPoint, near, far, still));
 
     /// <summary>Runs something once the show is over, or at once when none plays.</summary>
     public void Then(Action action) { if (Playing) _afterwards.Add(action); else action(); }
@@ -129,8 +162,8 @@ public partial class VCardShowLayer : Control
         if (_now is null) { _now = _acts.Dequeue(); _age = 0; _frames = 0; }
         // A moment's first frames may take long (a table's first ones do) and must not eat its beginning. After them the
         // time is the real one: a device that draws five pictures a second shows fewer of them, not a longer show.
-        _age += Math.Min((float)delta, _frames++ < 3 ? 1 / 30f : .25f);
-        var going = _now switch { Enter enter => Step(enter), Fight fight => Step(fight), _ => false };
+        _age += Math.Min((float)delta, _frames++ < 3 ? 1 / 30f : .25f) * Rate(_now, _age);
+        var going = _now switch { Enter enter => Step(enter), Fight fight => Step(fight), Ending ending => Step(ending), Call call => Step(call), _ => false };
         if (going) return;
         End(_now); _now = null;
         if (_acts.Count == 0) Close();
@@ -141,6 +174,7 @@ public partial class VCardShowLayer : Control
         if (_lights is not null) _lights.Visible = false;
         if (_entrance is not null) _entrance.Visible = false;
         if (_duel is not null) _duel.Visible = false;
+        ClosePoint();
         var after = _afterwards.ToArray(); _afterwards.Clear();
         foreach (var action in after) action();
         Finished?.Invoke();
@@ -157,9 +191,12 @@ public partial class VCardShowLayer : Control
         }
         else if (act is Fight fight)
         {
-            if (!fight.Met) { fight.Met = true; _table.Met(fight.Who); }
+            if (!fight.Met) { fight.Met = true; _table.Met(fight.Who); if (!fight.Still) _table.Stage?.Invoke()?.Strike(fight.Who.Winner, fight.Last is not null); }
+            Land(fight);
             if (_duel is not null) _duel.Visible = false;
+            EndPoint();
         }
+        else EndPoint();
     }
 
     // ------------------------------------------------------------------ an entrance
@@ -277,21 +314,24 @@ public partial class VCardShowLayer : Control
 
     private bool Step(Fight act)
     {
-        var t = _age; var who = act.Who;
-        if (!act.Begun) { act.Begun = true; DuelsShown++; Dress(who); }
+        // Reduced motion shows the moment after the blow, standing still.
+        var t = act.Still ? MeetAt + .9f : _age; var who = act.Who;
+        if (!act.Begun) { act.Begun = true; DuelsShown++; Dress(who); DressPoint(act); }
         var picture = _duel!;
-        if (t >= MeetAt - SwingSeconds && !act.Swung) { act.Swung = true; if (t < MeetAt) _table.Swung?.Invoke(who); }
-        if (t >= MeetAt && !act.Met) { act.Met = true; _table.Met(who); }
-        var leave = Part(t, DuelEnds - .28f, DuelEnds);
+        if (!act.Still && t >= MeetAt - SwingSeconds && !act.Swung) { act.Swung = true; if (t < MeetAt) _table.Swung?.Invoke(who); }
+        if (!act.Still && t >= MeetAt && !act.Met) { act.Met = true; _table.Met(who); Blow(act); }
+        var leave = act.Still ? 0 : act.Last is not null ? Part(t, FinaleFrom(act), FinaleFrom(act) + .30f)
+            : act.MatchPoint != default ? Part(t, CallFrom - .08f, CallFrom + .2f) : Part(t, DuelEnds - .28f, DuelEnds);
         picture.Modulate = new Color(1, 1, 1, Part(t, 0, .16f) * (1 - leave));
 
-        // Both sides come in, draw back a little and meet; the higher level pushes the other one away.
+        // Both sides come in, draw back a little and meet; the higher level pushes the other one away after a short hold.
         var come = Ease(Part(t, .05f, .42f)); var back = Part(t, .58f, MeetAt - .10f); var meet = Part(t, MeetAt - .10f, MeetAt); meet *= meet;
-        var after = Overshoot(Part(t, MeetAt, MeetAt + .34f)); if (t < MeetAt) after = 0;
+        var after = Overshoot(Part(t, MeetAt + HoldSeconds, MeetAt + HoldSeconds + .34f)); if (t < MeetAt + HoldSeconds) after = 0;
         var away = (1 - come) * Size.X * .60f + 74 * back * (1 - meet);
-        // The meeting shakes the picture for a moment.
-        var shake = t < MeetAt ? 0 : 9 * (1 - Part(t, MeetAt, MeetAt + .30f));
+        // The meeting shakes the picture and the table for a moment, and the eye is pushed towards it.
+        var shake = t < MeetAt ? 0 : (act.Last is not null ? 14 : 10) * (1 - Part(t, MeetAt, MeetAt + .38f));
         var middle = new Vector2(Size.X / 2 + shake * Mathf.Sin(t * 95), Size.Y * .40f + shake * Mathf.Cos(t * 81));
+        Push(picture, middle, t, act);
         var height = Mathf.Min(Size.Y * .46f, Size.X * .30f);
         Face(_nearFace!, -1, who.Winner * 1); Face(_farFace!, 1, who.Winner * -1);
         var below = middle.Y + height * .5f + 14;
@@ -306,17 +346,19 @@ public partial class VCardShowLayer : Control
         var told = Ease(Part(t, ResultAt, ResultAt + .22f));
         result.Position = new Vector2((Size.X - result.Size.X) / 2, Math.Min(below + picture.GetNode<Control>("Near").Size.Y * 1.08f + 14, Size.Y - result.Size.Y - 20) + (1 - told) * 26);
         result.Modulate = new Color(1, 1, 1, told);
-        return t < DuelEnds;
+        PaintPoint(act, t);
+        Finale(act, t);
+        return _age < Ends(act);
 
         void Face(CardFace face, int side, int won)
         {
             var scale = height / CardFace.FaceSize.Y * (won > 0 ? 1 + .12f * after : won < 0 ? 1 - .12f * after : 1);
             var width = height / CardFace.FaceSize.Y * CardFace.FaceSize.X;
             // Edge to edge when they meet; the beaten card is thrown back and tilts.
-            var at = middle + new Vector2(side * (width * .52f + away + (won < 0 ? width * .55f * after : won > 0 ? -width * .10f * after : 0)), won < 0 ? height * .07f * after : 0);
+            var at = middle + new Vector2(side * (width * .52f + away + (won < 0 ? width * .80f * after : won > 0 ? -width * .10f * after : 0)), won < 0 ? height * .10f * after : 0);
             face.Scale = Vector2.One * scale; face.PivotOffset = CardFace.FaceSize / 2; face.Position = at - CardFace.FaceSize / 2;
-            face.Rotation = side * (.05f + .10f * back * (1 - meet) + (won < 0 ? .20f * after : -.05f * after));
-            face.Modulate = won < 0 ? Colors.White.Lerp(new Color(.42f, .45f, .55f), Mathf.Clamp(after, 0, 1)) : Colors.White;
+            face.Rotation = side * (.05f + .10f * back * (1 - meet) + (won < 0 ? .30f * after : -.05f * after));
+            face.Modulate = won < 0 ? Colors.White.Lerp(new Color(.30f, .33f, .42f), Mathf.Clamp(after, 0, 1)) : Colors.White;
         }
 
         void Plate(string name, int side, int won)
@@ -337,7 +379,7 @@ public partial class VCardShowLayer : Control
             _duel = Picture("Duel.tscn", "Near/Row/Words/Name", "Near/Row/Value", "Far/Row/Words/Name", "Far/Row/Value", "Result/Words");
             foreach (var far in new[] { true, false })
             {
-                var face = new CardFace { Name = far ? "FarFace" : "NearFace", MouseFilter = MouseFilterEnum.Ignore };
+                var face = new CardFace { Name = far ? "FarFace" : "NearFace", MouseFilter = MouseFilterEnum.Ignore, Detailed = true };
                 _duel.AddChild(face); _duel.MoveChild(face, _duel.GetNode("Near").GetIndex());
                 if (far) _farFace = face; else _nearFace = face;
             }

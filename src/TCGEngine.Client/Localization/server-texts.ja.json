@@ -13,6 +13,7 @@
   "A bounded card-back request ID is required.": "長さが制限されたカード裏面リクエストIDが必要です。",
   "A card back must contain exactly the fixed RGB8 pixel payload.": "カード裏面には決められたRGB8ピクセルデータがちょうど含まれている必要があります。",
   "A card effect is still resolving; its question must be answered first.": "カードの効果がまだ解決中です。先にその質問に答えてください。",
+  "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.": "ゲストのデッキリストは最大{0}文字までです。サインインすると、より大きなリストを保存できます。",
   "A die can have {0} sides.": "ダイスの面の数は{0}のいずれかです。",
   "A display name is required.": "表示名が必要です。",
   "A game needs between 2 and 6 seats; {0} asks for {1}.": "ゲームには2～6席が必要です。{0}は{1}席を求めています。",
@@ -174,6 +175,7 @@
   "Pass": "パス",
   "Pass priority": "優先権を渡す",
   "Play card {0}": "カード{0}をプレイ",
+  "Play {0}": "{0}をプレイ",
   "Play {0} onto Backstage Spot {1}": "{0}をバックステージ{1}にプレイ",
   "Play {0}, discarding {1}": "{1}を捨てて{0}をプレイ",
   "Player presence changed. Choose again using the current table state.": "プレイヤーの接続状況が変わりました。現在のテーブルの状態で選び直してください。",
@@ -226,7 +228,11 @@
   "That deck is not available for a bot seat.": "そのデッキはボット席では使えません。",
   "That deck is not yours to assign.": "そのデッキはあなたが割り当てられるものではありません。",
   "That deck is not yours to choose.": "そのデッキはあなたが選べるものではありません。",
+  "That message is not allowed.": "このメッセージは許可されていません。",
+  "That message is not allowed. Another one suspends your chat for 60 minutes.": "このメッセージは許可されていません。もう一度送ると、チャットが60分間停止されます。",
+  "That name is not allowed.": "この名前は使用できません。",
   "The match you want to return to no longer exists.": "戻ろうとした対戦はもう存在しません。",
+  "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.": "現在、サーバーはゲストのデッキをこれ以上保存できません。サインインするとデッキを保存できます。しばらくしてからもう一度お試しください。",
   "Your game is older than this server. Update the game to play here.": "あなたのゲームはこのサーバーより古いバージョンです。ここで遊ぶにはゲームを更新してください。",
   "Your game is newer than this server. The server has to be updated first.": "あなたのゲームはこのサーバーより新しいバージョンです。先にサーバーの更新が必要です。",
   "That game no longer exists.": "その対戦はもう存在しません。",
@@ -577,5 +583,7 @@
   "{0}: you may take a Support of a subtype {1} did not search for from your deck.": "{0}：{1}が探さなかったサブタイプのサポートを、デッキから1枚手札に加えてもよい。",
   "{0}: {1} and {2} swap their status effects.": "{0}：{1}と{2}が状態効果を入れ替えた。",
   "{0}: {1} gets {2} PL.": "{0}：{1}は{2} PLを受ける。",
-  "{0}: {1} returns {2} to their deck.": "{0}：{1}が{2}を自分のデッキに戻した。"
+  "{0}: {1} returns {2} to their deck.": "{0}：{1}が{2}を自分のデッキに戻した。",
+  "You do not sit at this table.": "このテーブルには着席していません。",
+  "The pace of the bots is for a table of one person against bots.": "ボットの速さは、1人でボットと対戦するテーブルでだけ変更できます。"
 }

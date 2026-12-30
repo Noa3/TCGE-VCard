@@ -122,7 +122,7 @@ internal partial class TableEffects3D : Node3D
             slot.Streak.Color = accent with { A = .62f };
             slot.Streak.Show(); slot.Streak.Emitting = true;
         }
-        if (_pool.Count(s => s.Light.Visible) < _lights)
+        if (!ClientPreferences.SteadyLights && _pool.Count(s => s.Light.Visible) < _lights)
         {
             slot.Light.LightColor = accent;
             slot.Light.LightEnergy = PeakEnergy;

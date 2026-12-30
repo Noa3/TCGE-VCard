@@ -29,6 +29,9 @@ public sealed partial class MatchRoom
     private readonly List<Seat> _seats = new();
     private readonly Dictionary<string, ITcgBot> _bots = new(StringComparer.Ordinal);
     private readonly Random _idSource;
+
+    /// <summary>Whether room views state the match seed. A direct caller (a test or a tool) may; a registry says no unless told.</summary>
+    internal bool ShowSeed { get; init; } = true;
     private DecisionRequest? _failedBotDecision;
     private DecisionOption[] _failedBotOptions = [];
     private int? _heldHostSeat;
@@ -553,7 +556,24 @@ public sealed partial class MatchRoom
                 seat.IsBot = false;
                 seat.Connected = false;
             }
+
+            // A waiting room keeps no seat for somebody who left, so the host is gone for good here.
+            if (!Started) PassHostRole(sessionId);
         }
+    }
+
+    /// <summary>
+    /// Hands the host role from a host who is gone to the next human in the room, so the others can still
+    /// start the game. The room view carries the new host, so everybody learns of it with the next broadcast.
+    /// </summary>
+    private void PassHostRole(string goneSessionId)
+    {
+        if (!string.Equals(Configuration.HostSessionId, goneSessionId, StringComparison.Ordinal)) return;
+        var next = _seats.Where(s => s.SessionId is not null && !s.IsBot && s.SessionId != goneSessionId)
+            .OrderBy(s => s.Index).FirstOrDefault();
+        if (next is null) return;
+        Configuration = Configuration with { HostSessionId = next.SessionId };
+        _heldHostSeat = null;
     }
 
     /// <summary>
@@ -758,7 +778,12 @@ public sealed partial class MatchRoom
             sitz.HeldForDisconnect = false;
             sitz.DisconnectedAt = null;
             sitz.RejoinToken = sitz.SpentToken = null;
-            if (_heldHostSeat == sitz.Index) _heldHostSeat = null;
+            if (_heldHostSeat == sitz.Index)
+            {
+                // The time to come back ran out for the host: the role goes to somebody who is still here.
+                _heldHostSeat = null;
+                if (Configuration.HostSessionId is { } gone) PassHostRole(gone);
+            }
             sitz.DisplayName = string.Empty;
             sitz.ClearGameChoices();
             RetireCardBack(sitz.Index);
@@ -1086,6 +1111,8 @@ public sealed partial class MatchRoom
                 options["format"] = Configuration.GameFormat;
             // The opening-hand assist is a house rule: only written when it is on, and only for a game whose rules read
             // it, so a room with it off hands its rules exactly the options it did before the switch existed.
+            if (rules is VCardRules)
+                options[VCardRules.OpaqueCardIdsKey] = "true";
             if (Configuration.OpeningHandAssist && OpeningHandAssistOption.Supports(SpielId))
                 options[OpeningHandAssistOption.OptionKey] = "true";
             // Only when the room plays it: an absent key is the game every earlier room played, so a
@@ -1137,9 +1164,13 @@ public sealed partial class MatchRoom
                 return false;
             }
 
+            // The server's own seeds come from the secure source: the shared pseudo-random stream also feeds bot
+            // choices a player can watch, and a seed that can be worked out reveals the hidden cards.
             var seed = Configuration.Seed != 0
                 ? Configuration.Seed
-                : (ulong)_idSource.NextInt64(long.MinValue, long.MaxValue);
+                : ReferenceEquals(_idSource, Random.Shared)
+                    ? SeedGenerator.CreateSeed()
+                    : (ulong)_idSource.NextInt64(long.MinValue, long.MaxValue);
 
             MatchEngine engine;
 
@@ -2391,13 +2422,14 @@ public sealed partial class MatchRoom
                 MaxPlayers = Configuration.MaxPlayers,
                 StartingLife = Configuration.StartingLife,
                 Started = Started,
-                Seed = Configuration.Seed,
+                Seed = ShowSeed ? Configuration.Seed : 0,
                 ReplayPath = ReplayPath,
                 Seats = _seats.Select(s => new SeatView
                 {
                     Index = s.Index,
                     SessionId = s.IsBot ? null : s.SessionId,
                     DisplayName = s.DisplayName,
+                    Role = !s.IsBot && s.SessionId is { } holder && IsOperatorSession?.Invoke(holder) == true ? ChatRoles.Operator : null,
                     IsBot = s.IsBot,
                     Occupied = s.Occupied,
                     DeckId = s.DeckId,

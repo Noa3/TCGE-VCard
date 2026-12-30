@@ -26,19 +26,19 @@ public partial class ArenaTable
     private bool _vcardStageMissing;
     private bool _nearPriority;
     private bool _confluencePresentation = true;
-    private (bool Duel, int Tier)? _stoneLightState;
+    private (bool Duel, int Tier, int Reflections)? _stoneLightState;
     private float? _keySpecular;
     private (float Reach, float Normal, float Bias, float Angle)? _originalKey;
 
     private void UpdateDuelStoneLighting()
     {
         bool duel = _confluencePresentation && !_sharedPresentation;
-        if (_stoneLightState == (duel, Quality)) return;
-        _stoneLightState = (duel, Quality);
+        if (_stoneLightState == (duel, Quality, Graphics.Reflections)) return;
+        _stoneLightState = (duel, Quality, Graphics.Reflections);
         if (_stone) GetNode<Node3D>("CourtStoneLips").Visible = duel;
         // Sky is a reflection source only. Do not wash the slate with a second ambient light.
         _environment.ReflectedLightSource = duel && Quality > 0 ? Godot.Environment.ReflectionSource.Sky : Godot.Environment.ReflectionSource.Bg;
-        _environment.SsrEnabled = ForwardPlus && duel && Quality == 2;
+        _environment.SsrEnabled = ForwardPlus && GraphicsOptions.Choose(Graphics.Reflections, duel && Quality == 2);
         _environment.SsrMaxSteps = 48;
         var key = GetNode<DirectionalLight3D>("KeyLight");
         var original = _originalKey ??= (key.DirectionalShadowMaxDistance, key.ShadowNormalBias, key.ShadowBias, key.LightAngularDistance);

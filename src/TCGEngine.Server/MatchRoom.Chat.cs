@@ -7,6 +7,9 @@ public sealed partial class MatchRoom
 {
     private readonly ChatChannel _chat = new();
 
+    /// <summary>Whether the session at a seat signed in as an operator; the registry knows, the room only shows it.</summary>
+    public Func<string, bool>? IsOperatorSession { get; init; }
+
     public bool TryReadChat(Session session, out ChatStateMessage? state)
     {
         lock (_gate)

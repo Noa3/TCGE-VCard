@@ -36,6 +36,12 @@ public sealed class AccountStore
 
     private readonly string _pfad;
     private readonly object _gate = new();
+
+    /// <summary>
+    /// One file write at a time. Taken before <see cref="_gate"/>, never the other way round, so a sign-in
+    /// that only reads is never held up by a slow disk and two writers never share the temporary file.
+    /// </summary>
+    private readonly object _writeGate = new();
     private readonly Dictionary<string, Account> _konten = new(StringComparer.OrdinalIgnoreCase);
 
     public AccountStore(string pfad)
@@ -134,7 +140,7 @@ public sealed class AccountStore
         var bereinigt = (name ?? string.Empty).Trim();
 
         // Fail closed, and before the name check: a registration that got past this would call
-        // Speichern, which replaces the file. The accounts in there are unreadable to this build,
+        // WriteFile, which replaces the file. The accounts in there are unreadable to this build,
         // not absent, and "absent" is the only case where replacing them loses nothing.
         if (_dateiUnlesbar)
         {
@@ -148,6 +154,14 @@ public sealed class AccountStore
             return false;
         }
 
+        // Refused without saying which rule it broke, and without repeating the name: a blocked word, a name that poses as staff,
+        // one that looks like an operator's. The operator's own exact name is the one let through, for the operator to register.
+        if (TextPolicy.Active.Judge(bereinigt, Operators, ownerMayUseOwnName: true) != NameVerdict.Ok)
+        {
+            error = ChatChannel.NameNotAllowed;
+            return false;
+        }
+
         if (!Passwort.IstGueltig(passwort))
         {
             // The message says what is wrong, not what the rule is. A minimum length is the one
@@ -156,29 +170,32 @@ public sealed class AccountStore
             return false;
         }
 
-        lock (_gate)
+        var salt = RandomNumberGenerator.GetBytes(SaltBytes);
+        var hash = Hashen(passwort!, salt);
+
+        // The check, the insert and the write are one step: a registration that is told "done" is in the
+        // file, and one that is told "failed" is in neither the file nor memory.
+        lock (_writeGate)
         {
-            if (_konten.ContainsKey(bereinigt))
+            lock (_gate)
             {
-                error = "That name is already registered.";
-                return false;
+                if (_konten.ContainsKey(bereinigt))
+                {
+                    error = "That name is already registered.";
+                    return false;
+                }
+
+                _konten[bereinigt] = new Account(bereinigt, Convert.ToBase64String(salt),
+                    Convert.ToBase64String(hash), DateTimeOffset.UtcNow);
             }
 
-            var salt = RandomNumberGenerator.GetBytes(SaltBytes);
-            var hash = Hashen(passwort!, salt);
-
-            _konten[bereinigt] = new Account(bereinigt, Convert.ToBase64String(salt),
-                Convert.ToBase64String(hash), DateTimeOffset.UtcNow);
-        }
-
-        lock (_gate)
-        {
-            if (Speichern())
+            if (WriteFile())
                 return true;
 
             // The account comes out again, so a later successful write cannot resurrect a name the
             // player was just told does not exist.
-            _konten.Remove(bereinigt);
+            lock (_gate)
+                _konten.Remove(bereinigt);
         }
 
         error = "The account store could not be written. Nothing was changed.";
@@ -222,14 +239,20 @@ public sealed class AccountStore
         if (gleich)
         {
             canonicalAccount = konto.Name;
-            lock (_gate)
-                _konten[bereinigt] = konto with { ZuletztBenutzt = DateTimeOffset.UtcNow };
+            lock (_writeGate)
+            {
+                lock (_gate)
+                    _konten[bereinigt] = konto with { ZuletztBenutzt = DateTimeOffset.UtcNow };
 
-            Speichern();
+                WriteFile();
+            }
         }
 
         return gleich;
     }
+
+    /// <summary>The operators' account names (<c>--operator</c>), which nobody else may register or look like.</summary>
+    public IReadOnlyList<string> Operators { get; init; } = Array.Empty<string>();
 
     /// <summary>Whether a name is registered, without checking a password.</summary>
     public bool Exists(string name)
@@ -292,8 +315,9 @@ public sealed class AccountStore
     /// reported as a successful registration. The account existed in memory until the next
     /// restart, and the player had a name and a password and no account.
     /// </remarks>
-    private bool Speichern()
+    private bool WriteFile()
     {
+        // Callers hold _writeGate: the snapshot is taken after every earlier write, so none is lost.
         try
         {
             Account[] inhalt;
@@ -303,7 +327,11 @@ public sealed class AccountStore
             // Atomic: a crash while writing must not leave a half file that locks everybody out.
             var temp = _pfad + ".tmp";
             Directory.CreateDirectory(Path.GetDirectoryName(_pfad)!);
-            File.WriteAllText(temp, JsonSerializer.Serialize(new AccountFile(inhalt)));
+            using (var stream = new FileStream(temp, FileMode.Create, FileAccess.Write, FileShare.None))
+            {
+                stream.Write(Encoding.UTF8.GetBytes(JsonSerializer.Serialize(new AccountFile(inhalt))));
+                stream.Flush(flushToDisk: true);
+            }
 
             if (File.Exists(_pfad))
                 File.Replace(temp, _pfad, null);

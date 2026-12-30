@@ -9,11 +9,15 @@ namespace TCGEngine.Client.Presentation;
 public sealed record ClientPreferences
 {
     public int Quality { get; init; } = 1;
+    /// <summary>What the player set apart from <see cref="Quality"/>.</summary>
+    public GraphicsOptions Graphics { get; init; } = new();
     public string TableStyle { get; init; } = UiLook.Edition?.TableStyle ?? TableTheme.DefaultId;
     public string Language { get; init; } = "auto";
     public int PreviewTextSize { get; init; } = 16;
     public bool ReducedMotion { get; init; }
     public bool FoilEffects { get; init; } = true;
+    /// <summary>The quick pace of the bots (the round button at the top right of a match with a bot); saved on the device.</summary>
+    public bool FastBots { get; init; }
     /// <summary>The light on a game's card versions: off, subtle (the default) or full.</summary>
     public int VCardHolo { get; init; } = VCardHoloLooks.Subtle;
     /// <summary>Whether the question about loading the card pictures in the background was answered (either way).</summary>
@@ -65,8 +69,26 @@ public sealed record ClientPreferences
     /// the low one stays under 1 GB. That renderer is told by its name as well, because the copy of it that Windows lists
     /// for a PC without a graphics driver does not say that it is software.
     /// </summary>
-    private static int FirstQuality() => RenderingServer.GetVideoAdapterType() == RenderingDevice.DeviceType.Cpu
-        || RenderingServer.GetVideoAdapterName().Contains("Basic Render Driver", StringComparison.OrdinalIgnoreCase) ? 0 : 1;
+    private static int FirstQuality() => GraphicsTier.FirstLevel(RenderingServer.GetVideoAdapterType() == RenderingDevice.DeviceType.Cpu
+        || RenderingServer.GetVideoAdapterName().Contains("Basic Render Driver", StringComparison.OrdinalIgnoreCase), DeviceUi.IsMobile, Adapter, Memory);
+
+    /// <summary>The graphics card's name; a scripted run may give another one.</summary>
+    internal static string Adapter { get; } = OS.GetCmdlineUserArgs().FirstOrDefault(a => a.StartsWith(GraphicsTier.AdapterSwitch, StringComparison.Ordinal))
+        is { } given ? given[GraphicsTier.AdapterSwitch.Length..] : RenderingServer.GetVideoAdapterName();
+
+    private static long Memory { get { using var memory = OS.GetMemoryInfo(); return memory.TryGetValue("physical", out var bytes) ? bytes.AsInt64() : 0; } }
+
+    /// <summary>
+    /// The saved graphics level. Before 2.2 every phone began with the medium one, and it was saved with the first other option a
+    /// player changed; on a modest phone that value is taken for what it was, nobody's choice, once.
+    /// </summary>
+    private static int SavedQuality(int saved, bool known) => saved == 1 && !known && DeviceUi.IsMobile ? Math.Min(saved, FirstQuality()) : saved;
+
+    /// <summary>
+    /// Lights that come and go with an effect stay out: at the lowest level, and on graphics units that build every surface anew for
+    /// them while the picture stands still.
+    /// </summary>
+    internal static bool SteadyLights { get; private set; }
 
     public static ClientPreferences Load()
     {
@@ -97,8 +119,14 @@ public sealed record ClientPreferences
                 ? config.GetValue("device", "language", "auto").AsString() : "auto",
             MusicVolume=Level("music_volume",.45f),AmbienceVolume=Level("ambience_volume",.5f),
             TableStyle = TableTheme.Resolve(config.GetValue("device", "table_theme", UiLook.Edition?.TableStyle ?? TableTheme.DefaultId).AsString()),
-            Quality = Math.Clamp(Int("quality", FirstQuality()), 0, 3), ReducedMotion = Bool("reduced_motion", false),
-            FoilEffects = Bool("foil_effects", true),
+            Quality = SavedQuality(Math.Clamp(Int("quality", FirstQuality()), 0, 3), Bool("quality_known", false)), ReducedMotion = Bool("reduced_motion", false),
+            Graphics = new GraphicsOptions
+            {
+                Antialiasing = Int("graphics_antialiasing", GraphicsOptions.Auto), Scale = Int("graphics_scale", GraphicsOptions.Auto),
+                Shadows = Int("graphics_shadows", GraphicsOptions.Auto), Glow = Int("graphics_glow", GraphicsOptions.Auto),
+                Occlusion = Int("graphics_occlusion", GraphicsOptions.Auto), Reflections = Int("graphics_reflections", GraphicsOptions.Auto),
+            }.Checked(),
+            FoilEffects = Bool("foil_effects", true), FastBots = Bool("fast_bots", false),
             VCardHolo = Math.Clamp(Int("vcard_holo", VCardHoloLooks.Subtle), VCardHoloLooks.Off, VCardHoloLooks.Full),
             PicturesAnswered = Bool("pictures_answered", false), BackgroundPictures = Bool("background_pictures", false),
             PicturesOnMobileData = Bool("pictures_on_mobile_data", false),
@@ -122,10 +150,13 @@ public sealed record ClientPreferences
         var error = config.Load(Path);
         if (error != Error.Ok && error != Error.FileNotFound) return error;
         config.SetValue("device", "table_theme", TableStyle);
-        config.SetValue("device", "quality", Quality); config.SetValue("device", "reduced_motion", ReducedMotion);
+        config.SetValue("device", "quality", Quality); config.SetValue("device", "quality_known", true); config.SetValue("device", "reduced_motion", ReducedMotion);
+        config.SetValue("device", "graphics_antialiasing", Graphics.Antialiasing); config.SetValue("device", "graphics_scale", Graphics.Scale);
+        config.SetValue("device", "graphics_shadows", Graphics.Shadows); config.SetValue("device", "graphics_glow", Graphics.Glow);
+        config.SetValue("device", "graphics_occlusion", Graphics.Occlusion); config.SetValue("device", "graphics_reflections", Graphics.Reflections);
         config.SetValue("device", "language", Language);
         config.SetValue("device", "preview_text_size", Math.Clamp(PreviewTextSize, 14, 28));
-        config.SetValue("device", "foil_effects", FoilEffects);
+        config.SetValue("device", "foil_effects", FoilEffects); config.SetValue("device", "fast_bots", FastBots);
         config.SetValue("device", "vcard_holo", Math.Clamp(VCardHolo, VCardHoloLooks.Off, VCardHoloLooks.Full));
         config.SetValue("device", "pictures_answered", PicturesAnswered); config.SetValue("device", "background_pictures", BackgroundPictures);
         config.SetValue("device", "pictures_on_mobile_data", PicturesOnMobileData);
@@ -141,7 +172,7 @@ public sealed record ClientPreferences
         config.SetValue("device", "skip_empty_combat_steps", SkipEmptyCombatSteps);
         config.SetValue("device", "card_miniatures", CardMiniatures);
         config.SetValue("device", "fullscreen", Fullscreen); config.SetValue("device", "width", Width); config.SetValue("device", "height", Height);
-        return config.Save(Path);
+        return config.SaveWhole(Path);
     }
 
     /// <summary>The device options were set or changed; for what plays or shows outside a match.</summary>
@@ -162,16 +193,23 @@ public sealed record ClientPreferences
     internal static int FrameCap(int fps, bool vsync, float refreshRate) =>
         fps != FpsOfDisplay ? fps : vsync ? 0 : refreshRate > 1 ? (int)MathF.Round(refreshRate) : 120;
 
+    private static int _told = -1;
+
     public void ApplyDevice(bool includeWindow = false)
     {
+        SteadyLights = Quality == 0 || GraphicsTier.BuildsWhileDrawing(Adapter);
         Applied?.Invoke(this);
+        if (IsVisualCheck && _told != Quality) // pictures for others are only good from a run that says what it was drawn with
+            GD.Print($"LOOK: graphics level {_told = Quality}, {RenderingServer.GetCurrentRenderingMethod()}");
         VCardHoloSettings.Apply(VCardHolo, Quality);
         CardFoilSettings.Apply(FoilEffects, ReducedMotion); UiMotion.Reduced = ReducedMotion;
         AudioServer.SetBusVolumeDb(0, Mathf.LinearToDb(Math.Max(.0001f, Volume)));
         AudioServer.SetBusMute(0, Muted || Volume <= 0);
-        DisplayServer.WindowSetVsyncMode(Vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled);
+        // This runs for every step of a volume slider, so the window is only spoken to when something about it is to change.
+        var vsync = Vsync ? DisplayServer.VSyncMode.Enabled : DisplayServer.VSyncMode.Disabled;
+        if (DisplayServer.WindowGetVsyncMode() != vsync) DisplayServer.WindowSetVsyncMode(vsync);
         Engine.MaxFps = FrameCap(Fps, Vsync, DisplayServer.ScreenGetRefreshRate());
-        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.AlwaysOnTop, AlwaysOnTop);
+        KeepOnTop(AlwaysOnTop);
         if (!includeWindow) return;
         if (Fullscreen) DisplayServer.WindowSetMode(DisplayServer.WindowMode.Fullscreen);
         else if (Width >= 1280 && Height >= 720)
@@ -180,5 +218,21 @@ public sealed record ClientPreferences
             var usable = DisplayServer.ScreenGetUsableRect();
             DisplayServer.WindowSetSize(new Vector2I(Math.Min(Width, usable.Size.X), Math.Min(Height, usable.Size.Y)));
         }
+    }
+
+    /// <summary>Sets the window above all others, or no longer.</summary>
+    /// <remarks>
+    /// On Windows the engine (4.8 and 4.9) takes two pixels off the height of a fullscreen window whenever this flag is set, even to
+    /// the value it has: the window is then no fullscreen window any more, gets a title bar and goes on shrinking. So it is set only
+    /// when it changes, and never while the window fills the screen.
+    /// </remarks>
+    private static void KeepOnTop(bool wanted)
+    {
+        if (DisplayServer.WindowGetFlag(DisplayServer.WindowFlags.AlwaysOnTop) == wanted) return;
+        var mode = DisplayServer.WindowGetMode();
+        var whole = mode is DisplayServer.WindowMode.Fullscreen or DisplayServer.WindowMode.ExclusiveFullscreen;
+        if (whole) DisplayServer.WindowSetMode(DisplayServer.WindowMode.Windowed);
+        DisplayServer.WindowSetFlag(DisplayServer.WindowFlags.AlwaysOnTop, wanted);
+        if (whole) DisplayServer.WindowSetMode(mode);
     }
 }

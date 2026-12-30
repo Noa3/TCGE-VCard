@@ -11,7 +11,10 @@ namespace TCGEngine.Client.Presentation;
 /// <summary>Plain Label text only: never markup, hyperlinks, commands or remotely loaded media.</summary>
 public partial class PlayerChat : PanelContainer
 {
+    // _transcript holds the plain text of every line (what tests and screen readers read); _shown draws it, with the
+    // operator's name in gold. Player text only ever goes in through AddText, never as markup.
     private Label _transcript = null!, _status = null!;
+    private RichTextLabel _shown = null!;
     private LineEdit _input = null!;
     private ScrollContainer _scroll = null!;
     private Button _latest = null!;
@@ -151,7 +154,11 @@ public partial class PlayerChat : PanelContainer
         scroll.GuiInput += ReadingInput; scrollbar.GuiInput += ReadingInput;
         body.AddChild(scroll);
         _transcript = new Label { AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill,
-            MouseFilter = MouseFilterEnum.Ignore, AutoTranslateMode = AutoTranslateModeEnum.Disabled }; scroll.AddChild(_transcript);
+            MouseFilter = MouseFilterEnum.Ignore, AutoTranslateMode = AutoTranslateModeEnum.Disabled, Visible = false }; scroll.AddChild(_transcript);
+        _shown = new RichTextLabel { Name = "ChatLines", BbcodeEnabled = false, FitContent = true, ScrollActive = false, SelectionEnabled = false,
+            AutowrapMode = TextServer.AutowrapMode.WordSmart, SizeFlagsHorizontal = SizeFlags.ExpandFill, MouseFilter = MouseFilterEnum.Ignore,
+            AutoTranslateMode = AutoTranslateModeEnum.Disabled };
+        _shown.AddThemeColorOverride("default_color", new Color(.875f, .875f, .875f)); scroll.AddChild(_shown);
         _status = MatchStyle.Label("chat.status.idle_help", 12, MatchStyle.Muted); body.AddChild(_status);
         _input = new LineEdit { MaxLength = 500, PlaceholderText = "chat.message_placeholder", Name = "ChatInput" }; body.AddChild(_input);
 
@@ -182,10 +189,23 @@ public partial class PlayerChat : PanelContainer
         if (state.RoomId != RoomId) return;
         // A server-written line (sender "System") is server prose: shown in the reader's language when the catalogue knows it;
         // a free throw (/roll, /flip) reads with a die or coin mark instead of "System:" (ChatTranscript).
-        var text = string.Join("\n", state.Entries.TakeLast(50).Select(ChatTranscript.Line));
+        var entries = state.Entries.TakeLast(50).ToArray();
+        var badge = OperatorLook.Badge();
+        var text = string.Join("\n", entries.Select(e => ChatTranscript.Marked(e, badge)));
         if (_transcript.Text == text) return; // Repeated snapshots must not restart scrolling.
         _followTail = _tailFrames > 0 || AtTail();
         _transcript.Text = text; Revision++;
+        _shown.Clear();
+        for (var i = 0; i < entries.Length; i++)
+        {
+            if (i > 0) _shown.Newline();
+            if (ChatTranscript.OperatorHead(entries[i]) is { } head)
+            {
+                _shown.PushColor(OperatorLook.Gold); _shown.AddText(OperatorColour.Marked(head, badge)); _shown.Pop();
+                _shown.AddText(ChatTranscript.Line(entries[i])[head.Length..]);
+            }
+            else _shown.AddText(ChatTranscript.Line(entries[i]));
+        }
         if (_followTail) _tailFrames = 3;
     }
     private bool AtTail()

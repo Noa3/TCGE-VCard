@@ -328,7 +328,7 @@ public static class AndroidDeckFolderSetting
     {
         var config = new ConfigFile();
         config.SetValue("deck_folder", "tree_uri", treeUri);
-        var error = config.Save(File);
+        var error = config.SaveWhole(File);
         if (error != Error.Ok) throw new IOException("The deck folder choice could not be saved: " + error);
     }
 }

@@ -36,7 +36,7 @@ public partial class DeckBuilderScreen
         var confirmation = new ConfirmationDialog
         {
             Name = "ConfirmDeckClose", Title = "deck_local.close_title", Exclusive = true,
-            DialogText = "deck_local.close_text", DialogAutowrap = true,
+            DialogText = OneRuleSet ? "deck_local.close_text_one" : "deck_local.close_text", DialogAutowrap = true,
         };
         _closeConfirmation = confirmation;
         var original = _builder;

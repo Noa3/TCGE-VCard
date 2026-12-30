@@ -180,7 +180,7 @@ public sealed class VCardCoinThrow : ICoinThrowView
         var (stretch, step) = MeetBeat(outcome);
         var places = ChoosePlaces(outcome.Results.Count);
         var plans = PlanThrow(outcome, stretch, step, launch, i => places[i]);
-        _scene.Visible = true; _spot.Visible = true;
+        _scene.Visible = true; _spot.Visible = !ClientPreferences.SteadyLights;
         var tint = _tint = _nearSide ? new Color(.2f, .9f, 1f) : new Color(1f, .35f, .75f);
         _spot.LightColor = tint.Lerp(Colors.White, .85f);
         foreach (var plan in plans)

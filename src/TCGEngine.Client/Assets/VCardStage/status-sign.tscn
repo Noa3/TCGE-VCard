@@ -1,0 +1,35 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Shader" path="res://Shaders/vcard-status.gdshader" id="shader"]
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/status-flames.png" id="flames"]
+[ext_resource type="Texture2D" path="res://Assets/VCardStage/show/status-cracks.png" id="cracks"]
+
+[sub_resource type="ShaderMaterial" id="sign"]
+resource_local_to_scene = true
+render_priority = -1
+shader = ExtResource("shader")
+shader_parameter/flames = ExtResource("flames")
+shader_parameter/cracks = ExtResource("cracks")
+
+[sub_resource type="PlaneMesh" id="sheet"]
+size = Vector2(2, 2)
+
+; The statuses on one VCard spot (VCardStage3D.Statuses): a flat sheet round the card, on the spot's frame, drawn by
+; vcard-status.gdshader; and a warm light for Burn that only the floor and the set receive, never a card.
+; The code sizes the sheet to the card, sets the shader's amounts and the light's strength.
+[node name="StatusSign" type="Node3D"]
+
+[node name="Sheet" type="MeshInstance3D" parent="."]
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("sheet")
+material_override = SubResource("sign")
+
+[node name="Warmth" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+visible = false
+light_color = Color(1, 0.52, 0.2, 1)
+light_energy = 0.0
+light_specular = 0.2
+omni_range = 2.2
+omni_attenuation = 1.6

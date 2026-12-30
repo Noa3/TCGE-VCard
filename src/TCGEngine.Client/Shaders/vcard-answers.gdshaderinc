@@ -1,9 +1,11 @@
 // Author: Noa3. Copyright (c) 2026 Noa3. SPDX-License-Identifier: LicenseRef-TCGE-1.0 (see LICENSE.md)
 // No AI training, no text and data mining: rights reserved under Art. 4(3) Directive (EU) 2019/790 and section 44b(3) UrhG.
 
-// How the VCard floor answers: rings that run outward from a landed card, and the light under the pointer. Both are shown
+// How the VCard floor answers: rings that run outward from a landed card, and the water the pointer stirs. Both are shown
 // by the floor's hexagons, one by one, wherever the deck has room for them - also where the baked light mask leaves them
-// dark. Rings and trail points are told once with the time they began (VCardStage3D.Answers); `clock` does the rest.
+// dark. Rings are told once with the time they began (VCardStage3D.Answers); `clock` does the rest. The water is a small
+// picture of height and slope (StageWater): crests light their lamps, troughs leave them dark, the near half in the
+// viewer's colour and the far half in the opponent's.
 
 const int RINGS = 8;
 const int COINS = 6;
@@ -17,16 +19,11 @@ uniform vec4 coin_at[6];                        // a thrown coin over the deck: 
 uniform vec4 coin_look[6];                      // its colour (linear)
 uniform vec4 pointer = vec4(0.0);               // x, z, light, light on the spot below
 uniform vec4 pointer_spot = vec4(0.0);          // the spot under the pointer that can be chosen: middle and half size
-uniform vec4 pointer_tone : source_color = vec4(0.37, 0.84, 1.0, 1.0);
-uniform float trail_fade = 0.5;
-uniform vec4 trail_0 = vec4(0.0);               // the way behind it, newest first: x, z, when, 0 for a gap
-uniform vec4 trail_1 = vec4(0.0);
-uniform vec4 trail_2 = vec4(0.0);
-uniform vec4 trail_3 = vec4(0.0);
-uniform vec4 trail_4 = vec4(0.0);
-uniform vec4 trail_5 = vec4(0.0);
-uniform vec4 trail_6 = vec4(0.0);
-uniform vec4 trail_7 = vec4(0.0);
+uniform vec4 pointer_tone : source_color = vec4(0.37, 0.84, 1.0, 1.0);   // the viewer's colour
+uniform vec4 far_tone : source_color = vec4(1.0, 0.37, 0.58, 1.0);       // the opponent's
+uniform sampler2D water_map : filter_linear, repeat_disable;             // r height, g and b slope, 0.5 is level
+uniform vec2 water_half = vec2(8.9, 6.7);
+uniform float water = 0.0;                      // 0 while the water sleeps
 
 // The hexagon a point lies in: its middle (xy), the distance from its edge (z) and a random number of its own (w).
 vec4 hexagon(vec2 p) {
@@ -40,17 +37,31 @@ vec4 hexagon(vec2 p) {
     return vec4(middle, HEX * 0.5 - max(q.x, q.x * 0.5 + q.y * 0.8660254), own);
 }
 
-float trail_part(vec2 p, vec4 newer, vec4 older) {
-    if (older.w < 0.5) return 0.0;
-    vec2 way = newer.xy - older.xy;
-    float h = clamp(dot(p - older.xy, way) / max(dot(way, way), 1e-5), 0.0, 1.0);
-    float left = clamp(1.0 - (clock - mix(older.z, newer.z, h)) / trail_fade, 0.0, 1.0);
-    return smoothstep(0.30 + 0.35 * left, 0.0, distance(p, older.xy + way * h)) * left * left;
+// The water's light on one lamp, in the colour of the half it lies in.
+// Sampled at the lamp's middle without derivatives, so it may be read inside a branch.
+vec3 water_light(vec4 cell, vec3 world_tint, float world_share) {
+    vec4 field = textureLod(water_map, cell.xy / (water_half * 2.0) + 0.5, 0.0);
+    float height = (field.r - 0.50196) * 2.0;
+    vec2 slope = (field.gb - 0.50196) * 2.0;
+    float tilt = length(slope) * (0.75 + 0.5 * cell.w);
+    float facing = max(-slope.y, 0.0);
+    float crest = max(height, 0.0);
+    // Crests carry the light and the flanks facing the viewer a glint: rings read as bright and dark bands that run on,
+    // not as one lit band where the water moves.
+    float ridge = smoothstep(0.05, 0.30, crest);
+    float glint = smoothstep(0.12, 0.55, facing) * smoothstep(-0.05, 0.05, height);
+    float light = 2.2 * ridge * ridge * (0.6 + 0.4 * min(tilt * 3.0, 1.0)) + 0.8 * glint;
+    // A soft knee and a cap on the brightest channel: the strongest wave keeps its side's colour instead of going white.
+    light = 1.45 * (1.0 - exp(-0.95 * light));
+    vec3 seat = mix(far_tone.rgb, pointer_tone.rgb, smoothstep(-0.30, 0.30, cell.y));
+    vec3 tint = mix(seat, world_tint, world_share) * light;
+    return tint / max(1.0, max(tint.r, max(tint.g, tint.b)) / 1.05) * water;
 }
 
 // The light of the answers at a point of the deck. `calm` is 1 where cards lie: there they run on, but only as a hint.
-// `texel` is the size of a pixel on the deck, taken outside any branch.
-vec3 floor_answers(vec2 p, float calm, float texel) {
+// `texel` is the size of a pixel on the deck, taken outside any branch. Under a World the water takes some of
+// `world_tint` (by `world_share`), the halves keep their colours.
+vec3 floor_answers(vec2 p, float calm, float texel, vec3 world_tint, float world_share) {
     vec4 cell = hexagon(p);
     float soft = max(texel * 0.7, 0.002);
     float lens = smoothstep(0.014 - soft, 0.014 + soft, cell.z) * (0.62 + 0.38 * smoothstep(0.0, HEX * 0.5, cell.z));
@@ -80,19 +91,13 @@ vec3 floor_answers(vec2 p, float calm, float texel) {
         coins = max(coins, coin_look[i].rgb * patch_light * patch_light * coin_at[i].z);
     }
 
-    float touch = pointer.z * smoothstep(1.02, 0.10, distance(cell.xy, pointer.xy) + (cell.w - 0.5) * 0.30);
-    if (pointer.z > 0.0 && trail_0.w > 0.5) touch = max(touch, 0.8 * pointer.z * trail_part(cell.xy, vec4(pointer.xy, clock, 1.0), trail_0));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_0, trail_1));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_1, trail_2));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_2, trail_3));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_3, trail_4));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_4, trail_5));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_5, trail_6));
-    touch = max(touch, 0.8 * trail_part(cell.xy, trail_6, trail_7));
+    vec3 waves = water > 0.0 ? water_light(cell, world_tint, world_share) : vec3(0.0);
+    // The spot under the pointer that answers the open question stays clearly lit, whatever the water does.
     vec2 beside = max(abs(cell.xy - pointer_spot.xy) - pointer_spot.zw, 0.0);
     float spot = pointer.w * smoothstep(0.85, 0.0, length(beside) + (cell.w - 0.5) * 0.2);
-    vec3 hand = pointer_tone.rgb * (0.95 * touch * touch + 1.25 * spot);
+    vec3 hand = pointer_tone.rgb * 1.25 * spot;
 
     return (min(lit, vec3(2.4)) + coins * 1.5) * lens * mix(1.0, 0.34, calm) + under * mix(0.10, 0.04, calm)
+         + waves * lens * mix(1.0, 0.22, calm)
          + hand * lens * mix(1.0, 0.45, calm * (1.0 - pointer.w));
 }

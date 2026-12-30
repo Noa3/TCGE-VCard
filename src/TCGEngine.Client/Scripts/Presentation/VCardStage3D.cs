@@ -61,7 +61,7 @@ public partial class VCardStage3D : Node3D
         LoadMaterials();
 
         var deck = Model("deck");
-        var outer = deck.GetAabb().Size / 2; var top = HalfOf(deck, "Floor");
+        var outer = deck.GetAabb().Size / 2; var top = HalfOf("deck", "Floor");
         DeckHalf = top == Vector2.Zero ? new Vector2(outer.X, outer.Z) : top;
         _floor = StageMaterial("floor");
         _floor.SetShaderParameter("accent", _near); _floor.SetShaderParameter("secondary", _far);
@@ -134,6 +134,7 @@ public partial class VCardStage3D : Node3D
         foreach (var id in _frameSizes.Keys.Where(id => !_frames.ContainsKey(id)).ToArray()) _frameSizes.Remove(id);
         UpdateCalm(wanted);
         ApplySpotLights();
+        ReplaceSigns();
     }
 
     private (Vector2 At, Vector2 Half)[] _calmAreas = [];
@@ -193,7 +194,7 @@ public partial class VCardStage3D : Node3D
 
         if (kind == ZoneKind.Backstage)
         {
-            var half = HalfOf(Model("backstage-pad"), "Top");
+            var half = HalfOf("backstage-pad", "Top");
             var pad = new MeshInstance3D { Name = "Pad", Mesh = Fitted("backstage-pad", half, .36f, size / 2 + new Vector2(PadMargin, PadMargin) - half),
                 Position = new Vector3(0, -BackstagePadRise - FrameLift, 0) };
             Dress(pad); pad.SetInstanceShaderParameter(ToneName, tone); pad.SetInstanceShaderParameter(LevelName, .8f);

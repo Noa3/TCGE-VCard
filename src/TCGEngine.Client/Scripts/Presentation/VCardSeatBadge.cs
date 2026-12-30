@@ -133,6 +133,7 @@ public partial class VCardSeatBadge : Control
         _delta.AddThemeStyleboxOverride("normal", _deltaPlate);
         _delta.AddThemeFontSizeOverride("font_size", 15); _delta.AddThemeColorOverride("font_color", new Color(VCardSeatBadgePresentation.SparkHex));
         AddChild(_delta);
+        BuildMatchPoint();
         SetProcess(false);
         RefreshBadgeLanguage();
     }
@@ -148,7 +149,7 @@ public partial class VCardSeatBadge : Control
         reset |= view.TurnNumber < _turn; _turn = view.TurnNumber;
         var before = _previous;
         var won = !reset && VCardSeatBadgePresentation.PointWon(before, points);
-        _previous = points; _reduced = reduced; _hidden = points is null;
+        _previous = points; _reduced = reduced; _hidden = points is null; _goal = goal; _wonFrom = won ? before : null; _held = null;
         _side = VCardSeatBadgePresentation.SideOf(view, player.Id);
         _seat = new Color(VCardSeatBadgePresentation.SeatHex(_side));
         _segments = VCardSeatBadgePresentation.Segments(points, goal);
@@ -158,6 +159,7 @@ public partial class VCardSeatBadge : Control
         _score.Text = VCardSeatBadgePresentation.ScoreText(points);
         _score.AddThemeFontSizeOverride("font_size", _score.Text.Length > 4 ? 18 : _score.Text.Length > 2 ? 26 : 36);
         _live.Visible = _isLive;
+        ApplyMatchPoint(view, player.Id == view.Viewer);
         _isAnswering = !_isLive && VCardResponseWindow.Answering(view, player.Id, "vcard");
         _answering.Visible = _isAnswering;
         _answeringPlate.BorderColor = _seat;
@@ -207,11 +209,12 @@ public partial class VCardSeatBadge : Control
         _score.Scale = Vector2.One; UpdateProcessing(); QueueRedraw();
     }
 
-    private void UpdateProcessing() => SetProcess(_age < CelebrationSeconds || _read is not null || _pointed && !_reduced);
+    private void UpdateProcessing() => SetProcess(_age < CelebrationSeconds || _read is not null || _pointed && !_reduced || _strikeAge < StrikeSeconds);
 
     public override void _Process(double delta)
     {
         PollPicture();
+        StepStrike((float)delta);
         if (_pointed && !_reduced)
         {
             _pointedAge += (float)delta;
@@ -247,6 +250,7 @@ public partial class VCardSeatBadge : Control
         _liveText.Text = "● " + Localization.UiLocalization.Text(VCardSeatBadgePresentation.LiveKey);
         _live.TooltipText = Localization.UiLocalization.Text(VCardSeatBadgePresentation.LiveHelpKey);
         _answeringText.Text = "↩ " + Localization.UiLocalization.Text(VCardSeatBadgePresentation.AnsweringKey);
+        RefreshMatchPointLanguage();
         _answering.TooltipText = Localization.UiLocalization.Text(VCardSeatBadgePresentation.AnsweringHelpKey);
         PlaceLivePill();
     }
@@ -275,6 +279,7 @@ public partial class VCardSeatBadge : Control
             var from = -Mathf.Pi / 2 + i * span + gap / 2; var to = from + span - gap;
             if (_segments.Total == 1) { from = -Mathf.Pi / 2; to = from + Mathf.Tau; }
             var lit = i < _segments.Lit;
+            if (!lit && i == _segments.Lit && MatchPointLight(from, to)) continue;
             var celebrated = i == _celebratedSegment && _age < CelebrationSeconds;
             if (!lit)
             {
@@ -326,6 +331,7 @@ public partial class VCardSeatBadge : Control
         DrawArc(RingCenter, DiscRadius + 1, 0, Mathf.Tau, 64, _seat with { A = .9f }, 1.5f, true);
         // An answering seat: a second, thin outer ring in its colour - static, so a long window costs no frames.
         if (_isAnswering) DrawArc(RingCenter, RingRadius + 8, 0, Mathf.Tau, 72, _seat with { A = .85f }, 2, true);
+        DrawStrike();
     }
 
     /// <summary>The Active VTuber's picture cut into the disc, or its element's emblem; a shade under the number.</summary>
@@ -364,6 +370,6 @@ public partial class VCardSeatBadge : Control
     public override void _ExitTree()
     {
         ReleasePicture();
-        _livePlate?.Dispose(); _deltaPlate?.Dispose(); _answeringPlate?.Dispose();
+        _livePlate?.Dispose(); _deltaPlate?.Dispose(); _answeringPlate?.Dispose(); _matchPointPlate?.Dispose();
     }
 }

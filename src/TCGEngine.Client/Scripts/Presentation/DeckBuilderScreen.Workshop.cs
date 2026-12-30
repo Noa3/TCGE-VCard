@@ -20,6 +20,7 @@ public partial class DeckBuilderScreen
     private readonly Dictionary<string, Draft> _drafts = new(StringComparer.Ordinal);
     private readonly Dictionary<string, string> _lastFormats = new(StringComparer.Ordinal);
     private OptionButton _gameChoice = null!, _formatChoice = null!;
+    private Control _formatField = null!, _gameField = null!, _headerChoices = null!;
     private Label _workshopTitle = null!, _workshopHint = null!;
     private Button _useDeck = null!;
     private bool _changingContext;
@@ -33,7 +34,7 @@ public partial class DeckBuilderScreen
         _workshopLayout = layout; _workshopHeading = heading;
         heading.SizeFlagsHorizontal = SizeFlags.ExpandFill;
         heading.SizeFlagsVertical = SizeFlags.ShrinkCenter; layout.AddChild(heading);
-        _workshopTitle = FrontendStyle.Heading(UiLocalization.Text("deck_workshop.title", SourceFormatCaption()), 30, true);
+        _workshopTitle = FrontendStyle.Heading(OneRuleSet ? UiLocalization.Text("deck_workshop.title_short") : UiLocalization.Text("deck_workshop.title", SourceFormatCaption()), 30, true);
         heading.AddChild(_workshopTitle);
         var row = FrontendStyle.Row(8);
         row.SizeFlagsVertical = SizeFlags.ShrinkCenter; layout.AddChild(row);
@@ -41,17 +42,16 @@ public partial class DeckBuilderScreen
         _formatChoice = FrontendStyle.Choice("DeckFormat");
         _gameChoice.CustomMinimumSize = new Vector2(190, 42);
         _formatChoice.CustomMinimumSize = new Vector2(290, 42);
-        var game = FrontendStyle.Field("deck_workshop.game", _gameChoice); row.AddChild(game);
+        var game = FrontendStyle.Field("deck_workshop.game", _gameChoice); row.AddChild(game); _gameField = game; _headerChoices = row;
         // A choice of one is no choice: an edition of a single game does not ask for it.
         game.Visible = AvailableFormats.DistinctBy(f => f.GameId).Count() > 1;
-        row.AddChild(FrontendStyle.Field("deck_workshop.format", _formatChoice));
+        _formatField = FrontendStyle.Field("deck_workshop.format", _formatChoice); row.AddChild(_formatField);
         foreach (var offered in AvailableFormats.DistinctBy(f => f.GameId))
         {
             _gameChoice.AddItem(offered.GameName);
             _gameChoice.SetItemMetadata(_gameChoice.ItemCount - 1, offered.GameId);
             if (offered.GameId == ArtworkGameId) _gameChoice.Select(_gameChoice.ItemCount - 1);
         }
-        row.Visible = SourceFactory is not null && AvailableFormats.Count > 0;
         PopulateFormats(ArtworkGameId ?? DefaultGame, _source.FormatName);
         _lastFormats[ArtworkGameId ?? DefaultGame] = _source.FormatName;
         _gameChoice.ItemSelected += _ =>
@@ -69,7 +69,34 @@ public partial class DeckBuilderScreen
         };
         _workshopHint = FrontendStyle.Text("deck_workshop.hint", 14, FrontendStyle.Sage, true);
         heading.AddChild(_workshopHint);
+        RefreshHeaderChoices();
         return masthead;
+    }
+
+    /// <summary>The offered formats of the open game that this workshop's decks are built for.</summary>
+    private IEnumerable<string> FormatsOfOpenGame() =>
+        AvailableFormats.Where(f => f.GameId == (ArtworkGameId ?? DefaultGame)).Select(f => f.FormatName);
+
+    /// <summary>
+    /// Whether every format offered for the open game is built by the same deck rules, so that a format choice would
+    /// only be a second name for the same deck. Decided from the formats' own data.
+    /// </summary>
+    internal bool OneRuleSet => DeckRulesKeys.AllShare(FormatsOfOpenGame());
+
+    /// <summary>Whether a draft kept under another format of the game holds changes that only that format's choice reaches.</summary>
+    private bool HoldsDraftOfOtherFormat() => _drafts.Any(draft => draft.Key != ContextKey && draft.Key.StartsWith((ArtworkGameId ?? DefaultGame) + "/", StringComparison.Ordinal)
+        && !string.Equals(draft.Value.Builder.ToDeckFile(), draft.Value.SavedText, StringComparison.Ordinal));
+
+    /// <summary>Shows the format choice only where it chooses something, and the header's words follow.</summary>
+    private void RefreshHeaderChoices()
+    {
+        if (_formatField is null) return;
+        var one = OneRuleSet;
+        // A draft kept under another format stays reachable: the choice comes back while it exists.
+        _formatField.Visible = !one || HoldsDraftOfOtherFormat();
+        _headerChoices.Visible = SourceFactory is not null && AvailableFormats.Count > 0 && (_gameField.Visible || _formatField.Visible);
+        _workshopHint.Text = one ? "deck_workshop.hint_one_deck" : "deck_workshop.hint";
+        if (Modern) _workshopTitle.TooltipText = _workshopHint.Text;
     }
 
     /// <summary>A format's name in the player's language: the catalogue's <c>deck_&lt;game&gt;.format.&lt;id&gt;</c> when
@@ -134,14 +161,15 @@ public partial class DeckBuilderScreen
         RefreshWorkshopLanguage();
         ResetCatalogueFilters();
         NeuZeichnen();
-        SetzeStatus("deck_workshop.context_opened");
+        if (!OneRuleSet) SetzeStatus("deck_workshop.context_opened");
+        RefreshHeaderChoices();
         RestoreListForContext();
     }
 
     private void RefreshWorkshopLanguage()
     {
         if (!CanAcceptDeckFileCallback()) return;
-        _workshopTitle.Text = Modern ? UiLocalization.Text("deck_workshop.title_short")
+        _workshopTitle.Text = Modern || OneRuleSet ? UiLocalization.Text("deck_workshop.title_short")
             : UiLocalization.Text("deck_workshop.title", SourceFormatCaption());
     }
 

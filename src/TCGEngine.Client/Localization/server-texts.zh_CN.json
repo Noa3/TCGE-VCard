@@ -13,6 +13,7 @@
   "A bounded card-back request ID is required.": "需要一个有长度限制的卡背请求ID。",
   "A card back must contain exactly the fixed RGB8 pixel payload.": "卡背必须正好包含固定的RGB8像素数据。",
   "A card effect is still resolving; its question must be answered first.": "卡牌效果仍在结算中，请先回答它的问题。",
+  "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.": "访客的牌组列表最多只能有 {0} 个字符。登录后可保留更大的列表。",
   "A die can have {0} sides.": "骰子的面数可以是{0}。",
   "A display name is required.": "需要显示名称。",
   "A game needs between 2 and 6 seats; {0} asks for {1}.": "一局游戏需要2到6个座位；{0}要求{1}个。",
@@ -174,6 +175,7 @@
   "Pass": "让过",
   "Pass priority": "让过优先权",
   "Play card {0}": "使用卡{0}",
+  "Play {0}": "使用{0}",
   "Play {0} onto Backstage Spot {1}": "将{0}打到后台{1}",
   "Play {0}, discarding {1}": "弃掉{1}并使用{0}",
   "Player presence changed. Choose again using the current table state.": "玩家在线状态已变化。请根据当前桌面状态重新选择。",
@@ -226,7 +228,11 @@
   "That deck is not available for a bot seat.": "该套牌不能用于机器人座位。",
   "That deck is not yours to assign.": "你不能分配这个套牌。",
   "That deck is not yours to choose.": "你不能选择这个套牌。",
+  "That message is not allowed.": "此消息不被允许。",
+  "That message is not allowed. Another one suspends your chat for 60 minutes.": "此消息不被允许。再发一次将导致聊天被暂停 60 分钟。",
+  "That name is not allowed.": "此名称不被允许。",
   "The match you want to return to no longer exists.": "你想返回的对局已不存在。",
+  "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.": "服务器目前无法再保存访客的牌组。登录后可保留你的牌组，或稍后再试。",
   "Your game is older than this server. Update the game to play here.": "你的游戏版本比该服务器旧。请更新游戏后再在此游玩。",
   "Your game is newer than this server. The server has to be updated first.": "你的游戏版本比该服务器新，需要先更新服务器。",
   "That game no longer exists.": "该对局已不存在。",
@@ -577,5 +583,7 @@
   "{0}: you may take a Support of a subtype {1} did not search for from your deck.": "{0}：你可以从套牌中拿取一张{1}未搜索过的子类型的Support。",
   "{0}: {1} and {2} swap their status effects.": "{0}：{1}与{2}交换状态效果。",
   "{0}: {1} gets {2} PL.": "{0}：{1}获得{2} PL。",
-  "{0}: {1} returns {2} to their deck.": "{0}：{1}将{2}返回自己的套牌。"
+  "{0}: {1} returns {2} to their deck.": "{0}：{1}将{2}返回自己的套牌。",
+  "You do not sit at this table.": "你没有坐在这张桌子旁。",
+  "The pace of the bots is for a table of one person against bots.": "只有在你独自对战机器人的牌桌上，才能更改机器人的速度。"
 }

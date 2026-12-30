@@ -110,7 +110,9 @@ public partial class VCardTableCheck
                 if (!ring.Any(entry => entry.Tone == tone)) wrong.Add($"{id.Value}@{zone.Kind}{zone.Slot} wants {tone}, has {string.Join("/", ring.Select(entry => entry.Tone))}");
                 if (played == 1)
                 {
-                    Check(Rings(stage).Length == 3, $"floor: a card sends one ring at once and two on the next beats ({Rings(stage).Length})");
+                    // As above, without the ring of a card that turned face up just before.
+                    var sent = Rings(stage).Except(running).Count();
+                    Check(sent == 3, $"floor: a card sends one ring at once and two on the next beats ({sent}, {running.Length} running before)");
                     await Frames(8); await Shot("floor-01-first-ring");
                 }
             }
@@ -120,7 +122,7 @@ public partial class VCardTableCheck
                 combat = true;
                 var clash = rings.Where(ring => MathF.Abs(MathF.Abs(ring.At.Y) - VCardStageLayout.ActiveDepth) < .01f && ring.At.X == 0).ToArray();
                 Check(clash.Select(ring => MathF.Sign(ring.At.Y)).Distinct().Count() == 2, $"floor: a combat sends a ring from both live stages ({clash.Length})");
-                var wave = Rings(stage).Where(ring => ring.Reach > 2 * stage.DeckHalf.X).ToArray();
+                var wave = Rings(stage).Except(running).Where(ring => ring.Reach > 2 * stage.DeckHalf.X).ToArray();
                 Check(wave.Length == (points ? 1 : 0) && (!points || MathF.Sign(wave[0].At.Y) == (stage.LastCombatMoment.Near ? 1 : -1)),
                     $"floor: a point sends one wave over the whole floor from the winner's stage ({wave.Length})");
                 await Frames(24); await Shot("floor-02-point");

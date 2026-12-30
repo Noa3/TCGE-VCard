@@ -192,7 +192,7 @@ void fragment() {
     ALBEDO = mix(ALBEDO, painted * 0.25, 0.12 * open);
     EMISSION += painted * open * 0.7;
     EMISSION = EMISSION * world_level() + w.c * w.crest * (1.1 - 0.7 * calm) * step(rim, 0.0);
-    if (answering > 0.0 && rim < -0.24) EMISSION += floor_answers(g, calm, texel);
+    if (answering > 0.0 && rim < -0.24) EMISSION += floor_answers(g, calm, texel, world_dim(mix(w.a, w.b, 0.5)) * 1.4, 0.16 * w.strength);
     NORMAL_MAP = vec3(texture(normal_map, UV).rg, 1.0);
     NORMAL_MAP_DEPTH = 1.0;
     AO = orm.r;

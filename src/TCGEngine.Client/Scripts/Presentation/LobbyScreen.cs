@@ -386,7 +386,7 @@ public partial class LobbyScreen : Control
             { row=new RoomRow(room.LobbyId,OpenRoom); _rows.Add(room.LobbyId,row); _list.AddChild(row.Panel); }
 
 
-            row.Apply(room); row.Join.Disabled=_pending is not null;
+            row.HideArrangement=TableShape.OneArrangement(TableShape.Of(model.TableLimits,room.GameFormat)); row.Apply(room); row.Join.Disabled=_pending is not null;
 
 
         }
@@ -398,7 +398,7 @@ public partial class LobbyScreen : Control
         _create.Disabled=_pending is not null || _game.ItemCount==0;
 
 
-        ApplyDecks(); FilterRows();
+        ApplyDecks(); FilterRows(); RefreshTableShape();
 
 
     }
@@ -416,7 +416,8 @@ public partial class LobbyScreen : Control
     public void ApplyUsers(LobbyUsersMessage message)
     {
         var names = message.Users.Where(name => name.Length > 0).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
-        var key = string.Join("\n", names);
+        var operators = (message.Operators ?? []).ToHashSet(StringComparer.OrdinalIgnoreCase);
+        var key = string.Join("\n", names.Select(name => operators.Contains(name) ? "*" + name : name));
         _playersCount.Text = UiLocalization.Text("lobby.players.count", names.Length);
         _playersHint.Visible = message.SupportsWhispers;
         if (key == _shownUsers && message.SupportsWhispers == _shownWhispers) return;
@@ -436,6 +437,8 @@ public partial class LobbyScreen : Control
             var row = FrontendStyle.Row(6);
             row.Name = "LobbyPlayerRow";
             var label = FrontendStyle.Text(name, 14, MatchStyle.Text, true);
+            OperatorLook.Name(label, name, operators.Contains(name));
+            label.CustomMinimumSize = new Vector2(0, 24); // a wrapping label in a scroll list otherwise settles at one pixel high
             label.SizeFlagsHorizontal = SizeFlags.ExpandFill;
             label.AutoTranslateMode = AutoTranslateModeEnum.Disabled;
             label.TextOverrunBehavior = TextServer.OverrunBehavior.TrimEllipsis;
@@ -686,6 +689,8 @@ public partial class LobbyScreen : Control
 
 
         public LobbyView Room { get; private set; }=LobbyView.Empty;
+        /// <summary>The seating of a game with one fixed seating is no news in its row.</summary>
+        public bool HideArrangement { get; set; }
 
 
         private readonly Label _title,_format,_seats,_state;
@@ -758,7 +763,7 @@ public partial class LobbyScreen : Control
 
         public void RefreshFormatLanguage()
         {
-            _format.Text=FrontendStyle.FormatName(Room.GameFormat)+"  ·  "+FrontendStyle.ArrangementName(Room.Format)
+            _format.Text=FrontendStyle.FormatName(Room.GameFormat)+(HideArrangement?"":"  ·  "+FrontendStyle.ArrangementName(Room.Format))
                 +GameVariants();
             _format.TooltipText=_format.Text;
             RefreshAccessLanguage();

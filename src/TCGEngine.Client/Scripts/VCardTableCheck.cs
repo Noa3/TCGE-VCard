@@ -62,6 +62,9 @@ public partial class VCardTableCheck : Node
             if (_shots is not null) System.IO.Directory.CreateDirectory(_shots);
             const string language = "--vcard-language=";
             UiLocalization.Initialize(arguments.FirstOrDefault(argument => argument.StartsWith(language, StringComparison.Ordinal))?[language.Length..] ?? "de");
+            const string fit = "--vcard-fit-models=";
+            var fitted = arguments.FirstOrDefault(argument => argument.StartsWith(fit, StringComparison.Ordinal))?[fit.Length..];
+            if (fitted is not null) VCardStage3D.Collect = true;
             _screen = GetNode<MatchScreen>("Match");
             _screen.OnMotionToggled(true);
             // The order the app uses (App.cs): the room's format first, then its game.
@@ -81,6 +84,15 @@ public partial class VCardTableCheck : Node
                 GetTree().Quit(0);
                 return;
             }
+            const string show = "--vcard-stage-show=";
+            if (arguments.FirstOrDefault(argument => argument.StartsWith(show, StringComparison.Ordinal)) is { } stageShow)
+            {
+                await StageShow(stageShow[show.Length..]); // VCardTableCheck.Show: picture series and costs of the stage's show
+                if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");
+                GD.Print($"STAGE_SHOW: PASS {_assertions} assertions");
+                GetTree().Quit(0);
+                return;
+            }
             await PlayAndLook();
             await CheckHudVerdicts(); // VCardTableCheck.Hud: the seat badges over the match and the result badge.
             await PlayQuestionScenario();
@@ -90,6 +102,14 @@ public partial class VCardTableCheck : Node
             if (!UiMotion.Enabled) await CheckFloor(); // VCardTableCheck.Floor: rings from landed cards, the pointer's light, the beat
             await PlayFlow(); // VCardTableCheck.Flow: setup, reveal, places on the stage, response windows, discard three
             await PlayWorldAbility(); // VCardTableCheck.Worlds: a World's own ability, a question for two alternatives
+            if (fitted is not null)
+            {
+                // The whole match was played, so every frame and pad of the stage was built at least once.
+                var saved = VCardStage3D.WriteFitted(fitted);
+                GD.Print($"VCARD_FIT: {saved}, {VCardStage3D.Collecting!.Value.Meshes.Count} models, {VCardStage3D.Collecting.Value.Halves.Count} sizes");
+                GetTree().Quit(saved == Error.Ok ? 0 : 1); return;
+            }
+            CheckModelsReady();
             if (_failures > 0) throw new InvalidOperationException($"{_failures} assertion(s) failed, {_assertions} passed");
             GD.Print($"VCARD_TABLE: PASS {_assertions} assertions; a real VCard match on the real rules shown through the real MatchScreen; no server or socket claim");
             GetTree().Quit(0);
@@ -101,6 +121,13 @@ public partial class VCardTableCheck : Node
             try { await Shot("failure"); } catch (Exception) { /* The verdict above is what matters. */ }
             GetTree().Quit(1);
         }
+    }
+
+    /// <summary>Models, layout and the file made from both belong together: a table that measures again opens slowly on every phone.</summary>
+    private void CheckModelsReady()
+    {
+        Check(VCardStage3D.FoundReady > 0 && VCardStage3D.Measured.Count == 0,
+            $"the stage finds its models ready made ({VCardStage3D.FoundReady} times; --vcard-fit-models writes them); measured: {string.Join(", ", VCardStage3D.Measured)}");
     }
 
     private async Task PlayAndLook()

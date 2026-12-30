@@ -19,7 +19,7 @@ public static class DeckFileLoadPolicy
         if (lines.Any(line => line.StartsWith("SIDEBOARD:", StringComparison.OrdinalIgnoreCase)))
             throw new InvalidDataException("Sideboard sections cannot be preserved by this editor.");
         if (lines.Any(line => line.StartsWith("FORMAT:", StringComparison.OrdinalIgnoreCase))
-            && !parsed.Format.Equals(source.FormatName, StringComparison.OrdinalIgnoreCase))
+            && !DeckRulesKeys.Share(parsed.Format, source.FormatName))
             throw new InvalidDataException($"Deck format '{parsed.Format}' does not match editor format '{source.FormatName}'.");
 
 

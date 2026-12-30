@@ -162,7 +162,7 @@ public partial class App
         if (_optionsLayer is not null && IsInstanceValid(_optionsLayer)) return;
         var layer = new CanvasLayer { Layer = 20, Name = "MainMenuOptions" };
         var menu = new MatchMenu { Name = "MainMenuOptionsMenu", OutsideMatch = true };
-        layer.AddChild(menu);
+        layer.AddChild(menu); BackKey.Leaves(menu);
         AddChild(layer);
         _optionsLayer = layer;
         menu.PreferencesChanged += _ => VCardPictureFeed.Refresh();

@@ -3,7 +3,6 @@
 
 using System.Globalization;
 using System.Text;
-using System.Text.RegularExpressions;
 
 namespace TCGEngine.Server;
 
@@ -13,54 +12,52 @@ public sealed class ChatChannel
     private readonly object _gate = new();
     private readonly Queue<ChatEntry> _history = new();
     private readonly Dictionary<string, (string Text, ChatEntry Entry, string? Notice)> _accepted = new();
+    // A refused message is remembered by its request id like an accepted one, so a retry after a lost answer is not a second strike.
+    private readonly Dictionary<string, (string Text, string? Error)> _refused = new();
     private readonly Queue<string> _requests = new();
     private long _sequence;
     public const int Capacity = 50;
-    // Literal policy entries only: never compile administrator-supplied regex.
-    // Preserve token boundaries; do not match innocent substrings such as "class".
-    private static readonly Regex Words = new(
-        @"(?<![\p{L}\p{N}_])(?:" + string.Join("|",
-            new[] { "fuck", "shit", "asshole", "ficken", "scheisse", "scheiße", "arschloch" }
-                .Select(word => string.Join(@"[\p{Z}\p{P}\p{S}]*", word.Select(c => Regex.Escape(c.ToString())))))
-        + @")(?![\p{L}\p{N}_])", RegexOptions.IgnoreCase | RegexOptions.CultureInvariant,
-        TimeSpan.FromMilliseconds(50));
+    /// <summary>The refusal a chat message gets when it holds a blocked word. The text is never repeated back.</summary>
+    public const string BlockedMessage = "That message is not allowed.";
 
-    private static readonly Regex SevereWords = new(
-        @"(?<![\p{L}\p{N}_])h[\p{Z}\p{P}\p{S}]*e[\p{Z}\p{P}\p{S}]*i[\p{Z}\p{P}\p{S}]*l[\p{Z}\p{P}\p{S}]*h[\p{Z}\p{P}\p{S}]*i[\p{Z}\p{P}\p{S}]*t[\p{Z}\p{P}\p{S}]*l[\p{Z}\p{P}\p{S}]*e[\p{Z}\p{P}\p{S}]*r(?![\p{L}\p{N}_])",
-        RegexOptions.IgnoreCase | RegexOptions.CultureInvariant, TimeSpan.FromMilliseconds(50));
+    /// <summary>The same, one strike before a suspension.</summary>
+    public const string BlockedMessageWarning = "That message is not allowed. Another one suspends your chat for 60 minutes.";
 
+    /// <summary>A name the policy refuses, in a refusal that does not repeat it.</summary>
+    public const string NameNotAllowed = "That name is not allowed.";
+
+    /// <summary>A name or room title as everybody else may read it: the fallback when it holds a blocked word or poses as staff.</summary>
     public static string PublicName(string? text, string fallback) =>
-        TryText(text, out var filtered) ? filtered : fallback;
+        TryCanonical(text, out var canonical) && TextPolicy.Active.Judge(canonical) == NameVerdict.Ok ? canonical : fallback;
 
     public static bool TryText(string? text, out string canonical) => TryModerate(text, out canonical, out _);
 
-    private static bool TryModerate(string? text, out string canonical, out bool severe)
+    private static bool TryCanonical(string? text, out string canonical)
     {
-        severe = false;
         canonical = string.Empty;
         if (text is null || text.Length > 500) return false;
-        try
+        foreach (var rune in text.EnumerateRunes())
         {
-            foreach (var rune in text.EnumerateRunes())
-            {
-                var category = Rune.GetUnicodeCategory(rune);
-                if (category is UnicodeCategory.Control or UnicodeCategory.Format or UnicodeCategory.Surrogate
-                    or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator) return false;
-            }
-            // In invariant-globalization builds .NET normalization may be a no-op.
-            // Fold the ASCII compatibility range explicitly before applying the word policy.
-            var folded = new StringBuilder(text.Length);
-            foreach (var c in text)
-                folded.Append(c is >= '\uFF01' and <= '\uFF5E' ? (char)(c - 0xFEE0) : c == '\u3000' ? ' ' : c);
-            canonical = folded.ToString().Normalize(NormalizationForm.FormKC).Trim();
-            if (canonical.Length is 0 or > 500 || Encoding.UTF8.GetByteCount(canonical) > 2000) return false;
-            severe = SevereWords.IsMatch(canonical);
-            canonical = SevereWords.Replace(canonical, m => new string('*', m.Length));
-            canonical = Words.Replace(canonical, m => new string('*', m.Length));
-            return true;
+            var category = Rune.GetUnicodeCategory(rune);
+            if (category is UnicodeCategory.Control or UnicodeCategory.Format or UnicodeCategory.Surrogate
+                or UnicodeCategory.LineSeparator or UnicodeCategory.ParagraphSeparator) return false;
         }
+        // In invariant-globalization builds .NET normalization may be a no-op.
+        // Fold the ASCII compatibility range explicitly before applying the word policy.
+        var folded = new StringBuilder(text.Length);
+        foreach (var c in text)
+            folded.Append(c is >= '\uFF01' and <= '\uFF5E' ? (char)(c - 0xFEE0) : c == '\u3000' ? ' ' : c);
+        try { canonical = folded.ToString().Normalize(NormalizationForm.FormKC).Trim(); }
         catch (ArgumentException) { return false; }
-        catch (RegexMatchTimeoutException) { return false; }
+        return canonical.Length is not (0 or > 500) && Encoding.UTF8.GetByteCount(canonical) <= 2000;
+    }
+
+    private static bool TryModerate(string? text, out string canonical, out bool blocked)
+    {
+        blocked = false;
+        if (!TryCanonical(text, out canonical)) { canonical = string.Empty; return false; }
+        canonical = TextPolicy.Active.Moderate(canonical, out blocked);
+        return true;
     }
 
     public IReadOnlyList<ChatEntry> Read()
@@ -76,7 +73,7 @@ public sealed class ChatChannel
             entry = null; added = false; error = null;
             if (string.IsNullOrEmpty(requestId) || requestId.Length > 64 || !requestId.All(c => char.IsAsciiLetterOrDigit(c) || c is '-' or '_'))
             { error = "Invalid chat request id."; return false; }
-            if (!TryModerate(text, out var canonical, out var severe))
+            if (!TryModerate(text, out var canonical, out var blocked))
             { error = "Chat requires 1–500 plain-text characters without control characters."; return false; }
             var key = sender.Id + ":" + requestId;
             if (_accepted.TryGetValue(key, out var old))
@@ -84,16 +81,34 @@ public sealed class ChatChannel
                 if (old.Text != canonical) { error = "Chat request id conflict."; return false; }
                 entry = old.Entry; error = old.Notice; return true;
             }
+            if (_refused.TryGetValue(key, out var refusedBefore))
+            {
+                error = refusedBefore.Text == canonical ? refusedBefore.Error : "Chat request id conflict.";
+                return false;
+            }
             if (!sender.Moderation.TrySend(false, out error)) return false;
             if (!sender.ChatQuota.TryTake()) { error = "Chat rate limit: please wait."; return false; }
-            if (!sender.Moderation.TrySend(severe, out error)) return false;
+            if (blocked)
+            {
+                // Refused outright: nobody reads it, and it is a strike like a severe word always was.
+                if (!sender.Moderation.TrySend(true, out error)) return false;
+                // Literals, not the constants: the client's server-text catalogue is read from the sentences written at this point.
+                if (error is null) error = "That message is not allowed.";
+                else error = "That message is not allowed. Another one suspends your chat for 60 minutes.";
+                _refused[key] = (canonical, error); _requests.Enqueue(key);
+                while (_requests.Count > 256) { var gone = _requests.Dequeue(); _accepted.Remove(gone); _refused.Remove(gone); }
+                return false;
+            }
             // Display names are untrusted text too; control characters must not spoof transcript rows.
             if (!TryText(sender.DisplayName, out var name)) name = "Player";
-            entry = new ChatEntry(++_sequence, name[..Math.Min(64, name.Length)], canonical, DateTimeOffset.UtcNow);
+            entry = new ChatEntry(++_sequence, name[..Math.Min(64, name.Length)], canonical, DateTimeOffset.UtcNow)
+            {
+                Role = sender.IsOperator ? ChatRoles.Operator : null,
+            };
             _history.Enqueue(entry);
             while (_history.Count > Capacity) _history.Dequeue();
             _accepted.Add(key, (canonical, entry, error)); _requests.Enqueue(key);
-            while (_requests.Count > 256) _accepted.Remove(_requests.Dequeue());
+            while (_requests.Count > 256) { var gone = _requests.Dequeue(); _accepted.Remove(gone); _refused.Remove(gone); }
             added = true; return true;
         }
     }

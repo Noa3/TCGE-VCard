@@ -109,17 +109,23 @@ public partial class MatchScreen
         }
         if (!ReferenceEquals(view, _spotStatusView)) RebuildVCardSpotStatuses(view);
         var area = GetNode<Control>("Arena");
-        var stacked = new Dictionary<ZoneId, float>();
+        // The chips of a spot stand side by side, the row in its middle.
+        const float between = 4;
+        var rows = new Dictionary<ZoneId, float>(); var stacked = new Dictionary<ZoneId, float>();
+        foreach (var ((spot, _), chip) in _spotStatusChips)
+        {
+            chip.Size = chip.GetCombinedMinimumSize();
+            rows[spot] = (rows.TryGetValue(spot, out var wide) ? wide + between : 0) + chip.Size.X;
+        }
         foreach (var ((spot, _), chip) in _spotStatusChips)
         {
             var slot = _fieldLayout.FirstOrDefault(entry => entry.Id == spot);
             if (slot is null) { chip.Visible = false; continue; }
             // Under the spot, on the edge towards the viewer, so the caption on the far edge stays readable.
             var point = new Vector3(slot.Position.X, .04f, slot.Position.Y + slot.CardScale * HalfCardDepth(slot) + .12f);
-            chip.Size = chip.GetCombinedMinimumSize();
             var offset = stacked.TryGetValue(spot, out var used) ? used : 0;
-            stacked[spot] = offset + chip.Size.X + 4;
-            chip.Position = _camera.UnprojectPosition(point) + area.Position - new Vector2(chip.Size.X / 2 - offset, 0);
+            stacked[spot] = offset + chip.Size.X + between;
+            chip.Position = _camera.UnprojectPosition(point) + area.Position - new Vector2(rows[spot] / 2 - offset, 0);
             chip.Visible = !_camera.IsPositionBehind(point) && area.GetRect().Encloses(chip.GetRect());
         }
     }

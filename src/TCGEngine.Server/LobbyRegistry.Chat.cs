@@ -22,13 +22,17 @@ public sealed partial class LobbyRegistry
         state = null;
         if (!IsLiveSession(session)) return false;
 
-        var names = _sessions.Values
+        var present = _sessions.Values
             .Where(candidate => IsLiveSession(candidate) && candidate.LobbyId is null)
+            .ToList();
+        var names = present
             .Select(candidate => candidate.DisplayName)
             .Distinct(StringComparer.OrdinalIgnoreCase)
             .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
             .ToList();
-        state = new LobbyUsersMessage { Users = names, SupportsWhispers = false };
+        var operators = present.Where(candidate => candidate.IsOperator).Select(candidate => candidate.DisplayName)
+            .Distinct(StringComparer.OrdinalIgnoreCase).ToList();
+        state = new LobbyUsersMessage { Users = names, SupportsWhispers = false, Operators = operators.Count == 0 ? null : operators };
         return true;
     }
 

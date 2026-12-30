@@ -48,9 +48,34 @@ public partial class CardFace
         else if (CachedImage is { } print) DrawVCardWholePrint(font, print, whole);
         else DrawVCardUnprinted(font, whole);
         RenderedFullKeywordLines = DisplayMode == CardDisplayMode.Full ? RenderedVCardChips : Array.Empty<string>();
+        DrawVCardUnderSign(font);
         // "You can play this" has to be seen at arm's length on a phone, so its rim is the widest.
         var rim = Playable && !Selected && !Targetable ? 9f : 4f;
         if (Selected || Targetable || Playable) DrawRect(whole.Grow(-rim / 2), border, false, rim);
+    }
+
+    /// <summary>How many cards lie under the card (its lower forms and attached Allies); 0 shows no sign.</summary>
+    public int UnderCount
+    {
+        get => _underCount;
+        set { if (_underCount == value) return; _underCount = value; QueueRedraw(); }
+    }
+
+    private int _underCount;
+
+    /// <summary>Two cards edge to edge with the number of those underneath, in the top right corner where the print has nothing.</summary>
+    private void DrawVCardUnderSign(Font font)
+    {
+        if (_underCount <= 0 || Turned && DisplayMode == CardDisplayMode.Compact) return;
+        var origin = new Vector2(RenderSize.X - 58, 10);
+        using (var back = new StyleBoxFlat { BgColor = new Color("2b4f73"), BorderColor = VCardStageStyle.Navy })
+        using (var front = new StyleBoxFlat { BgColor = new Color("0c2a44"), BorderColor = VCardBadgeFill })
+        {
+            back.SetCornerRadiusAll(4); back.SetBorderWidthAll(2); front.SetCornerRadiusAll(4); front.SetBorderWidthAll(3);
+            DrawStyleBox(back, new Rect2(origin + new Vector2(8, -6), new Vector2(26, 34)));
+            DrawStyleBox(front, new Rect2(origin, new Vector2(40, 40)));
+        }
+        VCardBold(font, origin + new Vector2(20, 21), _underCount.ToString(CultureInfo.InvariantCulture), 24, Colors.White);
     }
 
     /// <summary>The print cut to the card's shape; a version with a light has it drawn behind this face already.</summary>

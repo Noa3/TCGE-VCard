@@ -1,0 +1,43 @@
+<Project Sdk="Microsoft.NET.Sdk.WebAssembly">
+
+  <!--
+    The browser edition: the rules, the bot and the lessons as WebAssembly (interpreter, trimmed, single-threaded, no workload),
+    run inside a module Web Worker by wwwroot/worker.js. wwwroot/engine.js is the page's one door to it.
+    Everything the page loads is a plain file: no server, no special headers.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <LangVersion>latest</LangVersion>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+    <WasmEnableSIMD>true</WasmEnableSIMD>
+    <WasmDebugLevel>0</WasmDebugLevel>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <PublishTrimmed>true</PublishTrimmed>
+    <TrimMode>partial</TrimMode>
+    <BlazorEnableCompression>false</BlazorEnableCompression>
+    <CompressionEnabled>false</CompressionEnabled>
+    <UseSystemResourceKeys>true</UseSystemResourceKeys>
+    <EventSourceSupport>false</EventSourceSupport>
+    <StaticWebAssetsEnabled>true</StaticWebAssetsEnabled>
+    <WasmFingerprintAssets>true</WasmFingerprintAssets>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TCGEngine.WebSession/TCGEngine.WebSession.csproj" />
+  </ItemGroup>
+
+  <ItemGroup Condition="'$(PublishTrimmed)' == 'true'">
+    <TrimmerRootAssembly Include="TCGEngine.WebSession" />
+    <TrimmerRootAssembly Include="TCGEngine.Games.VCard" />
+    <TrimmerRootAssembly Include="TCGEngine.Core" />
+    <TrimmerRootAssembly Include="TCGEngine.Bots" />
+  </ItemGroup>
+
+</Project>

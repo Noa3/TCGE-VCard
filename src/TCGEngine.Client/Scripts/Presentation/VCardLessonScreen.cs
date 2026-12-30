@@ -151,7 +151,7 @@ public partial class VCardLessonScreen : Control
         _nextLesson = coach.Add("lesson.vcard.next_lesson", "NextLesson", true);
         _playBot = coach.Add("lesson.vcard.play_bot", "PlayBot", true);
         _tip = coach.Add("lesson.vcard.hint", "Tip");
-        _tip.AutoTranslateMode = AutoTranslateModeEnum.Disabled;
+        _tip.AutoTranslateMode = AutoTranslateModeEnum.Disabled; _tip.Visible = false; // it is a pattern until a puzzle fills it
         _restart = coach.Add("lesson.vcard.restart", "Restart");
         _pictures = coach.Add("lesson.vcard.pictures", "Pictures");
         _pictures.TooltipText = "lesson.vcard.pictures_help";

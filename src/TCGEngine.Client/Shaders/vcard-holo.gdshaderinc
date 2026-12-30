@@ -59,3 +59,26 @@ vec3 holo_light(vec2 uv, vec2 size, vec2 tilt) {
     float bar = dot(uv, vec2(0.62, 0.38)) - mix(-0.25, 1.25, glint);
     return light + vec3(1.0, 0.98, 0.94) * exp(-pow(bar / 0.075, 2.0)) * sin(3.14159265 * clamp(glint, 0.0, 1.0)) * 0.70;
 }
+
+// The print with the foil's light in it. open says how much of the foil lies bare here (holo_open), type how much of this
+// place belongs to words, 0..1.
+vec3 holo_print(vec3 print, vec3 light, float strength, float open, float type) {
+    float bright = dot(print, vec3(0.299, 0.587, 0.114));
+    // White cloth and skin are printed on a white ground and stay matt; everything else is ink on foil.
+    float foil = 1.0 - 0.88 * smoothstep(0.36, 0.72, min(print.r, min(print.g, print.b)));
+    vec3 lit = clamp(light, 0.0, 1.0);
+    vec3 picture;
+    if (look == 2) {
+        // Foil that catches no light is darker than paper; that is what lets a facet flash.
+        vec3 dim = print * (1.0 - 0.42 * strength * foil * open);
+        picture = dim + lit * (1.0 - dim) * mix(0.45, 1.0, foil);
+    } else {
+        // The rainbow shines through the ink: it turns the print's own colour and adds little light of its own. Black stays black.
+        float take = smoothstep(0.02, 0.30, bright) * foil;
+        float grey = dot(lit, vec3(0.3333));
+        picture = print * (1.0 - 0.10 * strength * take + 0.85 * take * (lit - grey)) + lit * (1.0 - print) * take * 0.30;
+    }
+    // Under type only a small common gain: at most 4.5 % per step, which keeps nine tenths of the type's contrast.
+    vec3 plate = print * (1.0 + 0.045 * clamp(dot(light, vec3(0.45)), 0.0, 1.0));
+    return mix(picture, plate, type);
+}

@@ -163,18 +163,27 @@ public partial class ArenaTable
         var viewport = GetViewport();
         var window = GetWindow();
         float density = window.Size.Y / Math.Max(1f, window.GetVisibleRect().Size.Y);
-        viewport.Scaling3DScale = ForwardPlus && GraphicsPreset == 0 && window.Size.Y >= 1080 ? .90f : 1f;
+        var chosen = Graphics.Scale != GraphicsOptions.Auto;
+        // Below the window's own pixels FSR keeps edges and texts clearer than a plain stretch; above them the picture is made larger and shrunk.
+        viewport.Scaling3DMode = chosen && Graphics.Scale < 100 && ForwardPlus ? Viewport.Scaling3DModeEnum.Fsr : Viewport.Scaling3DModeEnum.Bilinear;
+        viewport.Scaling3DScale = chosen ? Graphics.Scale / 100f : ForwardPlus && GraphicsPreset == 0 && window.Size.Y >= 1080 ? .90f : 1f;
         if (viewport is not SubViewport table) return;
         // The container hands the viewport its design size again whenever it is laid out; SizeChanged brings us back here.
-        TableDensity = !ForwardPlus ? 1f : GraphicsPreset switch
+        TableDensity = chosen ? Math.Clamp(density, .5f, 4f) : !ForwardPlus ? 1f : GraphicsPreset switch
         {
             0 => 1f,
             1 => Math.Clamp(density, 1f, 1.35f),
             2 => Math.Clamp(density, 1f, 1.6f),
             _ => Math.Clamp(density, 1f, 2.4f)
         };
-        RenderingServer.ViewportSetSize(table.GetViewportRid(), Mathf.RoundToInt(table.Size.X * TableDensity), Mathf.RoundToInt(table.Size.Y * TableDensity));
+        var drawn = DrawnSmall ? .25f : TableDensity;
+        RenderingServer.ViewportSetSize(table.GetViewportRid(), Mathf.RoundToInt(table.Size.X * drawn), Mathf.RoundToInt(table.Size.Y * drawn));
     }
+
+    private bool _drawnSmall;
+
+    /// <summary>While nobody sees the table (<see cref="TableReveal"/>), it is drawn into a small picture.</summary>
+    internal bool DrawnSmall { get => _drawnSmall; set { if (_drawnSmall == value) return; _drawnSmall = value; UpdateTableResolution(); } }
 
     private (float Threshold, float Scale, float Intensity, Godot.Environment.GlowBlendModeEnum Blend)? _sceneGlow;
 
@@ -182,13 +191,36 @@ public partial class ArenaTable
     private void ConfigureGlow(bool advanced)
     {
         var own = _sceneGlow ??= (_environment.GlowHdrThreshold, _environment.GlowHdrScale, _environment.GlowIntensity, _environment.GlowBlendMode);
-        _environment.GlowEnabled = Quality == 2;
+        _environment.GlowEnabled = GraphicsOptions.Choose(Graphics.Glow, Quality == 2);
         (_environment.GlowHdrThreshold, _environment.GlowHdrScale) = (own.Threshold, own.Scale);
         (_environment.GlowIntensity, _environment.GlowBlendMode) = (own.Intensity, own.Blend);
         ConfigureStageGlow(advanced);
     }
 
     partial void ConfigureStageGlow(bool advanced);
+
+    private static int _shadowDetail = GraphicsOptions.Auto;
+
+    /// <summary>
+    /// The size of the shadow picture and how softly it is read. Both belong to the whole renderer, so they are touched only when the
+    /// choice changes, and go back to the project's own values with "automatic".
+    /// </summary>
+    private static void ApplyShadowDetail(int shadows)
+    {
+        if (shadows == _shadowDetail) return;
+        _shadowDetail = shadows;
+        var (size, filter) = shadows switch
+        {
+            GraphicsOptions.ShadowsLow => (2048, RenderingServer.ShadowQuality.SoftVeryLow),
+            GraphicsOptions.ShadowsHigh => (4096, RenderingServer.ShadowQuality.SoftHigh),
+            GraphicsOptions.ShadowsUltra => (8192, RenderingServer.ShadowQuality.SoftUltra),
+            _ => (ProjectSettings.GetSettingWithOverride("rendering/lights_and_shadows/directional_shadow/size").AsInt32(),
+                (RenderingServer.ShadowQuality)ProjectSettings.GetSettingWithOverride("rendering/lights_and_shadows/directional_shadow/soft_shadow_filter_quality").AsInt32()),
+        };
+        RenderingServer.DirectionalShadowAtlasSetSize(size, ProjectSettings.GetSettingWithOverride("rendering/lights_and_shadows/directional_shadow/16_bits").AsBool());
+        RenderingServer.DirectionalSoftShadowFilterSetQuality(filter);
+        RenderingServer.PositionalSoftShadowFilterSetQuality(filter);
+    }
 
     private void ConfigureRendering()
     {
@@ -197,12 +229,21 @@ public partial class ArenaTable
         var viewport = GetViewport();
         viewport.UseTaa = false;
         viewport.UseDebanding = _vcardVisible && advanced; // a dark hall is mostly long ramps, which showed steps
-        viewport.Msaa3D = Quality == 2 ? Viewport.Msaa.Msaa4X : Quality == 1 ? Viewport.Msaa.Msaa2X : Viewport.Msaa.Disabled;
+        viewport.Msaa3D = Graphics.Antialiasing switch
+        {
+            GraphicsOptions.Auto => Quality == 2 ? Viewport.Msaa.Msaa4X : Quality == 1 ? Viewport.Msaa.Msaa2X : Viewport.Msaa.Disabled,
+            GraphicsOptions.AaMsaa2 => Viewport.Msaa.Msaa2X, GraphicsOptions.AaMsaa4 => Viewport.Msaa.Msaa4X, GraphicsOptions.AaMsaa8 => Viewport.Msaa.Msaa8X,
+            _ => Viewport.Msaa.Disabled,
+        };
+        viewport.ScreenSpaceAA = Graphics.Antialiasing switch
+        {
+            GraphicsOptions.AaFxaa => Viewport.ScreenSpaceAAEnum.Fxaa, GraphicsOptions.AaSmaa => Viewport.ScreenSpaceAAEnum.Smaa, _ => Viewport.ScreenSpaceAAEnum.Disabled,
+        };
         UpdateTableResolution();
         _environment.TonemapMode = Godot.Environment.ToneMapper.Aces;
         ConfigureGlow(advanced);
-        _environment.SsaoEnabled = advanced && Quality > 0;
-        _environment.SsilEnabled = advanced && Quality == 2 && !_vcardVisible; // not to be seen on the black deck, a fifth of its frame
+        _environment.SsaoEnabled = advanced && GraphicsOptions.Choose(Graphics.Occlusion, Quality > 0);
+        _environment.SsilEnabled = advanced && Quality == 2 && Graphics.Occlusion != 0 && !_vcardVisible; // not to be seen on the black deck, a fifth of its frame
         _environment.SsilIntensity = .38f;
         _environment.SsilRadius = 1.35f;
         _environment.SdfgiCascades = 4;

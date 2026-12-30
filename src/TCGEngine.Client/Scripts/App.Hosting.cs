@@ -59,6 +59,8 @@ public partial class App
             Host = FriendHosting.BindAddress(allowNetwork), Port = FreierPort(8787), ReplayDirectory = ReplayVerzeichnis(),
             // Slow enough to see what a bot plays. Not tied to "reduce motion": who switches that on needs the time too.
             BotPace = UiMotion.Scripted ? TimeSpan.Zero : TimeSpan.FromMilliseconds(550),
+            // Only the scripted visual checks deal fixed cards; a match a player hosts never takes a seed from the wire.
+            AllowClientSeed = IsVisualCheck,
         };
         const string prefix = "--hosting-check-directory=";
         var checkDirectory = IsVisualCheck ? OS.GetCmdlineUserArgs().FirstOrDefault(arg => arg.StartsWith(prefix, StringComparison.Ordinal)) : null;
@@ -149,19 +151,31 @@ public partial class App
         _hostAddressWindow = window;
         AddChild(window);
         DimBehind(window);
-        var addresses = network ? FriendHosting.LocalJoinAddresses(options.Port) : new[] { $"ws://127.0.0.1:{options.Port}/ws" };
+        // What a friend can enter: the address on the internet first, once it is known, then those of this house or VPN.
+        var addresses = (network ? FriendHosting.LocalJoinAddresses(options.Port) : [$"ws://127.0.0.1:{options.Port}/ws"])
+            .Select(address => (Address: address, Caption: network ? Localization.UiLocalization.Text("hosting.address.home", address) : address)).ToList();
         var choice = FrontendStyle.Choice("FriendServerAddress"); body.AddChild(choice);
-        foreach (var address in addresses) choice.AddItem(address);
-        var copy = FrontendStyle.Action("hosting.copy_address"); copy.Name = "CopyFriendServerAddress"; copy.Disabled = addresses.Count == 0; body.AddChild(copy);
-        choice.Disabled = addresses.Count == 0;
-        choice.ItemSelected += _ => copy.Text = "hosting.copy_address";
+        var copy = FrontendStyle.Action("hosting.copy_address"); copy.Name = "CopyFriendServerAddress"; body.AddChild(copy);
+        var internet = FrontendStyle.Text(network ? "hosting.address.searching" : "", 14, MatchStyle.Gold, true); internet.Name = "InternetAddressNote";
+        internet.Visible = network; body.AddChild(internet);
+        string? picked = null; // by the player; an answer that arrives later does not take it away
+        void Fill()
+        {
+            choice.Clear();
+            foreach (var (_, caption) in addresses) choice.AddItem(caption);
+            copy.Disabled = choice.Disabled = addresses.Count == 0;
+            copy.Text = "hosting.copy_address";
+            if (addresses.Count > 0) choice.Select(Math.Max(0, addresses.FindIndex(entry => entry.Address == picked)));
+        }
+        Fill();
+        choice.ItemSelected += index => { picked = addresses[(int)index].Address; copy.Text = "hosting.copy_address"; };
         copy.Pressed += () =>
         {
             if (!ReferenceEquals(window, _hostAddressWindow) || !window.Visible || window.IsQueuedForDeletion()
                 || copy.Disabled || choice.Selected < 0 || choice.Selected >= addresses.Count) return;
             try
             {
-                DisplayServer.ClipboardSet(addresses[choice.Selected]);
+                DisplayServer.ClipboardSet(addresses[choice.Selected].Address);
                 copy.Text = "hosting.copied";
             }
             catch (Exception) { copy.Text = "hosting.copy_failed"; }
@@ -169,15 +183,31 @@ public partial class App
         body.AddChild(FrontendStyle.Text(network
             ? "hosting.ready.network_help"
             : "hosting.ready.local_help", 15, MatchStyle.Muted, true));
-        if (addresses.Count == 0) body.AddChild(FrontendStyle.Text("hosting.ready.no_address", 14, MatchStyle.Danger, true));
         var close = FrontendStyle.Action("common.close", true);
         close.CustomMinimumSize = new Vector2(0, 46);
         close.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         actions.AddChild(close);
         close.Pressed += Close; window.CloseRequested += Close;
-        window.PopupCentered(new Vector2I(660, 400));
+        window.PopupCentered(new Vector2I(700, 440));
         if (copy.Disabled) close.GrabFocus(); else choice.GrabFocus();
+        if (network) _ = AddInternetAddress();
         void Close() { if (ReferenceEquals(_hostAddressWindow, window)) CloseHostAddress(); }
+
+        async Task AddInternetAddress()
+        {
+            var found = await Net.PublicAddress.FindAsync();
+            if (!ReferenceEquals(_hostAddressWindow, window) || !IsInstanceValid(window) || window.IsQueuedForDeletion()) return;
+            if (found is null)
+            {
+                internet.Text = addresses.Count == 0 ? "hosting.ready.no_address" : "hosting.address.not_found";
+                return;
+            }
+            var address = $"ws://{found}:{options.Port}/ws";
+            addresses.RemoveAll(entry => entry.Address == address); // a device that is on the internet without a router
+            addresses.Insert(0, (address, Localization.UiLocalization.Text("hosting.address.internet", address)));
+            internet.Text = Localization.UiLocalization.Text("hosting.address.forward", options.Port);
+            Fill();
+        }
     }
 
     /// <summary>Puts the address window away; it is exclusive, so a match that starts behind it could not be played.</summary>

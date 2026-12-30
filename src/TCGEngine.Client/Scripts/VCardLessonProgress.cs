@@ -48,7 +48,7 @@ public sealed partial class VCardLessonProgress
         try
         {
             Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(_path))!);
-            File.WriteAllText(_path, JsonSerializer.Serialize(_done.Order(StringComparer.Ordinal).ToArray()));
+            WholeFile.Write(_path, JsonSerializer.Serialize(_done.Order(StringComparer.Ordinal).ToArray()));
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException)
         {

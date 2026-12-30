@@ -79,6 +79,8 @@ public sealed class AccountClient : IDisposable
         try
         {
             using var response=await _http.SendAsync(request,HttpCompletionOption.ResponseHeadersRead,deadline.Token).ConfigureAwait(false);
+            if(!response.IsSuccessStatusCode && path=="accounts" && (int)response.StatusCode==400 && await NameRefused(response,deadline.Token))
+                throw new AccountRequestException("account.error.name_not_allowed");
             if(!response.IsSuccessStatusCode)throw new AccountRequestException((int)response.StatusCode switch {
                 401=>"account.error.bad_credentials",429=>"account.error.too_many_attempts",
                 403=>"account.error.tls_required",
@@ -96,6 +98,21 @@ public sealed class AccountClient : IDisposable
         catch(OperationCanceledException) when(!token.IsCancellationRequested){throw new AccountRequestException("account.error.timeout");}
         catch(Exception ex) when(ex is HttpRequestException or IOException or JsonException)
         {throw new AccountRequestException("account.error.unreachable");}
+    }
+    // Only the server's own code is read; no word of the body is ever shown.
+    private static async Task<bool> NameRefused(HttpResponseMessage response,CancellationToken token)
+    {
+        try
+        {
+            await using var stream=await response.Content.ReadAsStreamAsync(token).ConfigureAwait(false);
+            var bytes=new byte[1025];var length=0;
+            while(length<bytes.Length){var read=await stream.ReadAsync(bytes.AsMemory(length),token).ConfigureAwait(false);if(read==0)break;length+=read;}
+            if(length>1024)return false;
+            using var document=JsonDocument.Parse(bytes.AsMemory(0,length));
+            return document.RootElement.ValueKind==JsonValueKind.Object && document.RootElement.TryGetProperty("code",out var code)
+                && code.ValueKind==JsonValueKind.String && code.GetString()=="name_not_allowed";
+        }
+        catch(Exception ex) when(ex is JsonException or IOException or HttpRequestException){return false;}
     }
     public void Dispose()=>_http.Dispose();
 }

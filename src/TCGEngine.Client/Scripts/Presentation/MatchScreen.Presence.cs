@@ -67,6 +67,7 @@ public partial class MatchScreen
         _hand.SetInteractionBlocked(GameplayBlocked || AltZoomActive);
         if (presence?.WaitingForReconnect==true) Cancel(); else BuildActions();
         RefreshPresenceUi();
+        OnPresenceForBots();
     }
 
     public void RejectReconnectPolicy()

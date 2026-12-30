@@ -284,7 +284,7 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
         column.CustomMinimumSize = new Vector2(260, 0);
         var title = FrontendStyle.Heading("deck_catalogue.preview_title", 20); title.Name = "CataloguePreviewTitle"; column.AddChild(title);
         var holder = new Control { CustomMinimumSize = CardFace.FaceSize, SizeFlagsHorizontal = SizeFlags.ShrinkCenter };
-        _cataloguePreview = new CardFace(); _cataloguePreview.SetCard(null); holder.AddChild(_cataloguePreview);
+        _cataloguePreview = new CardFace { Detailed = true }; _cataloguePreview.SetCard(null); holder.AddChild(_cataloguePreview);
         DressPreviewBack();
         column.AddChild(holder);
         _catalogueFinish = FrontendStyle.Text("", 14, MatchStyle.Gold, true);
@@ -365,6 +365,7 @@ public partial class DeckBuilderScreen : PanelContainer, ICardArtworkContext
         UiActionGlyphs.Apply(schliessen, UiActionGlyph.Close);
         schliessen.TooltipText = "deck_local.close_help";
         schliessen.Pressed += () => { if (CanUseWorkshopFileButton(schliessen)) RequestClose(); };
+        BackKey.Leaves(schliessen, BackKey.Workshop);
         leiste.AddChild(schliessen);
 
         return leiste;

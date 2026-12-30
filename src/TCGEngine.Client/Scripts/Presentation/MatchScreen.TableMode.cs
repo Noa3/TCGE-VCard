@@ -126,7 +126,7 @@ public partial class MatchScreen
         _tableMenuButton = MatchStyle.RoundIcon(UiActionGlyph.Menu, "match.menu.open");
         _tableMenuButton.Name = "TableMenu";
         _tableMenuButton.TooltipText = "match.menu.open_tooltip";
-        _tableMenuButton.Pressed += () => { if (CanUseTableBar(_tableMenuButton)) OpenMenu(); };
+        _tableMenuButton.Pressed += () => { if (CanUseTableBar(_tableMenuButton)) OpenMenu(); }; BackKey.Leaves(_tableMenuButton);
         // A focus that left the button is no longer parked there, whoever moved it and wherever it returns from.
         foreach (var corner in new[] { _tableHistoryButton, _tableMenuButton })
             corner.FocusExited += () => { if (ReferenceEquals(_parkedCorner, corner)) _parkedCorner = null; };

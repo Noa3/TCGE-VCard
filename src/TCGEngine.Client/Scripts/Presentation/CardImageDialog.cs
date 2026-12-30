@@ -196,7 +196,7 @@ public partial class CardImageDialog : Control
 
         var schliessen = MatchStyle.Button("images.action.close");
         schliessen.Name = "Close";
-        schliessen.Pressed += Close;
+        schliessen.Pressed += Close; BackKey.Leaves(schliessen, BackKey.Dialog);
         actions.AddChild(schliessen);
         _background = MatchStyle.Button("images.action.background"); _background.Name = "Background";
         _background.Pressed += Background; _background.Visible = false; actions.AddChild(_background);

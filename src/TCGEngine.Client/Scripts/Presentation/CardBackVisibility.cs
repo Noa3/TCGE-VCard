@@ -20,6 +20,6 @@ public static class CardBackVisibility
         var error = config.Load(CardDisplaySettings.Path);
         if (error is not (Error.Ok or Error.FileNotFound)) return error;
         config.SetValue("cards", "show_custom_backs", show);
-        return config.Save(CardDisplaySettings.Path);
+        return config.SaveWhole(CardDisplaySettings.Path);
     }
 }

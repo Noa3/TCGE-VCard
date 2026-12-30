@@ -76,5 +76,6 @@ public partial class LobbyScreen
         if (!IsInstanceValid(this) || !IsInsideTree() || IsQueuedForDeletion() || _model is null) return;
         ApplyDecks();
         FilterRows();
+        RefreshTableShape();
     }
 }

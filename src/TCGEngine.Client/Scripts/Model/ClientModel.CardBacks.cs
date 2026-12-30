@@ -9,6 +9,9 @@ namespace TCGEngine.Client.Model;
 public sealed partial class ClientModel
 {
     public bool SupportsCardBacks { get; private set; }
+
+    /// <summary>Whether the server lets a lone person set its bots' pace (<see cref="WelcomeMessage.SupportsBotSpeed"/>).</summary>
+    public bool SupportsBotSpeed { get; private set; }
     public IReadOnlyDictionary<PlayerId, CardBackView> CardBacks { get; private set; } = new Dictionary<PlayerId, CardBackView>();
 
     public bool Apply(CardBacksMessage message)

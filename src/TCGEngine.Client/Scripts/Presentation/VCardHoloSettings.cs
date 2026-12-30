@@ -35,6 +35,19 @@ internal static class VCardHoloSettings
         return material;
     }
 
+    private static ShaderMaterial? _print;
+
+    /// <summary>What a face with a stored print is drawn with, shared by all of them; null when its file is missing.</summary>
+    internal static ShaderMaterial? Print
+    {
+        get
+        {
+            const string path = "res://Shaders/vcard-print.gdshader";
+            if (_print is not null && GodotObject.IsInstanceValid(_print)) return _print;
+            return _print = ResourceLoader.Exists(path) ? new ShaderMaterial { Shader = GD.Load<Shader>(path) } : null;
+        }
+    }
+
     // ---------------------------------------------------------------- pictures of versions that are not stored
 
     private static readonly HashSet<(string Name, string Set, string Number)> Missing = new();

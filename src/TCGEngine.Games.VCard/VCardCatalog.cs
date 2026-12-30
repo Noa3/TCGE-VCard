@@ -199,6 +199,7 @@ public sealed class VCardCatalog
                 TextKind = textKind,
                 EvolvesFrom = Blank(row.EvolvesFrom),
                 PersonalityId = Blank(row.PersonalityId),
+                Artist = Blank(row.Artist),
                 Playable = row.Playable,
                 Printings = printings,
             });
@@ -309,6 +310,7 @@ public sealed class VCardCatalog
         [JsonPropertyName("textKind")] public string? TextKind { get; init; }
         [JsonPropertyName("evolvesFrom")] public string? EvolvesFrom { get; init; }
         [JsonPropertyName("personalityId")] public string? PersonalityId { get; init; }
+        [JsonPropertyName("artist")] public string? Artist { get; init; }
         [JsonPropertyName("playable")] public bool Playable { get; init; }
         [JsonPropertyName("printings")] public List<PrintingRow>? Printings { get; init; }
     }

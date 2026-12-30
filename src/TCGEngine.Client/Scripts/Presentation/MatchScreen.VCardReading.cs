@@ -24,10 +24,14 @@ public partial class MatchScreen
     {
         var effect = VCardCardText.IsEffect(card.OracleText);
         ShowEffectType(VCardEffectPresentation.TypeLine(card, UiLocalization.Text) ?? "");
-        _previewText.Text = effect ? VCardCardText.Read(card.OracleText, CardTextLocale) : UiLocalization.Text("match.vcard.no_effect");
+        var lower = effect ? null : UnderAbilityOf(card);
+        _previewText.Text = effect ? VCardCardText.Read(card.OracleText, CardTextLocale)
+            : lower is not null ? "" // the panel's own box under the pictures says it, above these lines
+            : UiLocalization.Text("match.vcard.no_effect");
         var help = new List<string>();
         if (card.Counters.Count > 0) help.AddRange(card.Counters.Select(counter => VCardEffectPresentation.CounterLine(counter, UiLocalization.Text)).OfType<string>());
         if (effect) help.AddRange(VCardCardText.Explain(card.OracleText, UiLocalization.Text));
+        else if (lower is not null) help.AddRange(VCardCardText.Explain(lower.OracleText, UiLocalization.Text));
         if (VCardEffectPresentation.Read(card) is { } state) help.InsertRange(0, VCardEffectPresentation.Describe(state, UiLocalization.Text));
         ShowEffectHelp(help);
         // "Illustration: locally stored card picture" explains nothing about the card; the artist's credit stays.

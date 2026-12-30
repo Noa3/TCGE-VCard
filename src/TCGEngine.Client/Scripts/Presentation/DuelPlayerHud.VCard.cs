@@ -41,6 +41,9 @@ public partial class DuelPlayerHud
     /// <summary>The score the seat's badge shows, whichever badge it is.</summary>
     private string DisplayedSeatScore => _badge?.DisplayedScore ?? _crest?.DisplayedScore ?? "";
 
+    /// <summary>VCard's seat badge, or null at any other table.</summary>
+    internal VCardSeatBadge? VCardBadge => _badge;
+
     /// <summary>A lesson speaks about this seat's points: the badge says so until it is told to stop.</summary>
     public void PointAtScore(bool on) { if (_badge is not null) _badge.Pointed = on; }
 

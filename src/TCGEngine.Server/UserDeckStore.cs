@@ -103,6 +103,23 @@ public sealed class UserDeckStore
         return removed;
     }
 
+    /// <summary>Deletes everything one owner stored, in every game and format. Returns how many folders went.</summary>
+    public int RemoveOwner(string ownerHash)
+    {
+        if (!IsHash(ownerHash)) return 0;
+        var removed = 0;
+        lock (_gate)
+        {
+            foreach (var folder in Directory.EnumerateDirectories(_root).SelectMany(Directory.EnumerateDirectories)
+                         .Select(format => Path.Combine(format, ownerHash)).Where(Directory.Exists).ToArray())
+            {
+                if (new DirectoryInfo(folder).LinkTarget is not null) continue;
+                Directory.Delete(folder, recursive: true); removed++;
+            }
+        }
+        return removed;
+    }
+
     /// <summary>
     /// The stable principal of a session: the proven account, or the server-issued session id.
     /// </summary>

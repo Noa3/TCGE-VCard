@@ -30,25 +30,8 @@ void fragment() {
     vec3 light = holo_light(place.xy + uv * place.zw, size, stand) * strength;
     float type = max(1.0 - smoothstep(type_edges.x - 0.012, type_edges.x + 0.015, uv.y), smoothstep(type_edges.y - 0.035, type_edges.y, uv.y));
     if (has_print) {
-        vec3 print = texture(TEXTURE, UV).rgb;
-        float bright = dot(print, vec3(0.299, 0.587, 0.114));
-        // White cloth and skin are printed on a white ground and stay matt; everything else is ink on foil.
-        float foil = 1.0 - 0.88 * smoothstep(0.36, 0.72, min(print.r, min(print.g, print.b)));
-        vec3 lit = clamp(light, 0.0, 1.0);
-        vec3 picture;
-        if (look == 2) {
-            // Foil that catches no light is darker than paper; that is what lets a facet flash.
-            vec3 dim = print * (1.0 - 0.42 * strength * foil * holo_open(place.xy + uv * place.zw));
-            picture = dim + lit * (1.0 - dim) * mix(0.45, 1.0, foil);
-        } else {
-            // The rainbow shines through the ink: it turns the print's own colour and adds little light of its own. Black stays black.
-            float take = smoothstep(0.02, 0.30, bright) * foil;
-            float grey = dot(lit, vec3(0.3333));
-            picture = print * (1.0 - 0.10 * strength * take + 0.85 * take * (lit - grey)) + lit * (1.0 - print) * take * 0.30;
-        }
-        // Under type only a small common gain: at most 4.5 % per step, which keeps nine tenths of the type's contrast.
-        vec3 plate = print * (1.0 + 0.045 * clamp(dot(light, vec3(0.45)), 0.0, 1.0));
-        COLOR = vec4(mix(picture, plate, type), COLOR.a);
+        vec3 print = texture(TEXTURE, UV, -0.5).rgb; // half a step sharper, as vcard-print.gdshader
+        COLOR = vec4(holo_print(print, light, strength, holo_open(place.xy + uv * place.zw), type), COLOR.a);
     } else {
         float peak = max(max(light.r, light.g), max(light.b, 0.0001));
         // It fades in and out below the level and above the name, so no edge shows.

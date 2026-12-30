@@ -51,11 +51,16 @@ public partial class App
             if (!setup.IsCompletedSuccessfully) { GD.Print("PLAY_CHECK: the match was not set up: ", setup.Exception?.GetBaseException().Message ?? "no answer"); return false; }
             return await PlayCheckMatch();
         }
+        // --play-check-online: the online window in each of its states, without reaching any server.
+        if (PlayCheckArg("play-check-online") is not null) return await PlayCheckOnlineWindow();
+        if (!await PlayCheckDecks()) { Godot.GD.Print("PLAY_CHECK: the deck shelf failed"); return false; }
         if (!PlayCheckPress("OpenLesson")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("OpenVCardLesson") is { } lesson && lesson.IsVisibleInTree(), 20)) return false;
         await PlayCheckShot("lessons");
+        var opening = System.Diagnostics.Stopwatch.StartNew();
         if (!PlayCheckPress("OpenVCardLesson")) return false;
-        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("VCardLessonNext") is { } next && next.IsVisibleInTree(), 180)) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("VCardLessonNext") is { } next && next.IsVisibleInTree() && !_curtain.Active, 600)) return false;
+        Godot.GD.Print("PLAY_CHECK: lesson open after ", opening.ElapsedMilliseconds, " ms, curtain first drawn after ", _curtain.FirstDrawMs, " ms");
         await PlayCheckWait(3000);
         await PlayCheckShot("lesson");
         if (!PlayCheckPress("VCardLessonLeave")) return false;
@@ -63,11 +68,58 @@ public partial class App
         // The menus' song comes back before the match lets it go again.
         await PlayCheckWait(2500);
         if (!PlayCheckPress("TutorialBack")) return false;
-        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("QuickVCardMatch") is { } quick && quick.IsVisibleInTree(), 20)) return false;
+        if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("QuickVCardMatch") is { Disabled: false } quick && quick.IsVisibleInTree(), 5)) return false;
         if (!PlayCheckPress("QuickVCardMatch")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 20)) return false;
+        // The match is played with the deck that was saved above, as somebody does who tries out a deck of his own.
+        if (PlayCheckFind<Godot.OptionButton>("QuickVCardPlayerDeck") is not { } own || own.ItemCount <= VCardStarterChoices.Length)
+        { Godot.GD.Print("PLAY_CHECK: the saved deck cannot be chosen for a quick match"); return false; }
+        own.Select(own.ItemCount - 1); own.EmitSignal(Godot.OptionButton.SignalName.ItemSelected, own.ItemCount - 1);
+        await PlayCheckWait(500);
         await PlayCheckShot("quick-setup");
         return PlayCheckPress("StartQuickVCard") && await PlayCheckMatch() && await PlayCheckWayBack();
+    }
+
+    /// <summary>
+    /// A deck is saved, found on the shelf and opened from it. Only a package shows whether that works: it lacks culture data
+    /// the editor has, and the shelf once failed there for everybody who had saved a deck.
+    /// </summary>
+    private async Task<bool> PlayCheckDecks()
+    {
+        bool Shown(string name) => PlayCheckFind<Godot.Control>(name) is { } control && control.IsVisibleInTree();
+        ShowDeckBuilder(TCGEngine.Games.VCard.VCardOffer.GameId, TCGEngine.Games.VCard.VCardFormat.Standard.Name);
+        if (!await PlayCheckWaitFor(() => Shown("DeckSaveLibrary"), 30)) return false;
+        // A folder with decks in it opens the shelf by itself.
+        await PlayCheckWait(1000);
+        if (Shown("DeckLibraryClose") && !PlayCheckPress("DeckLibraryClose")) return false;
+        _deckBuilder!.LoadStarterForCheck();
+        await PlayCheckWait(500);
+        if (!PlayCheckPress("DeckSaveLibrary")) return false;
+        await PlayCheckWait(1000);
+        if (!PlayCheckPress("DeckOpenLibrary") || !await PlayCheckWaitFor(() => Shown("DeckLibraryClose") && Shown("Open"), 10)) return false;
+        await PlayCheckShot("deck-shelf");
+        if (!PlayCheckPress("Open") || !await PlayCheckWaitFor(() => !Shown("DeckLibraryClose"), 10)) return false;
+        if (!PlayCheckPress("DeckCloseWorkshop") || !await PlayCheckWaitFor(() => _loginScreen is { } menu && menu.IsVisibleInTree() && !Shown("DeckCloseWorkshop"), 10)) return false;
+        Godot.GD.Print("PLAY_CHECK: deck saved, found and opened");
+        return true;
+    }
+
+    /// <summary>After a match the player goes back to the workshop to change the deck: the shelf opens by itself, the deck opens, is changed and saved.</summary>
+    private async Task<bool> PlayCheckReviseDeck()
+    {
+        bool Shown(string name) => PlayCheckFind<Godot.Control>(name) is { } control && control.IsVisibleInTree();
+        if (!PlayCheckPress("OpenDeckWorkshop") || !await PlayCheckWaitFor(() => Shown("DeckLibraryClose") && Shown("Open") && !_curtain.Active, 20)) return false;
+        await PlayCheckShot("workshop-after-match");
+        if (!PlayCheckPress("Open") || !await PlayCheckWaitFor(() => !Shown("DeckLibraryClose"), 10)) return false;
+        await PlayCheckWait(500);
+        if (!PlayCheckPress("DeckSaveLibrary")) return false;
+        await PlayCheckWait(1000);
+        // Nothing may lie over the page: a veil without its window looks as if the game stood still.
+        var veils = GetTree().Root.FindChildren("*Veil", "ColorRect", true, false).OfType<Godot.ColorRect>().Count(veil => veil.IsVisibleInTree());
+        if (veils > 0) { Godot.GD.Print("PLAY_CHECK: a veil was left over the workshop"); return false; }
+        if (!PlayCheckPress("DeckCloseWorkshop") || !await PlayCheckWaitFor(() => _loginScreen is { } menu && menu.IsVisibleInTree() && !Shown("DeckCloseWorkshop"), 10)) return false;
+        Godot.GD.Print("PLAY_CHECK: deck opened and saved again after the match");
+        return true;
     }
 
     /// <summary>
@@ -77,6 +129,9 @@ public partial class App
     private async Task<bool> PlayCheckWayBack()
     {
         if (!PlayCheckPress("Leave") || !await PlayCheckMenuIsFree("the result")) return false;
+        if (!await PlayCheckReviseDeck()) { Godot.GD.Print("PLAY_CHECK: the workshop does not work after a match"); return false; }
+        const string login = "user://login.cfg";
+        var saved = Godot.FileAccess.GetFileAsString(login);
         if (!PlayCheckPress("StartLocalServer")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("ConfirmHostServer") is { } host && host.IsVisibleInTree(), 10)) return false;
         if (!PlayCheckPress("ConfirmHostServer")) return false;
@@ -91,6 +146,7 @@ public partial class App
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("ConfirmCloseServer") is { } close && close.IsVisibleInTree(), 5)) return false;
         await PlayCheckShot("close-server");
         if (!PlayCheckPress("ConfirmCloseServer") || !await PlayCheckMenuIsFree("the lobby")) return false;
+        if (Godot.FileAccess.GetFileAsString(login) != saved) { Godot.GD.Print("PLAY_CHECK: a server of one's own took the place of the saved login"); return false; }
         if (!PlayCheckPress("QuickVCardMatch")) return false;
         if (!await PlayCheckWaitFor(() => PlayCheckFind<Godot.BaseButton>("StartQuickVCard") is { } start && start.IsVisibleInTree(), 10)) return false;
         if (!PlayCheckPress("StartQuickVCard")) return false;
@@ -114,4 +170,27 @@ public partial class App
     private static bool PlayCheckShows(Godot.Node node, string text) =>
         node is Godot.Label { Visible: true } label && (label.Text == text || label.Tr(label.Text) == text)
         || node.GetChildren().Any(child => PlayCheckShows(child, text));
+
+    /// <summary>The online window: a name and one button for a guest, no password field there, the server's address out of sight where the build names a server.</summary>
+    private async Task<bool> PlayCheckOnlineWindow()
+    {
+        static bool Seen(Godot.Node node) => node is Godot.CanvasItem { } item && item.IsVisibleInTree();
+        bool Secret() => GetTree().Root.FindChildren("*", "LineEdit", true, false).OfType<Godot.LineEdit>().Any(e => e.Secret && Seen(e));
+        if (!PlayCheckPress("OpenOnline")) return false;
+        await PlayCheckWait(1200);
+        await PlayCheckShot("online-guest");
+        var ok = PlayCheckFind<Godot.BaseButton>("ConnectServer") is { } play && Seen(play) && !Secret();
+        GD.Print("PLAY_CHECK: guest form has one button and no password field: ", ok);
+        if (Net.OfficialServer.Current is not null && PlayCheckFind<Godot.LineEdit>("ServerAddress") is { } address && Seen(address)) { GD.Print("PLAY_CHECK: the form shows an address"); ok = false; }
+        if (!PlayCheckPress("OpenAccount")) return false;
+        await PlayCheckWait(600);
+        await PlayCheckShot("online-account");
+        ok &= Secret();
+        if (!PlayCheckPress("RegistrationToggle")) return false;
+        await PlayCheckWait(600);
+        await PlayCheckShot("online-create");
+        ok &= PlayCheckFind<Godot.BaseButton>("RegisterAccount") is { } create && Seen(create) && PlayCheckFind<Godot.BaseButton>("ConnectServer") is not { Visible: true };
+        GD.Print("PLAY_CHECK: online window ", ok ? "ok" : "FAILED");
+        return ok;
+    }
 }

@@ -25,7 +25,8 @@ public partial class VCardTableCheck
 
     private async Task FilmWorlds(string folder, IReadOnlyList<string> keys)
     {
-        World.SetQuality(2, false);
+        World.SetQuality(3, false); // a film shows the best the game can do
+        GD.Print($"LOOK: graphics level {World.GraphicsPreset}, {RenderingServer.GetCurrentRenderingMethod()}");
         _screen.OnMotionToggled(false);
         foreach (var key in keys)
         {

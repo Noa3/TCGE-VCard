@@ -47,6 +47,7 @@ public partial class CardFace
     /// <summary>Brings the light in line with the card, the settings and the picture. True when this is a VCard face.</summary>
     private bool SyncVCardHolo()
     {
+        SharpenPrint(IsVCardFace && HasCachedImage);
         if (!IsVCardFace) { if (_holoState.Look != VCardHoloLook.None) SetHolo(default); return false; }
         // Asked every frame, answered from the card only when the card or a setting is another one.
         var asked = (Card, Revealed, VCardHoloSettings.Level, VCardHoloSettings.Quality);
@@ -57,6 +58,14 @@ public partial class CardFace
         SetHolo(look == VCardHoloLook.None ? default
             : (look, screen, DisplayMode, Turned, VCardHoloSettings.Level, VCardHoloSettings.Still, screen ? CachedImage : null));
         return true;
+    }
+
+    private bool _printSharp;
+
+    private void SharpenPrint(bool sharp)
+    {
+        if (_printSharp == sharp) return;
+        _printSharp = sharp; Material = sharp ? VCardHoloSettings.Print : null;
     }
 
     private void SetHolo((VCardHoloLook Look, bool Screen, CardDisplayMode Mode, bool Turned, int Level, bool Still, Texture2D? Print) state)
@@ -103,7 +112,7 @@ public partial class CardFace
     }
 
     /// <summary>The part of a print that fills the card: a print is a hair narrower, so a sliver of its rim goes above and below.</summary>
-    private static Rect2 VCardPrintRegion(Texture2D print, Rect2 whole)
+    internal static Rect2 VCardPrintRegion(Texture2D print, Rect2 whole)
     {
         var size = print.GetSize();
         var height = Math.Min(size.Y, size.X * whole.Size.Y / whole.Size.X);

@@ -408,7 +408,7 @@ public partial class ReplayViewer : Control
         _controls.AddChild(_seat);
         var close = MatchStyle.Button("replay.viewer.close"); close.Name = "ReplayClose";
         UiActionGlyphs.Apply(close, UiActionGlyph.Close);
-        close.Pressed += () => { if (!_retired) Closed?.Invoke(); };
+        close.Pressed += () => { if (!_retired) Closed?.Invoke(); }; BackKey.Leaves(close, BackKey.Workshop);
         _controls.AddChild(close);
         _controls.AddChild(new HSeparator { MouseFilter = MouseFilterEnum.Ignore });
     }
@@ -453,7 +453,7 @@ public partial class ReplayViewer : Control
         column.AddChild(_loadingText);
         var close = FrontendStyle.Action("replay.viewer.close"); close.Name = "ReplayLoadingClose";
         UiActionGlyphs.Apply(close, UiActionGlyph.Close);
-        close.Pressed += () => { if (!_retired) Closed?.Invoke(); };
+        close.Pressed += () => { if (!_retired) Closed?.Invoke(); }; BackKey.Leaves(close, BackKey.Workshop);
         column.AddChild(close);
         AddChild(_loading);
     }

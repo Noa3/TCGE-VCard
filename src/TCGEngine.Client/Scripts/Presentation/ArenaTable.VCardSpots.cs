@@ -21,7 +21,7 @@ public partial class ArenaTable
     {
         if (_vcardVisible)
         {
-            _environment.GlowEnabled |= advanced && Quality > 0;
+            if (Graphics.Glow == GraphicsOptions.Auto) _environment.GlowEnabled |= advanced && Quality > 0;
             _environment.GlowHdrThreshold = 1; _environment.GlowHdrScale = .5f;
             _environment.GlowIntensity = .7f; _environment.GlowBlendMode = Godot.Environment.GlowBlendModeEnum.Additive;
         }

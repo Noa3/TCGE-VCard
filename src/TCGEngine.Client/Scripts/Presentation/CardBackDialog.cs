@@ -58,7 +58,7 @@ public partial class CardBackDialog : Control
             try { CardBackStore.Save(_draft); Publish?.Invoke(_draft?.ToArray()); }
             catch (Exception ex) { SetStatus(Localization.UiLocalization.Text("card_back_dialog.save_failed", ex.Message), true); }
         };
-        var close = MatchStyle.Button("card_back_dialog.close_button"); close.Name = "Close"; close.Pressed += QueueFree;
+        var close = MatchStyle.Button("card_back_dialog.close_button"); close.Name = "Close"; close.Pressed += QueueFree; BackKey.Leaves(close, BackKey.Dialog);
         footer.AddChild(_share); footer.AddChild(close);
         try { SetDraft(CardBackStore.Load()); }
         catch (Exception ex) { SetDraft(null); SetStatus(ex.Message, true); }

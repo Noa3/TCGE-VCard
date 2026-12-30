@@ -116,7 +116,7 @@ public partial class DeckImportDialog : PanelContainer
         var schliessen = MatchStyle.Button("common.close");
         schliessen.Name = "DeckImportClose";
         schliessen.AddThemeFontSizeOverride("font_size", 16);
-        schliessen.Pressed += () => QueueFree();
+        schliessen.Pressed += () => QueueFree(); BackKey.Leaves(schliessen, BackKey.Dialog);
         zeile.AddChild(schliessen);
 
         spalte.AddChild(zeile);

@@ -69,8 +69,76 @@ public partial class VCardStage3D
 
     private static string Slot(Mesh mesh, int surface) => mesh.SurfaceGetMaterial(surface)?.ResourceName ?? "";
 
+    /// <summary>
+    /// The models as the stage uses them, measured and grown beforehand. Measuring reads the
+    /// model back from the graphics card, and the game waits until that has finished everything it was given: in the software-drawn
+    /// Android emulator thirty of forty-five seconds, at every match. What the file does not hold is measured here as before.
+    /// </summary>
+    internal const string FittedPath = AssetFolder + "fitted.res";
+    private const string HalvesName = "halves";
+
+    /// <summary>Set by the check that writes the file: nothing is taken from it, and everything measured is collected.</summary>
+    internal static (Dictionary<string, Vector2> Halves, Dictionary<string, Mesh> Meshes)? Collecting { get; set; }
+
+    /// <summary>What the stages of this run had to measure because the file does not hold it; empty when file, models and layout belong together.</summary>
+    internal static IReadOnlyCollection<string> Measured => _measured;
+    private static readonly HashSet<string> _measured = new(StringComparer.Ordinal);
+
+    /// <summary>How often a stage of this run found something in the file, for checks.</summary>
+    internal static int FoundReady { get; private set; }
+
+    private Dictionary<string, Mesh>? _readyMeshes;
+    private readonly Dictionary<string, Vector2> _halves = new(StringComparer.Ordinal);
+
+    private Dictionary<string, Mesh> ReadyMeshes()
+    {
+        if (_readyMeshes is not null) return _readyMeshes;
+        _readyMeshes = new(StringComparer.Ordinal);
+        if (Collecting is not null || !ResourceLoader.Exists(FittedPath) || ResourceLoader.Load(FittedPath) is not MeshLibrary file) return _readyMeshes;
+        foreach (var item in file.GetItemList()) _readyMeshes[file.GetItemName(item)] = file.GetItemMesh(item);
+        foreach (var (key, half) in file.GetMeta(HalvesName).AsGodotDictionary<string, Vector2>()) _halves[key] = half;
+        return _readyMeshes;
+    }
+
+    /// <summary>A mesh for the file: its surfaces keep only the names of their slots, the stage gives them its own materials.</summary>
+    private static ArrayMesh Kept(Mesh mesh)
+    {
+        var kept = new ArrayMesh();
+        for (var i = 0; i < mesh.GetSurfaceCount(); i++)
+        {
+            kept.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, mesh.SurfaceGetArrays(i));
+            kept.SurfaceSetMaterial(i, new StandardMaterial3D { ResourceName = Slot(mesh, i) });
+        }
+        return kept;
+    }
+
+    internal static bool Collect { set => Collecting = value ? (new(StringComparer.Ordinal), new(StringComparer.Ordinal)) : null; }
+
+    /// <summary>Writes what was collected.</summary>
+    internal static Error WriteFitted(string path)
+    {
+        var file = new MeshLibrary(); var halves = new Godot.Collections.Dictionary<string, Vector2>(); var number = 0;
+        foreach (var (key, half) in Collecting!.Value.Halves.OrderBy(entry => entry.Key, StringComparer.Ordinal)) halves[key] = half;
+        foreach (var (key, mesh) in Collecting.Value.Meshes.OrderBy(entry => entry.Key, StringComparer.Ordinal))
+        {
+            file.CreateItem(number); file.SetItemName(number, key); file.SetItemMesh(number++, mesh);
+        }
+        file.SetMeta(HalvesName, halves);
+        return ResourceSaver.Save(file, path, ResourceSaver.SaverFlags.Compress);
+    }
+
     /// <summary>Half the size of the part of a model a slot covers, seen from above.</summary>
-    private static Vector2 HalfOf(Mesh mesh, string slot)
+    private Vector2 HalfOf(string model, string slot)
+    {
+        ReadyMeshes(); var key = model + "/" + slot;
+        if (_halves.TryGetValue(key, out var known)) { FoundReady++; return known; }
+        _measured.Add(key);
+        var half = _halves[key] = MeasuredHalf(Model(model), slot);
+        if (Collecting is { } all) all.Halves[key] = half;
+        return half;
+    }
+
+    private static Vector2 MeasuredHalf(Mesh mesh, string slot)
     {
         for (var i = 0; i < mesh.GetSurfaceCount(); i++)
         {
@@ -90,9 +158,12 @@ public partial class VCardStage3D
     private Mesh Fitted(string name, Vector2 half, float corner, Vector2 grow)
     {
         grow = new Vector2(Mathf.Snapped(grow.X, .002f), Mathf.Snapped(grow.Y, .002f));
-        var source = Model(name);
-        if (grow.Abs() is { X: < .012f, Y: < .012f }) return source;
+        if (grow.Abs() is { X: < .012f, Y: < .012f }) return Model(name);
         if (_fitted.TryGetValue((name, grow), out var known)) return known;
+        var key = FormattableString.Invariant($"{name} {grow.X:0.000} {grow.Y:0.000}");
+        if (ReadyMeshes().TryGetValue(key, out var ready)) { FoundReady++; return _fitted[(name, grow)] = ready; }
+        _measured.Add(key);
+        var source = Model(name);
         var made = Own(new ArrayMesh());
         var inner = new Vector2(Math.Max(.05f, half.X - corner), Math.Max(.05f, half.Y - corner));
         static float Move(float at, float inner, float grow) =>
@@ -107,12 +178,13 @@ public partial class VCardStage3D
             made.AddSurfaceFromArrays(Mesh.PrimitiveType.Triangles, arrays);
             made.SurfaceSetMaterial(i, source.SurfaceGetMaterial(i));
         }
+        if (Collecting is { } all) all.Meshes[key] = Kept(made); // a copy: this one goes with its stage
         return _fitted[(name, grow)] = made;
     }
 
     private void ForgetModels()
     {
-        _models.Clear(); _fitted.Clear();
+        _models.Clear(); _fitted.Clear(); _halves.Clear(); _readyMeshes = null;
         _setMaterial = _topMaterial = _headMaterial = _wallMaterial = null;
     }
 }

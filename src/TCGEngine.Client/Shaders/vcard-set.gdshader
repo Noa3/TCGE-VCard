@@ -17,7 +17,7 @@ void fragment() {
     vec3 albedo, glow, orm, bump;
     set_surface(UV, TIME, albedo, glow, orm, bump);
     float texel = length(fwidth(world.xz));
-    if (pad * answering > 0.0) glow += floor_answers(world.xz, 0.55, texel) * pad;
+    if (pad * answering > 0.0) glow += floor_answers(world.xz, 0.55, texel, vec3(0.0), 0.0) * pad;
     ALBEDO = albedo; EMISSION = glow; AO = orm.r; ROUGHNESS = orm.g; METALLIC = orm.b;
     NORMAL_MAP = bump;
 }

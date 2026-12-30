@@ -65,7 +65,7 @@ public partial class MatchResultScreen : Control
         _leave=MatchStyle.Button("result.action.leave"); _leave.Name="Leave"; _leave.CustomMinimumSize=new Vector2(190,48); FrontendStyle.StyleAction(_leave);
         _primary=MatchStyle.Box(MatchStyle.Gold,MatchStyle.Gold,10); _hover=MatchStyle.Box(MatchStyle.Gold.Lightened(.18f),MatchStyle.Gold,10);
         _again.AddThemeStyleboxOverride("normal",_primary); _again.AddThemeStyleboxOverride("hover",_hover);
-        _again.Pressed+=RequestRematch; _leave.Pressed+=RequestLeave;
+        _again.Pressed+=RequestRematch; _leave.Pressed+=RequestLeave; BackKey.Leaves(_leave, BackKey.Dialog);
         _historyButton=MatchStyle.Button("result.action.history"); _historyButton.Name="History"; FrontendStyle.StyleAction(_historyButton);
         _historyButton.Pressed+=()=>GetNode<MatchScreen>("Board").OpenHistory();
         GetNode<MatchScreen>("Board").OnHistoryClosed(()=> { if (!_historyButton.Disabled) _historyButton.GrabFocus(); else _panel.GrabFocus(); });

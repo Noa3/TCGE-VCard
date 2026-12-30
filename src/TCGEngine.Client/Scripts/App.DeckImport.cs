@@ -173,6 +173,8 @@ public partial class App
             return;
         }
 
+        // The room compares a deck's format line with its own; a deck for a format that takes the same decks goes in under the room's.
+        text = DeckFormatLine.ForRoom(text, _model.Room.GameFormat);
         var request = new ImportDeckMessage
         {
             RequestId = "deck-" + NewId(),

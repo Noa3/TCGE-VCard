@@ -49,11 +49,12 @@ public partial class VCardStage3D
     {
         var mood = _rhythm.Mood;
         // In the flash of a combat the lights already jump once; the bass does not add to it.
-        var bass = _rhythm.Bass * (1 - .8f * Math.Max(_flashNear, _flashFar));
+        var bass = _rhythm.Bass * (1 - .8f * Math.Max(_flashNear, _flashFar)) * (1 - _finaleDark);
         Variant beat = new Vector4((float)_rhythm.Position, _rhythm.Lead, bass, _rhythm.Energy);
         Variant dance = new Vector4(mood.Sticks, mood.Hop, mood.Swing, mood.Colour);
-        Variant show = new Vector4(mood.Beams, mood.House, mood.Focus, mood.Whole);
-        Variant finale = new Vector4(_finaleTone.R, _finaleTone.G, _finaleTone.B, _finaleKnown ? mood.Finale : 0);
+        // The finale of the show darkens the house and gives the beams and screens to the winner, over what the music says.
+        Variant show = new Vector4(Math.Max(mood.Beams, _finaleBeams), mood.House * (1 - .85f * _finaleDark), mood.Focus, mood.Whole);
+        Variant finale = new Vector4(_finaleTone.R, _finaleTone.G, _finaleTone.B, _finaleKnown ? Math.Max(mood.Finale, _finaleTaken) : 0);
         foreach (var material in _beatMaterials)
         {
             material.SetShaderParameter(BeatName, beat); material.SetShaderParameter(MoodName, dance);

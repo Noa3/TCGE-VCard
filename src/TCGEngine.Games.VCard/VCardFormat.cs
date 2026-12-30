@@ -66,6 +66,12 @@ public sealed record VCardFormat
     public required int MaxMascotCopies { get; init; }
 
     /// <summary>
+    /// What a deck has to satisfy, as one text: every number that limits which cards a deck holds, and not the points a
+    /// match is played to. Two formats with the same text take the same decks.
+    /// </summary>
+    public string DeckRulesKey => $"{DeckSize}/{MaxElementsPerDeck}/{MinimumPowerLevel8Count}/{MaxCopies}/{MaxMascotCopies}";
+
+    /// <summary>
     /// How many copies of one card a deck may hold, by kind.
     /// </summary>
     /// <remarks>

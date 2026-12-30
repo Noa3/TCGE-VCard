@@ -13,6 +13,7 @@
   "A bounded card-back request ID is required.": "A bounded card-back request ID is required.",
   "A card back must contain exactly the fixed RGB8 pixel payload.": "A card back must contain exactly the fixed RGB8 pixel payload.",
   "A card effect is still resolving; its question must be answered first.": "A card effect is still resolving; its question must be answered first.",
+  "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.": "A deck list of a guest may have at most {0} characters. Sign in to keep larger lists.",
   "A die can have {0} sides.": "A die can have {0} sides.",
   "A display name is required.": "A display name is required.",
   "A game needs between 2 and 6 seats; {0} asks for {1}.": "A game needs between 2 and 6 seats; {0} asks for {1}.",
@@ -174,6 +175,7 @@
   "Pass": "Pass",
   "Pass priority": "Pass priority",
   "Play card {0}": "Play card {0}",
+  "Play {0}": "Play {0}",
   "Play {0} onto Backstage Spot {1}": "Play {0} onto Backstage Spot {1}",
   "Play {0}, discarding {1}": "Play {0}, discarding {1}",
   "Player presence changed. Choose again using the current table state.": "Player presence changed. Choose again using the current table state.",
@@ -226,7 +228,11 @@
   "That deck is not available for a bot seat.": "That deck is not available for a bot seat.",
   "That deck is not yours to assign.": "That deck is not yours to assign.",
   "That deck is not yours to choose.": "That deck is not yours to choose.",
+  "That message is not allowed.": "That message is not allowed.",
+  "That message is not allowed. Another one suspends your chat for 60 minutes.": "That message is not allowed. Another one suspends your chat for 60 minutes.",
+  "That name is not allowed.": "That name is not allowed.",
   "The match you want to return to no longer exists.": "The match you want to return to no longer exists.",
+  "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.": "The server keeps no more decks of guests right now. Sign in to keep your decks, or try again later.",
   "Your game is older than this server. Update the game to play here.": "Your game is older than this server. Update the game to play here.",
   "Your game is newer than this server. The server has to be updated first.": "Your game is newer than this server. The server has to be updated first.",
   "That game no longer exists.": "That game no longer exists.",
@@ -577,5 +583,7 @@
   "{0}: you may take a Support of a subtype {1} did not search for from your deck.": "{0}: you may take a Support of a subtype {1} did not search for from your deck.",
   "{0}: {1} and {2} swap their status effects.": "{0}: {1} and {2} swap their status effects.",
   "{0}: {1} gets {2} PL.": "{0}: {1} gets {2} PL.",
-  "{0}: {1} returns {2} to their deck.": "{0}: {1} returns {2} to their deck."
+  "{0}: {1} returns {2} to their deck.": "{0}: {1} returns {2} to their deck.",
+  "You do not sit at this table.": "You do not sit at this table.",
+  "The pace of the bots is for a table of one person against bots.": "The pace of the bots is for a table of one person against bots."
 }

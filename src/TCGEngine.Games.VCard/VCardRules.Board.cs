@@ -269,8 +269,8 @@ public sealed partial class VCardRules
             foreach (var slot in free.Skip(plainResult.Accepted ? 1 : 0))
             {
                 var placed = new PlayCardAction { Card = id, Player = player, ChosenModes = [BackstageModeOf(slot)] };
-                if (!plainResult.Accepted && !Validate(state, placed).Accepted)
-                    continue; // [v1] the barred spot
+                if (!Validate(state, placed).Accepted)
+                    continue; // [v1] a barred spot, wherever it is: the plain offer only speaks for the left-most free one
                 yield return new LegalAction(placed, $"Play {name} onto Backstage Spot {slot + 1}", name);
             }
         }

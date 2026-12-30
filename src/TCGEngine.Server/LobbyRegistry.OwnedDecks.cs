@@ -9,7 +9,7 @@ namespace TCGEngine.Server;
 
 public sealed partial class LobbyRegistry
 {
-    private sealed record OwnedUpload(string Owner, string Game, string Format, ParsedDeckUpload Deck);
+    private sealed record OwnedUpload(string Owner, string Game, string Format, ParsedDeckUpload Deck, bool Guest = false);
     private readonly ConcurrentDictionary<string, OwnedUpload> _ownedUploads = new(StringComparer.Ordinal);
     private readonly object _ownedUploadGate = new();
 
@@ -151,11 +151,13 @@ public sealed partial class LobbyRegistry
         if (deck.Leader is not null)
         { error = "This game's decks name no leader card in a header."; return Refuse(error); }
         var owner = UserDeckStore.OwnerHash(UserDeckStore.PrincipalOf(session));
+        var guest = IsGuest(session);
+        if (guest && GuestUploadRefusal(text) is { } tooMuch) { error = tooMuch; return Refuse(tooMuch); }
         string savedId;
         lock (_ownedUploadGate)
         {
             if (!DeckStore!.TrySave(owner, game, format, deck.Name, text, out savedId, out error)) return Refuse(error ?? "Speichern fehlgeschlagen.");
-            _ownedUploads[savedId] = new OwnedUpload(owner, game, format, deck);
+            _ownedUploads[savedId] = new OwnedUpload(owner, game, format, deck, guest);
             _deckOwners[savedId] = owner;
             // Persist before advertising success; a failed assignment leaves the saved deck available for correction.
         }

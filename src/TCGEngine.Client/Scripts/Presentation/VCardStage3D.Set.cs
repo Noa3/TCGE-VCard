@@ -78,7 +78,7 @@ public partial class VCardStage3D
             // The Mascot's podium: round, a little lower than the stage, in mint.
             var podiumAt = ToGodot(Podium(side));
             var podium = new MeshInstance3D { Name = "Podium_" + name, Mesh = Model("podium"), Position = new Vector3(podiumAt.X, 0, podiumAt.Y) };
-            var scale = PodiumRadius / Math.Max(.1f, HalfOf(podium.Mesh, "Top").X);
+            var scale = PodiumRadius / Math.Max(.1f, HalfOf("podium", "Top").X);
             podium.Scale = new Vector3(scale, 1, scale);
             Dress(podium);
             Register(root, podium, new Rect2(podiumAt - new Vector2(PodiumRadius, PodiumRadius), new Vector2(PodiumRadius, PodiumRadius) * 2));
@@ -105,7 +105,7 @@ public partial class VCardStage3D
     /// </summary>
     private MeshInstance3D Pad(string name, string model, float corner, Vector2 half, Vector2 at, Vector3 turned, Material? screen = null, string slot = "Top", float border = 0)
     {
-        var made = HalfOf(Model(model), slot) + new Vector2(border, border);
+        var made = HalfOf(model, slot) + new Vector2(border, border);
         var pad = new MeshInstance3D { Name = name, Mesh = Fitted(model, made, corner, half - made), Position = new Vector3(at.X, 0, at.Y), Rotation = turned };
         Dress(pad, screen);
         return pad;

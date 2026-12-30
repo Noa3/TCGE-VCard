@@ -45,7 +45,7 @@ public partial class App
 
     /// <summary>The name the form offers. Where everybody meets, the plain default is taken as soon as one person kept it.</summary>
     private string EntryName(GespeicherteAnmeldung saved) =>
-        saved.Name.Length > 0 ? saved.Name : _name.Length > 0 ? _name
+        saved.Name.Length > 0 ? saved.Name : _name.Length > 0 && _name != ConnectTargets.OwnServerGuest ? _name
         : ClientEdition.DefaultPlayerName + (OfficialServer.Current is null ? "" : " " + System.Security.Cryptography.RandomNumberGenerator.GetInt32(1000, 10000));
 
     private async Task AutoAccountAsync(LoginScreen screen, GespeicherteAnmeldung saved)
@@ -126,27 +126,27 @@ public partial class App
         CancelEntryAttempt();_preferAccountEntry=true;
         var generation=_entryGeneration;
         using var cancellation=new CancellationTokenSource();_entryRequest=cancellation;
+        var created=false;
         try
         {
             using var client=new AccountClient();
+            // A new account is signed in with what was just typed: asking for the same password a second time only confuses.
             if(register)
             {
                 await client.RegisterAsync(address,name,password,cancellation.Token);
                 if(!CurrentEntry(screen,generation))return;
-                screen.SetBusy(false);screen.SetAccountMode(true);screen.ShowNotice("account.created_sign_in_now",false);
+                created=true;
+                screen.SetBusy(true,"account.busy_signing_in_new");
             }
-            else
-            {
-                var receipt=await client.LoginAsync(address,name,password,cancellation.Token);
-                if(!CurrentEntry(screen,generation))return;
-                // Persist only after the correlated Welcome confirms the account, never on HTTP success alone.
-                if (!IsVisualCheck)
-                    _rememberAfterWelcome = screen.RememberAccount ? new PendingRemember(address, receipt.Name, password) : null;
-                screen.SetBusy(true,"account.busy_confirming_session");
-                await ConnectAsync(address,receipt.Name,receipt);
-            }
+            var receipt=await client.LoginAsync(address,name,password,cancellation.Token);
+            if(!CurrentEntry(screen,generation))return;
+            // Persist only after the correlated Welcome confirms the account, never on HTTP success alone.
+            if (!IsVisualCheck)
+                _rememberAfterWelcome = screen.RememberAccount ? new PendingRemember(address, receipt.Name, password) : null;
+            screen.SetBusy(true,"account.busy_confirming_session");
+            await ConnectAsync(address,receipt.Name,receipt);
         }
-        catch(AccountRequestException ex){if(CurrentEntry(screen,generation)){screen.SetBusy(false);screen.ShowNotice(ex.Message,true);}}
+        catch(AccountRequestException ex){if(CurrentEntry(screen,generation)){screen.SetBusy(false);screen.ShowNotice(created?"account.created_sign_in_failed":ex.Message,true);if(created)screen.SetAccountMode(true);}}
         catch(OperationCanceledException){if(CurrentEntry(screen,generation)){screen.SetBusy(false);screen.ShowNotice("account.request_canceled",true);}}
         finally{if(ReferenceEquals(_entryRequest,cancellation))_entryRequest=null;}
     }

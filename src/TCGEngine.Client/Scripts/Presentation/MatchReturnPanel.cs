@@ -47,7 +47,7 @@ public partial class MatchReturnPanel : CanvasLayer
         _leave.Name = "MatchReturnLeave"; _leave.CustomMinimumSize = new Vector2(0, 54); _leave.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         _retry.Name = "MatchReturnNow"; _retry.CustomMinimumSize = new Vector2(0, 54); _retry.SizeFlagsHorizontal = Control.SizeFlags.ExpandFill;
         actions.AddChild(_leave); actions.AddChild(_retry);
-        _retry.Pressed += () => RetryRequested?.Invoke(); _leave.Pressed += () => LeaveRequested?.Invoke();
+        _retry.Pressed += () => RetryRequested?.Invoke(); _leave.Pressed += () => LeaveRequested?.Invoke(); BackKey.Leaves(_leave, BackKey.Dialog);
         _retry.GrabFocus(true);
         Say();
     }

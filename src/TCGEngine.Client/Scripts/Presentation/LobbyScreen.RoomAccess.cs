@@ -53,7 +53,7 @@ public partial class LobbyScreen
             var occupied = Room.Seats.Count(seat => seat.Occupied);
             // A seat kept for a bot (a bridged server's computer seat) is not room for one more person.
             var openForPeople = Room.Seats.Count(seat => !seat.Occupied && !seat.BotSeat);
-            _seats.Text = UiLocalization.Text("lobby.room.seats", occupied, Room.Seats.Count);
+            _seats.Text = UiLocalization.Text(HideArrangement ? "lobby.room.players" : "lobby.room.seats", occupied, Room.Seats.Count);
             _seats.AddThemeColorOverride("font_color", !Room.Started && openForPeople > 0
                 ? MatchStyle.Mint : MatchStyle.Muted);
             _state.AddThemeColorOverride("font_color", Room.RequiresPassword ? MatchStyle.Gold : MatchStyle.Muted);

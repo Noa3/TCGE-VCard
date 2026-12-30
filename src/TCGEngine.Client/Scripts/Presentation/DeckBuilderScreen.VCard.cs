@@ -36,6 +36,57 @@ public partial class DeckBuilderScreen
 
     private static string Text(string key, object[] args) => UiLocalization.Text(key, args);
 
+    // ---------------------------------------------------------------- one card in space
+
+    private Button? _viewCard;
+    private VCardViewer? _viewer;
+
+    /// <summary>The way into <see cref="VCardViewer"/>: a button under the shown card, and a click on the card itself.</summary>
+    private Button BuildCardViewButton()
+    {
+        var button = _viewCard = FrontendStyle.Action("deck_workshop.inspect.view3d"); button.Name = "InspectorView3D";
+        button.CustomMinimumSize = new Vector2(0, 36); button.AddThemeFontSizeOverride("font_size", 15);
+        button.Pressed += () => { if (CanUseWorkshopFileButton(button)) OpenCardView(); };
+        var holder = (Control)_cataloguePreview.GetParent();
+        _cataloguePreview.MouseFilter = MouseFilterEnum.Ignore;
+        // On release and only where it was pressed: a finger that scrolls the column often starts on the picture.
+        Vector2? pressed = null;
+        holder.GuiInput += input =>
+        {
+            if (input is not InputEventMouseButton { ButtonIndex: MouseButton.Left } press) return;
+            if (press.Pressed) { pressed = press.GlobalPosition; return; }
+            var tapped = pressed is { } at && at.DistanceTo(press.GlobalPosition) < 12; pressed = null;
+            if (tapped && CanUseWorkshopFileButton(button)) { holder.AcceptEvent(); OpenCardView(); }
+        };
+        return button;
+    }
+
+    private void RefreshCardViewButton()
+    {
+        if (_viewCard is null) return;
+        _viewCard.Visible = VCardSource is not null;
+        _viewCard.Disabled = _catalogueInspectedDefinition is null;
+        ((Control)_cataloguePreview.GetParent()).MouseDefaultCursorShape = _viewCard.Visible && !_viewCard.Disabled ? CursorShape.PointingHand : CursorShape.Arrow;
+    }
+
+    internal VCardViewer? CardView3D => GodotObject.IsInstanceValid(_viewer) ? _viewer : null;
+
+    private void OpenCardView()
+    {
+        if (CardView3D is not null || VCardSource is null || _catalogueInspectedDefinition is not { } card || _cataloguePreview.Card is not { } shown) return;
+        if (VCardViewer.For(shown, new CardImageKey(card.Name, card.SetCode, card.CollectorNumber)) is not { } viewer) return;
+        _viewer = viewer; AddChild(viewer);
+        // The workshop rests while the card is looked at: nothing behind it is drawn or takes the keyboard.
+        var hidden = GetChildren().OfType<Control>().Where(child => child != viewer && child.Visible).ToArray();
+        foreach (var child in hidden) child.Visible = false;
+        viewer.Closed += () =>
+        {
+            _viewer = null;
+            foreach (var child in hidden) if (GodotObject.IsInstanceValid(child)) child.Visible = true;
+            if (_viewCard is { } back && back.IsVisibleInTree()) back.GrabFocus(true);
+        };
+    }
+
     // ---------------------------------------------------------------- open points
 
     /// <summary>
@@ -186,6 +237,9 @@ public partial class DeckBuilderScreen
         _vcardStarterButton.Disabled = !CanEditDeck();
         if (!_vcardStarterButton.Visible || _vcardStarterButton.Disabled) _vcardStarterMenu?.Hide();
     }
+
+    /// <summary>The first example deck, for the packaged game's own check.</summary>
+    internal void LoadStarterForCheck() => LoadVCardStarter(0);
 
     private void LoadVCardStarter(int index)
     {

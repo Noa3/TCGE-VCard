@@ -20,7 +20,6 @@ public sealed partial class WebSocketSession : ISessionSink
 {
     private readonly WebSocket _socket;
     private readonly LobbyRegistry _registry;
-    private readonly SemaphoreSlim _sendGate = new(1, 1);
     private readonly KnownCardsSender _knownCards = new();
     private readonly CancellationTokenSource _closing = new();
 
@@ -138,42 +137,127 @@ public sealed partial class WebSocketSession : ISessionSink
 
     public string? LobbyId => _session?.LobbyId;
 
-    public void Send(ServerMessage message) => SendAsync(message).GetAwaiter().GetResult();
+    /// <summary>Most messages that may wait for one slow reader. A view is tens of kilobytes, a chat line a few bytes.</summary>
+    internal const int MaxQueuedMessages = 512;
+
+    /// <summary>Most bytes that may wait for one slow reader; several of the largest views of a big game fit.</summary>
+    internal const long MaxQueuedBytes = 16 * 1024 * 1024;
+
+    /// <summary>One socket send that takes longer than this ends the connection.</summary>
+    internal TimeSpan SendTimeout { get; init; } = TimeSpan.FromSeconds(10);
+
+    /// <summary>How long a deliberate close waits for what was queued before it.</summary>
+    internal static readonly TimeSpan CloseGrace = TimeSpan.FromSeconds(3);
+
+    private readonly object _queueGate = new();
+    private readonly System.Threading.Channels.Channel<(byte[] Bytes, bool Secret)> _outbound =
+        System.Threading.Channels.Channel.CreateUnbounded<(byte[], bool)>(new() { SingleReader = true });
+    private long _queuedBytes;
+    private int _queuedMessages;
+    private bool _queueClosed;
+    private Task? _writer;
 
     /// <summary>
-    /// Pushes a message. A failed send is not an exception the caller has to handle: a disconnected
-    /// client is an ordinary event, and the session is marked so the room knows the seat is offline.
+    /// Queues a message and returns at once. It never waits for the socket and never throws: rooms call it
+    /// while holding their lock, so a reader that stopped reading must not be able to hold anybody up.
     /// </summary>
-    public async Task SendAsync(ServerMessage message)
+    public void Send(ServerMessage message)
     {
-        if (_socket.State != WebSocketState.Open)
-            return;
-
-        // One writer at a time. Two concurrent sends on a WebSocket interleave and corrupt the
-        // frame, which would look to the client like random data rather than like a bug.
-        await _sendGate.WaitAsync(_closing.Token).ConfigureAwait(false);
-        try
+        var overflow = false;
+        lock (_queueGate)
         {
-            // Shrunk inside the gate: what may be left out depends on what went out before, in the order of the wire.
-            var bytes = Encoding.UTF8.GetBytes(WireProtocol.Serialize(message is ViewMessage view ? _knownCards.Shrink(view) : message));
-            var flags = WebSocketMessageFlags.EndOfMessage;
-            if (WireTransport.CarriesSecret(message)) flags |= WebSocketMessageFlags.DisableCompression;
-            await _socket.SendAsync(bytes.AsMemory(), WebSocketMessageType.Text, flags, _closing.Token).ConfigureAwait(false);
-        }
-        catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or ObjectDisposedException)
-        {
-            // The connection is gone. Marking it here is what lets the room report the seat offline
-            // instead of waiting for a timeout.
-            if (_session is { } s)
+            if (_queueClosed || _socket.State != WebSocketState.Open) return;
+            byte[] bytes;
+            try
             {
-                s.Sink = null;
-                s.ConnectedSince = DateTimeOffset.UtcNow;
+                // Shrunk and serialized in queue order: what may be left out depends on what went out before.
+                bytes = Encoding.UTF8.GetBytes(WireProtocol.Serialize(message is ViewMessage view ? _knownCards.Shrink(view) : message));
+            }
+            catch (Exception ex) when (ex is JsonException or NotSupportedException)
+            {
+                return;
+            }
+
+            if (_queuedMessages >= MaxQueuedMessages || (_queuedMessages > 0 && _queuedBytes + bytes.Length > MaxQueuedBytes))
+                overflow = true;
+            else
+            {
+                _queuedMessages++;
+                _queuedBytes += bytes.Length;
+                _outbound.Writer.TryWrite((bytes, WireTransport.CarriesSecret(message)));
+                _writer ??= Task.Run(WriteLoopAsync);
             }
         }
-        finally
+
+        if (overflow) EndConnection();
+    }
+
+    /// <summary>Queues a message, kept for callers that await a send.</summary>
+    public Task SendAsync(ServerMessage message)
+    {
+        Send(message);
+        return Task.CompletedTask;
+    }
+
+    /// <summary>The only place that writes to the socket: one writer, so frames never interleave.</summary>
+    private async Task WriteLoopAsync()
+    {
+        try
         {
-            _sendGate.Release();
+            await foreach (var (bytes, secret) in _outbound.Reader.ReadAllAsync().ConfigureAwait(false))
+            {
+                lock (_queueGate) { _queuedMessages--; _queuedBytes -= bytes.Length; }
+                if (_socket.State != WebSocketState.Open) throw new WebSocketException();
+                using var limit = CancellationTokenSource.CreateLinkedTokenSource(_closing.Token);
+                limit.CancelAfter(SendTimeout);
+                var flags = WebSocketMessageFlags.EndOfMessage;
+                if (secret) flags |= WebSocketMessageFlags.DisableCompression;
+                await _socket.SendAsync(bytes.AsMemory(), WebSocketMessageType.Text, flags, limit.Token).ConfigureAwait(false);
+            }
         }
+        catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or ObjectDisposedException or InvalidOperationException)
+        {
+            EndConnection();
+        }
+    }
+
+    /// <summary>
+    /// The connection cannot be served any more (full queue, send too slow, socket gone): the seat is reported
+    /// offline and the socket is aborted, so the receive loop ends and the ordinary disconnect path runs.
+    /// </summary>
+    private void EndConnection()
+    {
+        lock (_queueGate)
+        {
+            _queueClosed = true;
+            _outbound.Writer.TryComplete();
+            while (_outbound.Reader.TryRead(out _)) { }
+            _queuedMessages = 0; _queuedBytes = 0;
+        }
+
+        if (_session is { } s)
+        {
+            s.Sink = null;
+            s.ConnectedSince = DateTimeOffset.UtcNow;
+        }
+
+        try { _closing.Cancel(); } catch (ObjectDisposedException) { }
+        try { _socket.Abort(); } catch (ObjectDisposedException) { }
+    }
+
+    /// <summary>Stops taking messages and waits a short, bounded time for the queued ones to go out.</summary>
+    private async Task FlushAsync()
+    {
+        Task? writer;
+        lock (_queueGate)
+        {
+            _queueClosed = true;
+            _outbound.Writer.TryComplete();
+            writer = _writer;
+        }
+
+        if (writer is null) return;
+        if (await Task.WhenAny(writer, Task.Delay(CloseGrace)).ConfigureAwait(false) != writer) EndConnection();
     }
 
     public async Task RunAsync(CancellationToken cancellationToken)
@@ -239,6 +323,7 @@ public sealed partial class WebSocketSession : ISessionSink
         }
         finally
         {
+            await FlushAsync().ConfigureAwait(false);
             Detach();
         }
     }
@@ -395,6 +480,19 @@ public sealed partial class WebSocketSession : ISessionSink
                     break;
                 }
 
+                // A name the policy refuses (a blocked word, one that poses as staff, one that looks like an operator's) is not
+                // given to a guest. The refusal says so without repeating the name. An account's own name is not judged here:
+                // somebody whose account was made before the list may still sign in and is shown as "Player".
+                if (string.IsNullOrEmpty(hello.AccountTicket) && !_registry.IsNameAllowed(name))
+                {
+                    if (_registry.IsOperatorName(name))
+                        await Reject(message.RequestId, $"The name '{name}' belongs to an account. Sign in, or pick another name.")
+                            .ConfigureAwait(false);
+                    else
+                        await Reject(message.RequestId, "That name is not allowed.").ConfigureAwait(false);
+                    break;
+                }
+
                 if (!string.IsNullOrEmpty(hello.AccountTicket))
                 {
                     if (_store is null || _tickets is null || !_secureTransport)
@@ -449,7 +547,7 @@ public sealed partial class WebSocketSession : ISessionSink
                     create.DeckId,
                     create.AllowSpectators,
                     create.StartingLife,
-                    create.Seed,
+                    _registry.AllowClientSeed ? create.Seed : 0UL,
                     create.Private,
                     create.Rollback,
                     create.Password,
@@ -818,6 +916,16 @@ public sealed partial class WebSocketSession : ISessionSink
                 break;
             }
 
+            case SetBotSpeedMessage speed:
+            {
+                if (_registry.GetRoom(_session!.LobbyId ?? string.Empty) is not { } room)
+                    await Reject(speed.RequestId, "You are not in a game.").ConfigureAwait(false);
+                else if (!room.TrySetBotSpeed(_session.Id, speed.Fast, out var speedError))
+                    await Reject(speed.RequestId, speedError!).ConfigureAwait(false);
+                else await SendAsync(new AckMessage { RequestId = speed.RequestId }).ConfigureAwait(false);
+                break;
+            }
+
             case ConcedeMessage concede:
             {
                 if (_registry.GetRoom(_session!.LobbyId ?? string.Empty) is not { } room)
@@ -985,7 +1093,9 @@ public sealed partial class WebSocketSession : ISessionSink
         {
             RequestId = requestId,
             SessionId = _session.Id,
-            DisplayName = _session.DisplayName,
+            // An account is welcomed under its own name, which is what a client checks the sign-in against; others see the
+            // session's display name, which is "Player" where the account's name is one the list refuses.
+            DisplayName = konto ?? _session.DisplayName,
             AuthenticatedAccount = konto,
             ReplayToken = _replayTransport ? _session.ReplayToken : null,
             ServerVersion = ServerInfo.Version,
@@ -1006,6 +1116,7 @@ public sealed partial class WebSocketSession : ISessionSink
                     g => _registry.AvailableDecksFor(_session!, g.Id),
                     StringComparer.Ordinal),
             SupportsCardBacks = true,
+            SupportsBotSpeed = _registry.BotPace > TimeSpan.Zero,
 
             // Die Formate aller angemeldeten Spiele, nicht nur des ersten. Der Client baut sein
             // Menue aus dieser Liste, also entscheidet sie, was spielbar ist - und ein
@@ -1015,6 +1126,9 @@ public sealed partial class WebSocketSession : ISessionSink
                 .SelectMany(g => g.Formats)
                 .Distinct(StringComparer.OrdinalIgnoreCase)
                 .ToList(),
+            TableLimits = _registry.Spiele.AlleGames()
+                .Select(g => new GameTableLimits(g.Id, g.Formats.ToArray(), g.MinPlayers, g.MaxPlayers, g.TeamsAllowed))
+                .ToArray(),
         }).ConfigureAwait(false);
     }
 
@@ -1033,14 +1147,20 @@ public sealed partial class WebSocketSession : ISessionSink
         if (_socket.State is not (WebSocketState.Open or WebSocketState.CloseReceived))
             return;
 
+        // What was queued before the close still goes out, for a bounded time.
+        await FlushAsync().ConfigureAwait(false);
+        if (_socket.State is not (WebSocketState.Open or WebSocketState.CloseReceived))
+            return;
+
         try
         {
-            await _socket.CloseAsync(WebSocketCloseStatus.NormalClosure, reason, CancellationToken.None)
-                .ConfigureAwait(false);
+            using var limit = new CancellationTokenSource(CloseGrace);
+            await _socket.CloseAsync(WebSocketCloseStatus.NormalClosure, reason, limit.Token).ConfigureAwait(false);
         }
-        catch (WebSocketException)
+        catch (Exception ex) when (ex is WebSocketException or OperationCanceledException or ObjectDisposedException)
         {
-            // Already gone.
+            // Already gone, or the peer did not answer in time.
+            try { _socket.Abort(); } catch (ObjectDisposedException) { }
         }
     }
 

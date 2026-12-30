@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    The browser edition's session: pure C#, no JavaScript types, so it is tested natively. It drives the rules, the bot and the
+    lessons and turns what a seat is allowed to see into plain state records. The wasm host (TCGEngine.Web) only wraps it.
+    Presenting code of the app that has no Godot in it is linked, not copied.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>TCGEngine.Web</RootNamespace>
+    <JsonSerializerIsReflectionEnabledByDefault>true</JsonSerializerIsReflectionEnabledByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../TCGEngine.Core/TCGEngine.Core.csproj" />
+    <ProjectReference Include="../TCGEngine.Games.VCard/TCGEngine.Games.VCard.csproj" />
+    <ProjectReference Include="../TCGEngine.Bots/TCGEngine.Bots.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Compile Include="../TCGEngine.Client/Localization/UiCatalogue.cs" Link="Linked/UiCatalogue.cs" />
+    <Compile Include="../TCGEngine.Client/Localization/ServerTextCatalogue.cs" Link="Linked/ServerTextCatalogue.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardCardText.cs" Link="Linked/VCardCardText.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardEffectPresentation.cs" Link="Linked/VCardEffectPresentation.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardElements.cs" Link="Linked/VCardElements.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardDeckLabels.cs" Link="Linked/VCardDeckLabels.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardLessonTurns.cs" Link="Linked/VCardLessonTurns.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardPhaseAutomation.cs" Link="Linked/VCardPhaseAutomation.cs" />
+    <Compile Include="../TCGEngine.Client/Scripts/Presentation/VCardStageChoices.cs" Link="Linked/VCardStageChoices.cs" />
+    <EmbeddedResource Include="../TCGEngine.Client/Localization/server-texts.*.json" Exclude="../TCGEngine.Client/Localization/server-texts.deferred.json" LogicalName="TCGEngine.Client.Localization.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="../TCGEngine.Client/Localization/ui.*.json" LogicalName="TCGEngine.Client.Localization.%(Filename)%(Extension)" WithCulture="false" />
+    <EmbeddedResource Include="../TCGEngine.Client/Localization/vcard-effects.json" LogicalName="TCGEngine.Client.VCardEffects.json" />
+  </ItemGroup>
+
+</Project>

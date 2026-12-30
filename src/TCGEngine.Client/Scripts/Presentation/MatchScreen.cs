@@ -112,7 +112,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         _previewPin = _previewPanel.GetNode<CheckButton>("Content/Details/Pin");
 
         StylePreviewPanel();
-        _preview = _previewPanel.GetNode<CardFace>("Content/Face");
+        _preview = _previewPanel.GetNode<CardFace>("Content/Face"); _preview.Detailed = true;
         _previewText = _previewPanel.GetNode<Label>("Content/Details/Scroll/Text");
         _preview.SurfaceChanged += UpdatePreviewArtworkNotice;
         _cardMode = CardDisplaySettings.Load();
@@ -239,6 +239,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         CueTableLens(previous is null, changes);
         ReadStageLandings(previous, view, changes.IsBaseline);
         QueueVCardShow(previous, view, baselinePending);
+        ObserveBotMove(previous, view);
         ReadArrivals(changes);
         ApplyCardTravel(previous, view, changes.IsBaseline);
         PlayCardSounds(view, changes);
@@ -955,6 +956,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         _previewPanel.Visible = card is not null;
         RefreshAttachmentNavigation(card?.Id);
         RefreshViewConnections();
+        if (card is null) RefreshCardsUnder(null);
         if (card is null) { _preview.SetCard(null); _previewText.Text = ""; UpdatePreviewArtworkNotice(); return; }
         _previewPanel.MoveToFront();
         _preview.SetCard(card);
@@ -962,6 +964,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
         _previewPanel.GetNode<Label>("Content/Details/Heading").Text = card.Name;
         _previewPanel.GetNode<ScrollContainer>("Content/Details/Scroll").ScrollVertical = 0;
         UpdatePreviewDescription(card);
+        RefreshCardsUnder(card);
         if (!TouchReading) return;
         PrepareTouchReading();
         _previewPanel.Size = PreviewReadingEnvelope();
@@ -1000,6 +1003,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
             _pointer = GetGlobalTransformWithCanvas().AffineInverse() * positionEvent.Position;
             NoteStagePointer(positionEvent);
         }
+        ReleaseUnderOnTap(@event);
         if (HandleAltZoomInput(@event)) { GetViewport().SetInputAsHandled(); return; }
         if (@event is InputEventMouseButton { ButtonIndex: MouseButton.Middle, Pressed: false }
             || @event is InputEventMouseMotion motion && (motion.ButtonMask & MouseButtonMask.Middle) == 0)
@@ -1194,6 +1198,7 @@ public partial class MatchScreen : Control, ICardArtworkContext
                 else if (!PreviewInspection(current.CardId) && !PreviewOwnFaceDown(current.CardId)) Preview(null);
                 _boardPreview = _previewPanel.Visible;
                 _previewPin.Visible = _boardPreview && !TouchReading;
+                HoldUnderOnTouch();
                 if (_boardPreview) PositionBoardPreview(Pointer);
             }
             else if (Pointer.Y < _hand.Position.Y && !_previewPanel.GetRect().HasPoint(Pointer)) Preview(null);

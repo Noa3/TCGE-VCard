@@ -33,6 +33,9 @@ public sealed record VCardCard
     /// <summary>The publisher's clarifications of the card's text, as printed in the catalogue (none: empty).</summary>
     public IReadOnlyList<string> Clarifications { get; init; } = [];
 
+    /// <summary>Who drew the card, as the catalogue credits them; null where it names nobody.</summary>
+    public string? Artist { get; init; }
+
     /// <summary>The set's display name, e.g. <c>Rising Stars</c>.</summary>
     public required string Set { get; init; }
 

@@ -201,6 +201,7 @@ public partial class MatchScreen
                 actor.SetDisplayMode(CardModeOn(slot));
                 if (HasStageOverlay) actor.SetSurfaceDensity(SurfaceDensityOn(slot));
                 actor.SetTurned(_presentation == MatchPresentationProfile.VCard && reference.IsTapped);
+                actor.SetUnder(_presentation == MatchPresentationProfile.VCard && index == 0 ? VCardUnder.CountUnder(view, slot.Id) : 0);
                 _known.TryGetValue(reference.Id, out var card); ShowStageCard(actor, reference, card);
                 if (OwnDuelTable) DressOwnDuelCard(actor, slot);
                 actor.Scale = Vector3.One * slot.CardScale;

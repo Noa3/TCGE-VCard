@@ -23,6 +23,13 @@ public partial class MatchScreen
     private bool VCardShowEnabled => _presentation == MatchPresentationProfile.VCard && UiMotion.Enabled && !_world.ReducedMotion
         && IsVisibleInTree() && !_replayMode;
 
+    /// <summary>
+    /// Reduced motion keeps a still, short picture of a point, a match point and the end of a match; replays and scripted
+    /// checks without <c>--motion</c> keep none.
+    /// </summary>
+    private bool VCardStillShow => _presentation == MatchPresentationProfile.VCard && !UiMotion.Scripted
+        && (UiMotion.Reduced || _world.ReducedMotion) && IsVisibleInTree() && !_replayMode;
+
     /// <summary>True while an entrance or a combat is shown over the table.</summary>
     public bool VCardShowPlaying => _show is { Playing: true };
 
@@ -44,7 +51,10 @@ public partial class MatchScreen
         _show.Connect(new VCardShowLayer.Table(_camera, _world,
             id => _cards.TryGetValue(id, out var actor) && IsInstanceValid(actor) && !actor.IsQueuedForDeletion() && actor.IsInsideTree() ? actor : null,
             point => _camera.UnprojectPosition(point) + GetNode<Control>("Arena").Position, LandEntrance, MeetInCombat,
-            _ => { if (IsInsideTree()) _audio.PlayNow(new(MatchSoundKind.Attack)); }));
+            _ => { if (IsInsideTree()) _audio.PlayNow(new(MatchSoundKind.Attack)); },
+            near => GetNodeOrNull<VBoxContainer>(near ? "Player" : "Opponent")?.GetChildren().OfType<DuelPlayerHud>().FirstOrDefault()?.VCardBadge,
+            () => _world.VCardStage,
+            _ => { if (IsInsideTree()) _audio.PlayNow(new(MatchSoundKind.Arrival)); }));
         _show.Finished += AfterEntrances;
         return _show;
     }
@@ -60,20 +70,39 @@ public partial class MatchScreen
 
     private void QueueMoments(PlayerView? previous, PlayerView view, bool reconnected)
     {
-        if (!VCardShowEnabled || previous is not null && reconnected)
+        var still = !VCardShowEnabled && VCardStillShow;
+        if (!VCardShowEnabled && !still || previous is not null && reconnected)
         {
             _show?.Finish();
+            StrikeUnshown(previous, view);
             // Without the picture of a combat its blow is heard with the view.
             if (!reconnected && VCardMoments.Duel(previous, view) is not null) _audio.PlayNow(new(MatchSoundKind.Block));
             return;
         }
         var duel = VCardMoments.Duel(previous, view);
-        var entrances = VCardMoments.Entrances(previous, view).Where(entrance => _cards.ContainsKey(entrance.Card)).ToArray();
-        if (duel is null && entrances.Length == 0) return;
+        var entrances = still ? [] : VCardMoments.Entrances(previous, view).Where(entrance => _cards.ContainsKey(entrance.Card)).ToArray();
+        var finale = VCardMoments.Finale(previous, view);
+        var call = VCardMoments.MatchPointReached(previous, view, VCardPointsToWin);
+        if (duel is null) StrikeUnshown(previous, view);
+        if (duel is null && entrances.Length == 0 && finale is null && call == default) return;
         // The match went on while the last moment was still shown: it makes room for the new one.
         _show?.Finish();
-        if (duel is not null) ShowLayer().Play(duel);
+        if (duel is not null) ShowLayer().Play(duel, still ? null : finale, call, still);
+        else if (call != default)
+            ShowLayer().Play(call, Seat(view, true), Seat(view, false), still);
+        if (finale is not null && (duel is null || still)) ShowLayer().Play(finale, still);
         foreach (var entrance in entrances) ShowLayer().Play(entrance);
+    }
+
+    private static string Seat(PlayerView view, bool near) =>
+        view.Players.FirstOrDefault(player => player.Id == view.Viewer == near)?.DisplayName ?? "";
+
+    /// <summary>A combat the stage held back for the show that no show will fight out lights the stage now.</summary>
+    private void StrikeUnshown(PlayerView? previous, PlayerView view)
+    {
+        if (_world.VCardStage is not { HoldsCombat: true } stage) return;
+        var (near, far) = VCardStageCues.Combat(previous, view);
+        if (near || far) stage.Strike(near && far ? 0 : near ? 1 : -1, view.Outcome is not null);
     }
 
     /// <summary>The cards that lie face down on the stage in a match's first view come from their decks, like the opening hand.</summary>

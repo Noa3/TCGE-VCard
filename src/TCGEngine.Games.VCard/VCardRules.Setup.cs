@@ -46,6 +46,13 @@ public sealed partial class VCardRules
     public const string OpeningHandAssistKey = "opening-hand-assist";
 
     /// <summary>
+    /// Option <c>"true"</c>: card instance ids are dealt in an order that does not follow the deck list, so a
+    /// face-down card's id says nothing about the card. A room sets it for every new match; a recording made
+    /// without it is played with the old order.
+    /// </summary>
+    public const string OpaqueCardIdsKey = "vcard-opaque-card-ids";
+
+    /// <summary>
     /// Fixture option: <c>"true"</c> starts the match the way rules version 9 did - seven cards without the redraw, no
     /// Board Setup, no Reveal Phase, the opening hands' Erupts at the end of setup, the first turn in Start of Turn.
     /// </summary>
