@@ -6,8 +6,6 @@
 
 Spiel deine Lieblings-VTuber aufs Feld! Das VTuber-Sammelkartenspiel VCard für PC und Android: Partien gegen den Bot oder mit Freunden, spielbare Lektionen, eine Deckwerkstatt und animierte Holo-Karten.
 
-**Im Browser spielen:** https://noa3.github.io/TCGE-VCard/play/ – Lektionen und Partien gegen den Bot, gleich hier und ohne Installation. Online-Spiel, die 3D-Bühne und die Deck-Werkstatt gibt es nur in der App.
-
 [![Trailer ansehen](docs/screenshots/de/presentation.webp)](https://noa3.github.io/TCGE-VCard/de/#video)
 
 **[Trailer ansehen](https://noa3.github.io/TCGE-VCard/de/#video)**

@@ -6,8 +6,6 @@
 
 ¡Lleva a tus VTubers favoritos al campo! El juego de cartas coleccionables de VTubers VCard para PC y Android: partidas contra el bot o con amigos, lecciones jugables, un taller de mazos y cartas holográficas animadas.
 
-**Jugar en el navegador:** https://noa3.github.io/TCGE-VCard/play/ – Lecciones y partidas contra el bot, aquí mismo y sin instalar nada. El juego en línea, el escenario 3D y el taller de mazos solo están en la app.
-
 [![Ver el tráiler](docs/screenshots/es/presentation.webp)](https://noa3.github.io/TCGE-VCard/es/#video)
 
 **[Ver el tráiler](https://noa3.github.io/TCGE-VCard/es/#video)**

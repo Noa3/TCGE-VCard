@@ -6,8 +6,6 @@
 
 推しのVTuberをフィールドへ！ VTuberトレーディングカードゲーム「VCard」をPCとAndroidで。ボットや友だちとの対戦、遊べるレッスン、デッキ工房、動くホロカードが楽しめます。
 
-**ブラウザで遊ぶ:** https://noa3.github.io/TCGE-VCard/play/ – インストール不要で、レッスンとボット戦をそのまま遊べます。オンライン対戦、3Dステージ、デッキ工房はアプリ版のみです。
-
 [![トレーラーを見る](docs/screenshots/ja/presentation.webp)](https://noa3.github.io/TCGE-VCard/ja/#video)
 
 **[トレーラーを見る](https://noa3.github.io/TCGE-VCard/ja/#video)**
